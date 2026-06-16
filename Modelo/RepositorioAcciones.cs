@@ -1,0 +1,54 @@
+﻿using Entidades.Core;
+using Entidades.Seguridad;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Modelo
+{
+    public class RepositorioAcciones
+    {
+        private Context context;
+
+        public RepositorioAcciones()
+        {
+            context = new Context();
+        }
+
+        public IReadOnlyCollection<Accion> Listar()
+        {
+            return context.Acciones.ToList().AsReadOnly();
+        }
+
+        public void Agregar(Accion accion)
+        {
+            context.Acciones.Add(accion);
+            context.SaveChanges();
+        }
+
+        public void Modificar(Accion accion)
+        {
+            context.Acciones.Update(accion);
+            context.SaveChanges();
+        }
+
+        public void Eliminar(Accion accion)
+        {
+            context.Acciones.Remove(accion);
+            context.SaveChanges();
+        }
+
+        public Accion BuscarAccionPorId(int id)
+        {
+            return context.Acciones.Find(id);
+        }
+
+        public IReadOnlyCollection<Accion> ListarAccionesPorFormulario(int idFormulario)
+        {
+            return context.Acciones.Where(a => a.FormularioId == idFormulario).ToList();
+        }
+
+    }
+}

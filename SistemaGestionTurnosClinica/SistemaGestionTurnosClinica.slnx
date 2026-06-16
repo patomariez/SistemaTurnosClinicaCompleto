@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="../Controladora/Controladora.csproj" Id="e80b2a99-4c60-4f86-8e02-c2559a25dd78">
+    <BuildDependency Project="../Modelo/Modelo.csproj" />
+  </Project>
+  <Project Path="../Entidades/Entidades.csproj" Id="edad44a5-6a9a-4593-b604-0864e6ab6a7d" />
+  <Project Path="../Modelo/Modelo.csproj" Id="1ffdc7bf-fc17-4fa6-b601-26b3e55f846d">
+    <BuildDependency Project="../Entidades/Entidades.csproj" />
+  </Project>
+  <Project Path="Vista.csproj">
+    <BuildDependency Project="../Controladora/Controladora.csproj" />
+  </Project>
+</Solution>

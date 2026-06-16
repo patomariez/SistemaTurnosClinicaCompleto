@@ -1,0 +1,50 @@
+﻿using Entidades.Core;
+using Entidades.Parámetros;
+using Entidades.Seguridad;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Modelo
+{
+    public class RepositorioEmpresas
+    {
+        private Context context;
+
+        public RepositorioEmpresas()
+        {
+            context = new Context();
+        }
+
+        public IReadOnlyCollection<Empresa> Listar()
+        {
+            return context.Empresas.ToList().AsReadOnly();
+        }
+
+        public void Agregar(Empresa empresa)
+        {
+            context.Empresas.Add(empresa);
+            context.SaveChanges();
+        }
+
+        public void Modificar(Empresa empresa)
+        {
+            context.Empresas.Update(empresa);
+            context.SaveChanges();
+        }
+
+        public void Eliminar(Empresa empresa)
+        {
+            context.Empresas.Remove(empresa);
+            context.SaveChanges();
+        }
+
+        public Empresa BuscarEmpresaPorId(int id)
+        {
+            return context.Empresas.Find(id);
+        }
+
+    }
+}

@@ -1,0 +1,72 @@
+﻿using Entidades.Core;
+using Entidades.Personas;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Modelo
+{
+    public class RepositorioPacientes
+    {
+        private Context context;
+
+        public RepositorioPacientes()
+        {
+            context = new Context();
+        }
+
+        public IReadOnlyCollection<Paciente> Listar()
+        {
+            return context.Pacientes
+                  .Include(p => p.Usuario)
+                  .Include(p => p.TipoSangre)
+                  .Include(p => p.PlanObraSocial)
+                  .ThenInclude(plan => plan.Empresa) 
+                  .ToList();
+        }
+
+        public void Agregar(Paciente paciente)
+        {
+            context.Pacientes.Add(paciente);
+            context.SaveChanges();
+        }
+
+        public void Modificar(Paciente paciente)
+        {
+            context.Pacientes.Update(paciente);
+            context.SaveChanges();
+        }
+
+        public void Eliminar(Paciente paciente)
+        {
+            context.Pacientes.Remove(paciente);
+            context.SaveChanges();
+        }
+
+        public Paciente BuscarPacientePorId(int id)
+        {
+            return context.Pacientes.Find(id);
+        }
+
+        public IReadOnlyCollection<Paciente> ListarPacientesConUsuarios()
+        {
+            return context.Pacientes
+                          .Include(p => p.Usuario)
+                          .Include(p => p.Usuario.Estado)
+                          .ToList();
+        }
+
+        public bool PlanTienePacientes(int idPlan)
+        {
+            return context.Pacientes.Any(p => p.PlanObraSocial.PlanId == idPlan);
+        }
+
+        public bool TipoSangreTienePacientes(int idTipo)
+        {
+            return context.Pacientes.Any(p => p.TipoSangre.TipoSangreId == idTipo);
+        }
+    }
+}

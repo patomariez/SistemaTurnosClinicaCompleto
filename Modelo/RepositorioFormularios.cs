@@ -1,0 +1,52 @@
+﻿using Entidades.Seguridad;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Modelo
+{
+    public class RepositorioFormularios
+    {
+        private Context context;
+
+        public RepositorioFormularios()
+        {
+            context = new Context();
+        }
+
+        public IReadOnlyCollection<Formulario> Listar()
+        {
+            return context.Formularios.ToList().AsReadOnly();
+        }
+
+        public void Agregar(Formulario formulario)
+        {
+            context.Formularios.Add(formulario);
+            context.SaveChanges();
+        }
+
+        public void Modificar(Formulario formulario)
+        {
+            context.Formularios.Update(formulario);
+            context.SaveChanges();
+        }
+
+        public void Eliminar(Formulario formulario)
+        {
+            context.Formularios.Remove(formulario);
+            context.SaveChanges();
+        }
+
+        public Formulario BuscarFormularioPorId(int id)
+        {
+            return context.Formularios.Find(id);
+        }
+
+        public IReadOnlyCollection<Formulario> ListarFormulariosPorModulo (int idModulo)
+        {
+            return context.Formularios.Where(f => f.ModuloId == idModulo).ToList();
+        }
+    }
+}

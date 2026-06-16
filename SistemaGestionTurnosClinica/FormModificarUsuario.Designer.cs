@@ -1,0 +1,306 @@
+﻿namespace SistemaGestionTurnosClinica
+{
+    partial class FormModificarUsuario
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            btnVolver = new Button();
+            btnGuardar = new Button();
+            txtTelefono = new TextBox();
+            txtApellido = new TextBox();
+            txtNombre = new TextBox();
+            txtMail = new TextBox();
+            txtUsuario = new TextBox();
+            lblNombre = new Label();
+            lblApellido = new Label();
+            lblTelefono = new Label();
+            lblMail = new Label();
+            lblUsuario = new Label();
+            dgvUsuarios = new DataGridView();
+            Column6 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column5 = new DataGridViewTextBoxColumn();
+            Column7 = new DataGridViewTextBoxColumn();
+            btnFiltrar = new Button();
+            btnTodos = new Button();
+            lblEstado = new Label();
+            cmbEstado = new ComboBox();
+            ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
+            SuspendLayout();
+            // 
+            // btnVolver
+            // 
+            btnVolver.Location = new Point(505, 312);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(114, 44);
+            btnVolver.TabIndex = 23;
+            btnVolver.Text = "Volver";
+            btnVolver.UseVisualStyleBackColor = true;
+            btnVolver.Click += btnVolver_Click;
+            // 
+            // btnGuardar
+            // 
+            btnGuardar.Location = new Point(323, 312);
+            btnGuardar.Name = "btnGuardar";
+            btnGuardar.Size = new Size(114, 44);
+            btnGuardar.TabIndex = 22;
+            btnGuardar.Text = "Guardar";
+            btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.Click += btnGuardar_Click;
+            // 
+            // txtTelefono
+            // 
+            txtTelefono.Location = new Point(370, 64);
+            txtTelefono.Name = "txtTelefono";
+            txtTelefono.Size = new Size(125, 27);
+            txtTelefono.TabIndex = 21;
+            // 
+            // txtApellido
+            // 
+            txtApellido.Location = new Point(141, 61);
+            txtApellido.Name = "txtApellido";
+            txtApellido.Size = new Size(125, 27);
+            txtApellido.TabIndex = 20;
+            // 
+            // txtNombre
+            // 
+            txtNombre.Location = new Point(141, 20);
+            txtNombre.Name = "txtNombre";
+            txtNombre.Size = new Size(125, 27);
+            txtNombre.TabIndex = 19;
+            // 
+            // txtMail
+            // 
+            txtMail.Location = new Point(370, 23);
+            txtMail.Name = "txtMail";
+            txtMail.Size = new Size(237, 27);
+            txtMail.TabIndex = 18;
+            // 
+            // txtUsuario
+            // 
+            txtUsuario.Location = new Point(609, 68);
+            txtUsuario.Name = "txtUsuario";
+            txtUsuario.Size = new Size(125, 27);
+            txtUsuario.TabIndex = 17;
+            // 
+            // lblNombre
+            // 
+            lblNombre.AutoSize = true;
+            lblNombre.Location = new Point(42, 23);
+            lblNombre.Name = "lblNombre";
+            lblNombre.Size = new Size(67, 20);
+            lblNombre.TabIndex = 16;
+            lblNombre.Text = "Nombre:";
+            // 
+            // lblApellido
+            // 
+            lblApellido.AutoSize = true;
+            lblApellido.Location = new Point(40, 64);
+            lblApellido.Name = "lblApellido";
+            lblApellido.Size = new Size(69, 20);
+            lblApellido.TabIndex = 15;
+            lblApellido.Text = "Apellido:";
+            // 
+            // lblTelefono
+            // 
+            lblTelefono.AutoSize = true;
+            lblTelefono.Location = new Point(289, 68);
+            lblTelefono.Name = "lblTelefono";
+            lblTelefono.Size = new Size(70, 20);
+            lblTelefono.TabIndex = 14;
+            lblTelefono.Text = "Teléfono:";
+            // 
+            // lblMail
+            // 
+            lblMail.AutoSize = true;
+            lblMail.Location = new Point(323, 23);
+            lblMail.Name = "lblMail";
+            lblMail.Size = new Size(41, 20);
+            lblMail.TabIndex = 13;
+            lblMail.Text = "Mail:";
+            // 
+            // lblUsuario
+            // 
+            lblUsuario.AutoSize = true;
+            lblUsuario.Location = new Point(541, 71);
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(62, 20);
+            lblUsuario.TabIndex = 12;
+            lblUsuario.Text = "Usuario:";
+            // 
+            // dgvUsuarios
+            // 
+            dgvUsuarios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { Column6, Column2, Column3, Column4, Column5, Column7 });
+            dgvUsuarios.Location = new Point(12, 153);
+            dgvUsuarios.Name = "dgvUsuarios";
+            dgvUsuarios.RowHeadersWidth = 51;
+            dgvUsuarios.Size = new Size(967, 153);
+            dgvUsuarios.TabIndex = 24;
+            dgvUsuarios.CellClick += dgvUsuarios_CellClick;
+            // 
+            // Column6
+            // 
+            Column6.HeaderText = "Usuario";
+            Column6.MinimumWidth = 6;
+            Column6.Name = "Column6";
+            Column6.Width = 125;
+            // 
+            // Column2
+            // 
+            Column2.HeaderText = "Nombre";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.Width = 125;
+            // 
+            // Column3
+            // 
+            Column3.HeaderText = "Apellido";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            Column3.Width = 125;
+            // 
+            // Column4
+            // 
+            Column4.HeaderText = "Telefono";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            Column4.Width = 125;
+            // 
+            // Column5
+            // 
+            Column5.HeaderText = "Mail";
+            Column5.MinimumWidth = 6;
+            Column5.Name = "Column5";
+            Column5.Width = 125;
+            // 
+            // Column7
+            // 
+            Column7.HeaderText = "Estado";
+            Column7.MinimumWidth = 6;
+            Column7.Name = "Column7";
+            Column7.Width = 125;
+            // 
+            // btnFiltrar
+            // 
+            btnFiltrar.Location = new Point(748, 14);
+            btnFiltrar.Name = "btnFiltrar";
+            btnFiltrar.Size = new Size(126, 45);
+            btnFiltrar.TabIndex = 25;
+            btnFiltrar.Text = "Filtrar";
+            btnFiltrar.UseVisualStyleBackColor = true;
+            btnFiltrar.Click += btnFiltrar_Click;
+            // 
+            // btnTodos
+            // 
+            btnTodos.Location = new Point(748, 84);
+            btnTodos.Name = "btnTodos";
+            btnTodos.Size = new Size(125, 47);
+            btnTodos.TabIndex = 26;
+            btnTodos.Text = "Todos";
+            btnTodos.UseVisualStyleBackColor = true;
+            btnTodos.Click += btnTodos_Click;
+            // 
+            // lblEstado
+            // 
+            lblEstado.AutoSize = true;
+            lblEstado.Location = new Point(59, 111);
+            lblEstado.Name = "lblEstado";
+            lblEstado.Size = new Size(57, 20);
+            lblEstado.TabIndex = 27;
+            lblEstado.Text = "Estado:";
+            // 
+            // cmbEstado
+            // 
+            cmbEstado.FormattingEnabled = true;
+            cmbEstado.Location = new Point(141, 111);
+            cmbEstado.Name = "cmbEstado";
+            cmbEstado.Size = new Size(151, 28);
+            cmbEstado.TabIndex = 28;
+            // 
+            // FormModificarUsuario
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BackColor = Color.FromArgb(217, 226, 236);
+            ClientSize = new Size(1002, 368);
+            Controls.Add(cmbEstado);
+            Controls.Add(lblEstado);
+            Controls.Add(btnTodos);
+            Controls.Add(btnFiltrar);
+            Controls.Add(dgvUsuarios);
+            Controls.Add(btnVolver);
+            Controls.Add(btnGuardar);
+            Controls.Add(txtTelefono);
+            Controls.Add(txtApellido);
+            Controls.Add(txtNombre);
+            Controls.Add(txtMail);
+            Controls.Add(txtUsuario);
+            Controls.Add(lblNombre);
+            Controls.Add(lblApellido);
+            Controls.Add(lblTelefono);
+            Controls.Add(lblMail);
+            Controls.Add(lblUsuario);
+            Name = "FormModificarUsuario";
+            Text = "Modificar Usuario";
+            Load += FormModificarUsuario_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvUsuarios).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private Button btnVolver;
+        private Button btnGuardar;
+        private TextBox txtTelefono;
+        private TextBox txtApellido;
+        private TextBox txtNombre;
+        private TextBox txtMail;
+        private TextBox txtUsuario;
+        private Label lblNombre;
+        private Label lblApellido;
+        private Label lblTelefono;
+        private Label lblMail;
+        private Label lblUsuario;
+        private DataGridView dgvUsuarios;
+        private Button btnFiltrar;
+        private Button btnTodos;
+        private Label lblEstado;
+        private ComboBox cmbEstado;
+        private DataGridViewTextBoxColumn Column6;
+        private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Column3;
+        private DataGridViewTextBoxColumn Column4;
+        private DataGridViewTextBoxColumn Column5;
+        private DataGridViewTextBoxColumn Column7;
+    }
+}

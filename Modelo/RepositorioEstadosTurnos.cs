@@ -1,0 +1,48 @@
+﻿using Entidades.Core;
+using Entidades.Seguridad;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Modelo
+{
+    public class RepositorioEstadosTurnos
+    {
+        private Context context;
+
+        public RepositorioEstadosTurnos()
+        {
+            context = new Context();
+        }
+
+        public IReadOnlyCollection<EstadoTurno> Listar()
+        {
+            return context.Estados_Turno.ToList().AsReadOnly();
+        }
+
+        public void Agregar(EstadoTurno estadoTurno)
+        {
+            context.Estados_Turno.Add(estadoTurno);
+            context.SaveChanges();
+        }
+
+        public void Modificar(EstadoTurno estadoTurno)
+        {
+            context.Estados_Turno.Update(estadoTurno);
+            context.SaveChanges();
+        }
+
+        public void Eliminar(EstadoTurno estadoTurno)
+        {
+            context.Estados_Turno.Remove(estadoTurno);
+            context.SaveChanges();
+        }
+
+        public EstadoTurno BuscarEstadoTurnoPorId(int id)
+        {
+            return context.Estados_Turno.Find(id);
+        }
+    }
+}

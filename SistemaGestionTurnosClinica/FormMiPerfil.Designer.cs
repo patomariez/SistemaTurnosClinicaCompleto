@@ -28,137 +28,139 @@
         /// </summary>
         private void InitializeComponent()
         {
-            TreeNode treeNode1 = new TreeNode("Crear");
-            TreeNode treeNode2 = new TreeNode("Reprogramar");
-            TreeNode treeNode3 = new TreeNode("Cancelar");
-            TreeNode treeNode4 = new TreeNode("Turnos", new TreeNode[] { treeNode1, treeNode2, treeNode3 });
-            button1 = new Button();
-            label1 = new Label();
-            label2 = new Label();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            button2 = new Button();
-            label3 = new Label();
-            label4 = new Label();
-            textBox3 = new TextBox();
-            textBox4 = new TextBox();
-            label5 = new Label();
-            comboBox1 = new ComboBox();
+            TreeNode treeNode5 = new TreeNode("Crear");
+            TreeNode treeNode6 = new TreeNode("Reprogramar");
+            TreeNode treeNode7 = new TreeNode("Cancelar");
+            TreeNode treeNode8 = new TreeNode("Turnos", new TreeNode[] { treeNode5, treeNode6, treeNode7 });
+            btnGuardar = new Button();
+            lblUsuario = new Label();
+            lblApellido = new Label();
+            txtApellido = new TextBox();
+            txtUsuario = new TextBox();
+            btnVolver = new Button();
+            lblEmail = new Label();
+            lblNombre = new Label();
+            txtEmail = new TextBox();
+            txtNombre = new TextBox();
+            lblEstado = new Label();
+            cmbEstado = new ComboBox();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
-            label6 = new Label();
-            textBox5 = new TextBox();
+            lblTelefono = new Label();
+            txtTelefono = new TextBox();
             tabPage2 = new TabPage();
-            radioButton4 = new RadioButton();
-            radioButton3 = new RadioButton();
-            radioButton2 = new RadioButton();
-            radioButton1 = new RadioButton();
+            cbAdministrador = new CheckBox();
+            cbRecepcionista = new CheckBox();
+            cbMedico = new CheckBox();
+            cbPaciente = new CheckBox();
             tabPage3 = new TabPage();
-            treeView1 = new TreeView();
+            treeViewAcciones = new TreeView();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
             tabPage3.SuspendLayout();
             SuspendLayout();
             // 
-            // button1
+            // btnGuardar
             // 
-            button1.Location = new Point(618, 158);
-            button1.Name = "button1";
-            button1.Size = new Size(120, 37);
-            button1.TabIndex = 0;
-            button1.Text = "Guardar";
-            button1.UseVisualStyleBackColor = true;
+            btnGuardar.Location = new Point(618, 158);
+            btnGuardar.Name = "btnGuardar";
+            btnGuardar.Size = new Size(120, 37);
+            btnGuardar.TabIndex = 0;
+            btnGuardar.Text = "Guardar";
+            btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.Click += btnGuardar_Click;
             // 
-            // label1
+            // lblUsuario
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(25, 43);
-            label1.Name = "label1";
-            label1.Size = new Size(62, 20);
-            label1.TabIndex = 1;
-            label1.Text = "Usuario:";
+            lblUsuario.AutoSize = true;
+            lblUsuario.Location = new Point(25, 43);
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(62, 20);
+            lblUsuario.TabIndex = 1;
+            lblUsuario.Text = "Usuario:";
             // 
-            // label2
+            // lblApellido
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(15, 95);
-            label2.Name = "label2";
-            label2.Size = new Size(69, 20);
-            label2.TabIndex = 2;
-            label2.Text = "Apellido:";
+            lblApellido.AutoSize = true;
+            lblApellido.Location = new Point(15, 95);
+            lblApellido.Name = "lblApellido";
+            lblApellido.Size = new Size(69, 20);
+            lblApellido.TabIndex = 2;
+            lblApellido.Text = "Apellido:";
             // 
-            // textBox1
+            // txtApellido
             // 
-            textBox1.Location = new Point(126, 92);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(210, 27);
-            textBox1.TabIndex = 3;
+            txtApellido.Location = new Point(126, 92);
+            txtApellido.Name = "txtApellido";
+            txtApellido.Size = new Size(210, 27);
+            txtApellido.TabIndex = 3;
             // 
-            // textBox2
+            // txtUsuario
             // 
-            textBox2.Location = new Point(126, 40);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(210, 27);
-            textBox2.TabIndex = 4;
+            txtUsuario.Location = new Point(126, 40);
+            txtUsuario.Name = "txtUsuario";
+            txtUsuario.Size = new Size(210, 27);
+            txtUsuario.TabIndex = 4;
             // 
-            // button2
+            // btnVolver
             // 
-            button2.Location = new Point(334, 292);
-            button2.Name = "button2";
-            button2.Size = new Size(120, 37);
-            button2.TabIndex = 5;
-            button2.Text = "Volver";
-            button2.UseVisualStyleBackColor = true;
+            btnVolver.Location = new Point(334, 292);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(120, 37);
+            btnVolver.TabIndex = 5;
+            btnVolver.Text = "Volver";
+            btnVolver.UseVisualStyleBackColor = true;
+            btnVolver.Click += btnVolver_Click;
             // 
-            // label3
+            // lblEmail
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(417, 99);
-            label3.Name = "label3";
-            label3.Size = new Size(49, 20);
-            label3.TabIndex = 6;
-            label3.Text = "Email:";
+            lblEmail.AutoSize = true;
+            lblEmail.Location = new Point(417, 99);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(49, 20);
+            lblEmail.TabIndex = 6;
+            lblEmail.Text = "Email:";
             // 
-            // label4
+            // lblNombre
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(399, 46);
-            label4.Name = "label4";
-            label4.Size = new Size(67, 20);
-            label4.TabIndex = 7;
-            label4.Text = "Nombre:";
+            lblNombre.AutoSize = true;
+            lblNombre.Location = new Point(399, 46);
+            lblNombre.Name = "lblNombre";
+            lblNombre.Size = new Size(67, 20);
+            lblNombre.TabIndex = 7;
+            lblNombre.Text = "Nombre:";
             // 
-            // textBox3
+            // txtEmail
             // 
-            textBox3.Location = new Point(491, 95);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(237, 27);
-            textBox3.TabIndex = 8;
+            txtEmail.Location = new Point(491, 95);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(237, 27);
+            txtEmail.TabIndex = 8;
             // 
-            // textBox4
+            // txtNombre
             // 
-            textBox4.Location = new Point(491, 43);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(125, 27);
-            textBox4.TabIndex = 9;
+            txtNombre.Location = new Point(491, 43);
+            txtNombre.Name = "txtNombre";
+            txtNombre.Size = new Size(125, 27);
+            txtNombre.TabIndex = 9;
             // 
-            // label5
+            // lblEstado
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(328, 162);
-            label5.Name = "label5";
-            label5.Size = new Size(57, 20);
-            label5.TabIndex = 10;
-            label5.Text = "Estado:";
+            lblEstado.AutoSize = true;
+            lblEstado.Location = new Point(328, 162);
+            lblEstado.Name = "lblEstado";
+            lblEstado.Size = new Size(57, 20);
+            lblEstado.TabIndex = 10;
+            lblEstado.Text = "Estado:";
             // 
-            // comboBox1
+            // cmbEstado
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(417, 159);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(151, 28);
-            comboBox1.TabIndex = 11;
+            cmbEstado.FormattingEnabled = true;
+            cmbEstado.Location = new Point(417, 159);
+            cmbEstado.Name = "cmbEstado";
+            cmbEstado.Size = new Size(151, 28);
+            cmbEstado.TabIndex = 11;
             // 
             // tabControl1
             // 
@@ -173,19 +175,19 @@
             // 
             // tabPage1
             // 
-            tabPage1.Controls.Add(label6);
-            tabPage1.Controls.Add(textBox5);
-            tabPage1.Controls.Add(textBox4);
-            tabPage1.Controls.Add(button1);
-            tabPage1.Controls.Add(comboBox1);
-            tabPage1.Controls.Add(label5);
-            tabPage1.Controls.Add(label1);
-            tabPage1.Controls.Add(label2);
-            tabPage1.Controls.Add(textBox3);
-            tabPage1.Controls.Add(textBox1);
-            tabPage1.Controls.Add(label4);
-            tabPage1.Controls.Add(textBox2);
-            tabPage1.Controls.Add(label3);
+            tabPage1.Controls.Add(lblTelefono);
+            tabPage1.Controls.Add(txtTelefono);
+            tabPage1.Controls.Add(txtNombre);
+            tabPage1.Controls.Add(btnGuardar);
+            tabPage1.Controls.Add(cmbEstado);
+            tabPage1.Controls.Add(lblEstado);
+            tabPage1.Controls.Add(lblUsuario);
+            tabPage1.Controls.Add(lblApellido);
+            tabPage1.Controls.Add(txtEmail);
+            tabPage1.Controls.Add(txtApellido);
+            tabPage1.Controls.Add(lblNombre);
+            tabPage1.Controls.Add(txtUsuario);
+            tabPage1.Controls.Add(lblEmail);
             tabPage1.Location = new Point(4, 29);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
@@ -194,28 +196,28 @@
             tabPage1.Text = "Datos";
             tabPage1.UseVisualStyleBackColor = true;
             // 
-            // label6
+            // lblTelefono
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(25, 159);
-            label6.Name = "label6";
-            label6.Size = new Size(70, 20);
-            label6.TabIndex = 13;
-            label6.Text = "Teléfono:";
+            lblTelefono.AutoSize = true;
+            lblTelefono.Location = new Point(25, 159);
+            lblTelefono.Name = "lblTelefono";
+            lblTelefono.Size = new Size(70, 20);
+            lblTelefono.TabIndex = 13;
+            lblTelefono.Text = "Teléfono:";
             // 
-            // textBox5
+            // txtTelefono
             // 
-            textBox5.Location = new Point(109, 156);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(166, 27);
-            textBox5.TabIndex = 14;
+            txtTelefono.Location = new Point(109, 156);
+            txtTelefono.Name = "txtTelefono";
+            txtTelefono.Size = new Size(166, 27);
+            txtTelefono.TabIndex = 14;
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(radioButton4);
-            tabPage2.Controls.Add(radioButton3);
-            tabPage2.Controls.Add(radioButton2);
-            tabPage2.Controls.Add(radioButton1);
+            tabPage2.Controls.Add(cbAdministrador);
+            tabPage2.Controls.Add(cbRecepcionista);
+            tabPage2.Controls.Add(cbMedico);
+            tabPage2.Controls.Add(cbPaciente);
             tabPage2.Location = new Point(4, 29);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
@@ -224,53 +226,49 @@
             tabPage2.Text = "Grupos";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // radioButton4
+            // cbAdministrador
             // 
-            radioButton4.AutoSize = true;
-            radioButton4.Location = new Point(80, 182);
-            radioButton4.Name = "radioButton4";
-            radioButton4.Size = new Size(125, 24);
-            radioButton4.TabIndex = 3;
-            radioButton4.TabStop = true;
-            radioButton4.Text = "Administrador";
-            radioButton4.UseVisualStyleBackColor = true;
+            cbAdministrador.AutoSize = true;
+            cbAdministrador.Location = new Point(54, 168);
+            cbAdministrador.Name = "cbAdministrador";
+            cbAdministrador.Size = new Size(126, 24);
+            cbAdministrador.TabIndex = 7;
+            cbAdministrador.Text = "Administrador";
+            cbAdministrador.UseVisualStyleBackColor = true;
             // 
-            // radioButton3
+            // cbRecepcionista
             // 
-            radioButton3.AutoSize = true;
-            radioButton3.Location = new Point(80, 132);
-            radioButton3.Name = "radioButton3";
-            radioButton3.Size = new Size(122, 24);
-            radioButton3.TabIndex = 2;
-            radioButton3.TabStop = true;
-            radioButton3.Text = "Recepcionista";
-            radioButton3.UseVisualStyleBackColor = true;
+            cbRecepcionista.AutoSize = true;
+            cbRecepcionista.Location = new Point(57, 124);
+            cbRecepcionista.Name = "cbRecepcionista";
+            cbRecepcionista.Size = new Size(123, 24);
+            cbRecepcionista.TabIndex = 6;
+            cbRecepcionista.Text = "Recepcionista";
+            cbRecepcionista.UseVisualStyleBackColor = true;
             // 
-            // radioButton2
+            // cbMedico
             // 
-            radioButton2.AutoSize = true;
-            radioButton2.Location = new Point(80, 36);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new Size(85, 24);
-            radioButton2.TabIndex = 1;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "Paciente";
-            radioButton2.UseVisualStyleBackColor = true;
+            cbMedico.AutoSize = true;
+            cbMedico.Location = new Point(57, 83);
+            cbMedico.Name = "cbMedico";
+            cbMedico.Size = new Size(81, 24);
+            cbMedico.TabIndex = 5;
+            cbMedico.Text = "Médico";
+            cbMedico.UseVisualStyleBackColor = true;
             // 
-            // radioButton1
+            // cbPaciente
             // 
-            radioButton1.AutoSize = true;
-            radioButton1.Location = new Point(80, 83);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(80, 24);
-            radioButton1.TabIndex = 0;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "Médico";
-            radioButton1.UseVisualStyleBackColor = true;
+            cbPaciente.AutoSize = true;
+            cbPaciente.Location = new Point(57, 38);
+            cbPaciente.Name = "cbPaciente";
+            cbPaciente.Size = new Size(86, 24);
+            cbPaciente.TabIndex = 4;
+            cbPaciente.Text = "Paciente";
+            cbPaciente.UseVisualStyleBackColor = true;
             // 
             // tabPage3
             // 
-            tabPage3.Controls.Add(treeView1);
+            tabPage3.Controls.Add(treeViewAcciones);
             tabPage3.Location = new Point(4, 29);
             tabPage3.Name = "tabPage3";
             tabPage3.Padding = new Padding(3);
@@ -279,21 +277,21 @@
             tabPage3.Text = "Acciones";
             tabPage3.UseVisualStyleBackColor = true;
             // 
-            // treeView1
+            // treeViewAcciones
             // 
-            treeView1.Location = new Point(18, 16);
-            treeView1.Name = "treeView1";
-            treeNode1.Name = "Nodo1";
-            treeNode1.Text = "Crear";
-            treeNode2.Name = "Nodo2";
-            treeNode2.Text = "Reprogramar";
-            treeNode3.Name = "Nodo3";
-            treeNode3.Text = "Cancelar";
-            treeNode4.Name = "Nodo0";
-            treeNode4.Text = "Turnos";
-            treeView1.Nodes.AddRange(new TreeNode[] { treeNode4 });
-            treeView1.Size = new Size(292, 197);
-            treeView1.TabIndex = 0;
+            treeViewAcciones.Location = new Point(18, 16);
+            treeViewAcciones.Name = "treeViewAcciones";
+            treeNode5.Name = "Nodo1";
+            treeNode5.Text = "Crear";
+            treeNode6.Name = "Nodo2";
+            treeNode6.Text = "Reprogramar";
+            treeNode7.Name = "Nodo3";
+            treeNode7.Text = "Cancelar";
+            treeNode8.Name = "Nodo0";
+            treeNode8.Text = "Turnos";
+            treeViewAcciones.Nodes.AddRange(new TreeNode[] { treeNode8 });
+            treeViewAcciones.Size = new Size(292, 197);
+            treeViewAcciones.TabIndex = 0;
             // 
             // FormMiPerfil
             // 
@@ -302,9 +300,10 @@
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(841, 357);
             Controls.Add(tabControl1);
-            Controls.Add(button2);
+            Controls.Add(btnVolver);
             Name = "FormMiPerfil";
             Text = "Mi Perfil";
+            Load += FormMiPerfil_Load;
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             tabPage1.PerformLayout();
@@ -316,28 +315,28 @@
 
         #endregion
 
-        private Button button1;
-        private Label label1;
-        private Label label2;
-        private TextBox textBox1;
-        private TextBox textBox2;
-        private Button button2;
-        private Label label3;
-        private Label label4;
-        private TextBox textBox3;
-        private TextBox textBox4;
-        private Label label5;
-        private ComboBox comboBox1;
+        private Button btnGuardar;
+        private Label lblUsuario;
+        private Label lblApellido;
+        private TextBox txtApellido;
+        private TextBox txtUsuario;
+        private Button btnVolver;
+        private Label lblEmail;
+        private Label lblNombre;
+        private TextBox txtEmail;
+        private TextBox txtNombre;
+        private Label lblEstado;
+        private ComboBox cmbEstado;
         private TabControl tabControl1;
         private TabPage tabPage1;
         private TabPage tabPage2;
         private TabPage tabPage3;
-        private RadioButton radioButton4;
-        private RadioButton radioButton3;
-        private RadioButton radioButton2;
-        private RadioButton radioButton1;
-        private TreeView treeView1;
-        private Label label6;
-        private TextBox textBox5;
+        private TreeView treeViewAcciones;
+        private Label lblTelefono;
+        private TextBox txtTelefono;
+        private CheckBox cbAdministrador;
+        private CheckBox cbRecepcionista;
+        private CheckBox cbMedico;
+        private CheckBox cbPaciente;
     }
 }

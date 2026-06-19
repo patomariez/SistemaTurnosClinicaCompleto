@@ -6,12 +6,17 @@ using System.Threading.Tasks;
 
 namespace Entidades.Seguridad
 {
-    public class Accion
+    public class Accion : Componente 
     {
         public int AccionId { get; set; }
         public string Nombre { get; set; }
         public string Descripcion { get; set; }
         public Formulario Formulario { get; set; }
         public int FormularioId { get; set; }
+
+        public override bool TieneAcceso(string nombreFormulario)
+        {
+            return this.Formulario.Nombre == nombreFormulario;
+        }
     }
 }

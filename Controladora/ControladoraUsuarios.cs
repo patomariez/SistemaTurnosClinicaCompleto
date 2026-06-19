@@ -1,4 +1,5 @@
 ﻿using Entidades.Seguridad;
+using Entidades.Servicios;
 using Modelo;
 using System.Net;
 
@@ -10,6 +11,8 @@ namespace Controladora
         private RepositorioGrupos repositorioGrupos = new RepositorioGrupos();
         private RepositorioAcciones repositorioAcciones = new RepositorioAcciones();
         private RepositorioEstados repositorioEstados = new RepositorioEstados();
+        private ServicioEmail servicioMail = new ServicioEmail();
+        private Autenticador autenticador = new Autenticador();
 
         private static ControladoraUsuarios instancia;
 
@@ -26,18 +29,22 @@ namespace Controladora
             }
         }
 
-        public void AgregarUsuario(string usuario, string nombre, string apellido, string mail, int telefono, string contraseña)
+        public async Task AgregarUsuario(string usuario, string nombre, string apellido, string mail, int telefono)
         {
+            string claveAleatoria = autenticador.GenerarContraseñaTemporal();
+
             Usuario usuarioNuevo = new Usuario();
             usuarioNuevo.Nombre = nombre;
             usuarioNuevo.Apellido = apellido;
             usuarioNuevo.Mail = mail;
             usuarioNuevo.Telefono = telefono;
             usuarioNuevo.NombreUsuario = usuario;
-            usuarioNuevo.Contraseña = contraseña;
             usuarioNuevo.EstadoId = 1;
+            usuarioNuevo.Contraseña = autenticador.HashContraseña(claveAleatoria);
 
             repositorioUsuarios.Agregar(usuarioNuevo);
+
+            await servicioMail.EnviarClavePorEmail(mail, claveAleatoria);
         }
 
         public void ModificarUsuario(int usuarioId, string usuario, string nombre, string apellido, string mail, int telefono, int idEstado)
@@ -123,6 +130,36 @@ namespace Controladora
         public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)
         {
             return repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
+        }
+
+        public Usuario IniciarSesion(string nombreUsuario, string claveIngresada)
+        {
+            Usuario usuarioLogueado = repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
+
+            if (usuarioLogueado != null && BCrypt.Net.BCrypt.Verify(claveIngresada, usuarioLogueado.Contraseña))
+            {
+                usuarioLogueado.ConstruirComposite();
+                return usuarioLogueado;
+            }
+
+            return null;
+        }
+
+        public void CambiarContraseña(int usuarioId, string contraseñaActual, string claveNueva)
+        {
+            var usuario = repositorioUsuarios.BuscarUsuarioPorId(usuarioId);
+
+            if (!autenticador.VerificarContraseña(contraseñaActual, usuario.Contraseña))
+            {
+                throw new Exception("La contraseña actual ingresada es incorrecta");
+            }
+
+            string hashNuevo = autenticador.HashContraseña(claveNueva);
+            
+            usuario.Contraseña = hashNuevo;
+            repositorioUsuarios.Modificar(usuario);
+
+            Sesion.Instancia.UsuarioLogueado.Contraseña = hashNuevo;
         }
     }
 }

@@ -46,6 +46,7 @@
             btnGuardar.TabIndex = 0;
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = true;
+            btnGuardar.Click += btnGuardar_Click;
             // 
             // btnCancelar
             // 
@@ -55,6 +56,7 @@
             btnCancelar.TabIndex = 1;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
             // 
             // lblConfirmarContraseña
             // 
@@ -89,6 +91,7 @@
             txtContraseñaActual.Name = "txtContraseñaActual";
             txtContraseñaActual.Size = new Size(173, 27);
             txtContraseñaActual.TabIndex = 5;
+            txtContraseñaActual.UseSystemPasswordChar = true;
             // 
             // txtContraseñaNueva
             // 
@@ -96,6 +99,7 @@
             txtContraseñaNueva.Name = "txtContraseñaNueva";
             txtContraseñaNueva.Size = new Size(173, 27);
             txtContraseñaNueva.TabIndex = 6;
+            txtContraseñaNueva.UseSystemPasswordChar = true;
             // 
             // txtConfirmarContraseña
             // 
@@ -103,6 +107,7 @@
             txtConfirmarContraseña.Name = "txtConfirmarContraseña";
             txtConfirmarContraseña.Size = new Size(173, 27);
             txtConfirmarContraseña.TabIndex = 7;
+            txtConfirmarContraseña.UseSystemPasswordChar = true;
             // 
             // FormCambiarContraseña
             // 

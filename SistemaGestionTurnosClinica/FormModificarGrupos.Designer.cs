@@ -54,13 +54,16 @@
             lblModulo = new Label();
             btnFiltrar = new Button();
             btnTodos = new Button();
+            dgvSubgrupos = new DataGridView();
+            Column9 = new DataGridViewCheckBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvGrupos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvSubgrupos).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(918, 355);
+            btnVolver.Location = new Point(965, 273);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(185, 39);
             btnVolver.TabIndex = 39;
@@ -70,7 +73,7 @@
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(952, 145);
+            txtNombre.Location = new Point(999, 63);
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(151, 27);
             txtNombre.TabIndex = 36;
@@ -78,7 +81,7 @@
             // lblEstado
             // 
             lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(889, 244);
+            lblEstado.Location = new Point(936, 162);
             lblEstado.Name = "lblEstado";
             lblEstado.Size = new Size(57, 20);
             lblEstado.TabIndex = 35;
@@ -86,7 +89,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(918, 310);
+            btnGuardar.Location = new Point(965, 228);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(185, 39);
             btnGuardar.TabIndex = 34;
@@ -96,7 +99,7 @@
             // 
             // txtDescripcion
             // 
-            txtDescripcion.Location = new Point(952, 190);
+            txtDescripcion.Location = new Point(999, 108);
             txtDescripcion.Name = "txtDescripcion";
             txtDescripcion.Size = new Size(151, 27);
             txtDescripcion.TabIndex = 33;
@@ -104,7 +107,7 @@
             // lblDescripcion
             // 
             lblDescripcion.AutoSize = true;
-            lblDescripcion.Location = new Point(856, 193);
+            lblDescripcion.Location = new Point(903, 111);
             lblDescripcion.Name = "lblDescripcion";
             lblDescripcion.Size = new Size(90, 20);
             lblDescripcion.TabIndex = 32;
@@ -113,7 +116,7 @@
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(877, 145);
+            lblNombre.Location = new Point(924, 63);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 31;
@@ -154,7 +157,7 @@
             // cmbEstado
             // 
             cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(952, 241);
+            cmbEstado.Location = new Point(999, 159);
             cmbEstado.Name = "cmbEstado";
             cmbEstado.Size = new Size(117, 28);
             cmbEstado.TabIndex = 30;
@@ -277,6 +280,23 @@
             btnTodos.UseVisualStyleBackColor = true;
             btnTodos.Click += btnTodos_Click;
             // 
+            // dgvSubgrupos
+            // 
+            dgvSubgrupos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvSubgrupos.Columns.AddRange(new DataGridViewColumn[] { Column9 });
+            dgvSubgrupos.Location = new Point(877, 380);
+            dgvSubgrupos.Name = "dgvSubgrupos";
+            dgvSubgrupos.RowHeadersWidth = 51;
+            dgvSubgrupos.Size = new Size(300, 188);
+            dgvSubgrupos.TabIndex = 64;
+            // 
+            // Column9
+            // 
+            Column9.HeaderText = "Estado";
+            Column9.MinimumWidth = 6;
+            Column9.Name = "Column9";
+            Column9.Width = 125;
+            // 
             // FormModificarGrupos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -284,7 +304,8 @@
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(1132, 627);
+            ClientSize = new Size(1265, 627);
+            Controls.Add(dgvSubgrupos);
             Controls.Add(btnTodos);
             Controls.Add(btnFiltrar);
             Controls.Add(cmbFormulario);
@@ -308,6 +329,7 @@
             Load += FormModificarGrupos_Load;
             ((System.ComponentModel.ISupportInitialize)dgvGrupos).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvSubgrupos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -340,5 +362,7 @@
         private Label lblModulo;
         private Button btnFiltrar;
         private Button btnTodos;
+        private DataGridView dgvSubgrupos;
+        private DataGridViewCheckBoxColumn Column9;
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Entidades.Seguridad;
+using Entidades.Servicios;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,7 +24,52 @@ namespace SistemaGestionTurnosClinica
 
         private void FormPrincipal_Load(object sender, EventArgs e)
         {
+            AplicarSeguridad();
+            var usuario = Sesion.Instancia.UsuarioLogueado;
 
+            crearToolStripMenuItem.Visible = usuario.TieneAcceso("Form Crear Turno Admin") || usuario.TieneAcceso("Form Crear Turno Paciente");
+            reprogramarToolStripMenuItem.Visible = usuario.TieneAcceso("Form Reprogramar Turno Admin") || usuario.TieneAcceso("Form Reprogramar Turno Paciente");
+            eliminarToolStripMenuItem8.Visible = usuario.TieneAcceso("Form Cancelar Turno Admin") || usuario.TieneAcceso("Form Cancelar Turno Paciente");
+
+            modificarDatosToolStripMenuItem1.Visible = usuario.TieneAcceso("Form Gestionar Datos Paciente Admin") || usuario.TieneAcceso("Form Gestionar Datos Paciente Paciente");
+            modificarDatosToolStripMenuItem.Visible = usuario.TieneAcceso("Form Gestionar Datos Médico Admin") || usuario.TieneAcceso("Form Gestionar Datos Médico Médico");
+        }
+
+        private void AplicarSeguridad()
+        {
+            var usuario = Sesion.Instancia.UsuarioLogueado;
+
+            if (usuario == null) return;
+
+            foreach (ToolStripItem menuPrincipal in menuStrip1.Items)
+            {
+                if (menuPrincipal is ToolStripMenuItem menuDesplegable)
+                {
+                    bool tieneAlMenosUnaOpcionVisible = false;
+
+                    foreach (ToolStripItem subOpcion in menuDesplegable.DropDownItems)
+                    {
+                        if (subOpcion is ToolStripSeparator) continue;
+
+                        bool opcionHabilitada = false;
+
+                        if (subOpcion.Tag != null && !string.IsNullOrWhiteSpace(subOpcion.Tag.ToString()))
+                        {
+                            string nombrePermiso = subOpcion.Tag.ToString().Trim();
+                            opcionHabilitada = usuario.TieneAcceso(nombrePermiso);
+                        }
+
+                        subOpcion.Visible = opcionHabilitada;
+
+                        if (opcionHabilitada)
+                        {
+                            tieneAlMenosUnaOpcionVisible = true;
+                        }
+                    }
+
+                    menuDesplegable.Visible = tieneAlMenosUnaOpcionVisible;
+                }
+            }
         }
 
         private void agregarToolStripMenuItem_Click(object sender, EventArgs e)
@@ -172,15 +218,17 @@ namespace SistemaGestionTurnosClinica
 
         private void modificarDatosToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            bool esAdministrador = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Administrador");
-            bool esPaciente = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Paciente");
+            var usuario = Sesion.Instancia.UsuarioLogueado;
 
-            if (esAdministrador && esPaciente)
+            bool esAdmin = usuario.TieneAcceso("Form Gestionar Datos Paciente Admin");
+            bool esPaciente = usuario.TieneAcceso("Form Gestionar Datos Paciente Paciente");
+
+            if (esAdmin && esPaciente)
             {
                 DialogResult respuesta = MessageBox.Show(
-                    "Su cuenta tiene asignados los perfiles de Administrador y Paciente.\n\n" +
-                    "¿Desea ingresar en modo ADMINISTRADOR?\n" +
-                    "(Seleccione 'Sí' para modo Administrador, o 'No' para su perfil personal de Paciente)",
+                    "Su cuenta tiene permisos para gestionar datos de pacientes y sus propios datos de paciente.\n\n" +
+                    "¿Desea ingresar en modo ADMINISTRACIÓN?\n" +
+                    "(Seleccione 'Sí' para la datos ajenos, o 'No' para sus datos)",
                     "Selección de Modo",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question);
@@ -196,7 +244,7 @@ namespace SistemaGestionTurnosClinica
                     formularioPaciente.ShowDialog();
                 }
             }
-            else if (esAdministrador)
+            else if (esAdmin)
             {
                 var formularioAdmin = new FormGestionarDatosPacienteVISTASUPERIOR();
                 formularioAdmin.ShowDialog();
@@ -216,15 +264,17 @@ namespace SistemaGestionTurnosClinica
 
         private void modificarDatosToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            bool esAdministrador = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Administrador");
-            bool esMedico = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Medico");
+            var usuario = Sesion.Instancia.UsuarioLogueado;
 
-            if (esAdministrador && esMedico)
+            bool esAdmin = usuario.TieneAcceso("Form Gestionar Datos Médico Admin");
+            bool esPaciente = usuario.TieneAcceso("Form Gestionar Datos Médico Paciente");
+
+            if (esAdmin && esPaciente)
             {
                 DialogResult respuesta = MessageBox.Show(
-                    "Su cuenta tiene asignados los perfiles de Administrador y Médico.\n\n" +
-                    "¿Desea ingresar en modo ADMINISTRADOR?\n" +
-                    "(Seleccione 'Sí' para modo Administrador, o 'No' para su perfil personal de Médico)",
+                    "Su cuenta tiene permisos para gestionar datos de médicos y sus propios datos de médico.\n\n" +
+                    "¿Desea ingresar en modo ADMINISTRACIÓN?\n" +
+                    "(Seleccione 'Sí' para la datos ajenos, o 'No' para sus datos)",
                     "Selección de Modo",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question);
@@ -236,19 +286,19 @@ namespace SistemaGestionTurnosClinica
                 }
                 else if (respuesta == DialogResult.No)
                 {
-                    var formularioMedico = new FormGestionarMisDatosMédico();
-                    formularioMedico.ShowDialog();
+                    var formularioPaciente = new FormGestionarMisDatosMédico();
+                    formularioPaciente.ShowDialog();
                 }
             }
-            else if (esAdministrador)
+            else if (esAdmin)
             {
                 var formularioAdmin = new FormRegistrarDatosMedico();
                 formularioAdmin.ShowDialog();
             }
-            else if (esMedico)
+            else if (esPaciente)
             {
-                var formularioMedico = new FormGestionarMisDatosMédico();
-                formularioMedico.ShowDialog();
+                var formularioPaciente = new FormGestionarMisDatosMédico();
+                formularioPaciente.ShowDialog();
             }
         }
 
@@ -284,15 +334,17 @@ namespace SistemaGestionTurnosClinica
 
         private void crearToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            bool esAdministradorORecepcionista = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Administrador" || g.Nombre == "Recepcionista");
-            bool esPaciente = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Paciente");
+            var usuario = Sesion.Instancia.UsuarioLogueado;
 
-            if (esAdministradorORecepcionista && esPaciente)
+            bool esAdmin = usuario.TieneAcceso("Form Crear Turno Admin");
+            bool esPaciente = usuario.TieneAcceso("Form Crear Turno Paciente");
+
+            if (esAdmin && esPaciente)
             {
                 DialogResult respuesta = MessageBox.Show(
-                    "Su cuenta tiene asignados los perfiles de Administrador/Recepcionista y Paciente.\n\n" +
-                    "¿Desea ingresar en modo ADMINISTRADOR?\n" +
-                    "(Seleccione 'Sí' para modo Administrador, o 'No' para su perfil personal de Paciente)",
+                    "Su cuenta tiene permisos para gestionar turnos de la clínica y sus propios turnos.\n\n" +
+                    "¿Desea ingresar en modo ADMINISTRACIÓN?\n" +
+                    "(Seleccione 'Sí' para la agenda clínica, o 'No' para su perfil personal)",
                     "Selección de Modo",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question);
@@ -308,7 +360,7 @@ namespace SistemaGestionTurnosClinica
                     formularioPaciente.ShowDialog();
                 }
             }
-            else if (esAdministradorORecepcionista)
+            else if (esAdmin)
             {
                 var formularioAdmin = new FormRegistrarTurnoPaciente();
                 formularioAdmin.ShowDialog();
@@ -318,20 +370,21 @@ namespace SistemaGestionTurnosClinica
                 var formularioPaciente = new FormRegistrarTurno();
                 formularioPaciente.ShowDialog();
             }
-
         }
 
         private void reprogramarToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            bool esAdministradorORecepcionista = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Administrador" || g.Nombre == "Recepcionista");
-            bool esPaciente = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Paciente");
+            var usuario = Sesion.Instancia.UsuarioLogueado;
 
-            if (esAdministradorORecepcionista && esPaciente)
+            bool esAdmin = usuario.TieneAcceso("Form Reprogramar Turno Admin");
+            bool esPaciente = usuario.TieneAcceso("Form Reprogramar Turno Paciente");
+
+            if (esAdmin && esPaciente)
             {
                 DialogResult respuesta = MessageBox.Show(
-                    "Su cuenta tiene asignados los perfiles de Administrador/Recepcionista y Paciente.\n\n" +
-                    "¿Desea ingresar en modo ADMINISTRADOR?\n" +
-                    "(Seleccione 'Sí' para modo Administrador, o 'No' para su perfil personal de Paciente)",
+                    "Su cuenta tiene permisos para gestionar turnos de la clínica y sus propios turnos.\n\n" +
+                    "¿Desea ingresar en modo ADMINISTRACIÓN?\n" +
+                    "(Seleccione 'Sí' para la agenda clínica, o 'No' para su perfil personal)",
                     "Selección de Modo",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question);
@@ -347,7 +400,7 @@ namespace SistemaGestionTurnosClinica
                     formularioPaciente.ShowDialog();
                 }
             }
-            else if (esAdministradorORecepcionista)
+            else if (esAdmin)
             {
                 var formularioAdmin = new FormTurnosPacientes();
                 formularioAdmin.ShowDialog();
@@ -361,15 +414,17 @@ namespace SistemaGestionTurnosClinica
 
         private void eliminarToolStripMenuItem8_Click(object sender, EventArgs e)
         {
-            bool esAdministradorORecepcionista = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Administrador" || g.Nombre == "Recepcionista");
-            bool esPaciente = Sesion.Instancia.UsuarioLogueado.Grupos.Any(g => g.Nombre == "Paciente");
+            var usuario = Sesion.Instancia.UsuarioLogueado;
 
-            if (esAdministradorORecepcionista && esPaciente)
+            bool esAdmin = usuario.TieneAcceso("Form Cancelar Turno Admin");
+            bool esPaciente = usuario.TieneAcceso("Form Cancelar Turno Paciente");
+
+            if (esAdmin && esPaciente)
             {
                 DialogResult respuesta = MessageBox.Show(
-                    "Su cuenta tiene asignados los perfiles de Administrador/Recepcionista y Paciente.\n\n" +
-                    "¿Desea ingresar en modo ADMINISTRADOR?\n" +
-                    "(Seleccione 'Sí' para modo Administrador, o 'No' para su perfil personal de Paciente)",
+                    "Su cuenta tiene permisos para gestionar turnos de la clínica y sus propios turnos.\n\n" +
+                    "¿Desea ingresar en modo ADMINISTRACIÓN?\n" +
+                    "(Seleccione 'Sí' para la agenda clínica, o 'No' para su perfil personal)",
                     "Selección de Modo",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Question);
@@ -382,10 +437,11 @@ namespace SistemaGestionTurnosClinica
                 else if (respuesta == DialogResult.No)
                 {
                     var formularioPaciente = new FormCancelarTurno();
+
                     formularioPaciente.ShowDialog();
                 }
             }
-            else if (esAdministradorORecepcionista)
+            else if (esAdmin)
             {
                 var formularioAdmin = new FormCancelarTurnoPaciente();
                 formularioAdmin.ShowDialog();
@@ -393,6 +449,7 @@ namespace SistemaGestionTurnosClinica
             else if (esPaciente)
             {
                 var formularioPaciente = new FormCancelarTurno();
+
                 formularioPaciente.ShowDialog();
             }
         }
@@ -407,12 +464,6 @@ namespace SistemaGestionTurnosClinica
         {
             var formularioConsultarAgenda = new FormAgendaMedica();
             formularioConsultarAgenda.ShowDialog();
-        }
-
-        private void marcarAsistenciaToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            var formularioAsistencia = new FormAsistenciaTurnos();
-            formularioAsistencia.ShowDialog();
         }
 
         private void btnMiPerfil_Click(object sender, EventArgs e)

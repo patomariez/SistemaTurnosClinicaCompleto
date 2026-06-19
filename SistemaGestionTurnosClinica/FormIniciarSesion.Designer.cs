@@ -91,6 +91,7 @@
             txtContraseña.Name = "txtContraseña";
             txtContraseña.Size = new Size(125, 27);
             txtContraseña.TabIndex = 5;
+            txtContraseña.UseSystemPasswordChar = true;
             // 
             // txtUsuario
             // 

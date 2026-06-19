@@ -28,45 +28,55 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            dateTimePicker1 = new DateTimePicker();
-            dataGridView1 = new DataGridView();
+            lblFecha = new Label();
+            dtpFecha = new DateTimePicker();
+            dgvTurnos = new DataGridView();
+            Column6 = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
-            Column5 = new DataGridViewTextBoxColumn();
-            button1 = new Button();
-            button2 = new Button();
-            button4 = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            btnHoy = new Button();
+            btnBuscar = new Button();
+            btnVolver = new Button();
+            btnMarcarAtendido = new Button();
+            btnMarcarAusente = new Button();
+            ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             SuspendLayout();
             // 
-            // label1
+            // lblFecha
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(35, 34);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 20);
-            label1.TabIndex = 0;
-            label1.Text = "Fecha:";
+            lblFecha.AutoSize = true;
+            lblFecha.Location = new Point(35, 34);
+            lblFecha.Name = "lblFecha";
+            lblFecha.Size = new Size(50, 20);
+            lblFecha.TabIndex = 0;
+            lblFecha.Text = "Fecha:";
             // 
-            // dateTimePicker1
+            // dtpFecha
             // 
-            dateTimePicker1.Location = new Point(102, 34);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(278, 27);
-            dateTimePicker1.TabIndex = 1;
+            dtpFecha.Location = new Point(102, 34);
+            dtpFecha.Name = "dtpFecha";
+            dtpFecha.Size = new Size(278, 27);
+            dtpFecha.TabIndex = 1;
             // 
-            // dataGridView1
+            // dgvTurnos
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5 });
-            dataGridView1.Location = new Point(35, 112);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(703, 156);
-            dataGridView1.TabIndex = 2;
+            dgvTurnos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvTurnos.Columns.AddRange(new DataGridViewColumn[] { Column6, Column1, Column2, Column3, Column4 });
+            dgvTurnos.Location = new Point(12, 106);
+            dgvTurnos.Name = "dgvTurnos";
+            dgvTurnos.RowHeadersWidth = 51;
+            dgvTurnos.Size = new Size(826, 156);
+            dgvTurnos.TabIndex = 2;
+            dgvTurnos.CellClick += dgvTurnos_CellClick;
+            // 
+            // Column6
+            // 
+            Column6.HeaderText = "Fecha";
+            Column6.MinimumWidth = 6;
+            Column6.Name = "Column6";
+            Column6.Width = 125;
             // 
             // Column1
             // 
@@ -96,71 +106,92 @@
             Column4.Name = "Column4";
             Column4.Width = 125;
             // 
-            // Column5
+            // btnHoy
             // 
-            Column5.HeaderText = "Asistencia";
-            Column5.MinimumWidth = 6;
-            Column5.Name = "Column5";
-            Column5.Width = 125;
+            btnHoy.Location = new Point(422, 35);
+            btnHoy.Name = "btnHoy";
+            btnHoy.Size = new Size(94, 29);
+            btnHoy.TabIndex = 3;
+            btnHoy.Text = "Hoy";
+            btnHoy.UseVisualStyleBackColor = true;
+            btnHoy.Click += btnHoy_Click;
             // 
-            // button1
+            // btnBuscar
             // 
-            button1.Location = new Point(422, 35);
-            button1.Name = "button1";
-            button1.Size = new Size(94, 29);
-            button1.TabIndex = 3;
-            button1.Text = "Hoy";
-            button1.UseVisualStyleBackColor = true;
+            btnBuscar.Location = new Point(553, 35);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(98, 29);
+            btnBuscar.TabIndex = 4;
+            btnBuscar.Text = "Buscar";
+            btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Click += btnBuscar_Click;
             // 
-            // button2
+            // btnVolver
             // 
-            button2.Location = new Point(553, 35);
-            button2.Name = "button2";
-            button2.Size = new Size(151, 29);
-            button2.TabIndex = 4;
-            button2.Text = "Buscar";
-            button2.UseVisualStyleBackColor = true;
+            btnVolver.Location = new Point(702, 280);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(93, 34);
+            btnVolver.TabIndex = 6;
+            btnVolver.Text = "Volver";
+            btnVolver.UseVisualStyleBackColor = true;
+            btnVolver.Click += btnVolver_Click;
             // 
-            // button4
+            // btnMarcarAtendido
             // 
-            button4.Location = new Point(76, 287);
-            button4.Name = "button4";
-            button4.Size = new Size(93, 39);
-            button4.TabIndex = 6;
-            button4.Text = "Volver";
-            button4.UseVisualStyleBackColor = true;
+            btnMarcarAtendido.Location = new Point(185, 277);
+            btnMarcarAtendido.Name = "btnMarcarAtendido";
+            btnMarcarAtendido.Size = new Size(145, 37);
+            btnMarcarAtendido.TabIndex = 7;
+            btnMarcarAtendido.Text = "Marcar Atendido";
+            btnMarcarAtendido.UseVisualStyleBackColor = true;
+            btnMarcarAtendido.Click += btnMarcarAtendido_Click;
+            // 
+            // btnMarcarAusente
+            // 
+            btnMarcarAusente.Location = new Point(371, 280);
+            btnMarcarAusente.Name = "btnMarcarAusente";
+            btnMarcarAusente.Size = new Size(145, 34);
+            btnMarcarAusente.TabIndex = 8;
+            btnMarcarAusente.Text = "Marcar Ausente";
+            btnMarcarAusente.UseVisualStyleBackColor = true;
+            btnMarcarAusente.Click += btnMarcarAusente_Click;
             // 
             // FormAgendaMedica
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(742, 338);
-            Controls.Add(button4);
-            Controls.Add(button2);
-            Controls.Add(button1);
-            Controls.Add(dataGridView1);
-            Controls.Add(dateTimePicker1);
-            Controls.Add(label1);
+            ClientSize = new Size(862, 338);
+            Controls.Add(btnMarcarAusente);
+            Controls.Add(btnMarcarAtendido);
+            Controls.Add(btnVolver);
+            Controls.Add(btnBuscar);
+            Controls.Add(btnHoy);
+            Controls.Add(dgvTurnos);
+            Controls.Add(dtpFecha);
+            Controls.Add(lblFecha);
             Name = "FormAgendaMedica";
-            Text = "FormAgendaMedica";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            Text = "Agenda Médica";
+            Load += FormAgendaMedica_Load;
+            ((System.ComponentModel.ISupportInitialize)dgvTurnos).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
-        private DateTimePicker dateTimePicker1;
-        private DataGridView dataGridView1;
-        private Button button1;
-        private Button button2;
-        private Button button4;
+        private Label lblFecha;
+        private DateTimePicker dtpFecha;
+        private DataGridView dgvTurnos;
+        private Button btnHoy;
+        private Button btnBuscar;
+        private Button btnVolver;
+        private DataGridViewTextBoxColumn Column6;
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
-        private DataGridViewTextBoxColumn Column5;
+        private Button btnMarcarAtendido;
+        private Button btnMarcarAusente;
     }
 }

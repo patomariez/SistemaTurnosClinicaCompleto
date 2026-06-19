@@ -30,17 +30,23 @@ namespace Controladora
             }
         }
 
-        public void AgregarGrupo(string nombre, string descripcion, List<int> idsAccionesSeleccionadas)
+        public void AgregarGrupo(string nombre, string descripcion, List<int> idsAccionesSeleccionadas, List<int> idsSubgrupos)
         {
             Grupo grupoNuevo = new Grupo();
             grupoNuevo.Nombre = nombre;
             grupoNuevo.Descripcion = descripcion;
             grupoNuevo.EstadoId = 1;
-            
+
             foreach (var id in idsAccionesSeleccionadas)
             {
                 var accion = repositorioAcciones.BuscarAccionPorId(id);
                 grupoNuevo.Acciones.Add(accion);
+            }
+
+            foreach (var id in idsSubgrupos)
+            {
+                var subgrupo = repositorioGrupos.BuscarGrupoPorId(id);
+                grupoNuevo.Subgrupos.Add(subgrupo);
             }
 
             repositorioGrupos.Agregar(grupoNuevo);

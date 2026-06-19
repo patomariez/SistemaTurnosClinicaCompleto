@@ -9,7 +9,7 @@ namespace Modelo
 {
     public class Context : DbContext
     {
-        private string conexion = "";
+        private string conexion = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=ClinicaTurnosDB;Integrated Security=True;Persist Security Info=False;Pooling=False;Encrypt=False;";
 
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<Modulo> Modulos { get; set; }
@@ -28,65 +28,142 @@ namespace Modelo
         public DbSet<EstadoTurno> Estados_Turno { get; set; }
         public DbSet<HorarioAtencion> Horarios_Atencion { get; set; }
 
-        /*protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //ItemVenta -> Venta (CASCADA)
-            modelBuilder.Entity<ItemVenta>()
-                .HasOne(iv => iv.Venta)
-                .WithMany(v => v.Items)
-                .HasForeignKey(iv => iv.VentaId)
-                .OnDelete(DeleteBehavior.Cascade);
+            // =========================================================================
+            // 1. MAPEO DE TABLAS PUENTE (Respetando el diagrama del Profesor)
+            // =========================================================================
 
-            //Venta -> Cliente (RESTRINGIDO)
-            modelBuilder.Entity<Venta>()
-                .HasOne(v => v.Cliente)
+            // Médico <-> Especialidad (Muchos a Muchos)
+            modelBuilder.Entity<Medico>()
+                .HasMany(m => m.Especialidades)
+                .WithMany(e => e.Medicos)
+                .UsingEntity(j => j.ToTable("MEDICOS_ESPECIALIDADES"));
+
+            // Usuario <-> Grupo (T_USUARIO_GRUPO)
+            modelBuilder.Entity<Usuario>()
+                .HasMany(u => u.Grupos)
+                .WithMany(g => g.Usuarios)
+                .UsingEntity(j => j.ToTable("USUARIOS_GRUPOS"));
+
+            // Usuario <-> Accion (T_USUARIO_ACCION)
+            modelBuilder.Entity<Usuario>()
+                .HasMany(u => u.Acciones)
                 .WithMany()
-                .HasForeignKey(v => v.ClienteId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .UsingEntity(j => j.ToTable("USUARIOS_ACCIONES"));
 
-            //Venta -> Sucursal (RESTRINGIDO)
-            modelBuilder.Entity<Venta>()
-                .HasOne(v => v.Sucursal)
+            // Grupo <-> Accion (T_GRUPO_ACCION)
+            modelBuilder.Entity<Grupo>()
+                .HasMany(g => g.Acciones)
                 .WithMany()
-                .HasForeignKey(v => v.SucursalId)
+                .UsingEntity(j => j.ToTable("GRUPOS_ACCIONES"));
+
+            // LA TABLA AMARILLA: Grupo <-> Grupo (Subgrupos auto-referenciados)
+            // Esto mapea la relación recursiva de tu diagrama
+            modelBuilder.Entity<Grupo>()
+                .HasMany(g => g.Subgrupos)
+                .WithMany()
+                .UsingEntity(j => j.ToTable("GRUPOS_GRUPOS"));
+
+            // =========================================================================
+            // 2. CONFIGURACIÓN DE HERENCIA (Persona -> Medico / Paciente)
+            // Usamos TPH (Table Per Hierarchy) que mete todo en una tabla limpia con discriminador
+            // =========================================================================
+            modelBuilder.Entity<Persona>()
+                .HasDiscriminator<string>("TipoPersona")
+                .HasValue<Medico>("Medico")
+                .HasValue<Paciente>("Paciente");
+
+            // =========================================================================
+            // 3. HARDCODEO DE DATOS INICIALES (Seed Data)
+            // =========================================================================
+
+            // A. Estados Generales del Sistema
+            modelBuilder.Entity<Estado>().HasData(
+                new Estado { EstadoId = 1, Nombre = "Activo" },
+                new Estado { EstadoId = 2, Nombre = "Inactivo" }
+            );
+
+            // B. Estados específicos del ciclo de vida del Turno (Para el Patrón State)
+            modelBuilder.Entity<EstadoTurno>().HasData(
+                new EstadoTurno { EstadoTurnoId = 1, Nombre = "Pendiente" },
+                new EstadoTurno { EstadoTurnoId = 2, Nombre = "Confirmado" },
+                new EstadoTurno { EstadoTurnoId = 3, Nombre = "Atendido" },
+                new EstadoTurno { EstadoTurnoId = 4, Nombre = "Ausente" },
+                new EstadoTurno { EstadoTurnoId = 5, Nombre = "Cancelado" }
+            );
+
+            // C. Módulos y Formularios base para probar el MenuStrip
+            modelBuilder.Entity<Modulo>().HasData(
+                new Modulo { ModuloId = 1, Nombre = "Seguridad" }
+            );
+
+            modelBuilder.Entity<Formulario>().HasData(
+                new Formulario { FormularioId = 1, Nombre = "FormPrincipal", ModuloId = 1 }
+            );
+
+            // D. Acciones iniciales que coincidan con los nombres de tus ToolStripMenuItems
+            modelBuilder.Entity<Accion>().HasData(
+                new Accion { AccionId = 1, Nombre = "Ver Usuarios", Descripcion = "Permite ver el menú usuarios", FormularioId = 1 },
+                new Accion { AccionId = 2, Nombre = "agregarToolStripMenuItem", Descripcion = "Permite abrir alta de usuarios", FormularioId = 1 }
+            );
+
+            // E. Roles/Grupos Base
+            modelBuilder.Entity<Grupo>().HasData(
+                new Grupo { GrupoId = 1, Nombre = "Administrador", Descripcion = "Acceso total al sistema", EstadoId = 1 },
+                new Grupo { GrupoId = 2, Nombre = "Medico", Descripcion = "Perfil de atención médica", EstadoId = 1 },
+                new Grupo { GrupoId = 3, Nombre = "Paciente", Descripcion = "Perfil de autogestión de turnos", EstadoId = 1 }
+            );
+
+            // F. Usuario Administrador Inicial
+            // NOTA: La contraseña está pre-hasheada con una estructura válida de BCrypt. 
+            // Corresponde al texto plano: "Admin123$" (sin las comillas).
+            modelBuilder.Entity<Usuario>().HasData(
+                new Usuario
+                {
+                    UsuarioId = 1,
+                    Nombre = "Admin",
+                    Apellido = "General",
+                    NombreUsuario = "admin",
+                    Mail = "docturno562@gmail.com",
+                    Telefono = 11223344,
+                    EstadoId = 1,
+                    Contraseña = "$2a$11$fw9DlixrUcMSroIRNPstnOAZAFr1gdH2EVzf0C5Qao/E3O1IG0DHa"
+                }
+            );
+
+            // Plan -> Estado (RESTRINGIDO)
+            modelBuilder.Entity<Plan>()
+                .HasOne(p => p.Estado)
+                .WithMany()
+                .HasForeignKey(p => p.EstadoId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //Venta -> Vendedor (RESTRINGIDO)
-            modelBuilder.Entity<Venta>()
-                .HasOne(v => v.Vendedor)
-                .WithMany(vd => vd.Ventas)
-                .HasForeignKey(v => v.VendedorId)
+            // Plan -> Empresa (RESTRINGIDO)
+            modelBuilder.Entity<Plan>()
+                .HasOne(p => p.Empresa)
+                .WithMany(e => e.Planes)
+                .HasForeignKey(p => p.EmpresaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //Producto -> Sucursal (RESTRINGIDO)
-            modelBuilder.Entity<Producto>()
-                .HasOne(p => p.Sucursal)
-                .WithMany(s => s.Productos)
-                .HasForeignKey(p => p.SucursalId)
+            // Empresa -> Estado (RESTRINGIDO)
+            modelBuilder.Entity<Empresa>()
+                .HasOne(e => e.Estado)
+                .WithMany()
+                .HasForeignKey(e => e.EstadoId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            //Producto -> Categoria (RESTRINGIDO)
-            modelBuilder.Entity<Producto>()
-                .HasOne(p => p.Categoria)
-                .WithMany(c => c.Productos)
-                .HasForeignKey(p => p.CategoriaId)
-                .OnDelete(DeleteBehavior.Restrict);
+            var cascadeFKs = modelBuilder.Model.GetEntityTypes()
+                .SelectMany(t => t.GetForeignKeys())
+                .Where(fk => !fk.IsOwnership && fk.DeleteBehavior == DeleteBehavior.Cascade);
 
-            //Vendedor -> Sucursal (RESTRINGIDO)
-            modelBuilder.Entity<Vendedor>()
-                .HasOne(v => v.Sucursal)
-                .WithMany(s => s.Vendedores)
-                .HasForeignKey(v => v.SucursalId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            //Herencia Cliente
-            modelBuilder.Entity<Cliente>()
-                .HasDiscriminator<string>("TipoCliente")
-                .HasValue<ClienteMinorista>("Minorista")
-                .HasValue<ClienteMayorista>("Mayorista");
+            foreach (var fk in cascadeFKs)
+            {
+                fk.DeleteBehavior = DeleteBehavior.Restrict;
+            }
 
             base.OnModelCreating(modelBuilder);
-        }*/
+        }
 
         protected override void OnConfiguring(DbContextOptionsBuilder options)
             => options.UseSqlServer(conexion);

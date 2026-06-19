@@ -40,16 +40,12 @@
             txtTelefono = new TextBox();
             btnRegistrar = new Button();
             btnVolver = new Button();
-            lblContraseña = new Label();
-            lblConfirmarContraseña = new Label();
-            txtConfirmarContraseña = new TextBox();
-            txtContraseña = new TextBox();
             SuspendLayout();
             // 
             // lblUsuario
             // 
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(287, 114);
+            lblUsuario.Location = new Point(293, 92);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 0;
@@ -58,7 +54,7 @@
             // lblMail
             // 
             lblMail.AutoSize = true;
-            lblMail.Location = new Point(294, 58);
+            lblMail.Location = new Point(300, 36);
             lblMail.Name = "lblMail";
             lblMail.Size = new Size(41, 20);
             lblMail.TabIndex = 1;
@@ -93,14 +89,14 @@
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new Point(355, 111);
+            txtUsuario.Location = new Point(361, 89);
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(125, 27);
             txtUsuario.TabIndex = 5;
             // 
             // txtMail
             // 
-            txtMail.Location = new Point(341, 58);
+            txtMail.Location = new Point(347, 36);
             txtMail.Name = "txtMail";
             txtMail.Size = new Size(237, 27);
             txtMail.TabIndex = 6;
@@ -128,7 +124,7 @@
             // 
             // btnRegistrar
             // 
-            btnRegistrar.Location = new Point(184, 263);
+            btnRegistrar.Location = new Point(178, 170);
             btnRegistrar.Name = "btnRegistrar";
             btnRegistrar.Size = new Size(94, 29);
             btnRegistrar.TabIndex = 10;
@@ -138,7 +134,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(341, 263);
+            btnVolver.Location = new Point(335, 170);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(94, 29);
             btnVolver.TabIndex = 11;
@@ -146,48 +142,12 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
-            // lblContraseña
-            // 
-            lblContraseña.AutoSize = true;
-            lblContraseña.Location = new Point(68, 167);
-            lblContraseña.Name = "lblContraseña";
-            lblContraseña.Size = new Size(86, 20);
-            lblContraseña.TabIndex = 12;
-            lblContraseña.Text = "Contraseña:";
-            // 
-            // lblConfirmarContraseña
-            // 
-            lblConfirmarContraseña.AutoSize = true;
-            lblConfirmarContraseña.Location = new Point(22, 213);
-            lblConfirmarContraseña.Name = "lblConfirmarContraseña";
-            lblConfirmarContraseña.Size = new Size(156, 20);
-            lblConfirmarContraseña.TabIndex = 13;
-            lblConfirmarContraseña.Text = "Confirmar Contraseña:";
-            // 
-            // txtConfirmarContraseña
-            // 
-            txtConfirmarContraseña.Location = new Point(184, 213);
-            txtConfirmarContraseña.Name = "txtConfirmarContraseña";
-            txtConfirmarContraseña.Size = new Size(204, 27);
-            txtConfirmarContraseña.TabIndex = 14;
-            // 
-            // txtContraseña
-            // 
-            txtContraseña.Location = new Point(184, 167);
-            txtContraseña.Name = "txtContraseña";
-            txtContraseña.Size = new Size(204, 27);
-            txtContraseña.TabIndex = 15;
-            // 
             // FormAgregarUsuario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(642, 315);
-            Controls.Add(txtContraseña);
-            Controls.Add(txtConfirmarContraseña);
-            Controls.Add(lblConfirmarContraseña);
-            Controls.Add(lblContraseña);
+            ClientSize = new Size(642, 211);
             Controls.Add(btnVolver);
             Controls.Add(btnRegistrar);
             Controls.Add(txtTelefono);
@@ -220,9 +180,5 @@
         private TextBox txtTelefono;
         private Button btnRegistrar;
         private Button btnVolver;
-        private Label lblContraseña;
-        private Label lblConfirmarContraseña;
-        private TextBox txtConfirmarContraseña;
-        private TextBox txtContraseña;
     }
 }

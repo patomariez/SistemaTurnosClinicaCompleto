@@ -138,7 +138,9 @@ namespace SistemaGestionTurnosClinica
                     }
                 }
 
-                controladoraGrupos.AgregarGrupo(nombre, descripcion, idsAccionesSeleccionadas);
+                List<int> idsSubgrupos = new List<int>();
+
+                controladoraGrupos.AgregarGrupo(nombre, descripcion, idsAccionesSeleccionadas, idsSubgrupos);
                 MessageBox.Show("Grupo agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

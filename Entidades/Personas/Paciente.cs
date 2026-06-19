@@ -16,7 +16,7 @@ namespace Entidades.Personas
         public TipoSangre TipoSangre { get; set; }
         public int TipoSangreId { get; set; }
         public Plan PlanObraSocial { get; set; }
-        public int PlanObraSocialId { get; set; }
+        public int? PlanObraSocialId { get; set; }
         public string HistorialMedico { get; set; }
     }
 }

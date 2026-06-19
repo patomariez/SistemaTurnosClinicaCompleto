@@ -45,6 +45,8 @@ namespace Modelo
         {
             return context.Usuarios
                 .Include(u => u.Grupos)
+                    .ThenInclude(g => g.Acciones)
+                        .ThenInclude(a => a.Formulario)
                 .FirstOrDefault(u => u.UsuarioId == id);
         }
 
@@ -61,8 +63,11 @@ namespace Modelo
         public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)
         {
             return context.Usuarios
+                .Include(u => u.Acciones)
+                    .ThenInclude(a => a.Formulario)
                 .Include(u => u.Grupos)
-                .ThenInclude(g => g.Acciones)
+                    .ThenInclude(g => g.Acciones)
+                        .ThenInclude(a => a.Formulario)
                 .FirstOrDefault(u => u.NombreUsuario == nombreUsuario);
         }
     }

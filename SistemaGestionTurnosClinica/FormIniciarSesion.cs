@@ -1,15 +1,6 @@
 ﻿using Controladora;
 using Entidades.Seguridad;
 using SistemaGestionTurnosClinica;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace Vista
 {
@@ -24,8 +15,26 @@ namespace Vista
 
         private void btnIniciarSesion_Click(object sender, EventArgs e)
         {
-            Usuario usuario = controladoraUsuarios.BuscarUsuarioConPerfilYAcciones(txtUsuario.Text);
-            Sesion.Instancia.IniciarSesion(usuario);
+            string usuario = txtUsuario.Text;
+            string contraseña = txtContraseña.Text;
+
+            Usuario usuarioALoguear = controladoraUsuarios.IniciarSesion(usuario, contraseña);
+
+            if (usuarioALoguear == null)
+            {
+                MessageBox.Show("Usuario o contraseña incorrectos. Por favor, intente nuevamente.", "Error de inicio de sesión", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            else
+            {
+                Sesion.Instancia.IniciarSesion(usuarioALoguear);
+
+                FormPrincipal formPrincipal = new FormPrincipal();
+                formPrincipal.FormClosed += (s, args) => this.Close();
+                formPrincipal.Show();
+
+                this.Hide();
+            }
         }
 
         private void btnRegistrarme_Click(object sender, EventArgs e)

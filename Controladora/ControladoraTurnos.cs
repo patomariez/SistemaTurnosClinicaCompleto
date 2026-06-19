@@ -56,7 +56,8 @@ namespace Controladora
         public void CancelarTurno(int idTurno)
         {
             var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
-            turno.EstadoTurnoId = 2;
+            turno.RestaurarEstadoDesdeBD();
+            turno.Cancelar();
             repositorioTurnos.Modificar(turno);
         }
 
@@ -120,6 +121,29 @@ namespace Controladora
         {
             var horarioAEliminar = repositorioHorariosAtencion.BuscarHorarioPorId(idHorario);
             return repositorioTurnos.TieneTurnosPendientes(horarioAEliminar);
+        }
+
+        public List<Turno> ObtenerAgendaPorFecha(int idMedico, DateTime fecha)
+        {
+            return repositorioTurnos.BuscarTurnosMedicoPorFecha(idMedico, fecha);
+        }
+
+        public void MarcarAsistencia(int turnoId, bool estaPresente)
+        {
+            Turno turno = repositorioTurnos.BuscarTurnoPorId(turnoId);
+
+            turno.RestaurarEstadoDesdeBD();
+
+            if (estaPresente)
+            {
+                turno.Atender();
+            }
+            else
+            {
+                turno.MarcarAusente();
+            }
+
+            repositorioTurnos.Modificar(turno);
         }
     }
 }

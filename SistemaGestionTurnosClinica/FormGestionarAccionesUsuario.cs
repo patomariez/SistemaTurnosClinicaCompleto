@@ -173,8 +173,6 @@ namespace SistemaGestionTurnosClinica
                 cmbFormulario.DataSource = null;
                 cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
-
-                clbAcciones.Items.Clear();
             }
         }
 

@@ -21,11 +21,11 @@ namespace SistemaGestionTurnosClinica
             GestorDeEstilo.AplicarEstiloMedico(this);
         }
 
-        private void btnRegistrar_Click(object sender, EventArgs e)
+        private async void btnRegistrar_Click(object sender, EventArgs e)
         {
             try
             {
-                if (string.IsNullOrEmpty(txtNombre.Text) || string.IsNullOrEmpty(txtApellido.Text) || string.IsNullOrEmpty(txtMail.Text) || string.IsNullOrEmpty(txtTelefono.Text) || string.IsNullOrEmpty(txtUsuario.Text) || string.IsNullOrEmpty(txtContraseña.Text) || string.IsNullOrEmpty(txtConfirmarContraseña.Text)
+                if (string.IsNullOrEmpty(txtNombre.Text) || string.IsNullOrEmpty(txtApellido.Text) || string.IsNullOrEmpty(txtMail.Text) || string.IsNullOrEmpty(txtTelefono.Text) || string.IsNullOrEmpty(txtUsuario.Text))
                 {
                     MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -45,20 +45,13 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                if (txtContraseña.Text != txtConfirmarContraseña.Text)
-                {
-                    MessageBox.Show("Las contraseñas ingresadas no coinciden", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
                 string usuario = txtUsuario.Text;
                 string nombre = txtNombre.Text;
                 string apellido = txtApellido.Text;
                 string mail = txtMail.Text;
                 int telefono = int.Parse(txtTelefono.Text);
-                string contraseña = txtContraseña.Text;
 
-                controladora.AgregarUsuario(usuario, nombre, apellido, mail, telefono, contraseña);
+                await controladora.AgregarUsuario(usuario, nombre, apellido, mail, telefono);
                 MessageBox.Show("Usuario agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

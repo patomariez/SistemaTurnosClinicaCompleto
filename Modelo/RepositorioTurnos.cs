@@ -52,7 +52,7 @@ namespace Modelo
                 .Include(t => t.EstadoTurno)
                 .Where(t => t.MedicoId == horarioAEliminar.MedicoId
                          && t.Fecha >= fechaHoy
-                         && t.EstadoTurno.Nombre == "Pendiente")
+                         && t.EstadoTurnoId == 1)
                 .ToList();
 
             bool hayChoque = turnosFuturosPendientes.Any(t =>
@@ -85,9 +85,20 @@ namespace Modelo
                           .Include(t => t.EstadoTurno)
                           .Where(t => t.MedicoId == idMedico
                                    && t.Fecha == fecha
-                                   && t.EstadoTurno.Nombre != "Cancelado")
+                                   && t.EstadoTurnoId != 3)
                           .Select(t => t.Hora)
                           .ToList();
+        }
+
+        public List<Turno> BuscarTurnosMedicoPorFecha(int idMedico, DateTime fechaSeleccionada)
+        {
+            return context.Turnos
+                .Include(t => t.Paciente)     
+                .Include(t => t.Especialidad) 
+                .Include(t => t.EstadoTurno)  
+                .Where(t => t.MedicoId == idMedico && t.Fecha == DateOnly.FromDateTime(fechaSeleccionada))
+                .OrderBy(t => t.Hora)
+                .ToList();
         }
 
     }

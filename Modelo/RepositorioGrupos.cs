@@ -13,14 +13,14 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioGrupos()
+        public RepositorioGrupos(Context contextoCompartido)
         {
-            context = new Context();
+            context = contextoCompartido;
         }
 
         public IReadOnlyCollection<Grupo> Listar()
         {
-            return context.Grupos.ToList().AsReadOnly();
+            return context.Grupos.Include(g => g.Acciones).ToList().AsReadOnly();
         }
 
         public void Agregar(Grupo grupo)
@@ -31,7 +31,7 @@ namespace Modelo
 
         public void Modificar(Grupo grupo)
         {
-            context.Grupos.Update(grupo);
+            context.Entry(grupo).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
             context.SaveChanges();
         }
 
@@ -43,7 +43,9 @@ namespace Modelo
 
         public Grupo BuscarGrupoPorId(int id)
         {
-            return context.Grupos.Find(id);
+            return context.Grupos
+                          .Include(g => g.Acciones)
+                          .FirstOrDefault(g => g.GrupoId == id);
         }
 
         public bool ValidarAccionEnUso(int idAccion)

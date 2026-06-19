@@ -96,8 +96,8 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    var usuarioRepetido = controladoraUsuarios.ListarUsuarios().Any(u => u.NombreUsuario == txtUsuario.Text);
-                    var mailRepetido = controladoraUsuarios.ListarUsuarios().Any(u => u.Mail == txtMail.Text);
+                    var usuarioRepetido = controladoraUsuarios.ListarUsuarios().Any(u => u.NombreUsuario == txtUsuario.Text && u.UsuarioId != usuarioSeleccionado.UsuarioId);
+                    var mailRepetido = controladoraUsuarios.ListarUsuarios().Any(u => u.Mail == txtMail.Text && u.UsuarioId != usuarioSeleccionado.UsuarioId);
 
                     if (usuarioRepetido)
                     {

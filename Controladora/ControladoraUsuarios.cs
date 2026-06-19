@@ -8,8 +8,6 @@ namespace Controladora
     public class ControladoraUsuarios
     {
         private RepositorioUsuarios repositorioUsuarios = new RepositorioUsuarios();
-        private RepositorioGrupos repositorioGrupos = new RepositorioGrupos();
-        private RepositorioAcciones repositorioAcciones = new RepositorioAcciones();
         private RepositorioEstados repositorioEstados = new RepositorioEstados();
         private ServicioEmail servicioMail = new ServicioEmail();
         private Autenticador autenticador = new Autenticador();
@@ -75,47 +73,58 @@ namespace Controladora
 
         public void GuardarGruposUsuario(int idUsuario, List<int> idsGrupos)
         {
-            var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
-
-            if (usuario != null)
+            using (var context = new Context())
             {
-                usuario.Grupos.Clear();
+                var repositorioGrupos = new RepositorioGrupos(context);
+                var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
 
-                foreach (var id in idsGrupos)
+                if (usuario != null)
                 {
-                    var grupo = repositorioGrupos.BuscarGrupoPorId(id);
+                    usuario.Grupos.Clear();
 
-                    if (grupo != null)
+                    foreach (var id in idsGrupos)
                     {
-                        usuario.Grupos.Add(grupo);
-                    }
-                }
+                        var grupo = repositorioGrupos.BuscarGrupoPorId(id);
 
-                repositorioUsuarios.Modificar(usuario);
+                        if (grupo != null)
+                        {
+                            usuario.Grupos.Add(grupo);
+                        }
+                    }
+
+                    repositorioUsuarios.Modificar(usuario);
+                }
             }
+
         }
 
         public void GuardarAccionesUsuario(int idUsuario, List<int> idsAcciones)
         {
-            var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
-
-            if (usuario != null)
+            using (var context = new Context())
             {
-                usuario.Acciones.Clear();
+                var repositorioAcciones = new RepositorioAcciones(context);
 
-                foreach (var id in idsAcciones)
+                var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
+
+                if (usuario != null)
                 {
-                    var accion = repositorioAcciones.BuscarAccionPorId(id);
+                    usuario.Acciones.Clear();
 
-                    if (accion != null)
+                    foreach (var id in idsAcciones)
                     {
-                        usuario.Acciones.Add(accion);
-                    }
-                }
+                        var accion = repositorioAcciones.BuscarAccionPorId(id);
 
-                repositorioUsuarios.Modificar(usuario);
+                        if (accion != null)
+                        {
+                            usuario.Acciones.Add(accion);
+                        }
+                    }
+
+                    repositorioUsuarios.Modificar(usuario);
+                }
             }
-        } 
+
+        }
 
         public bool ValidarGrupoEnUso(int idGrupo)
         {
@@ -155,7 +164,7 @@ namespace Controladora
             }
 
             string hashNuevo = autenticador.HashContraseña(claveNueva);
-            
+
             usuario.Contraseña = hashNuevo;
             repositorioUsuarios.Modificar(usuario);
 

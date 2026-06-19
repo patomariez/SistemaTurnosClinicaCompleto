@@ -56,6 +56,7 @@
             btnTodos = new Button();
             dgvSubgrupos = new DataGridView();
             Column9 = new DataGridViewCheckBoxColumn();
+            lstAccionesGrupo = new ListBox();
             ((System.ComponentModel.ISupportInitialize)dgvGrupos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvSubgrupos).BeginInit();
@@ -171,6 +172,8 @@
             dgvAcciones.RowHeadersWidth = 51;
             dgvAcciones.Size = new Size(803, 268);
             dgvAcciones.TabIndex = 40;
+            dgvAcciones.CellValueChanged += dgvAcciones_CellValueChanged;
+            dgvAcciones.CurrentCellDirtyStateChanged += dgvAcciones_CurrentCellDirtyStateChanged;
             // 
             // Column4
             // 
@@ -284,7 +287,7 @@
             // 
             dgvSubgrupos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSubgrupos.Columns.AddRange(new DataGridViewColumn[] { Column9 });
-            dgvSubgrupos.Location = new Point(877, 380);
+            dgvSubgrupos.Location = new Point(1225, 111);
             dgvSubgrupos.Name = "dgvSubgrupos";
             dgvSubgrupos.RowHeadersWidth = 51;
             dgvSubgrupos.Size = new Size(300, 188);
@@ -297,6 +300,14 @@
             Column9.Name = "Column9";
             Column9.Width = 125;
             // 
+            // lstAccionesGrupo
+            // 
+            lstAccionesGrupo.FormattingEnabled = true;
+            lstAccionesGrupo.Location = new Point(866, 347);
+            lstAccionesGrupo.Name = "lstAccionesGrupo";
+            lstAccionesGrupo.Size = new Size(339, 264);
+            lstAccionesGrupo.TabIndex = 65;
+            // 
             // FormModificarGrupos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -304,7 +315,8 @@
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(1265, 627);
+            ClientSize = new Size(1391, 627);
+            Controls.Add(lstAccionesGrupo);
             Controls.Add(dgvSubgrupos);
             Controls.Add(btnTodos);
             Controls.Add(btnFiltrar);
@@ -364,5 +376,6 @@
         private Button btnTodos;
         private DataGridView dgvSubgrupos;
         private DataGridViewCheckBoxColumn Column9;
+        private ListBox lstAccionesGrupo;
     }
 }

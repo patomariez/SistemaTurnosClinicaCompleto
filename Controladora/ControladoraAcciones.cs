@@ -10,7 +10,6 @@ namespace Controladora
 {
     public class ControladoraAcciones
     {
-        private RepositorioAcciones repositorioAcciones = new RepositorioAcciones();
 
         private static ControladoraAcciones instancia;
 
@@ -29,40 +28,64 @@ namespace Controladora
 
         public void AgregarAccion(string nombre, string descripcion, int idFormulario)
         {
-            Accion accionNueva = new Accion();
-            accionNueva.Nombre = nombre;
-            accionNueva.Descripcion = descripcion;
-            accionNueva.FormularioId = idFormulario;
+            using (var context = new Context())
+            {
+                var repositorioAcciones = new RepositorioAcciones(context);
+                Accion accionNueva = new Accion();
+                accionNueva.Nombre = nombre;
+                accionNueva.Descripcion = descripcion;
+                accionNueva.FormularioId = idFormulario;
 
-            repositorioAcciones.Agregar(accionNueva);
+                repositorioAcciones.Agregar(accionNueva);
+            }
+
         }
 
         public void ModificarAccion(int accionId, string nombre, string descripcion, int idFormulario)
         {
-            var accionExistente = repositorioAcciones.BuscarAccionPorId(accionId);
+            using (var context = new Context())
+            {
+                var repositorioAcciones = new RepositorioAcciones(context);
 
-            accionExistente.Nombre = nombre;
-            accionExistente.Descripcion = descripcion;
-            accionExistente.FormularioId = idFormulario;
+                var accionExistente = repositorioAcciones.BuscarAccionPorId(accionId);
 
-            repositorioAcciones.Modificar(accionExistente);
+                accionExistente.Nombre = nombre;
+                accionExistente.Descripcion = descripcion;
+                accionExistente.FormularioId = idFormulario;
+
+                repositorioAcciones.Modificar(accionExistente);
+            }
+
         }
 
         public void EliminarAccion(int idAccion)
         {
-            var accion = repositorioAcciones.BuscarAccionPorId(idAccion);
+            using (var context = new Context())
+            {
+                var repositorioAcciones = new RepositorioAcciones(context);
+                var accion = repositorioAcciones.BuscarAccionPorId(idAccion);
 
-            repositorioAcciones.Eliminar(accion);
+                repositorioAcciones.Eliminar(accion);
+            }
+
         }
 
         public IReadOnlyCollection<Accion> ListarAcciones()
         {
-            return repositorioAcciones.Listar();
+            using (var context = new Context())
+            {
+                var repositorioAcciones = new RepositorioAcciones(context);
+                return repositorioAcciones.Listar();
+            }
         }
 
         public IReadOnlyCollection<Accion> ListarAccionesPorFormulario(int idFormulario)
         {
-            return repositorioAcciones.ListarAccionesPorFormulario(idFormulario);
+            using (var context = new Context())
+            {
+                var repositorioAcciones = new RepositorioAcciones(context);
+                return repositorioAcciones.ListarAccionesPorFormulario(idFormulario);
+            }
         }
     }
 }

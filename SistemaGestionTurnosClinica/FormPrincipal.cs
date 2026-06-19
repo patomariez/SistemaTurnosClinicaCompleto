@@ -27,12 +27,34 @@ namespace SistemaGestionTurnosClinica
             AplicarSeguridad();
             var usuario = Sesion.Instancia.UsuarioLogueado;
 
-            crearToolStripMenuItem.Visible = usuario.TieneAcceso("Form Crear Turno Admin") || usuario.TieneAcceso("Form Crear Turno Paciente");
-            reprogramarToolStripMenuItem.Visible = usuario.TieneAcceso("Form Reprogramar Turno Admin") || usuario.TieneAcceso("Form Reprogramar Turno Paciente");
-            eliminarToolStripMenuItem8.Visible = usuario.TieneAcceso("Form Cancelar Turno Admin") || usuario.TieneAcceso("Form Cancelar Turno Paciente");
+            bool puedeCrear = usuario.TieneAcceso("Form Crear Turno Admin") || usuario.TieneAcceso("Form Crear Turno Paciente");
+            bool puedeReprogramar = usuario.TieneAcceso("Form Reprogramar Turno Admin") || usuario.TieneAcceso("Form Reprogramar Turno Paciente");
+            bool puedeCancelar = usuario.TieneAcceso("Form Cancelar Turno Admin") || usuario.TieneAcceso("Form Cancelar Turno Paciente");
 
-            modificarDatosToolStripMenuItem1.Visible = usuario.TieneAcceso("Form Gestionar Datos Paciente Admin") || usuario.TieneAcceso("Form Gestionar Datos Paciente Paciente");
-            modificarDatosToolStripMenuItem.Visible = usuario.TieneAcceso("Form Gestionar Datos Médico Admin") || usuario.TieneAcceso("Form Gestionar Datos Médico Médico");
+            crearToolStripMenuItem.Visible = puedeCrear;
+            reprogramarToolStripMenuItem.Visible = puedeReprogramar;
+            eliminarToolStripMenuItem8.Visible = puedeCancelar;
+
+            if (puedeCrear || puedeReprogramar || puedeCancelar)
+            {
+                turnosToolStripMenuItem.Visible = true;
+            }
+
+            bool puedeModificarPaciente = usuario.TieneAcceso("Form Gestionar Datos Paciente Admin") || usuario.TieneAcceso("Form Gestionar Datos Paciente Paciente");
+            modificarDatosToolStripMenuItem1.Visible = puedeModificarPaciente;
+
+            if (puedeModificarPaciente)
+            {
+                pacientesToolStripMenuItem.Visible = true;
+            }
+
+            bool puedeModificarMedico = usuario.TieneAcceso("Form Gestionar Datos Médico Admin") || usuario.TieneAcceso("Form Gestionar Datos Médico Médico");
+            modificarDatosToolStripMenuItem.Visible = puedeModificarMedico;
+
+            if (puedeModificarMedico)
+            {
+                médicosToolStripMenuItem.Visible = true;
+            }
         }
 
         private void AplicarSeguridad()

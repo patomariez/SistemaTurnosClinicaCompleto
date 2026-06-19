@@ -1,4 +1,5 @@
 ﻿using Entidades.Seguridad;
+using Microsoft.EntityFrameworkCore;
 using Modelo;
 using System;
 using System.Collections.Generic;
@@ -11,10 +12,6 @@ namespace Controladora
 {
     public class ControladoraGrupos
     {
-        private RepositorioGrupos repositorioGrupos = new RepositorioGrupos();
-        private RepositorioAcciones repositorioAcciones = new RepositorioAcciones();
-        private RepositorioEstados repositorioEstados = new RepositorioEstados();
-
         private static ControladoraGrupos instancia;
 
         public static ControladoraGrupos Instancia
@@ -32,60 +29,108 @@ namespace Controladora
 
         public void AgregarGrupo(string nombre, string descripcion, List<int> idsAccionesSeleccionadas, List<int> idsSubgrupos)
         {
-            Grupo grupoNuevo = new Grupo();
-            grupoNuevo.Nombre = nombre;
-            grupoNuevo.Descripcion = descripcion;
-            grupoNuevo.EstadoId = 1;
-
-            foreach (var id in idsAccionesSeleccionadas)
+            using (var context = new Context())
             {
-                var accion = repositorioAcciones.BuscarAccionPorId(id);
-                grupoNuevo.Acciones.Add(accion);
+                var repositorioGrupos = new RepositorioGrupos(context);
+                var repositorioAcciones = new RepositorioAcciones(context);
+
+                Grupo grupoNuevo = new Grupo();
+                grupoNuevo.Nombre = nombre;
+                grupoNuevo.Descripcion = descripcion;
+                grupoNuevo.EstadoId = 1;
+
+                foreach (var id in idsAccionesSeleccionadas)
+                {
+                    var accion = repositorioAcciones.BuscarAccionPorId(id);
+                    grupoNuevo.Acciones.Add(accion);
+                }
+
+                foreach (var id in idsSubgrupos)
+                {
+                    var subgrupo = repositorioGrupos.BuscarGrupoPorId(id);
+                    grupoNuevo.Subgrupos.Add(subgrupo);
+                }
+
+                repositorioGrupos.Agregar(grupoNuevo);
             }
 
-            foreach (var id in idsSubgrupos)
-            {
-                var subgrupo = repositorioGrupos.BuscarGrupoPorId(id);
-                grupoNuevo.Subgrupos.Add(subgrupo);
-            }
-
-            repositorioGrupos.Agregar(grupoNuevo);
         }
 
-        public void ModificarGrupo(int grupoId, string nombre, string descripcion, int estado, List<int> idsAccionesSeleccionadas)
+        public void ModificarGrupo(int idGrupo, string nombre, string descripcion, int idEstado, List<int> idsAccionesFinales)
         {
-            var grupoExistente = repositorioGrupos.BuscarGrupoPorId(grupoId);
-
-            grupoExistente.Nombre = nombre;
-            grupoExistente.Descripcion = descripcion;
-            grupoExistente.EstadoId = estado;
-
-            grupoExistente.Acciones.Clear();
-
-            foreach (var id in idsAccionesSeleccionadas)
+            // 1. Traemos el grupo desde la base de datos con las acciones que tiene AHORA
+            using (var context = new Context())
             {
-                var accion = repositorioAcciones.BuscarAccionPorId(id);
-                grupoExistente.Acciones.Add(accion);
-            }
+                var repositorioGrupos = new RepositorioGrupos(context);
+                var repositorioAcciones = new RepositorioAcciones(context);
+                var grupo = repositorioGrupos.BuscarGrupoPorId(idGrupo);
 
-            repositorioGrupos.Modificar(grupoExistente);
+                if (grupo != null)
+                {
+                    grupo.Nombre = nombre;
+                    grupo.Descripcion = descripcion;
+                    grupo.EstadoId = idEstado;
+
+
+                    var accionesParaQuitar = grupo.Acciones.Where(a => !idsAccionesFinales.Contains(a.AccionId)).ToList();
+
+                    foreach (var accion in accionesParaQuitar)
+                    {
+                        grupo.Acciones.Remove(accion);
+                    }
+
+                    var idsActuales = grupo.Acciones.Select(a => a.AccionId).ToList();
+
+                    var idsNuevosParaAgregar = idsAccionesFinales.Where(id => !idsActuales.Contains(id)).ToList();
+
+                    if (idsNuevosParaAgregar.Any())
+                    {
+                        List<Accion> accionesNuevas = new List<Accion>();
+
+                        foreach (int id in idsNuevosParaAgregar)
+                        {
+                            var accionNueva = repositorioAcciones.BuscarAccionPorId(id);
+                            accionesNuevas.Add(accionNueva);
+                        }
+
+                        foreach (var accion in accionesNuevas)
+                        {
+                            grupo.Acciones.Add(accion);
+                        }
+                    }
+
+                    repositorioGrupos.Modificar(grupo);
+                }
+            }
         }
 
         public void EliminarGrupo(int idGrupo)
         {
-            var grupo = repositorioGrupos.BuscarGrupoPorId(idGrupo);
+            using (var context = new Context())
+            {
+                var repositorioGrupos = new RepositorioGrupos(context);
+                var grupo = repositorioGrupos.BuscarGrupoPorId(idGrupo);
 
-            repositorioGrupos.Eliminar(grupo);
+                repositorioGrupos.Eliminar(grupo);
+            }
         }
 
         public IReadOnlyCollection<Grupo> ListarGrupos()
         {
-            return repositorioGrupos.Listar();
+            using (var context = new Context())
+            {
+                var repositorioGrupos = new RepositorioGrupos(context);
+                return repositorioGrupos.Listar();
+            }
         }
 
         public bool ValidarAccionEnUso(int idAccion)
         {
-            return repositorioGrupos.ValidarAccionEnUso(idAccion);
+            using (var context = new Context())
+            {
+                var repositorioGrupos = new RepositorioGrupos(context);
+                return repositorioGrupos.ValidarAccionEnUso(idAccion);
+            }
         }
     }
 }

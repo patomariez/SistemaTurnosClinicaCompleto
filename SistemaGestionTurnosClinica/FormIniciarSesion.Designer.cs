@@ -39,9 +39,9 @@
             // 
             // btnIniciarSesion
             // 
-            btnIniciarSesion.Location = new Point(17, 134);
+            btnIniciarSesion.Location = new Point(30, 148);
             btnIniciarSesion.Name = "btnIniciarSesion";
-            btnIniciarSesion.Size = new Size(128, 43);
+            btnIniciarSesion.Size = new Size(145, 37);
             btnIniciarSesion.TabIndex = 0;
             btnIniciarSesion.Text = "Iniciar Sesión";
             btnIniciarSesion.UseVisualStyleBackColor = true;
@@ -49,9 +49,9 @@
             // 
             // btnOlvideMiContraseña
             // 
-            btnOlvideMiContraseña.Location = new Point(287, 38);
+            btnOlvideMiContraseña.Location = new Point(284, 33);
             btnOlvideMiContraseña.Name = "btnOlvideMiContraseña";
-            btnOlvideMiContraseña.Size = new Size(128, 54);
+            btnOlvideMiContraseña.Size = new Size(126, 59);
             btnOlvideMiContraseña.TabIndex = 1;
             btnOlvideMiContraseña.Text = "Olvidé mi Contraseña";
             btnOlvideMiContraseña.UseVisualStyleBackColor = true;
@@ -59,9 +59,9 @@
             // 
             // btnRegistrarme
             // 
-            btnRegistrarme.Location = new Point(184, 134);
+            btnRegistrarme.Location = new Point(233, 148);
             btnRegistrarme.Name = "btnRegistrarme";
-            btnRegistrarme.Size = new Size(128, 43);
+            btnRegistrarme.Size = new Size(145, 37);
             btnRegistrarme.TabIndex = 2;
             btnRegistrarme.Text = "Registrarme";
             btnRegistrarme.UseVisualStyleBackColor = true;
@@ -114,7 +114,7 @@
             Controls.Add(btnOlvideMiContraseña);
             Controls.Add(btnIniciarSesion);
             Name = "FormIniciarSesion";
-            Text = "FormIniciarSesion";
+            Text = "Iniciar Sesion";
             ResumeLayout(false);
             PerformLayout();
         }

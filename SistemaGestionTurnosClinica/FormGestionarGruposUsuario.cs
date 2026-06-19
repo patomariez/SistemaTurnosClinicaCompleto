@@ -31,7 +31,7 @@ namespace SistemaGestionTurnosClinica
             CompletarGrupos();
             clbGrupos.DataSource = controladoraGrupos.ListarGrupos();
             clbGrupos.DisplayMember = "Nombre";
-            clbGrupos.ValueMember = "Id";
+            clbGrupos.ValueMember = "GrupoId";
         }
 
         private void CompletarGrupos()

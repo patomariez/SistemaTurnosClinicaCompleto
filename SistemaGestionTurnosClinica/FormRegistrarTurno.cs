@@ -39,16 +39,16 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = controladoraEspecialidades.ListarEspecialidades();
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
+            cmbEspecialidad.DataSource = null;
+            cmbEspecialidad.DataSource = controladoraEspecialidades.ListarEspecialidades();
             cmbEspecialidad.SelectedIndex = -1;
 
-            cmbMedico.DataSource = null;
-            cmbMedico.DataSource = controladoraMedicos.ListarMedicosConUsuario();
             cmbMedico.DisplayMember = "Usuario.NombreUsuario";
             cmbMedico.ValueMember = "MedicoId";
+            cmbMedico.DataSource = null;
+            cmbMedico.DataSource = controladoraMedicos.ListarMedicosConUsuario();
             cmbMedico.SelectedIndex = -1;
         }
 

@@ -12,9 +12,9 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioAcciones()
+        public RepositorioAcciones(Context contextoCompartido)
         {
-            context = new Context();
+            context = contextoCompartido;
         }
 
         public IReadOnlyCollection<Accion> Listar()

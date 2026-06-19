@@ -20,6 +20,7 @@ namespace SistemaGestionTurnosClinica
         public ControladoraAcciones controladoraAcciones = new ControladoraAcciones();
         public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
         public Grupo grupoSeleccionado;
+        public BindingList<Accion> listaAccionesGrupo = new BindingList<Accion>();
 
         public FormModificarGrupos()
         {
@@ -44,20 +45,24 @@ namespace SistemaGestionTurnosClinica
         {
             dgvGrupos.AutoGenerateColumns = false;
             dgvGrupos.Columns.Clear();
+
             dgvGrupos.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Nombre",
                 DataPropertyName = "Nombre",
                 HeaderText = "Nombre"
             });
 
             dgvGrupos.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Descripcion",
                 DataPropertyName = "Descripcion",
                 HeaderText = "Descripción"
             });
 
             dgvGrupos.Columns.Add(new DataGridViewCheckBoxColumn
             {
+                Name = "Estado",
                 DataPropertyName = "Estado",
                 HeaderText = "Estado"
             });
@@ -65,10 +70,32 @@ namespace SistemaGestionTurnosClinica
             dgvGrupos.DataSource = null;
             dgvGrupos.DataSource = controladoraGrupos.ListarGrupos();
 
+            dgvAcciones.AutoGenerateColumns = false;
+            dgvAcciones.Columns.Clear(); // Limpiamos si había algo antes
+
+            // Columna para mostrar el nombre de la acción (Lectura)
+            dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "NombreAccion", // Su DNI interno
+                DataPropertyName = "Nombre", // Propiedad de tu clase Accion
+                HeaderText = "Acción Permiso" // Lo que lee el usuario
+            });
+
+            // Columna CheckBox para tildar/destildar (La que usa el foreach)
+            dgvAcciones.Columns.Add(new DataGridViewCheckBoxColumn
+            {
+                Name = "Estado", // ¡EL DNI CLAVE PARA QUE NO EXPLOTE EL FOREACH!
+                HeaderText = "Asignado"
+            });
+
             cmbEstado.DataSource = null;
             cmbEstado.DataSource = controladoraEstados.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
+
+            lstAccionesGrupo.DataSource = listaAccionesGrupo;
+            lstAccionesGrupo.DisplayMember = "Nombre";
+            lstAccionesGrupo.ValueMember = "AccionId";
 
         }
 
@@ -93,6 +120,8 @@ namespace SistemaGestionTurnosClinica
 
             dgvAcciones.DataSource = null;
             dgvAcciones.DataSource = resultados.ToList();
+
+            MarcarAccionesDelGrupoEnGrilla();
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
@@ -109,70 +138,76 @@ namespace SistemaGestionTurnosClinica
                     MessageBox.Show("Recuerde seleccionar un grupo para modificar", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                else
+
+                if (string.IsNullOrEmpty(txtNombre.Text) || string.IsNullOrEmpty(txtDescripcion.Text) || (cmbEstado.SelectedIndex == -1))
                 {
-                    bool hayAccionTildada = false;
-
-                    foreach (DataGridViewRow fila in dgvAcciones.Rows)
-                    {
-                        bool estaTildado = Convert.ToBoolean(fila.Cells["Estado"].Value);
-
-                        if (estaTildado)
-                        {
-                            hayAccionTildada = true;
-                            break;
-                        }
-                    }
-
-                    if (string.IsNullOrEmpty(txtNombre.Text) || string.IsNullOrEmpty(txtDescripcion.Text) || (cmbEstado.SelectedIndex == -1) || (!hayAccionTildada))
-                    {
-                        MessageBox.Show("Recuerde completar todos los campos y seleccionar al menos una acción", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
-                    var grupoRepetido = controladoraGrupos.ListarGrupos().Any(g => g.Nombre == txtNombre.Text);
-
-                    if (grupoRepetido)
-                    {
-                        MessageBox.Show("Ya existe un grupo con ese nombre", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
-                    string nombre = txtNombre.Text;
-                    string descripcion = txtDescripcion.Text;
-                    int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-
-                    List<int> idsAccionesSeleccionadas = new List<int>();
-
-                    foreach (DataGridViewRow fila in dgvAcciones.Rows)
-                    {
-                        object valorCelda = fila.Cells["Estado"].Value;
-
-                        bool estaTildado = Convert.ToBoolean(valorCelda);
-
-                        if (estaTildado)
-                        {
-                            Accion accion = (Accion)fila.DataBoundItem;
-                            idsAccionesSeleccionadas.Add(accion.AccionId);
-                        }
-                    }
-
-                    controladoraGrupos.ModificarGrupo(grupoSeleccionado.GrupoId, nombre, descripcion, idEstado, idsAccionesSeleccionadas);
-                    MessageBox.Show("Grupo modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    txtNombre.Clear();
-                    txtDescripcion.Clear();
-                    cmbEstado.SelectedIndex = -1;
-                    grupoSeleccionado = null;
-
-                    RefrescarGrilla();
+                    MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
                 }
+
+                var grupoRepetido = controladoraGrupos.ListarGrupos().Any(g => g.Nombre == txtNombre.Text && g.GrupoId != grupoSeleccionado.GrupoId);
+
+                if (grupoRepetido)
+                {
+                    MessageBox.Show("Ya existe un grupo con ese nombre", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                string nombre = txtNombre.Text;
+                string descripcion = txtDescripcion.Text;
+                int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
+
+                List<int> idsAccionesFinales = listaAccionesGrupo.Select(a => a.AccionId).ToList();
+
+                controladoraGrupos.ModificarGrupo(grupoSeleccionado.GrupoId, nombre, descripcion, idEstado, idsAccionesFinales);
+                MessageBox.Show("Grupo modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                txtNombre.Clear();
+                txtDescripcion.Clear();
+                cmbEstado.SelectedIndex = -1;
+                dgvAcciones.DataSource = null;
+                grupoSeleccionado = null;
+
+                RefrescarGrilla();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+                string mensajeError = "--- EL ERROR ---\n" + ex.Message;
 
+                if (ex.InnerException != null)
+                {
+                    mensajeError += "\n\n--- INNER EXCEPTION ---\n" + ex.InnerException.Message;
+                }
+
+                // ESTA ES LA CLAVE: Nos va a decir el archivo y la línea exacta
+                mensajeError += "\n\n--- LUGAR EXACTO DE LA EXPLOSIÓN ---\n" + ex.StackTrace;
+
+                MessageBox.Show(mensajeError, "Error de Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            /*catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }*/
+        }
+
+        private void MarcarAccionesDelGrupoEnGrilla()
+        {
+            if (grupoSeleccionado == null || grupoSeleccionado.Acciones == null) return;
+
+            foreach (DataGridViewRow fila in dgvAcciones.Rows)
+            {
+                // Si es la fila en blanco del final, pasamos a la siguiente iteración
+                if (fila.IsNewRow) continue;
+
+                Accion accionGrilla = (Accion)fila.DataBoundItem;
+
+                // Por las dudas, doble validación
+                if (accionGrilla != null)
+                {
+                    bool yaLaTiene = grupoSeleccionado.Acciones.Any(a => a.AccionId == accionGrilla.AccionId);
+                    fila.Cells["Estado"].Value = yaLaTiene;
+                }
+            }
         }
 
         private void btnVolver_Click(object sender, EventArgs e)
@@ -200,23 +235,49 @@ namespace SistemaGestionTurnosClinica
                 txtDescripcion.Text = grupoSeleccionado.Descripcion;
                 cmbEstado.SelectedValue = grupoSeleccionado.EstadoId;
 
-                foreach (DataGridViewRow fila in dgvAcciones.Rows)
-                {
-                    fila.Cells["Estado"].Value = false;
-                }
+                listaAccionesGrupo.Clear(); // Limpiamos el listbox del grupo anterior
 
                 if (grupoSeleccionado != null && grupoSeleccionado.Acciones != null)
                 {
-                    foreach (DataGridViewRow fila in dgvAcciones.Rows)
+                    foreach (var accion in grupoSeleccionado.Acciones)
                     {
-                        Accion accionGrilla = (Accion)fila.DataBoundItem;
+                        listaAccionesGrupo.Add(accion);
+                    }
+                }
 
-                        bool yaLaTiene = grupoSeleccionado.Acciones.Any(a => a.AccionId == accionGrilla.AccionId);
+                MarcarAccionesDelGrupoEnGrilla();
+            }
+        }
 
-                        if (yaLaTiene)
-                        {
-                            fila.Cells["Estado"].Value = true;
-                        }
+        private void dgvAcciones_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (dgvAcciones.IsCurrentCellDirty)
+            {
+                dgvAcciones.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
+        private void dgvAcciones_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dgvAcciones.Columns[e.ColumnIndex].Name == "Estado")
+            {
+                bool estaTildado = Convert.ToBoolean(dgvAcciones.Rows[e.RowIndex].Cells["Estado"].Value);
+                Accion accionModificada = (Accion)dgvAcciones.Rows[e.RowIndex].DataBoundItem;
+
+                if (estaTildado)
+                {
+                    if (!listaAccionesGrupo.Any(a => a.AccionId == accionModificada.AccionId))
+                    {
+                        listaAccionesGrupo.Add(accionModificada);
+                    }
+                }
+                else
+                {
+                    // Si lo destildó, lo buscamos en el ListBox y lo volamos
+                    var accionAEliminar = listaAccionesGrupo.FirstOrDefault(a => a.AccionId == accionModificada.AccionId);
+                    if (accionAEliminar != null)
+                    {
+                        listaAccionesGrupo.Remove(accionAEliminar);
                     }
                 }
             }

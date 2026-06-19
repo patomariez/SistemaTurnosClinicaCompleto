@@ -69,10 +69,10 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            cmbModulo.DataSource = null;
-            cmbModulo.DataSource = controladoraModulos.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
             cmbModulo.ValueMember = "ModuloId";
+            cmbModulo.DataSource = null;
+            cmbModulo.DataSource = controladoraModulos.ListarModulos();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)

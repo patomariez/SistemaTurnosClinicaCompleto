@@ -138,9 +138,9 @@
             // 
             // btnMarcarAtendido
             // 
-            btnMarcarAtendido.Location = new Point(185, 277);
+            btnMarcarAtendido.Location = new Point(127, 277);
             btnMarcarAtendido.Name = "btnMarcarAtendido";
-            btnMarcarAtendido.Size = new Size(145, 37);
+            btnMarcarAtendido.Size = new Size(177, 49);
             btnMarcarAtendido.TabIndex = 7;
             btnMarcarAtendido.Text = "Marcar Atendido";
             btnMarcarAtendido.UseVisualStyleBackColor = true;
@@ -148,9 +148,9 @@
             // 
             // btnMarcarAusente
             // 
-            btnMarcarAusente.Location = new Point(371, 280);
+            btnMarcarAusente.Location = new Point(422, 277);
             btnMarcarAusente.Name = "btnMarcarAusente";
-            btnMarcarAusente.Size = new Size(145, 34);
+            btnMarcarAusente.Size = new Size(177, 49);
             btnMarcarAusente.TabIndex = 8;
             btnMarcarAusente.Text = "Marcar Ausente";
             btnMarcarAusente.UseVisualStyleBackColor = true;

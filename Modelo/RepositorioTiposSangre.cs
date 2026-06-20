@@ -12,9 +12,9 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioTiposSangre()
+        public RepositorioTiposSangre(Context contextCompartido)
         {
-            context = new Context();
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<TipoSangre> Listar()

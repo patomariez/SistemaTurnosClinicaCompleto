@@ -7,6 +7,8 @@ namespace Vista
     public partial class FormIniciarSesion : Form
     {
         public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
+        public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
+
         public FormIniciarSesion()
         {
             InitializeComponent();
@@ -22,7 +24,7 @@ namespace Vista
 
             if (usuarioALoguear == null)
             {
-                MessageBox.Show("Usuario o contraseña incorrectos. Por favor, intente nuevamente.", "Error de inicio de sesión", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Usuario o contraseña incorrectos. Por favor, intente nuevamente", "Error de inicio de sesión", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             else
@@ -32,7 +34,6 @@ namespace Vista
                 FormPrincipal formPrincipal = new FormPrincipal();
                 formPrincipal.FormClosed += (s, args) => this.Close();
                 formPrincipal.Show();
-
                 this.Hide();
             }
         }

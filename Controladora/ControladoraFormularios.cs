@@ -10,8 +10,6 @@ namespace Controladora
 {
     public class ControladoraFormularios
     {
-        private RepositorioFormularios repositorioFormularios = new RepositorioFormularios();
-
         private static ControladoraFormularios instancia;
 
         public static ControladoraFormularios Instancia
@@ -29,12 +27,20 @@ namespace Controladora
 
         public IReadOnlyCollection<Formulario> ListarFormularios()
         {
-            return repositorioFormularios.Listar();
+            using (var context  = new Context()) 
+            {
+                var repositorioFormularios = new RepositorioFormularios(context);
+                return repositorioFormularios.Listar();
+            }
         }
 
         public IReadOnlyCollection<Formulario> ListarFormulariosPorModulo (int idModulo)
         {
-            return repositorioFormularios.ListarFormulariosPorModulo(idModulo);
+            using (var context = new Context())
+            {
+                var repositorioFormularios = new RepositorioFormularios(context);
+                return repositorioFormularios.ListarFormulariosPorModulo(idModulo);
+            }
         }
     }
 }

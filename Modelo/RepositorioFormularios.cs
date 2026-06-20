@@ -11,9 +11,9 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioFormularios()
+        public RepositorioFormularios(Context contextCompartido)
         {
-            context = new Context();
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<Formulario> Listar()

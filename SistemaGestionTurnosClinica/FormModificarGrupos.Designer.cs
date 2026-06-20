@@ -54,12 +54,13 @@
             lblModulo = new Label();
             btnFiltrar = new Button();
             btnTodos = new Button();
-            dgvSubgrupos = new DataGridView();
-            Column9 = new DataGridViewCheckBoxColumn();
             lstAccionesGrupo = new ListBox();
+            lblDependeDe = new Label();
+            lstGruposPadre = new ListBox();
+            dgvGruposPadre = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)dgvGrupos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgvSubgrupos).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvGruposPadre).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
@@ -283,23 +284,6 @@
             btnTodos.UseVisualStyleBackColor = true;
             btnTodos.Click += btnTodos_Click;
             // 
-            // dgvSubgrupos
-            // 
-            dgvSubgrupos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSubgrupos.Columns.AddRange(new DataGridViewColumn[] { Column9 });
-            dgvSubgrupos.Location = new Point(1225, 111);
-            dgvSubgrupos.Name = "dgvSubgrupos";
-            dgvSubgrupos.RowHeadersWidth = 51;
-            dgvSubgrupos.Size = new Size(300, 188);
-            dgvSubgrupos.TabIndex = 64;
-            // 
-            // Column9
-            // 
-            Column9.HeaderText = "Estado";
-            Column9.MinimumWidth = 6;
-            Column9.Name = "Column9";
-            Column9.Width = 125;
-            // 
             // lstAccionesGrupo
             // 
             lstAccionesGrupo.FormattingEnabled = true;
@@ -308,6 +292,34 @@
             lstAccionesGrupo.Size = new Size(339, 264);
             lstAccionesGrupo.TabIndex = 65;
             // 
+            // lblDependeDe
+            // 
+            lblDependeDe.AutoSize = true;
+            lblDependeDe.Location = new Point(39, 625);
+            lblDependeDe.Name = "lblDependeDe";
+            lblDependeDe.Size = new Size(94, 20);
+            lblDependeDe.TabIndex = 72;
+            lblDependeDe.Text = "Depende de:";
+            // 
+            // lstGruposPadre
+            // 
+            lstGruposPadre.FormattingEnabled = true;
+            lstGruposPadre.Location = new Point(866, 648);
+            lstGruposPadre.Name = "lstGruposPadre";
+            lstGruposPadre.Size = new Size(339, 184);
+            lstGruposPadre.TabIndex = 71;
+            // 
+            // dgvGruposPadre
+            // 
+            dgvGruposPadre.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvGruposPadre.Location = new Point(12, 648);
+            dgvGruposPadre.Name = "dgvGruposPadre";
+            dgvGruposPadre.RowHeadersWidth = 51;
+            dgvGruposPadre.Size = new Size(803, 188);
+            dgvGruposPadre.TabIndex = 70;
+            dgvGruposPadre.CellValueChanged += dgvGruposPadre_CellValueChanged;
+            dgvGruposPadre.CurrentCellDirtyStateChanged += dgvGruposPadre_CurrentCellDirtyStateChanged;
+            // 
             // FormModificarGrupos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -315,9 +327,11 @@
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(1391, 627);
+            ClientSize = new Size(1222, 901);
+            Controls.Add(lblDependeDe);
+            Controls.Add(lstGruposPadre);
+            Controls.Add(dgvGruposPadre);
             Controls.Add(lstAccionesGrupo);
-            Controls.Add(dgvSubgrupos);
             Controls.Add(btnTodos);
             Controls.Add(btnFiltrar);
             Controls.Add(cmbFormulario);
@@ -341,7 +355,7 @@
             Load += FormModificarGrupos_Load;
             ((System.ComponentModel.ISupportInitialize)dgvGrupos).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgvSubgrupos).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvGruposPadre).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -374,8 +388,9 @@
         private Label lblModulo;
         private Button btnFiltrar;
         private Button btnTodos;
-        private DataGridView dgvSubgrupos;
-        private DataGridViewCheckBoxColumn Column9;
         private ListBox lstAccionesGrupo;
+        private Label lblDependeDe;
+        private ListBox lstGruposPadre;
+        private DataGridView dgvGruposPadre;
     }
 }

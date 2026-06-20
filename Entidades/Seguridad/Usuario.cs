@@ -29,7 +29,7 @@ namespace Entidades.Seguridad
             return Permisos.Any(permiso => permiso.TieneAcceso(nombreFormulario));
         }
 
-        public void ConstruirComposite()
+        /*public void ConstruirComposite()
         {
             Permisos.Clear();
 
@@ -49,7 +49,7 @@ namespace Entidades.Seguridad
 
                 Permisos.Add(grupo);
             }
-        }
+        }*/
 
         public string NombreCompleto
         {

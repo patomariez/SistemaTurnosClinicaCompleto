@@ -11,9 +11,9 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioEstados()
+        public RepositorioEstados(Context contextCompartido)
         {
-            context = new Context();
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<Estado> Listar()

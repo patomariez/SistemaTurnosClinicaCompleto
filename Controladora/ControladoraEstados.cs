@@ -10,7 +10,6 @@ namespace Controladora
 {
     public class ControladoraEstados
     {
-        private RepositorioEstados repositorioEstados = new RepositorioEstados();
         private static ControladoraEstados instancia;
 
         public static ControladoraEstados Instancia
@@ -28,7 +27,11 @@ namespace Controladora
 
         public IReadOnlyCollection<Estado> ListarEstados()
         {
-            return repositorioEstados.Listar();
+            using (var context = new Context())
+            {
+                var repositorioEstados = new RepositorioEstados(context);
+                return repositorioEstados.Listar();
+            }
         }
     }
 }

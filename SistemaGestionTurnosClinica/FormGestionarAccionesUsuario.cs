@@ -21,6 +21,10 @@ namespace SistemaGestionTurnosClinica
         public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
         public Usuario usuarioSeleccionado;
 
+        public BindingList<Accion> listaAccionesUsuario = new BindingList<Accion>();
+
+        private bool ignorarEventosGrilla = false;
+
         public FormGestionarAccionesUsuario()
         {
             InitializeComponent();
@@ -81,6 +85,27 @@ namespace SistemaGestionTurnosClinica
             cmbEstado.DataSource = controladoraEstados.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
+
+            lstAccionesAsignadas.DisplayMember = "Nombre";
+            lstAccionesAsignadas.ValueMember = "AccionId";
+            lstAccionesAsignadas.DataSource = listaAccionesUsuario;
+
+            dgvAcciones.AutoGenerateColumns = false;
+            dgvAcciones.Columns.Clear();
+
+            dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "NombreAccion",
+                DataPropertyName = "Nombre",
+                HeaderText = "Acción / Permiso",
+                ReadOnly = true
+            });
+
+            dgvAcciones.Columns.Add(new DataGridViewCheckBoxColumn
+            {
+                Name = "Estado",
+                HeaderText = "Asignar"
+            });
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -124,23 +149,22 @@ namespace SistemaGestionTurnosClinica
         {
             if (usuarioSeleccionado == null)
             {
-                MessageBox.Show("Recuerde seleccionar un usuario", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Recuerde seleccionar un usuario de la lista principal", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             try
             {
-                List<int> idsAccionesSeleccionadas = new List<int>();
+                // Extraemos los IDs directamente desde el ListBox mágico
+                List<int> idsAccionesFinales = listaAccionesUsuario.Select(a => a.AccionId).ToList();
 
-                foreach (var item in clbAcciones.CheckedItems)
-                {
-                    Accion accion = (Accion)item;
-                    idsAccionesSeleccionadas.Add(accion.AccionId);
-                }
-
-                controladoraUsuarios.GuardarAccionesUsuario(usuarioSeleccionado.UsuarioId, idsAccionesSeleccionadas);
+                // Le mandamos todo a la controladora
+                controladoraUsuarios.GuardarAccionesUsuario(usuarioSeleccionado.UsuarioId, idsAccionesFinales);
 
                 MessageBox.Show("Acciones actualizadas correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                // Refrescamos la grilla principal por si queremos ver los cambios
+                RefrescarGrilla();
             }
             catch (Exception ex)
             {
@@ -163,11 +187,80 @@ namespace SistemaGestionTurnosClinica
                 txtApellido.Text = usuarioSeleccionado.Apellido;
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
                 cmbEstado.SelectedValue = usuarioSeleccionado.EstadoId;
+
+                listaAccionesUsuario.Clear();
+
+                if (usuarioSeleccionado.Acciones != null)
+                {
+                    foreach (var accion in usuarioSeleccionado.Acciones)
+                    {
+                        listaAccionesUsuario.Add(accion);
+                    }
+                }
+
+                MarcarAccionesEnGrilla();
+                listaAccionesUsuario.ResetBindings();
+            }
+        }
+
+        private void MarcarAccionesEnGrilla()
+        {
+            ignorarEventosGrilla = true; // Apagamos el motorcito para que no duplique
+
+            foreach (DataGridViewRow fila in dgvAcciones.Rows)
+            {
+                if (fila.IsNewRow) continue;
+
+                Accion accionGrilla = (Accion)fila.DataBoundItem;
+                if (accionGrilla != null)
+                {
+                    // Si la acción de la grilla existe en nuestra lista mágica, la tildamos
+                    bool yaEstaSeleccionada = listaAccionesUsuario.Any(a => a.AccionId == accionGrilla.AccionId);
+                    fila.Cells["Estado"].Value = yaEstaSeleccionada;
+                }
+            }
+
+            ignorarEventosGrilla = false; // Prendemos el motorcito de nuevo
+        }
+
+        private void dgvAcciones_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            if (dgvAcciones.IsCurrentCellDirty)
+            {
+                dgvAcciones.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
+        private void dgvAcciones_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (ignorarEventosGrilla) return;
+
+            if (e.RowIndex >= 0 && dgvAcciones.Columns[e.ColumnIndex].Name == "Estado")
+            {
+                bool estaTildado = Convert.ToBoolean(dgvAcciones.Rows[e.RowIndex].Cells["Estado"].Value);
+                Accion accionModificada = (Accion)dgvAcciones.Rows[e.RowIndex].DataBoundItem;
+
+                if (estaTildado)
+                {
+                    if (!listaAccionesUsuario.Any(a => a.AccionId == accionModificada.AccionId))
+                    {
+                        listaAccionesUsuario.Add(accionModificada);
+                    }
+                }
+                else
+                {
+                    var accionAEliminar = listaAccionesUsuario.FirstOrDefault(a => a.AccionId == accionModificada.AccionId);
+                    if (accionAEliminar != null)
+                    {
+                        listaAccionesUsuario.Remove(accionAEliminar);
+                    }
+                }
             }
         }
 
         private void cmbModulo_SelectedIndexChanged(object sender, EventArgs e)
         {
+
             if (cmbModulo.SelectedItem is Modulo moduloSeleccionado)
             {
                 cmbFormulario.DataSource = null;
@@ -175,14 +268,16 @@ namespace SistemaGestionTurnosClinica
                 cmbFormulario.DisplayMember = "Nombre";
             }
         }
+            
 
         private void cmbFormulario_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbFormulario.SelectedItem is Formulario formularioSeleccionado)
             {
-                clbAcciones.DataSource = null;
-                clbAcciones.DataSource = controladoraAcciones.ListarAccionesPorFormulario(formularioSeleccionado.FormularioId);
-                clbAcciones.DisplayMember = "Nombre";
+                dgvAcciones.DataSource = null;
+                dgvAcciones.DataSource = controladoraAcciones.ListarAccionesPorFormulario(formularioSeleccionado.FormularioId);
+
+                MarcarAccionesEnGrilla();
             }
         }
     }

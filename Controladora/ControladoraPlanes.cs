@@ -11,8 +11,6 @@ namespace Controladora
 {
     public class ControladoraPlanes
     {
-        private RepositorioPlanes repositorioPlanes = new RepositorioPlanes();
-
         private static ControladoraPlanes instancia;
 
         public static ControladoraPlanes Instancia
@@ -30,48 +28,74 @@ namespace Controladora
 
         public void AgregarPlan(string nombre, decimal descuento, int idEmpresa)
         {
-            Plan planNuevo = new Plan();
-            planNuevo.Nombre = nombre;
-            planNuevo.Descuento = descuento;
-            planNuevo.EmpresaId = idEmpresa;
-            planNuevo.EstadoId = 1;
+            using (var context = new Context())
+            {
+                var repositorioPlanes = new RepositorioPlanes(context);
+                Plan planNuevo = new Plan();
+                planNuevo.Nombre = nombre;
+                planNuevo.Descuento = descuento;
+                planNuevo.EmpresaId = idEmpresa;
+                planNuevo.EstadoId = 1;
 
-            repositorioPlanes.Agregar(planNuevo);
+                repositorioPlanes.Agregar(planNuevo);
+            }
         }
 
         public void ModificarPlan(int idPlan, string nombre, decimal descuento, int idEmpresa, int idEstado)
         {
-            var planExistente = repositorioPlanes.BuscarPlanPorId(idPlan);
+            using (var context = new Context())
+            {
+                var repositorioPlanes = new RepositorioPlanes(context);
+                var planExistente = repositorioPlanes.BuscarPlanPorId(idPlan);
 
-            planExistente.Nombre = nombre;
-            planExistente.Descuento = descuento;
-            planExistente.EmpresaId = idEmpresa;
-            planExistente.EstadoId = idEstado;
+                planExistente.Nombre = nombre;
+                planExistente.Descuento = descuento;
+                planExistente.EmpresaId = idEmpresa;
+                planExistente.EstadoId = idEstado;
 
-            repositorioPlanes.Modificar(planExistente);
+                repositorioPlanes.Modificar(planExistente);
+            }
+
         }
 
         public void EliminarPlan(int idPlan)
         {
-            var plan = repositorioPlanes.BuscarPlanPorId(idPlan);
+            using (var context = new Context())
+            {
+                var repositorioPlanes = new RepositorioPlanes(context);
+                var plan = repositorioPlanes.BuscarPlanPorId(idPlan);
 
-            repositorioPlanes.Eliminar(plan);
+                repositorioPlanes.Eliminar(plan);
+            }
+
         }
 
 
         public IReadOnlyCollection<Plan> ListarPlanes()
         {
-            return repositorioPlanes.Listar();
+            using (var context = new Context())
+            {
+                var repositorioPlanes = new RepositorioPlanes(context);
+                return repositorioPlanes.Listar();
+            }
         }
 
         public IReadOnlyCollection<Plan> ListarPlanesPorEmpresa(int idEmpresa)
         {
-            return repositorioPlanes.ListarPlanesPorEmpresa(idEmpresa);
+            using (var context = new Context())
+            {
+                var repositorioPlanes = new RepositorioPlanes(context);
+                return repositorioPlanes.ListarPlanesPorEmpresa(idEmpresa);
+            }
         }
 
         public bool ValidarEmpresaEnUso(int idEmpresa)
         {
-            return repositorioPlanes.EmpresaTienePlanesAsignados(idEmpresa);
+            using (var context = new Context())
+            {
+                var repositorioPlanes = new RepositorioPlanes(context);
+                return repositorioPlanes.EmpresaTienePlanesAsignados(idEmpresa);
+            }
         }
     }
 }

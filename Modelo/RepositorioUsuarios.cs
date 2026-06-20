@@ -13,14 +13,18 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioUsuarios()
+        public RepositorioUsuarios(Context contextCompartido)
         {
-            context = new Context();
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<Usuario> Listar()
         {
-            return context.Usuarios.ToList().AsReadOnly();
+            return context.Usuarios
+                .Include(u => u.Grupos)
+                .Include(u => u.Acciones)
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Usuario usuario)
@@ -47,6 +51,8 @@ namespace Modelo
                 .Include(u => u.Grupos)
                     .ThenInclude(g => g.Acciones)
                         .ThenInclude(a => a.Formulario)
+                .Include(u => u.Acciones)
+                    .ThenInclude(a => a.Formulario)
                 .FirstOrDefault(u => u.UsuarioId == id);
         }
 

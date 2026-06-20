@@ -27,24 +27,20 @@ namespace SistemaGestionTurnosClinica
 
         private void FormGestionarGruposUsuario_Load(object sender, EventArgs e)
         {
-            RefrescarGrilla();
-            CompletarGrupos();
             clbGrupos.DataSource = controladoraGrupos.ListarGrupos();
             clbGrupos.DisplayMember = "Nombre";
             clbGrupos.ValueMember = "GrupoId";
+
+            // 2. Llenamos la grilla
+            RefrescarGrilla();
         }
 
-        private void CompletarGrupos()
+        private void MarcarGruposDelUsuario()
         {
-            clbGrupos.Items.Clear();
-            var grupos = controladoraGrupos.ListarGrupos();
-
-            foreach (var grupo in grupos)
+            for (int i = 0; i < clbGrupos.Items.Count; i++)
             {
-                clbGrupos.Items.Add(grupo);
+                clbGrupos.SetItemChecked(i, false);
             }
-
-            clbGrupos.DisplayMember = "Nombre";
 
             if (usuarioSeleccionado != null && usuarioSeleccionado.Grupos != null)
             {
@@ -180,12 +176,16 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
+                // Como arreglamos el Repositorio, este usuarioSeleccionado AHORA SÍ trae sus grupos
                 usuarioSeleccionado = (Usuario)dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
                 cmbEstado.SelectedValue = usuarioSeleccionado.EstadoId;
+
+                // ¡CLAVE! Llamamos a la función que pinta los tildes
+                MarcarGruposDelUsuario();
             }
         }
     }

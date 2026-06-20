@@ -12,9 +12,6 @@ namespace Controladora
 {
     public class ControladoraMedicos
     {
-        public RepositorioMedicos repositorioMedicos = new RepositorioMedicos();
-        public RepositorioEspecialidades repositorioEspecialidades = new RepositorioEspecialidades();
-
         private static ControladoraMedicos instancia;
 
         public static ControladoraMedicos Instancia
@@ -32,46 +29,71 @@ namespace Controladora
 
         public void RegistrarDatos(int idMedico, int matricula, List<int> idsSeleccionados)
         {
-            var medico = repositorioMedicos.BuscarMedicoPorId(idMedico);
-            medico.Matricula = matricula;
-            medico.Especialidades = new List<Especialidad>();
-
-            foreach (int id in idsSeleccionados)
+            using (var context = new Context())
             {
-                Especialidad especialidad = repositorioEspecialidades.BuscarEspecialidadPorId(id);
+                var repositorioMedicos = new RepositorioMedicos(context);
+                var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                var medico = repositorioMedicos.BuscarMedicoPorId(idMedico);
+                medico.Matricula = matricula;
+                medico.Especialidades = new List<Especialidad>();
 
-                if (especialidad != null)
+                foreach (int id in idsSeleccionados)
                 {
-                    medico.Especialidades.Add(especialidad);
-                }
-            }
+                    Especialidad especialidad = repositorioEspecialidades.BuscarEspecialidadPorId(id);
 
-            repositorioMedicos.Modificar(medico);
+                    if (especialidad != null)
+                    {
+                        medico.Especialidades.Add(especialidad);
+                    }
+                }
+
+                repositorioMedicos.Modificar(medico);
+            }
         }
 
         public IReadOnlyCollection<Medico> ListarMedicos()
         {
-            return repositorioMedicos.Listar();
+            using (var context = new Context())
+            {
+                var repositorioMedicos = new RepositorioMedicos(context);
+                return repositorioMedicos.Listar();
+            }
         }
 
         public Medico BuscarMedicoPorId(int idMedico)
         {
-            return repositorioMedicos.BuscarMedicoPorId(idMedico);
+            using (var context = new Context())
+            {
+                var repositorioMedicos = new RepositorioMedicos(context);
+                return repositorioMedicos.BuscarMedicoPorId(idMedico);
+            }
         }
 
         public bool ValidarEspecialidadEnUso(int idEspecialidad)
         {
-            return repositorioMedicos.EspecialidadTieneMedicosAsignados(idEspecialidad);
+            using (var context = new Context())
+            {
+                var repositorioMedicos = new RepositorioMedicos(context);
+                return repositorioMedicos.EspecialidadTieneMedicosAsignados(idEspecialidad);
+            }
         }
 
         public IReadOnlyCollection<Medico> ListarMedicosConUsuario()
         {
-            return repositorioMedicos.ListarMedicosConUsuarios();
+            using (var context = new Context())
+            {
+                var repositorioMedicos = new RepositorioMedicos(context);
+                return repositorioMedicos.ListarMedicosConUsuarios();
+            }
         }
 
         public IReadOnlyCollection<Medico> ListarMedicosPorEspecialidad(int idEspecialidad)
         {
-            return repositorioMedicos.ListarMedicosPorEspecialidad(idEspecialidad);
+            using (var context = new Context())
+            {
+                var repositorioMedicos = new RepositorioMedicos(context);
+                return repositorioMedicos.ListarMedicosPorEspecialidad(idEspecialidad);
+            }
         }
     }
 }

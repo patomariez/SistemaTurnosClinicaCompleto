@@ -11,9 +11,6 @@ namespace Controladora
 {
     public class ControladoraEspecialidades
     {
-        private RepositorioEspecialidades repositorioEspecialidades = new RepositorioEspecialidades();
-        private RepositorioEstados repositorioEstados = new RepositorioEstados();
-
         private static ControladoraEspecialidades instancia;
 
         public static ControladoraEspecialidades Instancia
@@ -31,33 +28,49 @@ namespace Controladora
 
         public void AgregarEspecialidad(string nombre)
         {
-            Especialidad especialidadNueva = new Especialidad();
-            especialidadNueva.Nombre = nombre;
-            especialidadNueva.EstadoId = 1;
+            using (var context = new Context())
+            {
+                var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                Especialidad especialidadNueva = new Especialidad();
+                especialidadNueva.Nombre = nombre;
+                especialidadNueva.EstadoId = 1;
 
-            repositorioEspecialidades.Agregar(especialidadNueva);
+                repositorioEspecialidades.Agregar(especialidadNueva);
+            }
         }
 
         public void ModificarEspecialidad(int especialidadId, string nombre, int idEstado)
         {
-            var especialidadExistente = repositorioEspecialidades.BuscarEspecialidadPorId(especialidadId);
+            using (var context = new Context())
+            {
+                var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                var especialidadExistente = repositorioEspecialidades.BuscarEspecialidadPorId(especialidadId);
 
-            especialidadExistente.Nombre = nombre;
-            especialidadExistente.EstadoId = idEstado;
+                especialidadExistente.Nombre = nombre;
+                especialidadExistente.EstadoId = idEstado;
 
-            repositorioEspecialidades.Modificar(especialidadExistente);
+                repositorioEspecialidades.Modificar(especialidadExistente);
+            }
         }
 
         public void EliminarEspecialidad(int idEspecialidad)
         {
-            var especialidad = repositorioEspecialidades.BuscarEspecialidadPorId(idEspecialidad);
+            using (var context = new Context())
+            {
+                var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                var especialidad = repositorioEspecialidades.BuscarEspecialidadPorId(idEspecialidad);
 
-            repositorioEspecialidades.Eliminar(especialidad);
+                repositorioEspecialidades.Eliminar(especialidad);
+            }
         }
 
         public IReadOnlyCollection<Especialidad> ListarEspecialidades()
         {
-            return repositorioEspecialidades.Listar();
+            using (var context = new Context())
+            {
+                var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                return repositorioEspecialidades.Listar();
+            }
         }
     }
 }

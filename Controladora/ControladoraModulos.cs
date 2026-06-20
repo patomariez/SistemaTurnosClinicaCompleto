@@ -10,8 +10,6 @@ namespace Controladora
 {
     public class ControladoraModulos
     {
-        private RepositorioModulos repositorioModulos = new RepositorioModulos();
-
         private static ControladoraModulos instancia;
 
         public static ControladoraModulos Instancia
@@ -29,7 +27,11 @@ namespace Controladora
 
         public IReadOnlyCollection<Modulo> ListarModulos()
         {
-            return repositorioModulos.Listar();
+            using (var context = new Context())
+            {
+                var repositorioModulos = new RepositorioModulos(context);
+                return repositorioModulos.Listar();
+            } 
         }
     }
 }

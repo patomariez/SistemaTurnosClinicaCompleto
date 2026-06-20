@@ -13,9 +13,9 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioPlanes()
+        public RepositorioPlanes(Context contextCompartido)
         {
-            context = new Context();
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<Plan> Listar()

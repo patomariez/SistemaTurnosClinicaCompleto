@@ -12,9 +12,9 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioHorariosAtencion()
+        public RepositorioHorariosAtencion(Context contextCompartido)
         {
-            context = new Context();
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<HorarioAtencion> Listar()

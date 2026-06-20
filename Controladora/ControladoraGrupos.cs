@@ -27,7 +27,7 @@ namespace Controladora
             }
         }
 
-        public void AgregarGrupo(string nombre, string descripcion, List<int> idsAccionesSeleccionadas, List<int> idsSubgrupos)
+        public void AgregarGrupo(string nombre, string descripcion, List<int> idsAccionesSeleccionadas, List<int> idsPadresSeleccionados)
         {
             using (var context = new Context())
             {
@@ -45,10 +45,10 @@ namespace Controladora
                     grupoNuevo.Acciones.Add(accion);
                 }
 
-                foreach (var id in idsSubgrupos)
+                foreach (var id in idsPadresSeleccionados)
                 {
-                    var subgrupo = repositorioGrupos.BuscarGrupoPorId(id);
-                    grupoNuevo.Subgrupos.Add(subgrupo);
+                    var padre = repositorioGrupos.BuscarGrupoPorId(id);
+                    padre.Subgrupos.Add(grupoNuevo);
                 }
 
                 repositorioGrupos.Agregar(grupoNuevo);
@@ -56,13 +56,14 @@ namespace Controladora
 
         }
 
-        public void ModificarGrupo(int idGrupo, string nombre, string descripcion, int idEstado, List<int> idsAccionesFinales)
+        public void ModificarGrupo(int idGrupo, string nombre, string descripcion, int idEstado, List<int> idsAccionesFinales, List<int> idsPadresFinales)
         {
             // 1. Traemos el grupo desde la base de datos con las acciones que tiene AHORA
             using (var context = new Context())
             {
                 var repositorioGrupos = new RepositorioGrupos(context);
                 var repositorioAcciones = new RepositorioAcciones(context);
+
                 var grupo = repositorioGrupos.BuscarGrupoPorId(idGrupo);
 
                 if (grupo != null)
@@ -99,6 +100,26 @@ namespace Controladora
                         }
                     }
 
+                    var padresActuales = repositorioGrupos.ObtenerPadresDeGrupo(idGrupo);
+
+                    var padresParaQuitar = padresActuales.Where(p => !idsPadresFinales.Contains(p.GrupoId)).ToList();
+                    foreach (var padreViejo in padresParaQuitar)
+                    {
+                        padreViejo.Subgrupos.Remove(grupo);
+                    }
+
+                    var idsPadresActuales = padresActuales.Select(p => p.GrupoId).ToList();
+                    var idsNuevosPadres = idsPadresFinales.Where(id => !idsPadresActuales.Contains(id)).ToList();
+
+                    foreach (var idPadreNuevo in idsNuevosPadres)
+                    {
+                        var padreNuevo = repositorioGrupos.BuscarGrupoPorId(idPadreNuevo);
+                        if (padreNuevo != null)
+                        {
+                            padreNuevo.Subgrupos.Add(grupo);
+                        }
+                    }
+
                     repositorioGrupos.Modificar(grupo);
                 }
             }
@@ -130,6 +151,24 @@ namespace Controladora
             {
                 var repositorioGrupos = new RepositorioGrupos(context);
                 return repositorioGrupos.ValidarAccionEnUso(idAccion);
+            }
+        }
+
+        public List<Accion> ObtenerAccionesEfectivas(List<int> idsGruposBase)
+        {
+            using (var context = new Context())
+            {
+                var repositorioGrupos = new RepositorioGrupos(context);
+                return repositorioGrupos.ObtenerAccionesEfectivas(idsGruposBase);
+            }
+        }
+
+        public List<Grupo> ObtenerPadresDeGrupo(int idGrupo)
+        {
+            using (var context = new Context())
+            {
+                var repositorioGrupos = new RepositorioGrupos(context);
+                return repositorioGrupos.ObtenerPadresDeGrupo(idGrupo);
             }
         }
     }

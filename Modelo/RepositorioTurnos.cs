@@ -12,9 +12,9 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioTurnos()
+        public RepositorioTurnos(Context contextCompartido)
         {
-            context = new Context();
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<Turno> Listar()

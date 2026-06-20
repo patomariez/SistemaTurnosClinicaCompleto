@@ -11,8 +11,6 @@ namespace Controladora
 {
     public class ControladoraPacientes
     {
-        private RepositorioPacientes repositorioPacientes = new RepositorioPacientes();
-
         private static ControladoraPacientes instancia;
 
         public static ControladoraPacientes Instancia
@@ -30,40 +28,65 @@ namespace Controladora
 
         public void RegistrarDatos(int idPaciente, int dni, DateOnly fechaNacimiento, string direccion, int idTipoSangre, int idPlan, string historial)
         {
-            var paciente = repositorioPacientes.BuscarPacientePorId(idPaciente);
-            paciente.DNI = dni;
-            paciente.FechaNacimiento = fechaNacimiento;
-            paciente.Direccion = direccion;
-            paciente.TipoSangreId = idTipoSangre;
-            paciente.PlanObraSocialId = idPlan;
-            paciente.HistorialMedico = historial;
+            using (var context = new Context())
+            {
+                var repositorioPacientes = new RepositorioPacientes(context);
+                var paciente = repositorioPacientes.BuscarPacientePorId(idPaciente);
+                paciente.DNI = dni;
+                paciente.FechaNacimiento = fechaNacimiento;
+                paciente.Direccion = direccion;
+                paciente.TipoSangreId = idTipoSangre;
+                paciente.PlanObraSocialId = idPlan;
+                paciente.HistorialMedico = historial;
 
-            repositorioPacientes.Modificar(paciente);
+                repositorioPacientes.Modificar(paciente);
+            }
         }
 
         public IReadOnlyCollection<Paciente> ListarPacientes()
         {
-            return repositorioPacientes.Listar();
+            using (var context = new Context())
+            {
+                var repositorioPacientes = new RepositorioPacientes(context);
+                return repositorioPacientes.Listar();
+            }
         }
 
         public IReadOnlyCollection<Paciente> ListarPacientesConUsuario()
         {
-            return repositorioPacientes.ListarPacientesConUsuarios();
+            using (var context = new Context())
+            {
+                var repositorioPacientes = new RepositorioPacientes(context);
+                return repositorioPacientes.ListarPacientesConUsuarios();
+            }
+
         }
 
         public Paciente BuscarPacientePorId(int idPaciente)
         {
-            return repositorioPacientes.BuscarPacientePorId(idPaciente);
+            using (var context = new Context())
+            {
+                var repositorioPacientes = new RepositorioPacientes(context);
+                return repositorioPacientes.BuscarPacientePorId(idPaciente);
+            }
         }
 
         public bool ValidarPlanEnUso(int idPlan)
         {
-            return repositorioPacientes.PlanTienePacientes(idPlan);
+            using (var context = new Context())
+            {
+                var repositorioPacientes = new RepositorioPacientes(context);
+                return repositorioPacientes.PlanTienePacientes(idPlan);
+            }
         }
 
         public bool ValidarTipoEnUso(int idTipo)
         {
-            return repositorioPacientes.TipoSangreTienePacientes(idTipo);
+            using (var context = new Context())
+            {
+                var repositorioPacientes = new RepositorioPacientes(context);
+                return repositorioPacientes.TipoSangreTienePacientes(idTipo);
+            }
         }
     }
 }

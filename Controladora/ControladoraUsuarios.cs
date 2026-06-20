@@ -1,5 +1,6 @@
 ﻿using Entidades.Seguridad;
 using Entidades.Servicios;
+using Microsoft.EntityFrameworkCore;
 using Modelo;
 using System.Net;
 
@@ -7,8 +8,6 @@ namespace Controladora
 {
     public class ControladoraUsuarios
     {
-        private RepositorioUsuarios repositorioUsuarios = new RepositorioUsuarios();
-        private RepositorioEstados repositorioEstados = new RepositorioEstados();
         private ServicioEmail servicioMail = new ServicioEmail();
         private Autenticador autenticador = new Autenticador();
 
@@ -29,53 +28,73 @@ namespace Controladora
 
         public async Task AgregarUsuario(string usuario, string nombre, string apellido, string mail, int telefono)
         {
-            string claveAleatoria = autenticador.GenerarContraseñaTemporal();
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                string claveAleatoria = autenticador.GenerarContraseñaTemporal();
 
-            Usuario usuarioNuevo = new Usuario();
-            usuarioNuevo.Nombre = nombre;
-            usuarioNuevo.Apellido = apellido;
-            usuarioNuevo.Mail = mail;
-            usuarioNuevo.Telefono = telefono;
-            usuarioNuevo.NombreUsuario = usuario;
-            usuarioNuevo.EstadoId = 1;
-            usuarioNuevo.Contraseña = autenticador.HashContraseña(claveAleatoria);
+                Usuario usuarioNuevo = new Usuario();
+                usuarioNuevo.Nombre = nombre;
+                usuarioNuevo.Apellido = apellido;
+                usuarioNuevo.Mail = mail;
+                usuarioNuevo.Telefono = telefono;
+                usuarioNuevo.NombreUsuario = usuario;
+                usuarioNuevo.EstadoId = 1;
+                usuarioNuevo.Contraseña = autenticador.HashContraseña(claveAleatoria);
 
-            repositorioUsuarios.Agregar(usuarioNuevo);
+                repositorioUsuarios.Agregar(usuarioNuevo);
 
-            await servicioMail.EnviarClavePorEmail(mail, claveAleatoria);
+                await servicioMail.EnviarClavePorEmail(mail, claveAleatoria);
+            }
+
         }
 
         public void ModificarUsuario(int usuarioId, string usuario, string nombre, string apellido, string mail, int telefono, int idEstado)
         {
-            var usuarioExistente = repositorioUsuarios.BuscarUsuarioPorId(usuarioId);
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                var usuarioExistente = repositorioUsuarios.BuscarUsuarioPorId(usuarioId);
 
-            usuarioExistente.Nombre = nombre;
-            usuarioExistente.Apellido = apellido;
-            usuarioExistente.NombreUsuario = usuario;
-            usuarioExistente.Mail = mail;
-            usuarioExistente.Telefono = telefono;
-            usuarioExistente.EstadoId = idEstado;
+                usuarioExistente.Nombre = nombre;
+                usuarioExistente.Apellido = apellido;
+                usuarioExistente.NombreUsuario = usuario;
+                usuarioExistente.Mail = mail;
+                usuarioExistente.Telefono = telefono;
+                usuarioExistente.EstadoId = idEstado;
 
-            repositorioUsuarios.Modificar(usuarioExistente);
+                repositorioUsuarios.Modificar(usuarioExistente);
+            }
         }
 
         public void EliminarUsuario(int idUsuario)
         {
-            var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
 
-            repositorioUsuarios.Eliminar(usuario);
+                var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
+
+                repositorioUsuarios.Eliminar(usuario);
+            }
         }
 
         public IReadOnlyCollection<Usuario> ListarUsuarios()
         {
-            return repositorioUsuarios.Listar();
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                return repositorioUsuarios.Listar();
+            }
         }
 
         public void GuardarGruposUsuario(int idUsuario, List<int> idsGrupos)
         {
             using (var context = new Context())
             {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
                 var repositorioGrupos = new RepositorioGrupos(context);
+
                 var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
 
                 if (usuario != null)
@@ -103,6 +122,7 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioAcciones = new RepositorioAcciones(context);
+                var repositorioUsuarios = new RepositorioUsuarios(context);
 
                 var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
 
@@ -128,47 +148,127 @@ namespace Controladora
 
         public bool ValidarGrupoEnUso(int idGrupo)
         {
-            return repositorioUsuarios.GrupoTieneUsuarios(idGrupo);
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                return repositorioUsuarios.GrupoTieneUsuarios(idGrupo);
+            }
         }
 
         public bool ValidarAccionEnUso(int idAccion)
         {
-            return repositorioUsuarios.AccionTieneUsuarios(idAccion);
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                return repositorioUsuarios.AccionTieneUsuarios(idAccion);
+            }
         }
+
+        /*public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)
+        {
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                return repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
+            }
+        }*/
 
         public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)
         {
-            return repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                var usuario = repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
+
+                if (usuario != null)
+                {
+                    // 1. Limpiamos permisos viejos de la memoria
+                    usuario.Permisos.Clear();
+
+                    // 2. Agregamos las Hojas aisladas (Acciones directas de Fausto)
+                    foreach (var accion in usuario.Acciones)
+                    {
+                        usuario.Permisos.Add(accion);
+                    }
+
+                    // 3. Agregamos las Ramas (Grupos) y disparamos la recursividad
+                    foreach (var grupo in usuario.Grupos)
+                    {
+                        ArmarRamasComposite(grupo, context);
+                        usuario.Permisos.Add(grupo);
+                    }
+                }
+                return usuario;
+            }
+
+        }
+
+        // EL MÉTODO MÁGICO QUE ENSAMBLA EL PATRÓN COMPOSITE
+        private void ArmarRamasComposite(Grupo grupo, Context context)
+        {
+            grupo.Hijos.Clear();
+
+            // 1. Agregar las acciones propias del grupo (Las Hojas)
+            foreach (var accion in grupo.Acciones)
+            {
+                grupo.Agregar(accion);
+            }
+
+            // 2. Buscar a los Padres de este grupo en la BD (De quién hereda)
+            // Como EF guarda Padre.Subgrupos.Add(Hijo), buscamos qué Padres contienen a este Grupo
+            var gruposPadres = context.Grupos
+                .Include(g => g.Acciones).ThenInclude(a => a.Formulario)
+                .Where(p => p.Subgrupos.Any(s => s.GrupoId == grupo.GrupoId))
+                .ToList();
+
+            // 3. Recursividad pura para armar el árbol hacia arriba
+            foreach (var padre in gruposPadres)
+            {
+                // Armamos el árbol del padre (por si tiene abuelos)
+                ArmarRamasComposite(padre, context);
+
+                // Agregamos el Grupo Padre como un "Hijo" del componente actual
+                // (Esto significa que "Médico Turno Noche" ahora contiene adentro a "Médico")
+                grupo.Agregar(padre);
+            }
         }
 
         public Usuario IniciarSesion(string nombreUsuario, string claveIngresada)
         {
-            Usuario usuarioLogueado = repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
-
-            if (usuarioLogueado != null && BCrypt.Net.BCrypt.Verify(claveIngresada, usuarioLogueado.Contraseña))
+            using (var context = new Context())
             {
-                usuarioLogueado.ConstruirComposite();
-                return usuarioLogueado;
-            }
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                Usuario usuarioLogueado = BuscarUsuarioConPerfilYAcciones(nombreUsuario);
 
-            return null;
+                if (usuarioLogueado != null && BCrypt.Net.BCrypt.Verify(claveIngresada, usuarioLogueado.Contraseña))
+                {
+                    // usuarioLogueado.ConstruirComposite();
+                    return usuarioLogueado;
+                }
+
+                return null;
+            }
         }
 
         public void CambiarContraseña(int usuarioId, string contraseñaActual, string claveNueva)
         {
-            var usuario = repositorioUsuarios.BuscarUsuarioPorId(usuarioId);
-
-            if (!autenticador.VerificarContraseña(contraseñaActual, usuario.Contraseña))
+            using (var context = new Context())
             {
-                throw new Exception("La contraseña actual ingresada es incorrecta");
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                var usuario = repositorioUsuarios.BuscarUsuarioPorId(usuarioId);
+
+                if (!autenticador.VerificarContraseña(contraseñaActual, usuario.Contraseña))
+                {
+                    throw new Exception("La contraseña actual ingresada es incorrecta");
+                }
+
+                string hashNuevo = autenticador.HashContraseña(claveNueva);
+
+                usuario.Contraseña = hashNuevo;
+                repositorioUsuarios.Modificar(usuario);
+
+                Sesion.Instancia.UsuarioLogueado.Contraseña = hashNuevo;
             }
-
-            string hashNuevo = autenticador.HashContraseña(claveNueva);
-
-            usuario.Contraseña = hashNuevo;
-            repositorioUsuarios.Modificar(usuario);
-
-            Sesion.Instancia.UsuarioLogueado.Contraseña = hashNuevo;
         }
     }
 }

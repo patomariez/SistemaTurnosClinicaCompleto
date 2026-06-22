@@ -1,5 +1,6 @@
 ﻿using Entidades.Core;
 using Entidades.Seguridad;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +20,11 @@ namespace Modelo
 
         public IReadOnlyCollection<Accion> Listar()
         {
-            return context.Acciones.ToList().AsReadOnly();
+            return context.Acciones
+                .Include(a => a.Formulario)
+                .ThenInclude(f => f.Modulo)
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Accion accion)

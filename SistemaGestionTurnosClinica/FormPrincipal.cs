@@ -56,8 +56,67 @@ namespace SistemaGestionTurnosClinica
                 médicosToolStripMenuItem.Visible = true;
             }
         }
-
         private void AplicarSeguridad()
+        {
+            var usuario = Sesion.Instancia.UsuarioLogueado;
+            if (usuario == null) return;
+
+            // Recorremos la barra principal (Nivel 1) y dejamos que la recursividad haga el resto
+            foreach (ToolStripItem item in menuStrip1.Items)
+            {
+                if (item is ToolStripMenuItem menuPrincipal)
+                {
+                    EvaluarPermisosRecursivo(menuPrincipal, usuario);
+                }
+            }
+        }
+
+        // Este es el método que viaja por las ramas del menú
+        private bool EvaluarPermisosRecursivo(ToolStripMenuItem menuItem, Usuario usuario)
+        {
+            bool esVisible = false;
+            bool tieneTag = menuItem.Tag != null && !string.IsNullOrWhiteSpace(menuItem.Tag.ToString());
+
+            // 1. Si TIENE Tag, su visibilidad depende estrictamente del permiso (Igual a tu código)
+            if (tieneTag)
+            {
+                string nombrePermiso = menuItem.Tag.ToString().Trim();
+                esVisible = usuario.TieneAcceso(nombrePermiso);
+            }
+
+            // 2. Evaluamos si tiene hijos hacia adentro (Nivel 2, 3, 4...)
+            bool tieneHijosVisibles = false;
+
+            if (menuItem.HasDropDownItems)
+            {
+                foreach (ToolStripItem subOpcion in menuItem.DropDownItems)
+                {
+                    if (subOpcion is ToolStripSeparator) continue;
+
+                    if (subOpcion is ToolStripMenuItem hijoMenu)
+                    {
+                        // Llamada recursiva: evaluamos al hijo y vemos si sobrevivió
+                        if (EvaluarPermisosRecursivo(hijoMenu, usuario))
+                        {
+                            tieneHijosVisibles = true;
+                        }
+                    }
+                }
+
+                // 3. LA REGLA DEL CONTENEDOR: Si este ítem NO tenía Tag (ej: menú "Obras Sociales"),
+                // solo se muestra si al menos uno de sus hijos quedó habilitado.
+                if (!tieneTag)
+                {
+                    esVisible = tieneHijosVisibles;
+                }
+            }
+
+            // Aplicamos el resultado al ítem
+            menuItem.Visible = esVisible;
+
+            return esVisible; // Le avisamos al menú de arriba si quedamos visibles
+        }
+        /*private void AplicarSeguridad()
         {
             var usuario = Sesion.Instancia.UsuarioLogueado;
 
@@ -92,7 +151,66 @@ namespace SistemaGestionTurnosClinica
                     menuDesplegable.Visible = tieneAlMenosUnaOpcionVisible;
                 }
             }
-        }
+        }*/
+
+        /*private void AplicarSeguridad()
+        {
+            var usuario = Sesion.Instancia.UsuarioLogueado;
+            if (usuario == null) return;
+
+            // Llamamos al método mágico pasándole todos los ítems del menú principal
+            FiltrarMenuPorPermisos(menuStrip1.Items, usuario);
+        }*/
+
+        // Este es el método recursivo nuevo
+        /*private void FiltrarMenuPorPermisos(ToolStripItemCollection items, Usuario usuario)
+        {
+            foreach (ToolStripItem item in items)
+            {
+                if (item is ToolStripSeparator) continue;
+
+                if (item is ToolStripMenuItem menuItem)
+                {
+                    // 1. ¿Tiene submenús adentro?
+                    if (menuItem.HasDropDownItems)
+                    {
+                        // Se llama a sí mismo para revisar los hijos primero
+                        FiltrarMenuPorPermisos(menuItem.DropDownItems, usuario);
+
+                        // Después de revisar los hijos, se fija si quedó al menos uno visible
+                        bool tieneHijosVisibles = false;
+                        foreach (ToolStripItem hijo in menuItem.DropDownItems)
+                        {
+                            if (hijo.Visible && !(hijo is ToolStripSeparator))
+                            {
+                                tieneHijosVisibles = true;
+                                break;
+                            }
+                        }
+
+                        // Ocultamos o mostramos el menú padre dependiendo de sus hijos
+                        menuItem.Visible = tieneHijosVisibles;
+                    }
+                    // 2. Es un botón final sin submenús
+                    else
+                    {
+                        // Verificamos si TIENE un Tag escrito en el diseñador
+                        if (menuItem.Tag != null && !string.IsNullOrWhiteSpace(menuItem.Tag.ToString()))
+                        {
+                            string nombrePermiso = menuItem.Tag.ToString().Trim();
+                            menuItem.Visible = usuario.TieneAcceso(nombrePermiso);
+                        }
+                        else
+                        {
+                            // ¡EL FIX! 
+                            // Si no tiene Tag, asumimos que es de acceso público o que 
+                            // lo vas a manejar manualmente en el Load. No lo ocultamos.
+                            menuItem.Visible = true;
+                        }
+                    }
+                }
+            }
+        }*/
 
         private void agregarToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -289,7 +407,7 @@ namespace SistemaGestionTurnosClinica
             var usuario = Sesion.Instancia.UsuarioLogueado;
 
             bool esAdmin = usuario.TieneAcceso("Form Gestionar Datos Médico Admin");
-            bool esPaciente = usuario.TieneAcceso("Form Gestionar Datos Médico Paciente");
+            bool esPaciente = usuario.TieneAcceso("Form Gestionar Datos Médico Médico");
 
             if (esAdmin && esPaciente)
             {

@@ -43,6 +43,7 @@
             Column3 = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
+            PlanId = new DataGridViewTextBoxColumn();
             cmbEstado = new ComboBox();
             lblEstado = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvPlanes).BeginInit();
@@ -60,7 +61,7 @@
             // 
             // btnFiltrar
             // 
-            btnFiltrar.Location = new Point(779, 24);
+            btnFiltrar.Location = new Point(639, 19);
             btnFiltrar.Name = "btnFiltrar";
             btnFiltrar.Size = new Size(115, 37);
             btnFiltrar.TabIndex = 27;
@@ -70,7 +71,7 @@
             // 
             // btnTodos
             // 
-            btnTodos.Location = new Point(779, 86);
+            btnTodos.Location = new Point(639, 81);
             btnTodos.Name = "btnTodos";
             btnTodos.Size = new Size(115, 37);
             btnTodos.TabIndex = 26;
@@ -80,15 +81,15 @@
             // 
             // txtDescuento
             // 
-            txtDescuento.Location = new Point(634, 29);
+            txtDescuento.Location = new Point(386, 87);
             txtDescuento.Name = "txtDescuento";
-            txtDescuento.Size = new Size(125, 27);
+            txtDescuento.Size = new Size(113, 27);
             txtDescuento.TabIndex = 25;
             // 
             // lblDescuento
             // 
             lblDescuento.AutoSize = true;
-            lblDescuento.Location = new Point(530, 36);
+            lblDescuento.Location = new Point(282, 94);
             lblDescuento.Name = "lblDescuento";
             lblDescuento.Size = new Size(82, 20);
             lblDescuento.TabIndex = 24;
@@ -108,7 +109,7 @@
             // 
             txtNombre.Location = new Point(360, 36);
             txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(151, 27);
+            txtNombre.Size = new Size(232, 27);
             txtNombre.TabIndex = 22;
             // 
             // lblNombre
@@ -139,8 +140,9 @@
             // 
             // dgvPlanes
             // 
+            dgvPlanes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPlanes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPlanes.Columns.AddRange(new DataGridViewColumn[] { Column2, Column3, Column1, Column4 });
+            dgvPlanes.Columns.AddRange(new DataGridViewColumn[] { Column2, Column3, Column1, Column4, PlanId });
             dgvPlanes.Location = new Point(12, 137);
             dgvPlanes.Name = "dgvPlanes";
             dgvPlanes.RowHeadersWidth = 51;
@@ -150,31 +152,39 @@
             // 
             // Column2
             // 
+            Column2.DataPropertyName = "Nombre";
             Column2.HeaderText = "Nombre";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
-            Column2.Width = 125;
             // 
             // Column3
             // 
+            Column3.DataPropertyName = "Descuento";
             Column3.HeaderText = "Descuento";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
-            Column3.Width = 125;
             // 
             // Column1
             // 
+            Column1.DataPropertyName = "NombreEmpresa";
             Column1.HeaderText = "Empresa";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
-            Column1.Width = 125;
             // 
             // Column4
             // 
+            Column4.DataPropertyName = "Estado";
             Column4.HeaderText = "Estado";
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
-            Column4.Width = 125;
+            // 
+            // PlanId
+            // 
+            PlanId.DataPropertyName = "PlanId";
+            PlanId.HeaderText = "PlanId";
+            PlanId.MinimumWidth = 6;
+            PlanId.Name = "PlanId";
+            PlanId.Visible = false;
             // 
             // cmbEstado
             // 
@@ -198,7 +208,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(907, 469);
+            ClientSize = new Size(778, 469);
             Controls.Add(lblEstado);
             Controls.Add(cmbEstado);
             Controls.Add(btnVolver);
@@ -233,11 +243,12 @@
         private Label lblEmpresa;
         private ComboBox cmbEmpresa;
         private DataGridView dgvPlanes;
+        private ComboBox cmbEstado;
+        private Label lblEstado;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column4;
-        private ComboBox cmbEstado;
-        private Label lblEstado;
+        private DataGridViewTextBoxColumn PlanId;
     }
 }

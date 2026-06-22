@@ -37,6 +37,7 @@
             Column4 = new DataGridViewTextBoxColumn();
             Column5 = new DataGridViewTextBoxColumn();
             Column7 = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
             btnVolver = new Button();
             btnEliminar = new Button();
             txtTelefono = new TextBox();
@@ -56,7 +57,7 @@
             // 
             // btnTodos
             // 
-            btnTodos.Location = new Point(748, 87);
+            btnTodos.Location = new Point(1009, 63);
             btnTodos.Name = "btnTodos";
             btnTodos.Size = new Size(125, 47);
             btnTodos.TabIndex = 41;
@@ -66,7 +67,7 @@
             // 
             // btnFiltrar
             // 
-            btnFiltrar.Location = new Point(748, 17);
+            btnFiltrar.Location = new Point(1009, 12);
             btnFiltrar.Name = "btnFiltrar";
             btnFiltrar.Size = new Size(126, 45);
             btnFiltrar.TabIndex = 40;
@@ -76,60 +77,69 @@
             // 
             // dgvUsuarios
             // 
+            dgvUsuarios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvUsuarios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { Column6, Column2, Column3, Column4, Column5, Column7 });
-            dgvUsuarios.Location = new Point(12, 156);
+            dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { Column6, Column2, Column3, Column4, Column5, Column7, Column1 });
+            dgvUsuarios.Location = new Point(12, 128);
             dgvUsuarios.Name = "dgvUsuarios";
             dgvUsuarios.RowHeadersWidth = 51;
-            dgvUsuarios.Size = new Size(957, 153);
+            dgvUsuarios.Size = new Size(1192, 153);
             dgvUsuarios.TabIndex = 39;
             dgvUsuarios.CellClick += dgvUsuarios_CellClick;
             // 
             // Column6
             // 
+            Column6.DataPropertyName = "Usuario";
             Column6.HeaderText = "Usuario";
             Column6.MinimumWidth = 6;
             Column6.Name = "Column6";
-            Column6.Width = 125;
             // 
             // Column2
             // 
+            Column2.DataPropertyName = "Nombre";
             Column2.HeaderText = "Nombre";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
-            Column2.Width = 125;
             // 
             // Column3
             // 
+            Column3.DataPropertyName = "Apellido";
             Column3.HeaderText = "Apellido";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
-            Column3.Width = 125;
             // 
             // Column4
             // 
+            Column4.DataPropertyName = "Telefono";
             Column4.HeaderText = "Telefono";
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
-            Column4.Width = 125;
             // 
             // Column5
             // 
+            Column5.DataPropertyName = "Mail";
             Column5.HeaderText = "Mail";
             Column5.MinimumWidth = 6;
             Column5.Name = "Column5";
-            Column5.Width = 125;
             // 
             // Column7
             // 
+            Column7.DataPropertyName = "Estado";
             Column7.HeaderText = "Estado";
             Column7.MinimumWidth = 6;
             Column7.Name = "Column7";
-            Column7.Width = 125;
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "UsuarioId";
+            Column1.HeaderText = "UsuarioId";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.Visible = false;
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(428, 330);
+            btnVolver.Location = new Point(625, 305);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(94, 29);
             btnVolver.TabIndex = 38;
@@ -139,7 +149,7 @@
             // 
             // btnEliminar
             // 
-            btnEliminar.Location = new Point(290, 330);
+            btnEliminar.Location = new Point(487, 305);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(94, 29);
             btnEliminar.TabIndex = 37;
@@ -149,33 +159,33 @@
             // 
             // txtTelefono
             // 
-            txtTelefono.Location = new Point(370, 67);
+            txtTelefono.Location = new Point(458, 64);
             txtTelefono.Name = "txtTelefono";
             txtTelefono.ReadOnly = true;
-            txtTelefono.Size = new Size(125, 27);
+            txtTelefono.Size = new Size(237, 27);
             txtTelefono.TabIndex = 36;
             // 
             // txtApellido
             // 
             txtApellido.AccessibleRole = AccessibleRole.None;
-            txtApellido.Location = new Point(141, 64);
+            txtApellido.Location = new Point(115, 64);
             txtApellido.Name = "txtApellido";
             txtApellido.ReadOnly = true;
-            txtApellido.Size = new Size(125, 27);
+            txtApellido.Size = new Size(211, 27);
             txtApellido.TabIndex = 35;
             // 
             // txtNombre
             // 
             txtNombre.AccessibleRole = AccessibleRole.None;
-            txtNombre.Location = new Point(141, 23);
+            txtNombre.Location = new Point(115, 23);
             txtNombre.Name = "txtNombre";
             txtNombre.ReadOnly = true;
-            txtNombre.Size = new Size(125, 27);
+            txtNombre.Size = new Size(211, 27);
             txtNombre.TabIndex = 34;
             // 
             // txtMail
             // 
-            txtMail.Location = new Point(370, 26);
+            txtMail.Location = new Point(458, 22);
             txtMail.Name = "txtMail";
             txtMail.ReadOnly = true;
             txtMail.Size = new Size(237, 27);
@@ -183,10 +193,10 @@
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new Point(609, 71);
+            txtUsuario.Location = new Point(805, 22);
             txtUsuario.Name = "txtUsuario";
             txtUsuario.ReadOnly = true;
-            txtUsuario.Size = new Size(125, 27);
+            txtUsuario.Size = new Size(151, 27);
             txtUsuario.TabIndex = 32;
             // 
             // lblNombre
@@ -210,7 +220,7 @@
             // lblTelefono
             // 
             lblTelefono.AutoSize = true;
-            lblTelefono.Location = new Point(289, 71);
+            lblTelefono.Location = new Point(377, 68);
             lblTelefono.Name = "lblTelefono";
             lblTelefono.Size = new Size(70, 20);
             lblTelefono.TabIndex = 29;
@@ -219,7 +229,7 @@
             // lblMail
             // 
             lblMail.AutoSize = true;
-            lblMail.Location = new Point(323, 26);
+            lblMail.Location = new Point(411, 22);
             lblMail.Name = "lblMail";
             lblMail.Size = new Size(41, 20);
             lblMail.TabIndex = 28;
@@ -228,7 +238,7 @@
             // lblUsuario
             // 
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(541, 74);
+            lblUsuario.Location = new Point(737, 25);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 27;
@@ -237,7 +247,7 @@
             // lblEstado
             // 
             lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(59, 109);
+            lblEstado.Location = new Point(723, 63);
             lblEstado.Name = "lblEstado";
             lblEstado.Size = new Size(57, 20);
             lblEstado.TabIndex = 42;
@@ -246,9 +256,8 @@
             // cmbEstado
             // 
             cmbEstado.AccessibleRole = AccessibleRole.None;
-            cmbEstado.Enabled = false;
             cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(141, 106);
+            cmbEstado.Location = new Point(805, 60);
             cmbEstado.Name = "cmbEstado";
             cmbEstado.Size = new Size(151, 28);
             cmbEstado.TabIndex = 43;
@@ -260,7 +269,7 @@
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(981, 382);
+            ClientSize = new Size(1229, 352);
             Controls.Add(cmbEstado);
             Controls.Add(lblEstado);
             Controls.Add(btnTodos);
@@ -303,13 +312,14 @@
         private Label lblTelefono;
         private Label lblMail;
         private Label lblUsuario;
+        private Label lblEstado;
+        private ComboBox cmbEstado;
         private DataGridViewTextBoxColumn Column6;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column5;
         private DataGridViewTextBoxColumn Column7;
-        private Label lblEstado;
-        private ComboBox cmbEstado;
+        private DataGridViewTextBoxColumn Column1;
     }
 }

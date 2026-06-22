@@ -46,6 +46,7 @@
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
+            PersonaId = new DataGridViewTextBoxColumn();
             txtBusqueda = new TextBox();
             lblBusquedaRapida = new Label();
             btnBuscar = new Button();
@@ -56,7 +57,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(757, 314);
+            btnVolver.Location = new Point(900, 319);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(94, 29);
             btnVolver.TabIndex = 14;
@@ -77,7 +78,7 @@
             grbFicha.Controls.Add(lblMatricula);
             grbFicha.Controls.Add(lblEspecialidades);
             grbFicha.Controls.Add(lblTelefono);
-            grbFicha.Location = new Point(627, 24);
+            grbFicha.Location = new Point(815, 24);
             grbFicha.Name = "grbFicha";
             grbFicha.Size = new Size(351, 280);
             grbFicha.TabIndex = 13;
@@ -186,47 +187,57 @@
             // 
             // dgvMedicos
             // 
+            dgvMedicos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMedicos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvMedicos.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4 });
+            dgvMedicos.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, PersonaId });
             dgvMedicos.Location = new Point(12, 116);
             dgvMedicos.Name = "dgvMedicos";
             dgvMedicos.ReadOnly = true;
             dgvMedicos.RowHeadersWidth = 51;
-            dgvMedicos.Size = new Size(584, 188);
+            dgvMedicos.Size = new Size(797, 188);
             dgvMedicos.TabIndex = 11;
             dgvMedicos.CellClick += dgvMedicos_CellClick;
             // 
             // Column1
             // 
+            Column1.DataPropertyName = "Matricula";
             Column1.HeaderText = "Matrícula";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
             Column1.ReadOnly = true;
-            Column1.Width = 125;
             // 
             // Column2
             // 
+            Column2.DataPropertyName = "Usuario";
             Column2.HeaderText = "Usuario";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
             Column2.ReadOnly = true;
-            Column2.Width = 125;
             // 
             // Column3
             // 
+            Column3.DataPropertyName = "Nombre";
             Column3.HeaderText = "Nombre";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
             Column3.ReadOnly = true;
-            Column3.Width = 125;
             // 
             // Column4
             // 
+            Column4.DataPropertyName = "Apellido";
             Column4.HeaderText = "Apellido";
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
             Column4.ReadOnly = true;
-            Column4.Width = 125;
+            // 
+            // PersonaId
+            // 
+            PersonaId.DataPropertyName = "PersonaId";
+            PersonaId.HeaderText = "PersonaId";
+            PersonaId.MinimumWidth = 6;
+            PersonaId.Name = "PersonaId";
+            PersonaId.ReadOnly = true;
+            PersonaId.Visible = false;
             // 
             // txtBusqueda
             // 
@@ -269,7 +280,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(994, 350);
+            ClientSize = new Size(1178, 350);
             Controls.Add(btnLimpiar);
             Controls.Add(btnVolver);
             Controls.Add(grbFicha);
@@ -307,10 +318,11 @@
         private Label lblBusquedaRapida;
         private Button btnBuscar;
         private ListBox lstEspecialidades;
+        private Button btnLimpiar;
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
-        private Button btnLimpiar;
+        private DataGridViewTextBoxColumn PersonaId;
     }
 }

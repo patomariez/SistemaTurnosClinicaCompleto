@@ -97,12 +97,13 @@
             // 
             // dgvGrupos
             // 
+            dgvGrupos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvGrupos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvGrupos.Columns.AddRange(new DataGridViewColumn[] { Column2, Column3, Column1 });
             dgvGrupos.Location = new Point(12, 27);
             dgvGrupos.Name = "dgvGrupos";
             dgvGrupos.RowHeadersWidth = 51;
-            dgvGrupos.Size = new Size(859, 267);
+            dgvGrupos.Size = new Size(851, 255);
             dgvGrupos.TabIndex = 43;
             // 
             // Column2
@@ -110,21 +111,18 @@
             Column2.HeaderText = "Nombre";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
-            Column2.Width = 125;
             // 
             // Column3
             // 
             Column3.HeaderText = "Descripción";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
-            Column3.Width = 125;
             // 
             // Column1
             // 
             Column1.HeaderText = "Estado";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
-            Column1.Width = 125;
             // 
             // lblEstado
             // 

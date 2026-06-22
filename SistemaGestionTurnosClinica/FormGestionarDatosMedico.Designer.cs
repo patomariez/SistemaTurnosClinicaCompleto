@@ -197,6 +197,7 @@
             // 
             // dgvMedicos
             // 
+            dgvMedicos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMedicos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvMedicos.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5, Column6 });
             dgvMedicos.Location = new Point(12, 157);
@@ -208,45 +209,45 @@
             // 
             // Column1
             // 
+            Column1.DataPropertyName = "Usuario";
             Column1.HeaderText = "Usuario";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
-            Column1.Width = 125;
             // 
             // Column2
             // 
+            Column2.DataPropertyName = "Nombre";
             Column2.HeaderText = "Nombre";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
-            Column2.Width = 125;
             // 
             // Column3
             // 
+            Column3.DataPropertyName = "Apellido";
             Column3.HeaderText = "Apellido";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
-            Column3.Width = 125;
             // 
             // Column4
             // 
+            Column4.DataPropertyName = "Telefono";
             Column4.HeaderText = "Telefono";
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
-            Column4.Width = 125;
             // 
             // Column5
             // 
+            Column5.DataPropertyName = "Email";
             Column5.HeaderText = "Email";
             Column5.MinimumWidth = 6;
             Column5.Name = "Column5";
-            Column5.Width = 125;
             // 
             // Column6
             // 
+            Column6.DataPropertyName = "Estado";
             Column6.HeaderText = "Estado";
             Column6.MinimumWidth = 6;
             Column6.Name = "Column6";
-            Column6.Width = 125;
             // 
             // txtMatricula
             // 
@@ -358,17 +359,17 @@
         private Label lblUsuarioMedicoSeleccionado;
         private Label lblMedicoSeleccionado;
         private DataGridView dgvMedicos;
-        private DataGridViewTextBoxColumn Column1;
-        private DataGridViewTextBoxColumn Column2;
-        private DataGridViewTextBoxColumn Column3;
-        private DataGridViewTextBoxColumn Column4;
-        private DataGridViewTextBoxColumn Column5;
-        private DataGridViewTextBoxColumn Column6;
         private TextBox txtMatricula;
         private Label lblMatricula;
         private Label lblEspecialidades;
         private Button btnRegistrar;
         private Button btnVolver;
         private CheckedListBox clbEspecialidades;
+        private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Column3;
+        private DataGridViewTextBoxColumn Column4;
+        private DataGridViewTextBoxColumn Column5;
+        private DataGridViewTextBoxColumn Column6;
     }
 }

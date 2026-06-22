@@ -47,7 +47,7 @@ namespace Vista
                     return;
                 }
 
-                var accionRepetida = controladoraAcciones.ListarAcciones().Any(a => a.Nombre == txtNombre.Text || a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
+                var accionRepetida = controladoraAcciones.ListarAcciones().Any(a => a.Nombre == txtNombre.Text && a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
 
                 if (accionRepetida)
                 {
@@ -82,6 +82,7 @@ namespace Vista
                 cmbFormulario.DataSource = null;
                 cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
+                cmbFormulario.ValueMember = "FormularioId";
             }
 
         }

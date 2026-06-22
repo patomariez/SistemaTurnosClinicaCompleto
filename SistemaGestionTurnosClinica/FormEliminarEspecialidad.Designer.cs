@@ -100,6 +100,7 @@
             // 
             // dgvEspecialidades
             // 
+            dgvEspecialidades.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEspecialidades.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvEspecialidades.Columns.AddRange(new DataGridViewColumn[] { Column2, Column1 });
             dgvEspecialidades.Location = new Point(12, 89);
@@ -114,14 +115,12 @@
             Column2.HeaderText = "Nombre";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
-            Column2.Width = 125;
             // 
             // Column1
             // 
             Column1.HeaderText = "Estado";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
-            Column1.Width = 125;
             // 
             // lblEstado
             // 

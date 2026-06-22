@@ -32,10 +32,6 @@
             lblBusquedaRapida = new Label();
             txtBusquedaRapida = new TextBox();
             dgvPacientes = new DataGridView();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
             lblResultadosBusqueda = new Label();
             grbFicha = new GroupBox();
             lblPlanCompletar = new Label();
@@ -56,6 +52,11 @@
             lblTelefono = new Label();
             btnVolver = new Button();
             btnLimpiar = new Button();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            UsuarioId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvPacientes).BeginInit();
             grbFicha.SuspendLayout();
             SuspendLayout();
@@ -88,47 +89,16 @@
             // 
             // dgvPacientes
             // 
+            dgvPacientes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPacientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPacientes.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4 });
+            dgvPacientes.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, UsuarioId });
             dgvPacientes.Location = new Point(12, 104);
             dgvPacientes.Name = "dgvPacientes";
             dgvPacientes.ReadOnly = true;
             dgvPacientes.RowHeadersWidth = 51;
-            dgvPacientes.Size = new Size(584, 188);
+            dgvPacientes.Size = new Size(784, 188);
             dgvPacientes.TabIndex = 3;
             dgvPacientes.CellClick += dgvPacientes_CellClick;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "DNI";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
-            Column1.Width = 125;
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Usuario";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.ReadOnly = true;
-            Column2.Width = 125;
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Nombre";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.ReadOnly = true;
-            Column3.Width = 125;
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Apellido";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.ReadOnly = true;
-            Column4.Width = 125;
             // 
             // lblResultadosBusqueda
             // 
@@ -158,7 +128,7 @@
             grbFicha.Controls.Add(lblFechaNacimiento);
             grbFicha.Controls.Add(lblTipoSangre);
             grbFicha.Controls.Add(lblTelefono);
-            grbFicha.Location = new Point(627, 12);
+            grbFicha.Location = new Point(802, 12);
             grbFicha.Name = "grbFicha";
             grbFicha.Size = new Size(351, 280);
             grbFicha.TabIndex = 6;
@@ -311,7 +281,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(757, 302);
+            btnVolver.Location = new Point(932, 302);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(94, 29);
             btnVolver.TabIndex = 7;
@@ -329,12 +299,53 @@
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
             // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "DNI";
+            Column1.HeaderText = "DNI";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "Usuario";
+            Column2.HeaderText = "Usuario";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            Column3.DataPropertyName = "Nombre";
+            Column3.HeaderText = "Nombre";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            Column3.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Apellido";
+            Column4.HeaderText = "Apellido";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            Column4.ReadOnly = true;
+            // 
+            // UsuarioId
+            // 
+            UsuarioId.DataPropertyName = "UsuarioId";
+            UsuarioId.HeaderText = "UsuarioId";
+            UsuarioId.MinimumWidth = 6;
+            UsuarioId.Name = "UsuarioId";
+            UsuarioId.ReadOnly = true;
+            UsuarioId.Visible = false;
+            // 
             // FormConsultarPacientes
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(990, 343);
+            ClientSize = new Size(1180, 343);
             Controls.Add(btnLimpiar);
             Controls.Add(btnVolver);
             Controls.Add(grbFicha);
@@ -359,10 +370,6 @@
         private Label lblBusquedaRapida;
         private TextBox txtBusquedaRapida;
         private DataGridView dgvPacientes;
-        private DataGridViewTextBoxColumn Column1;
-        private DataGridViewTextBoxColumn Column2;
-        private DataGridViewTextBoxColumn Column3;
-        private DataGridViewTextBoxColumn Column4;
         private Label lblResultadosBusqueda;
         private GroupBox grbFicha;
         private Label lblPlan;
@@ -383,5 +390,10 @@
         private Label lblNombreCompletar;
         private Button btnVolver;
         private Button btnLimpiar;
+        private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Column3;
+        private DataGridViewTextBoxColumn Column4;
+        private DataGridViewTextBoxColumn UsuarioId;
     }
 }

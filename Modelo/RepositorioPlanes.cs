@@ -1,6 +1,7 @@
 ﻿using Entidades.Core;
 using Entidades.Parámetros;
 using Entidades.Seguridad;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,7 +21,11 @@ namespace Modelo
 
         public IReadOnlyCollection<Plan> Listar()
         {
-            return context.Planes.ToList().AsReadOnly();
+            return context.Planes
+                .Include(p => p.Empresa)
+                .Include(p => p.Estado)
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Plan plan)
@@ -43,7 +48,10 @@ namespace Modelo
 
         public Plan BuscarPlanPorId(int idPlan)
         {
-            return context.Planes.Find(idPlan);
+            return context.Planes
+                .Include(p => p.Empresa)
+                .Include(p => p.Estado)
+                .FirstOrDefault(p => p.PlanId == idPlan);
         }
 
         public bool EmpresaTienePlanesAsignados(int idEmpresa)

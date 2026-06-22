@@ -1,6 +1,7 @@
 ﻿using Entidades.Core;
 using Entidades.Parámetros;
 using Entidades.Seguridad;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,7 +21,10 @@ namespace Modelo
 
         public IReadOnlyCollection<Empresa> Listar()
         {
-            return context.Empresas.ToList().AsReadOnly();
+            return context.Empresas
+                .Include(e => e.Estado)
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Empresa empresa)

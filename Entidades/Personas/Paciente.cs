@@ -9,7 +9,6 @@ namespace Entidades.Personas
 {
     public class Paciente : Persona
     {
-        public int PacienteId { get; set; }
         public int DNI { get; set; }
         public DateOnly FechaNacimiento { get; set; }
         public string Direccion {  get; set; }

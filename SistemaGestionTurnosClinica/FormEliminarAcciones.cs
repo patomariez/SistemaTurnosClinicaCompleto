@@ -39,6 +39,7 @@ namespace Vista
             cmbModulo.DataSource = null;
             cmbModulo.DataSource = controladoraModulos.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
+            cmbModulo.ValueMember = "ModuloId";
         }
 
         public void RefrescarGrilla()
@@ -169,8 +170,8 @@ namespace Vista
 
                 txtNombre.Text = accionSeleccionada.Nombre;
                 txtDescripcion.Text = accionSeleccionada.Descripcion;
-                cmbFormulario.SelectedValue = accionSeleccionada.Formulario.FormularioId;
                 cmbModulo.SelectedValue = accionSeleccionada.Formulario.Modulo.ModuloId;
+                cmbFormulario.SelectedValue = accionSeleccionada.Formulario.FormularioId;
             }
         }
 
@@ -181,6 +182,7 @@ namespace Vista
                 cmbFormulario.DataSource = null;
                 cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
+                cmbFormulario.ValueMember = "FormularioId";
             }
         }
     }

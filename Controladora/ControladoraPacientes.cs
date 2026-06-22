@@ -26,20 +26,40 @@ namespace Controladora
             }
         }
 
-        public void RegistrarDatos(int idPaciente, int dni, DateOnly fechaNacimiento, string direccion, int idTipoSangre, int idPlan, string historial)
+        public void RegistrarDatos(int idUsuario, int dni, DateOnly fechaNacimiento, string direccion, int idTipoSangre, int idPlan, string historial)
         {
             using (var context = new Context())
             {
                 var repositorioPacientes = new RepositorioPacientes(context);
-                var paciente = repositorioPacientes.BuscarPacientePorId(idPaciente);
-                paciente.DNI = dni;
-                paciente.FechaNacimiento = fechaNacimiento;
-                paciente.Direccion = direccion;
-                paciente.TipoSangreId = idTipoSangre;
-                paciente.PlanObraSocialId = idPlan;
-                paciente.HistorialMedico = historial;
+                var repositorioTiposSanguineos = new RepositorioTiposSangre(context);
+                var repositorioPlanes = new RepositorioPlanes(context);
 
-                repositorioPacientes.Modificar(paciente);
+                Paciente pacienteExistente = repositorioPacientes.BuscarPacientePorIdUsuario(idUsuario);
+
+                if (pacienteExistente == null)
+                {
+                    Paciente pacienteNuevo = new Paciente();
+                    pacienteNuevo.UsuarioId = idUsuario;
+                    pacienteNuevo.DNI = dni;
+                    pacienteNuevo.FechaNacimiento = fechaNacimiento;
+                    pacienteNuevo.Direccion = direccion;
+                    pacienteNuevo.TipoSangreId = idTipoSangre;
+                    pacienteNuevo.PlanObraSocialId = idPlan;
+                    pacienteNuevo.HistorialMedico = historial;
+
+                    repositorioPacientes.Agregar(pacienteNuevo);
+                }
+                else
+                {
+                    pacienteExistente.DNI = dni;
+                    pacienteExistente.FechaNacimiento = fechaNacimiento;
+                    pacienteExistente.Direccion = direccion;
+                    pacienteExistente.TipoSangreId = idTipoSangre;
+                    pacienteExistente.PlanObraSocialId = idPlan;
+                    pacienteExistente.HistorialMedico = historial;
+
+                    repositorioPacientes.Modificar(pacienteExistente);
+                }
             }
         }
 
@@ -60,6 +80,15 @@ namespace Controladora
                 return repositorioPacientes.ListarPacientesConUsuarios();
             }
 
+        }
+
+        public Paciente BuscarPacientePorIdUsuario(int idUsuario)
+        {
+            using (var context = new Context())
+            {
+                var repositorioPacientes = new RepositorioPacientes(context);
+                return repositorioPacientes.BuscarPacientePorIdUsuario(idUsuario);
+            }
         }
 
         public Paciente BuscarPacientePorId(int idPaciente)

@@ -88,6 +88,15 @@ namespace Controladora
             }
         }
 
+        public Usuario BuscarUsuarioPorId(int idUsuario)
+        {
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                return repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
+            }
+        }
+
         public void GuardarGruposUsuario(int idUsuario, List<int> idsGrupos)
         {
             using (var context = new Context())
@@ -211,7 +220,7 @@ namespace Controladora
             // 1. Agregar las acciones propias del grupo (Las Hojas)
             foreach (var accion in grupo.Acciones)
             {
-                grupo.Agregar(accion);
+                grupo.AgregarHijo(accion);
             }
 
             // 2. Buscar a los Padres de este grupo en la BD (De quién hereda)
@@ -229,7 +238,7 @@ namespace Controladora
 
                 // Agregamos el Grupo Padre como un "Hijo" del componente actual
                 // (Esto significa que "Médico Turno Noche" ahora contiene adentro a "Médico")
-                grupo.Agregar(padre);
+                grupo.AgregarHijo(padre);
             }
         }
 

@@ -15,9 +15,9 @@ namespace Entidades.Parámetros
         public Estado Estado { get; set; }
         public int EstadoId { get; set; }
 
-        public string GrupoYFactor
+        public string GrupoYFactor()
         {
-            get { return $"{Grupo}{Factor}"; }
+            return $"{Grupo}{Factor}";
         }
     }
 }

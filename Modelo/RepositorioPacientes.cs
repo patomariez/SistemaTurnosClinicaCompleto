@@ -46,9 +46,21 @@ namespace Modelo
             context.SaveChanges();
         }
 
-        public Paciente BuscarPacientePorId(int id)
+        public Paciente BuscarPacientePorIdUsuario(int idUsuario)
         {
-            return context.Pacientes.Find(id);
+            return context.Pacientes
+                .Include(p => p.Usuario)
+                .FirstOrDefault(p => p.UsuarioId == idUsuario);
+        }
+
+        public Paciente BuscarPacientePorId(int idPaciente)
+        {
+            return context.Pacientes
+                .Include(p => p.Usuario)
+                .Include(p => p.TipoSangre)
+                .Include(p => p.PlanObraSocial)
+                    .ThenInclude(pl => pl.Empresa)
+                .FirstOrDefault(p => p.PersonaId == idPaciente);
         }
 
         public IReadOnlyCollection<Paciente> ListarPacientesConUsuarios()

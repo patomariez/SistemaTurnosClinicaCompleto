@@ -29,39 +29,27 @@
         private void InitializeComponent()
         {
             dgvEmpresas = new DataGridView();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
             btnEliminar = new Button();
             txtNombre = new TextBox();
             lblNombre = new Label();
             btnVolver = new Button();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            EmpresaId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvEmpresas).BeginInit();
             SuspendLayout();
             // 
             // dgvEmpresas
             // 
+            dgvEmpresas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEmpresas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEmpresas.Columns.AddRange(new DataGridViewColumn[] { Column4, Column1 });
+            dgvEmpresas.Columns.AddRange(new DataGridViewColumn[] { Column4, Column1, EmpresaId });
             dgvEmpresas.Location = new Point(23, 22);
             dgvEmpresas.Name = "dgvEmpresas";
             dgvEmpresas.RowHeadersWidth = 51;
             dgvEmpresas.Size = new Size(433, 188);
             dgvEmpresas.TabIndex = 38;
             dgvEmpresas.CellClick += dgvEmpresas_CellClick;
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Nombre";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.Width = 125;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Estado";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.Width = 125;
             // 
             // btnEliminar
             // 
@@ -100,6 +88,28 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Nombre";
+            Column4.HeaderText = "Nombre";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "Estado";
+            Column1.HeaderText = "Estado";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
+            // EmpresaId
+            // 
+            EmpresaId.DataPropertyName = "EmpresaId";
+            EmpresaId.HeaderText = "EmpresaId";
+            EmpresaId.MinimumWidth = 6;
+            EmpresaId.Name = "EmpresaId";
+            EmpresaId.Visible = false;
+            // 
             // FormEliminarEmpresaObraSocial
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -128,5 +138,6 @@
         private Button btnVolver;
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn EmpresaId;
     }
 }

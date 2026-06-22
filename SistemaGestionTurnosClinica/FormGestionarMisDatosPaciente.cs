@@ -19,7 +19,7 @@ namespace SistemaGestionTurnosClinica
         public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
         public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
         public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
-        int idPacienteActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
+        int idUsuario = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
         public FormGestionarMisDatosPaciente()
         {
@@ -39,23 +39,26 @@ namespace SistemaGestionTurnosClinica
             cmbTipoSanguineo.DataSource = controladoraTiposSanguineo.ListarTiposSanguineos();
             cmbTipoSanguineo.DisplayMember = "GrupoYFactor";
             cmbTipoSanguineo.ValueMember = "TipoSangreId";
+            cmbTipoSanguineo.SelectedIndex = -1;
 
             cmbEmpresa.DataSource = null;
             cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
+            cmbEmpresa.SelectedIndex = -1;
 
             cmbPlan.DataSource = null;
             cmbPlan.DataSource = controladoraPlanes.ListarPlanes();
             cmbPlan.DisplayMember = "Nombre";
             cmbPlan.ValueMember = "PlanId";
+            cmbPlan.SelectedIndex = -1;
         }
 
         public void CargarDatosRegistrados()
         {
-            var pacienteSeleccionado = controladoraPacientes.BuscarPacientePorId(idPacienteActual);
+            var pacienteSeleccionado = controladoraPacientes.BuscarPacientePorIdUsuario(idUsuario);
 
-            if (pacienteSeleccionado.DNI != 0)
+            if (pacienteSeleccionado != null)
             {
                 txtDni.Text = pacienteSeleccionado.DNI.ToString();
                 dtpFechaNacimiento.Value = pacienteSeleccionado.FechaNacimiento.ToDateTime(TimeOnly.MinValue);
@@ -63,8 +66,6 @@ namespace SistemaGestionTurnosClinica
                 cmbTipoSanguineo.SelectedValue = pacienteSeleccionado.TipoSangreId;
                 txtHistorial.Text = pacienteSeleccionado.HistorialMedico;
                 cmbPlan.SelectedValue = pacienteSeleccionado.PlanObraSocialId;
-
-                btnGuardar.Text = "Modificar Datos";
             }
             else
             {
@@ -74,8 +75,6 @@ namespace SistemaGestionTurnosClinica
                 cmbTipoSanguineo.SelectedIndex = -1;
                 txtHistorial.Clear();
                 cmbPlan.SelectedIndex = -1;
-
-                btnGuardar.Text = "Registrar Datos";
             }
         }
 
@@ -106,7 +105,7 @@ namespace SistemaGestionTurnosClinica
 
                 int idPlan = Convert.ToInt32(cmbPlan.SelectedValue);
 
-                controladoraPacientes.RegistrarDatos(idPacienteActual, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial);
+                controladoraPacientes.RegistrarDatos(idUsuario, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial);
                 MessageBox.Show("Datos clínicos modificados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

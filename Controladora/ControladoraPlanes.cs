@@ -89,6 +89,15 @@ namespace Controladora
             }
         }
 
+        public Plan BuscarPlanPorId(int idPlan)
+        {
+            using (var context = new Context())
+            {
+                var repositorioPlanes = new RepositorioPlanes(context);
+                return repositorioPlanes.BuscarPlanPorId(idPlan);
+            }
+        }
+
         public bool ValidarEmpresaEnUso(int idEmpresa)
         {
             using (var context = new Context())

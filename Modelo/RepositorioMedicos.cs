@@ -21,7 +21,15 @@ namespace Modelo
 
         public IReadOnlyCollection<Medico> Listar()
         {
-            return context.Medicos.ToList().AsReadOnly();
+            return context.Medicos
+                .Include(m => m.Usuario)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public Medico ObtenerMedicoPorUsuarioId(int idUsuario)
+        {
+            return context.Medicos.Include(m => m.Especialidades).FirstOrDefault(m => m.UsuarioId == idUsuario);
         }
 
         public void Agregar(Medico medico)
@@ -32,7 +40,7 @@ namespace Modelo
 
         public void Modificar(Medico medico)
         {
-            context.Medicos.Update(medico);
+            context.Entry(medico).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
             context.SaveChanges();
         }
 

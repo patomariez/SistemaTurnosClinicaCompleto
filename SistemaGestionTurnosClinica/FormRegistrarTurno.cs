@@ -143,13 +143,13 @@ namespace SistemaGestionTurnosClinica
 
                 foreach (var medico in medicosDeLaEspecialidad)
                 {
-                    var horasDisponibles = controladoraTurnos.ObtenerHorariosDisponibles(medico.MedicoId, fechaElegida);
+                    var horasDisponibles = controladoraTurnos.ObtenerHorariosDisponibles(medico.PersonaId, fechaElegida);
 
                     foreach (var hora in horasDisponibles)
                     {
                         listaParaGrilla.Add(new
                         {
-                            MedicoId = medico.MedicoId,
+                            MedicoId = medico.PersonaId,
                             EspecialidadId = idEspecialidad,
                             MedicoNombre = $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}",
                             Hora = hora.ToString("HH:mm")

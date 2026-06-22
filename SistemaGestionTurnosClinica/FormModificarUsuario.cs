@@ -27,56 +27,38 @@ namespace SistemaGestionTurnosClinica
 
         private void FormModificarUsuario_Load(object sender, EventArgs e)
         {
+            CargarCombobox();
             RefrescarGrilla();
+        }
+
+        private void CargarCombobox()
+        {
+            cmbEstado.DataSource = null;
+            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DisplayMember = "Nombre";
+            cmbEstado.ValueMember = "EstadoId";
+            cmbEstado.SelectedIndex = -1;
         }
 
         private void RefrescarGrilla()
         {
             dgvUsuarios.AutoGenerateColumns = false;
-            dgvUsuarios.Columns.Clear();
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "NombreUsuario",
-                HeaderText = "Usuario"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Nombre",
-                HeaderText = "Nombre"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Apellido",
-                HeaderText = "Apellido"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Telefono",
-                HeaderText = "Teléfono"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Mail",
-                HeaderText = "Mail"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Descripcion",
-                HeaderText = "Estado"
-            });
 
             dgvUsuarios.DataSource = null;
-            dgvUsuarios.DataSource = controladoraUsuarios.ListarUsuarios();
+            var listaUsuarios = controladoraUsuarios.ListarUsuarios();
 
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
+            dgvUsuarios.DataSource = listaUsuarios.Select(u => new
+            {
+                UsuarioId = u.UsuarioId,
+
+                Usuario = u.NombreUsuario,
+                Nombre = u.Nombre,
+                Apellido = u.Apellido,
+                Mail = u.Mail,
+                Telefono = u.Telefono,
+
+                Estado = u.Estado.Nombre
+            }).ToList();
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -146,7 +128,9 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
-                usuarioSeleccionado = (Usuario)dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
+                dynamic filaOculta = dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
+                int idUsuario = filaOculta.UsuarioId;
+                usuarioSeleccionado = controladoraUsuarios.BuscarUsuarioPorId(idUsuario);
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
@@ -202,8 +186,21 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(u => u.EstadoId == filtroEstado);
             }
 
+            var resultadosAplanados = resultados.Select(u => new
+            {
+                UsuarioId = u.UsuarioId,
+
+                Usuario = u.NombreUsuario,
+                Nombre = u.Nombre,
+                Apellido = u.Apellido,
+                Telefono = u.Telefono,
+                Mail = u.Mail,
+
+                Estado = u.Estado.Nombre
+            }).ToList();
+
             dgvUsuarios.DataSource = null;
-            dgvUsuarios.DataSource = resultados.ToList();
+            dgvUsuarios.DataSource = resultadosAplanados;
         }
 
 

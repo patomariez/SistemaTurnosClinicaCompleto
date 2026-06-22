@@ -21,12 +21,12 @@ namespace Entidades.Seguridad
         [NotMapped]
         public List<Componente> Hijos { get; set; } = new List<Componente>();
 
-        public void Agregar(Componente componente)
+        public void AgregarHijo(Componente componente)
         {
             Hijos.Add(componente);
         }
 
-        public void Quitar(Componente componente)
+        public void QuitarHijo(Componente componente)
         {
             Hijos.Remove(componente);
         }

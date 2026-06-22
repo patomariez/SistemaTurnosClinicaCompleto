@@ -73,6 +73,14 @@ namespace Controladora
                 return repositorioEmpresas.Listar();
             }
         }
-    }
 
+        public Empresa BuscarEmpresaPorId(int idEmpresa)
+        {
+            using (var context = new Context())
+            {
+                var repositorioEmpresas = new RepositorioEmpresas(context);
+                return repositorioEmpresas.BuscarEmpresaPorId(idEmpresa);
+            }
+        }
+    }
 }

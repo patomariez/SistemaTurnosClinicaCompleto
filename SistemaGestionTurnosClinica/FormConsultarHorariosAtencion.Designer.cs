@@ -30,6 +30,10 @@
         {
             btnVolver = new Button();
             dgvHorarios = new DataGridView();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
             lblMedico = new Label();
             btnBuscar = new Button();
             cmbDia = new ComboBox();
@@ -41,10 +45,6 @@
             lblDia = new Label();
             cbFiltrarHora = new CheckBox();
             btnLimpiar = new Button();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvHorarios).BeginInit();
             SuspendLayout();
             // 
@@ -60,6 +60,7 @@
             // 
             // dgvHorarios
             // 
+            dgvHorarios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvHorarios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvHorarios.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4 });
             dgvHorarios.Location = new Point(12, 113);
@@ -68,6 +69,38 @@
             dgvHorarios.RowHeadersWidth = 51;
             dgvHorarios.Size = new Size(676, 188);
             dgvHorarios.TabIndex = 11;
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "Medico";
+            Column1.HeaderText = "Médico";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "Dia";
+            Column2.HeaderText = "Día";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            Column3.DataPropertyName = "HoraInicio";
+            Column3.HeaderText = "Hora Inicio";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            Column3.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "HoraFin";
+            Column4.HeaderText = "Hora Fin";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            Column4.ReadOnly = true;
             // 
             // lblMedico
             // 
@@ -172,42 +205,6 @@
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
-            // 
-            // Column1
-            // 
-            Column1.DataPropertyName = "Medico";
-            Column1.HeaderText = "Médico";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
-            Column1.Width = 125;
-            // 
-            // Column2
-            // 
-            Column2.DataPropertyName = "Dia";
-            Column2.HeaderText = "Día";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.ReadOnly = true;
-            Column2.Width = 125;
-            // 
-            // Column3
-            // 
-            Column3.DataPropertyName = "HoraInicio";
-            Column3.HeaderText = "Hora Inicio";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.ReadOnly = true;
-            Column3.Width = 125;
-            // 
-            // Column4
-            // 
-            Column4.DataPropertyName = "HoraFin";
-            Column4.HeaderText = "Hora Fin";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.ReadOnly = true;
-            Column4.Width = 125;
             // 
             // FormConsultarHorariosAtencion
             // 

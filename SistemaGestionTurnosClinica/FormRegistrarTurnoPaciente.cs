@@ -33,8 +33,8 @@ namespace SistemaGestionTurnosClinica
         private void FormRegistrarTurnoPaciente_Load(object sender, EventArgs e)
         {
             dtpFecha.MinDate = DateTime.Today;
-            RefrescarGrilla();
             CargarCombobox();
+            RefrescarGrilla();
         }
 
         private void CargarDataGridPacientes(List<Paciente> lista)
@@ -74,7 +74,7 @@ namespace SistemaGestionTurnosClinica
 
             var listaAplanada = lista.Select(p => new
             {
-                PacienteId = p.PacienteId,
+                PacienteId = p. PersonaId,
                 Usuario = p.Usuario != null ? p.Usuario.NombreUsuario : "",
                 Nombre = p.Usuario != null ? p.Usuario.Nombre : "",
                 Apellido = p.Usuario != null ? p.Usuario.Apellido : "",
@@ -94,11 +94,10 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = controladoraEspecialidades.ListarEspecialidades();
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
-            cmbEspecialidad.SelectedIndex = -1;
+            cmbEspecialidad.DataSource = null;
+            cmbEspecialidad.DataSource = controladoraEspecialidades.ListarEspecialidades();
 
             cmbMedico.DataSource = null;
             cmbMedico.DataSource = controladoraMedicos.ListarMedicosConUsuario().Select(m => new

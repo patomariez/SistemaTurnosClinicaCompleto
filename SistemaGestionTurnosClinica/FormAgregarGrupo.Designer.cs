@@ -66,6 +66,7 @@
             // 
             // dgvAcciones
             // 
+            dgvAcciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAcciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAcciones.Columns.AddRange(new DataGridViewColumn[] { Column4, Column5, Column6, Column7, Column8 });
             dgvAcciones.Location = new Point(16, 173);
@@ -81,35 +82,30 @@
             Column4.HeaderText = "Nombre";
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
-            Column4.Width = 125;
             // 
             // Column5
             // 
             Column5.HeaderText = "Descripción";
             Column5.MinimumWidth = 6;
             Column5.Name = "Column5";
-            Column5.Width = 125;
             // 
             // Column6
             // 
             Column6.HeaderText = "Módulo";
             Column6.MinimumWidth = 6;
             Column6.Name = "Column6";
-            Column6.Width = 125;
             // 
             // Column7
             // 
             Column7.HeaderText = "Formulario";
             Column7.MinimumWidth = 6;
             Column7.Name = "Column7";
-            Column7.Width = 125;
             // 
             // Column8
             // 
             Column8.HeaderText = "Estado";
             Column8.MinimumWidth = 6;
             Column8.Name = "Column8";
-            Column8.Width = 125;
             // 
             // btnVolver
             // 
@@ -228,6 +224,7 @@
             // 
             // dgvGruposPadre
             // 
+            dgvGruposPadre.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvGruposPadre.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvGruposPadre.Location = new Point(16, 491);
             dgvGruposPadre.Name = "dgvGruposPadre";

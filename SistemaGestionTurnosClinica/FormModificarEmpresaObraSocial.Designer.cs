@@ -29,41 +29,29 @@
         private void InitializeComponent()
         {
             dgvEmpresas = new DataGridView();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
             btnGuardar = new Button();
             txtNombre = new TextBox();
             lblNombre = new Label();
             btnVolver = new Button();
             lblEstado = new Label();
             cmbEstado = new ComboBox();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            EmpresaId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvEmpresas).BeginInit();
             SuspendLayout();
             // 
             // dgvEmpresas
             // 
+            dgvEmpresas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEmpresas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEmpresas.Columns.AddRange(new DataGridViewColumn[] { Column4, Column1 });
-            dgvEmpresas.Location = new Point(37, 32);
+            dgvEmpresas.Columns.AddRange(new DataGridViewColumn[] { Column4, Column1, EmpresaId });
+            dgvEmpresas.Location = new Point(2, 12);
             dgvEmpresas.Name = "dgvEmpresas";
             dgvEmpresas.RowHeadersWidth = 51;
             dgvEmpresas.Size = new Size(490, 188);
             dgvEmpresas.TabIndex = 33;
             dgvEmpresas.CellClick += dgvEmpresas_CellClick;
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Nombre";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.Width = 125;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Estado";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.Width = 125;
             // 
             // btnGuardar
             // 
@@ -72,7 +60,7 @@
             btnGuardar.FlatAppearance.BorderSize = 0;
             btnGuardar.FlatStyle = FlatStyle.Flat;
             btnGuardar.ForeColor = Color.White;
-            btnGuardar.Location = new Point(415, 265);
+            btnGuardar.Location = new Point(385, 268);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(107, 37);
             btnGuardar.TabIndex = 23;
@@ -98,7 +86,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(415, 308);
+            btnVolver.Location = new Point(385, 311);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(107, 35);
             btnVolver.TabIndex = 19;
@@ -123,12 +111,34 @@
             cmbEstado.Size = new Size(169, 28);
             cmbEstado.TabIndex = 35;
             // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Nombre";
+            Column4.HeaderText = "Nombre";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "Estado";
+            Column1.HeaderText = "Estado";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
+            // EmpresaId
+            // 
+            EmpresaId.DataPropertyName = "EmpresaId";
+            EmpresaId.HeaderText = "EmpresaId";
+            EmpresaId.MinimumWidth = 6;
+            EmpresaId.Name = "EmpresaId";
+            EmpresaId.Visible = false;
+            // 
             // FormModificarEmpresaObraSocial
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(543, 367);
+            ClientSize = new Size(502, 367);
             Controls.Add(cmbEstado);
             Controls.Add(lblEstado);
             Controls.Add(dgvEmpresas);
@@ -155,5 +165,6 @@
         private ComboBox cmbEstado;
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn EmpresaId;
     }
 }

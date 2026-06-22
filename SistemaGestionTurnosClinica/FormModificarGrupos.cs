@@ -266,7 +266,7 @@ namespace SistemaGestionTurnosClinica
                 txtDescripcion.Text = grupoSeleccionado.Descripcion;
                 cmbEstado.SelectedValue = grupoSeleccionado.EstadoId;
 
-                listaAccionesGrupo.Clear(); // Limpiamos el listbox del grupo anterior
+                listaAccionesGrupo.Clear();
 
                 if (grupoSeleccionado != null && grupoSeleccionado.Acciones != null)
                 {
@@ -277,7 +277,10 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 var todosLosGrupos = controladoraGrupos.ListarGrupos();
-                var posiblesPadres = todosLosGrupos.Where(g => g.GrupoId != grupoSeleccionado.GrupoId).ToList();
+
+                List<int> idsProhibidos = controladoraGrupos.ObtenerIdHijosDeGrupo(grupoSeleccionado.GrupoId);
+                idsProhibidos.Add(grupoSeleccionado.GrupoId);
+                var posiblesPadres = todosLosGrupos.Where(g =>!idsProhibidos.Contains(g.GrupoId)).ToList();
 
                 dgvGruposPadre.DataSource = null;
                 dgvGruposPadre.DataSource = posiblesPadres;

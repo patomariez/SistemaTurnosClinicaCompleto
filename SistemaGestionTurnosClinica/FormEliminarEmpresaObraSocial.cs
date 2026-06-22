@@ -32,21 +32,18 @@ namespace SistemaGestionTurnosClinica
         public void RefrescarGrilla()
         {
             dgvEmpresas.AutoGenerateColumns = false;
-            dgvEmpresas.Columns.Clear();
-            dgvEmpresas.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Nombre",
-                HeaderText = "Nombre"
-            });
 
-            dgvEmpresas.Columns.Add(new DataGridViewCheckBoxColumn
-            {
-                DataPropertyName = "Estado",
-                HeaderText = "Estado"
-            });
-
+            var listaEmpresas = controladoraEmpresas.ListarEmpresas();
             dgvEmpresas.DataSource = null;
-            dgvEmpresas.DataSource = controladoraEmpresas.ListarEmpresas();
+
+            dgvEmpresas.DataSource = listaEmpresas.Select(e => new
+            {
+                EmpresaId = e.EmpresaId,
+
+                Nombre = e.Nombre,
+                Estado = e.Estado.Nombre
+
+            }).ToList();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -92,8 +89,10 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
-                empresaSeleccionada = (Empresa)dgvEmpresas.Rows[e.RowIndex].DataBoundItem;
+                dynamic filaOculta = dgvEmpresas.Rows[e.RowIndex].DataBoundItem;
+                int idSeleccionado = filaOculta.EmpresaId;
 
+                empresaSeleccionada = controladoraEmpresas.BuscarEmpresaPorId(idSeleccionado);
                 txtNombre.Text = empresaSeleccionada.Nombre;
             }
         }

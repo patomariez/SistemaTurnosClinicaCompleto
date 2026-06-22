@@ -10,7 +10,6 @@ namespace Entidades.Personas
 {
     public class Medico : Persona
     {
-        public int MedicoId { get; set; }
         public int Matricula {  get; set; }
         public virtual ICollection<Especialidad> Especialidades { get; set; } = new List<Especialidad>();
     }

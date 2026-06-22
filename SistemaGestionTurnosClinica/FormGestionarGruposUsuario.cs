@@ -27,12 +27,22 @@ namespace SistemaGestionTurnosClinica
 
         private void FormGestionarGruposUsuario_Load(object sender, EventArgs e)
         {
+            CargarComboboxyCheckedListBox();
+            RefrescarGrilla();
+        }
+
+        public void CargarComboboxyCheckedListBox()
+        {
+            cmbEstado.DataSource = null;
+            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DisplayMember = "Nombre";
+            cmbEstado.ValueMember = "EstadoId";
+            cmbEstado.SelectedIndex = -1;
+
+            clbGrupos.DataSource = null;
             clbGrupos.DataSource = controladoraGrupos.ListarGrupos();
             clbGrupos.DisplayMember = "Nombre";
             clbGrupos.ValueMember = "GrupoId";
-
-            // 2. Llenamos la grilla
-            RefrescarGrilla();
         }
 
         private void MarcarGruposDelUsuario()
@@ -61,44 +71,20 @@ namespace SistemaGestionTurnosClinica
         private void RefrescarGrilla()
         {
             dgvUsuarios.AutoGenerateColumns = false;
-            dgvUsuarios.Columns.Clear();
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "NombreUsuario",
-                HeaderText = "Usuario"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Nombre",
-                HeaderText = "Nombre"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Apellido",
-                HeaderText = "Apellido"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Estado",
-                HeaderText = "Estado"
-            });
-
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Grupos",
-                HeaderText = "Grupos"
-            });
-
             dgvUsuarios.DataSource = null;
-            dgvUsuarios.DataSource = controladoraUsuarios.ListarUsuarios();
+            var listaUsuarios = controladoraUsuarios.ListarUsuarios();
 
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
+            dgvUsuarios.DataSource = listaUsuarios.Select(u => new
+            {
+                UsuarioId = u.UsuarioId,
+
+                Usuario = u.NombreUsuario,
+                Nombre = u.Nombre,
+                Apellido = u.Apellido,
+                Estado = u.Estado.Nombre
+
+            }).ToList();
+
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -162,8 +148,21 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(u => u.EstadoId == filtroEstado);
             }
 
+            var resultadosAplanados = resultados.Select(u => new
+            {
+                UsuarioId = u.UsuarioId,
+
+                Usuario = u.NombreUsuario,
+                Nombre = u.Nombre,
+                Apellido = u.Apellido,
+                Telefono = u.Telefono,
+                Mail = u.Mail,
+
+                Estado = u.Estado.Nombre
+            }).ToList();
+
             dgvUsuarios.DataSource = null;
-            dgvUsuarios.DataSource = resultados.ToList();
+            dgvUsuarios.DataSource = resultadosAplanados;
 
         }
 
@@ -176,15 +175,15 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
-                // Como arreglamos el Repositorio, este usuarioSeleccionado AHORA SÍ trae sus grupos
-                usuarioSeleccionado = (Usuario)dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
+                dynamic filaOculta = dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
+                int idSeleccionado = filaOculta.UsuarioId;
+                usuarioSeleccionado = controladoraUsuarios.BuscarUsuarioPorId(idSeleccionado);
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
                 cmbEstado.SelectedValue = usuarioSeleccionado.EstadoId;
 
-                // ¡CLAVE! Llamamos a la función que pinta los tildes
                 MarcarGruposDelUsuario();
             }
         }

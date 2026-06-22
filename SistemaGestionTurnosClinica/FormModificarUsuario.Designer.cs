@@ -41,22 +41,23 @@
             lblMail = new Label();
             lblUsuario = new Label();
             dgvUsuarios = new DataGridView();
+            btnFiltrar = new Button();
+            btnTodos = new Button();
+            lblEstado = new Label();
+            cmbEstado = new ComboBox();
             Column6 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
             Column5 = new DataGridViewTextBoxColumn();
             Column7 = new DataGridViewTextBoxColumn();
-            btnFiltrar = new Button();
-            btnTodos = new Button();
-            lblEstado = new Label();
-            cmbEstado = new ComboBox();
+            UsuarioId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(505, 312);
+            btnVolver.Location = new Point(540, 284);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(114, 44);
             btnVolver.TabIndex = 23;
@@ -66,7 +67,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(323, 312);
+            btnGuardar.Location = new Point(358, 284);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(114, 44);
             btnGuardar.TabIndex = 22;
@@ -104,7 +105,7 @@
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new Point(609, 68);
+            txtUsuario.Location = new Point(701, 23);
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(125, 27);
             txtUsuario.TabIndex = 17;
@@ -148,7 +149,7 @@
             // lblUsuario
             // 
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(541, 71);
+            lblUsuario.Location = new Point(633, 26);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 12;
@@ -156,60 +157,19 @@
             // 
             // dgvUsuarios
             // 
+            dgvUsuarios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvUsuarios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { Column6, Column2, Column3, Column4, Column5, Column7 });
-            dgvUsuarios.Location = new Point(12, 153);
+            dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { Column6, Column2, Column3, Column4, Column5, Column7, UsuarioId });
+            dgvUsuarios.Location = new Point(12, 114);
             dgvUsuarios.Name = "dgvUsuarios";
             dgvUsuarios.RowHeadersWidth = 51;
             dgvUsuarios.Size = new Size(967, 153);
             dgvUsuarios.TabIndex = 24;
             dgvUsuarios.CellClick += dgvUsuarios_CellClick;
             // 
-            // Column6
-            // 
-            Column6.HeaderText = "Usuario";
-            Column6.MinimumWidth = 6;
-            Column6.Name = "Column6";
-            Column6.Width = 125;
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Nombre";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.Width = 125;
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Apellido";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.Width = 125;
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Telefono";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.Width = 125;
-            // 
-            // Column5
-            // 
-            Column5.HeaderText = "Mail";
-            Column5.MinimumWidth = 6;
-            Column5.Name = "Column5";
-            Column5.Width = 125;
-            // 
-            // Column7
-            // 
-            Column7.HeaderText = "Estado";
-            Column7.MinimumWidth = 6;
-            Column7.Name = "Column7";
-            Column7.Width = 125;
-            // 
             // btnFiltrar
             // 
-            btnFiltrar.Location = new Point(748, 14);
+            btnFiltrar.Location = new Point(853, 5);
             btnFiltrar.Name = "btnFiltrar";
             btnFiltrar.Size = new Size(126, 45);
             btnFiltrar.TabIndex = 25;
@@ -219,7 +179,7 @@
             // 
             // btnTodos
             // 
-            btnTodos.Location = new Point(748, 84);
+            btnTodos.Location = new Point(853, 61);
             btnTodos.Name = "btnTodos";
             btnTodos.Size = new Size(125, 47);
             btnTodos.TabIndex = 26;
@@ -230,7 +190,7 @@
             // lblEstado
             // 
             lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(59, 111);
+            lblEstado.Location = new Point(551, 65);
             lblEstado.Name = "lblEstado";
             lblEstado.Size = new Size(57, 20);
             lblEstado.TabIndex = 27;
@@ -239,10 +199,60 @@
             // cmbEstado
             // 
             cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(141, 111);
+            cmbEstado.Location = new Point(633, 65);
             cmbEstado.Name = "cmbEstado";
             cmbEstado.Size = new Size(151, 28);
             cmbEstado.TabIndex = 28;
+            // 
+            // Column6
+            // 
+            Column6.DataPropertyName = "Usuario";
+            Column6.HeaderText = "Usuario";
+            Column6.MinimumWidth = 6;
+            Column6.Name = "Column6";
+            // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "Nombre";
+            Column2.HeaderText = "Nombre";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            // 
+            // Column3
+            // 
+            Column3.DataPropertyName = "Apellido";
+            Column3.HeaderText = "Apellido";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Telefono";
+            Column4.HeaderText = "Telefono";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            // 
+            // Column5
+            // 
+            Column5.DataPropertyName = "Mail";
+            Column5.HeaderText = "Mail";
+            Column5.MinimumWidth = 6;
+            Column5.Name = "Column5";
+            // 
+            // Column7
+            // 
+            Column7.DataPropertyName = "Estado";
+            Column7.HeaderText = "Estado";
+            Column7.MinimumWidth = 6;
+            Column7.Name = "Column7";
+            // 
+            // UsuarioId
+            // 
+            UsuarioId.DataPropertyName = "UsuarioId";
+            UsuarioId.HeaderText = "UsuarioId";
+            UsuarioId.MinimumWidth = 6;
+            UsuarioId.Name = "UsuarioId";
+            UsuarioId.Visible = false;
             // 
             // FormModificarUsuario
             // 
@@ -251,7 +261,7 @@
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(1002, 368);
+            ClientSize = new Size(986, 337);
             Controls.Add(cmbEstado);
             Controls.Add(lblEstado);
             Controls.Add(btnTodos);
@@ -302,5 +312,6 @@
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column5;
         private DataGridViewTextBoxColumn Column7;
+        private DataGridViewTextBoxColumn UsuarioId;
     }
 }

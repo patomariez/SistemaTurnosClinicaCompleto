@@ -38,6 +38,9 @@ namespace SistemaGestionTurnosClinica
         {
             var listaPacientes = controladoraPacientes.ListarPacientesConUsuario();
 
+            dgvPacientes.AutoGenerateColumns = false;
+            dgvPacientes.Columns.Clear();
+
             dgvPacientes.DataSource = listaPacientes.Select(p => new
             {
                 PacienteId = p.PersonaId,
@@ -153,7 +156,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                int idPacienteActual = pacienteSeleccionado.PacienteId;
+                int idPacienteActual = pacienteSeleccionado.PersonaId;
 
                 int dni = int.Parse(txtDni.Text);
                 DateOnly fechaNacimiento = DateOnly.FromDateTime(dtpFechaNacimiento.Value);

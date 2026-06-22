@@ -171,5 +171,14 @@ namespace Controladora
                 return repositorioGrupos.ObtenerPadresDeGrupo(idGrupo);
             }
         }
+
+        public List<int> ObtenerIdHijosDeGrupo(int idGrupo)
+        {
+            using (var context = new Context())
+            {
+                var repositorioGrupos = new RepositorioGrupos(context);
+                return repositorioGrupos.ObtenerIdsDescendientes(idGrupo);
+            }
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Controladora;
+using Entidades.Personas;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -28,6 +29,17 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla(string textoBuscado = "")
         {
+            lblNombreCompletar.Text = "";
+            lblDniCompletar.Text = "";
+            lblFechaNacimientoCompletar.Text = "";
+            lblTipoSangreCompletar.Text = "";
+            lblTelefonoCompletar.Text = "";
+            lblEmailCompletar.Text = "";
+            lblEmpresaCompletar.Text = "";
+            lblPlanCompletar.Text = "";
+
+            dgvPacientes.AutoGenerateColumns = false;
+
             var listaPacientes = controladoraPacientes.ListarPacientes();
 
             if (!string.IsNullOrWhiteSpace(textoBuscado))
@@ -47,9 +59,9 @@ namespace SistemaGestionTurnosClinica
                 PacienteId = p.PersonaId,
 
                 DNI = p.DNI,
-                Usuario = p.Usuario != null ? p.Usuario.NombreUsuario : "",
-                Nombre = p.Usuario != null ? p.Usuario.Nombre : "",
-                Apellido = p.Usuario != null ? p.Usuario.Apellido : ""
+                Usuario = p.Usuario.NombreUsuario,
+                Nombre = p.Usuario.Nombre,
+                Apellido = p.Usuario.Apellido
 
             }).ToList();
         }
@@ -68,17 +80,17 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
-                int idSeleccionado = Convert.ToInt32(dgvPacientes.Rows[e.RowIndex].Cells["PacienteId"].Value);
-
-                var paciente = controladoraPacientes.BuscarPacientePorId(idSeleccionado);
+                dynamic filaOculta = dgvPacientes.Rows[e.RowIndex].DataBoundItem;
+                int idPaciente = filaOculta.PacienteId;
+                var paciente = controladoraPacientes.BuscarPacientePorId(idPaciente);
 
                 if (paciente != null)
                 {
                     lblNombreCompletar.Text = paciente.Usuario.Nombre;
                     lblDniCompletar.Text = paciente.DNI.ToString();
                     lblFechaNacimientoCompletar.Text = paciente.FechaNacimiento.ToString();
-                    lblTipoSangreCompletar.Text = paciente.TipoSangre.GrupoYFactor;
-                    lblTelefono.Text = paciente.Usuario.Telefono.ToString();
+                    lblTipoSangreCompletar.Text = paciente.TipoSangre.GrupoYFactor();
+                    lblTelefonoCompletar.Text = paciente.Usuario.Telefono.ToString();
                     lblEmailCompletar.Text = paciente.Usuario.Mail;
                     lblEmpresaCompletar.Text = paciente.PlanObraSocial.Empresa.Nombre;
                     lblPlanCompletar.Text = paciente.PlanObraSocial.Nombre;

@@ -31,11 +31,11 @@
             btnGuardar = new Button();
             btnVolver = new Button();
             dgvUsuarios = new DataGridView();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column5 = new DataGridViewTextBoxColumn();
+            Usuario = new DataGridViewTextBoxColumn();
+            Nombre = new DataGridViewTextBoxColumn();
+            Apellido = new DataGridViewTextBoxColumn();
+            Estado = new DataGridViewTextBoxColumn();
+            UsuarioId = new DataGridViewTextBoxColumn();
             btnTodos = new Button();
             btnFiltrar = new Button();
             txtNombre = new TextBox();
@@ -73,8 +73,9 @@
             // 
             // dgvUsuarios
             // 
+            dgvUsuarios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvUsuarios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5 });
+            dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { Usuario, Nombre, Apellido, Estado, UsuarioId });
             dgvUsuarios.Location = new Point(12, 106);
             dgvUsuarios.Name = "dgvUsuarios";
             dgvUsuarios.RowHeadersWidth = 51;
@@ -82,40 +83,41 @@
             dgvUsuarios.TabIndex = 10;
             dgvUsuarios.CellClick += dgvUsuarios_CellClick;
             // 
-            // Column1
+            // Usuario
             // 
-            Column1.HeaderText = "Usuario";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.Width = 125;
+            Usuario.DataPropertyName = "Usuario";
+            Usuario.HeaderText = "Usuario";
+            Usuario.MinimumWidth = 6;
+            Usuario.Name = "Usuario";
             // 
-            // Column2
+            // Nombre
             // 
-            Column2.HeaderText = "Nombre";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.Width = 125;
+            Nombre.DataPropertyName = "Nombre";
+            Nombre.HeaderText = "Nombre";
+            Nombre.MinimumWidth = 6;
+            Nombre.Name = "Nombre";
             // 
-            // Column3
+            // Apellido
             // 
-            Column3.HeaderText = "Apellido";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.Width = 125;
+            Apellido.DataPropertyName = "Apellido";
+            Apellido.HeaderText = "Apellido";
+            Apellido.MinimumWidth = 6;
+            Apellido.Name = "Apellido";
             // 
-            // Column4
+            // Estado
             // 
-            Column4.HeaderText = "Estado";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.Width = 125;
+            Estado.DataPropertyName = "Estado";
+            Estado.HeaderText = "Estado";
+            Estado.MinimumWidth = 6;
+            Estado.Name = "Estado";
             // 
-            // Column5
+            // UsuarioId
             // 
-            Column5.HeaderText = "Grupos";
-            Column5.MinimumWidth = 6;
-            Column5.Name = "Column5";
-            Column5.Width = 125;
+            UsuarioId.DataPropertyName = "UsuarioId";
+            UsuarioId.HeaderText = "UsuarioId";
+            UsuarioId.MinimumWidth = 6;
+            UsuarioId.Name = "UsuarioId";
+            UsuarioId.Visible = false;
             // 
             // btnTodos
             // 
@@ -206,15 +208,15 @@
             // 
             clbGrupos.FormattingEnabled = true;
             clbGrupos.Items.AddRange(new object[] { "Paciente", "Médico", "Recepcionista", "Administrador" });
-            clbGrupos.Location = new Point(872, 138);
+            clbGrupos.Location = new Point(872, 72);
             clbGrupos.Name = "clbGrupos";
-            clbGrupos.Size = new Size(256, 92);
+            clbGrupos.Size = new Size(256, 158);
             clbGrupos.TabIndex = 23;
             // 
             // lblGrupos
             // 
             lblGrupos.AutoSize = true;
-            lblGrupos.Location = new Point(872, 106);
+            lblGrupos.Location = new Point(872, 36);
             lblGrupos.Name = "lblGrupos";
             lblGrupos.Size = new Size(59, 20);
             lblGrupos.TabIndex = 24;
@@ -256,11 +258,6 @@
         private Button btnGuardar;
         private Button btnVolver;
         private DataGridView dgvUsuarios;
-        private DataGridViewTextBoxColumn Column1;
-        private DataGridViewTextBoxColumn Column2;
-        private DataGridViewTextBoxColumn Column3;
-        private DataGridViewTextBoxColumn Column4;
-        private DataGridViewTextBoxColumn Column5;
         private Button btnTodos;
         private Button btnFiltrar;
         private TextBox txtNombre;
@@ -273,5 +270,10 @@
         private Label lblNombre;
         private CheckedListBox clbGrupos;
         private Label lblGrupos;
+        private DataGridViewTextBoxColumn Usuario;
+        private DataGridViewTextBoxColumn Nombre;
+        private DataGridViewTextBoxColumn Apellido;
+        private DataGridViewTextBoxColumn Estado;
+        private DataGridViewTextBoxColumn UsuarioId;
     }
 }

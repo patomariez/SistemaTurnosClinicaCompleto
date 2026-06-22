@@ -153,6 +153,12 @@ namespace Modelo
                 .HasForeignKey(e => e.EstadoId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Turno>()
+                .HasOne(t => t.EstadoTurno)
+                .WithMany()
+                .HasForeignKey(t => t.EstadoTurnoId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             var cascadeFKs = modelBuilder.Model.GetEntityTypes()
                 .SelectMany(t => t.GetForeignKeys())
                 .Where(fk => !fk.IsOwnership && fk.DeleteBehavior == DeleteBehavior.Cascade);

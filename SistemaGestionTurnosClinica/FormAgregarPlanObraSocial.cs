@@ -29,10 +29,11 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            cmbEmpresa.DataSource = null;
-            cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
+            cmbEmpresa.DataSource = null;
+            cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
+            cmbEmpresa.SelectedIndex = -1;
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)

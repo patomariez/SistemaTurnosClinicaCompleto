@@ -35,19 +35,20 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
+            dgvMedicos.AutoGenerateColumns = false;
+
             var listaMedicos = controladoraMedicos.ListarMedicosConUsuario();
 
             dgvMedicos.DataSource = listaMedicos.Select(m => new
             {
-                MedicoId = m.MedicoId,
+                MedicoId = m.PersonaId,
 
-                Usuario = m.Usuario != null ? m.Usuario.NombreUsuario : "",
-                Nombre = m.Usuario != null ? m.Usuario.Nombre : "",
-                Apellido = m.Usuario != null ? m.Usuario.Apellido : "",
-                Telefono = m.Usuario != null ? m.Usuario.Telefono : 0,
-                Email = m.Usuario != null ? m.Usuario.Mail : "",
-
-                Estado = (m.Usuario != null && m.Usuario.Estado != null) ? m.Usuario.Estado.Nombre : "Sin Estado"
+                Usuario = m.Usuario.NombreUsuario,
+                Nombre =  m.Usuario.Nombre,
+                Apellido = m.Usuario.Apellido,
+                Telefono = m.Usuario.Telefono,
+                Email = m.Usuario.Mail,
+                Estado = m.Usuario.Estado.Nombre
 
             }).ToList();
 
@@ -142,7 +143,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                int idMedicoActual = medicoSeleccionado.MedicoId;
+                int idMedicoActual = medicoSeleccionado.PersonaId;
 
                 int matricula = int.Parse(txtMatricula.Text);
 

@@ -29,10 +29,6 @@
         private void InitializeComponent()
         {
             dgvPlanes = new DataGridView();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
             cmbEmpresa = new ComboBox();
             lblEmpresa = new Label();
             lblNombre = new Label();
@@ -45,47 +41,25 @@
             btnVolver = new Button();
             lblEstado = new Label();
             cmbEstado = new ComboBox();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            PlanId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvPlanes).BeginInit();
             SuspendLayout();
             // 
             // dgvPlanes
             // 
+            dgvPlanes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPlanes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPlanes.Columns.AddRange(new DataGridViewColumn[] { Column2, Column3, Column1, Column4 });
+            dgvPlanes.Columns.AddRange(new DataGridViewColumn[] { Column2, Column3, Column1, Column4, PlanId });
             dgvPlanes.Location = new Point(12, 107);
             dgvPlanes.Name = "dgvPlanes";
             dgvPlanes.RowHeadersWidth = 51;
             dgvPlanes.Size = new Size(761, 234);
             dgvPlanes.TabIndex = 2;
             dgvPlanes.CellClick += dgvPlanes_CellClick;
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Nombre";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.Width = 125;
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Descuento";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.Width = 125;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Empresa";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.Width = 125;
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Estado";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.Width = 125;
             // 
             // cmbEmpresa
             // 
@@ -193,6 +167,42 @@
             cmbEstado.Size = new Size(151, 28);
             cmbEstado.TabIndex = 19;
             // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "Nombre";
+            Column2.HeaderText = "Nombre";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            // 
+            // Column3
+            // 
+            Column3.DataPropertyName = "Descuento";
+            Column3.HeaderText = "Descuento";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "NombreEmpresa";
+            Column1.HeaderText = "Empresa";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Estado";
+            Column4.HeaderText = "Estado";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            // 
+            // PlanId
+            // 
+            PlanId.DataPropertyName = "PlanId";
+            PlanId.HeaderText = "PlanId";
+            PlanId.MinimumWidth = 6;
+            PlanId.Name = "PlanId";
+            PlanId.Visible = false;
+            // 
             // FormModificarPlanObraSocial
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -238,5 +248,6 @@
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column4;
+        private DataGridViewTextBoxColumn PlanId;
     }
 }

@@ -28,45 +28,43 @@ namespace SistemaGestionTurnosClinica
 
         private void FormEliminarPlanObraSocial_Load(object sender, EventArgs e)
         {
+            CargarCombobox();
             RefrescarGrilla();
+        }
+
+        public void CargarCombobox()
+        {
+            cmbEmpresa.DisplayMember = "Nombre";
+            cmbEmpresa.ValueMember = "EmpresaId";
+            cmbEmpresa.DataSource = null;
+            cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
+            cmbEmpresa.SelectedIndex = -1;
+
+            cmbEstado.DisplayMember = "Nombre";
+            cmbEstado.ValueMember = "EstadoId";
+            cmbEstado.DataSource = null;
+            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.SelectedIndex = -1;
         }
 
         public void RefrescarGrilla()
         {
             dgvPlanes.AutoGenerateColumns = false;
-            dgvPlanes.Columns.Clear();
-            dgvPlanes.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Nombre",
-                HeaderText = "Nombre"
-            });
-
-            dgvPlanes.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Descuento",
-                HeaderText = "Descuento"
-            });
-
-            dgvPlanes.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "NombreEmpresa",
-                HeaderText = "Empresa"
-            });
-
-            dgvPlanes.Columns.Add(new DataGridViewCheckBoxColumn
-            {
-                DataPropertyName = "Estado",
-                HeaderText = "Estado"
-            });
 
             var listaPlanes = controladoraPlanes.ListarPlanes();
             dgvPlanes.DataSource = null;
-            dgvPlanes.DataSource = listaPlanes;
 
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
+            dgvPlanes.DataSource = listaPlanes.Select(p => new
+            {
+                PlanId = p.PlanId,
+
+                Nombre = p.Nombre,
+                Descuento = p.Descuento,
+
+                NombreEmpresa = p.Empresa.Nombre,
+                Estado = p.Estado.Nombre
+
+            }).ToList();
         }
 
 
@@ -98,8 +96,20 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(e => e.EstadoId == filtroEstado);
             }
 
+            var resultadosAplanados = resultados.Select(p => new
+            {
+                PlanId = p.PlanId,
+
+                Nombre = p.Nombre,
+                Descuento = p.Descuento,
+
+                NombreEmpresa = p.Empresa.Nombre,
+                Estado = p.Estado.Nombre
+
+            }).ToList();
+
             dgvPlanes.DataSource = null;
-            dgvPlanes.DataSource = resultados.ToList();
+            dgvPlanes.DataSource = resultadosAplanados;
 
         }
 
@@ -159,7 +169,10 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
-                planSeleccionado = (Plan)dgvPlanes.Rows[e.RowIndex].DataBoundItem;
+                dynamic filaOculta = dgvPlanes.Rows[e.RowIndex].DataBoundItem;
+
+                int idSeleccionado = filaOculta.PlanId;
+                planSeleccionado = controladoraPlanes.BuscarPlanPorId(idSeleccionado);
 
                 txtNombre.Text = planSeleccionado.Nombre;
                 txtDescuento.Text = planSeleccionado.Descuento.ToString();

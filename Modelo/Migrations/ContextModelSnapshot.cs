@@ -154,6 +154,8 @@ namespace Modelo.Migrations
 
                     b.HasIndex("EspecialidadId");
 
+                    b.HasIndex("EstadoTurnoId");
+
                     b.HasIndex("MedicoId");
 
                     b.HasIndex("PacienteId");
@@ -507,7 +509,7 @@ namespace Modelo.Migrations
                         {
                             UsuarioId = 1,
                             Apellido = "General",
-                            Contraseña = "$2a$11$9fCZcdp7DZ1XiuRaJFYOI.GJpFObdFIYHRAAV5sSYOYc81Cy8w3hG",
+                            Contraseña = "$2a$11$fw9DlixrUcMSroIRNPstnOAZAFr1gdH2EVzf0C5Qao/E3O1IG0DHa",
                             EstadoId = 1,
                             Mail = "docturno562@gmail.com",
                             Nombre = "Admin",
@@ -568,9 +570,6 @@ namespace Modelo.Migrations
                     b.Property<int>("Matricula")
                         .HasColumnType("int");
 
-                    b.Property<int>("MedicoId")
-                        .HasColumnType("int");
-
                     b.HasDiscriminator().HasValue("Medico");
                 });
 
@@ -591,9 +590,6 @@ namespace Modelo.Migrations
                     b.Property<string>("HistorialMedico")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("PacienteId")
-                        .HasColumnType("int");
 
                     b.Property<int?>("PlanObraSocialId")
                         .HasColumnType("int");
@@ -657,6 +653,12 @@ namespace Modelo.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Entidades.Core.EstadoTurno", "EstadoTurno")
+                        .WithMany()
+                        .HasForeignKey("EstadoTurnoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Entidades.Personas.Medico", "Medico")
                         .WithMany()
                         .HasForeignKey("MedicoId")
@@ -670,6 +672,8 @@ namespace Modelo.Migrations
                         .IsRequired();
 
                     b.Navigation("Especialidad");
+
+                    b.Navigation("EstadoTurno");
 
                     b.Navigation("Medico");
 

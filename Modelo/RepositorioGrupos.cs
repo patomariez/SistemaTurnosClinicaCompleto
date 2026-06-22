@@ -109,5 +109,46 @@ namespace Modelo
 
             return accionesEfectivas;
         }
+
+        public List<int> ObtenerIdsDescendientes(int idGrupoBase)
+        {
+            var idsDescendientes = new HashSet<int>();
+            var colaGrupos = new Queue<int>();
+
+            var grupoInicial = context.Grupos
+                                      .Include(g => g.Subgrupos)
+                                      .FirstOrDefault(g => g.GrupoId == idGrupoBase);
+
+            if (grupoInicial != null)
+            {
+                foreach (var subgrupo in grupoInicial.Subgrupos)
+                {
+                    colaGrupos.Enqueue(subgrupo.GrupoId);
+                }
+            }
+
+            while (colaGrupos.Count > 0)
+            {
+                int idActual = colaGrupos.Dequeue();
+
+                if (idsDescendientes.Contains(idActual)) continue;
+
+                idsDescendientes.Add(idActual);
+
+                var grupo = context.Grupos
+                                   .Include(g => g.Subgrupos)
+                                   .FirstOrDefault(g => g.GrupoId == idActual);
+
+                if (grupo != null)
+                {
+                    foreach (var sub in grupo.Subgrupos)
+                    {
+                        colaGrupos.Enqueue(sub.GrupoId);
+                    }
+                }
+            }
+
+            return idsDescendientes.ToList();
+        }
     }
 }

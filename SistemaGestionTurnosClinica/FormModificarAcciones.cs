@@ -38,6 +38,7 @@ namespace Vista
             cmbModulo.DataSource = null;
             cmbModulo.DataSource = controladoraModulos.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
+            cmbModulo.ValueMember = "ModuloId";
         }
 
         public void RefrescarGrilla()
@@ -127,7 +128,7 @@ namespace Vista
                         return;
                     }
 
-                    var accionRepetida = controladoraAcciones.ListarAcciones().Any(a => a.Nombre == txtNombre.Text || a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
+                    var accionRepetida = controladoraAcciones.ListarAcciones().Any(a => a.Nombre == txtNombre.Text && a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
 
                     if (accionRepetida)
                     {
@@ -169,6 +170,7 @@ namespace Vista
                 cmbFormulario.DataSource = null;
                 cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
+                cmbFormulario.ValueMember = "FormularioId";
             }
         }
 
@@ -180,8 +182,8 @@ namespace Vista
 
                 txtNombre.Text = accionSeleccionada.Nombre;
                 txtDescripcion.Text = accionSeleccionada.Descripcion;
-                cmbFormulario.SelectedValue = accionSeleccionada.Formulario.FormularioId;
                 cmbModulo.SelectedValue = accionSeleccionada.Formulario.Modulo.ModuloId;
+                cmbFormulario.SelectedValue = accionSeleccionada.Formulario.FormularioId;
             }
         }
     }

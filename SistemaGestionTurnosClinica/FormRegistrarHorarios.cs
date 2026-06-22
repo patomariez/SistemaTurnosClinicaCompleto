@@ -34,7 +34,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var horarioRepetido = controladoraHorarios.ListarHorarios().Any(h => h.MedicoId == idMedico || h.Dia == dia || (horaInicio < h.HoraFin && horaFin > h.HoraInicio));
+                var horarioRepetido = controladoraHorarios.ListarHorarios().Any(h => h.MedicoId == idMedico && h.Dia == dia && (horaInicio < h.HoraFin && horaFin > h.HoraInicio));
 
                 if (horarioRepetido)
                 {
@@ -49,7 +49,15 @@ namespace SistemaGestionTurnosClinica
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // Vamos a escarbar para sacar el error real de la base de datos
+                string errorReal = ex.Message;
+
+                if (ex.InnerException != null)
+                {
+                    errorReal = ex.InnerException.Message;
+                }
+
+                MessageBox.Show("El verdadero error de la base de datos es:\n\n" + errorReal, "Error Revelado", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }

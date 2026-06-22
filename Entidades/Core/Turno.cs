@@ -2,6 +2,7 @@
 using Entidades.Personas;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,38 +20,41 @@ namespace Entidades.Core
         public TimeOnly Hora { get; set; }
         public Especialidad Especialidad { get; set; }
         public int EspecialidadId { get; set; }
-        public EstadoTurnoBase EstadoTurno { get; set; }
+        public EstadoTurno EstadoTurno { get; set; }
         public int EstadoTurnoId { get; set; }
+
+        [NotMapped]
+        public EstadoTurnoBase EstadoLogico { get; set; }
 
         public Turno()
         {
-            EstadoTurno = new TurnoPendiente(this);
+            EstadoLogico = new TurnoPendiente(this);
             this.EstadoTurnoId = 1;
         }
 
         public void CambiarEstado(EstadoTurnoBase nuevoEstado)
         {
-            EstadoTurno = nuevoEstado;
+            EstadoLogico = nuevoEstado;
         }
 
         public void Confirmar()
         {
-            EstadoTurno.Confirmar();
+            EstadoLogico.Confirmar();
         }
 
         public void Cancelar() 
         {
-            EstadoTurno.Cancelar();
+            EstadoLogico.Cancelar();
         }
 
         public void Atender() 
         {
-            EstadoTurno.Atender();
+            EstadoLogico.Atender();
         }
 
         public void MarcarAusente() 
         {
-            EstadoTurno.MarcarAusente();
+            EstadoLogico.MarcarAusente();
         }
 
 
@@ -58,11 +62,11 @@ namespace Entidades.Core
         {
             switch (this.EstadoTurnoId)
             {
-                case 1: EstadoTurno = new TurnoPendiente(this); break;
-                case 2: EstadoTurno = new TurnoConfirmado(this); break;
-                case 3: EstadoTurno = new TurnoAtendido(this); break;
-                case 4: EstadoTurno = new TurnoAusente(this); break;
-                case 5: EstadoTurno = new TurnoCancelado(this); break;
+                case 1: EstadoLogico = new TurnoPendiente(this); break;
+                case 2: EstadoLogico = new TurnoConfirmado(this); break;
+                case 3: EstadoLogico = new TurnoAtendido(this); break;
+                case 4: EstadoLogico = new TurnoAusente(this); break;
+                case 5: EstadoLogico = new TurnoCancelado(this); break;
             }
         }
     }

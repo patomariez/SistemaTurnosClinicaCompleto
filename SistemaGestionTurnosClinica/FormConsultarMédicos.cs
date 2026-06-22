@@ -28,6 +28,8 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla(string textoBuscado = "")
         {
+            dgvMedicos.AutoGenerateColumns = false;
+
             var listaMedicos = controladoraMedicos.ListarMedicos();
 
             if (!string.IsNullOrWhiteSpace(textoBuscado))
@@ -44,7 +46,7 @@ namespace SistemaGestionTurnosClinica
 
             dgvMedicos.DataSource = listaMedicos.Select(m => new
             {
-                MedicoId = m.PersonaId,
+                PersonaId = m.PersonaId,
 
                 Matricula = m.Matricula,
                 Usuario = m.Usuario != null ? m.Usuario.NombreUsuario : "",
@@ -68,7 +70,7 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
-                int idSeleccionado = Convert.ToInt32(dgvMedicos.Rows[e.RowIndex].Cells["MedicoId"].Value);
+                int idSeleccionado = Convert.ToInt32(dgvMedicos.Rows[e.RowIndex].Cells["PersonaId"].Value);
 
                 var medico = controladoraMedicos.BuscarMedicoPorId(idSeleccionado);
 

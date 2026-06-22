@@ -1,5 +1,6 @@
 ﻿using Controladora;
 using Entidades.Parámetros;
+using Entidades.Personas;
 using Entidades.Seguridad;
 using System;
 using System.Collections.Generic;

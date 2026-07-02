@@ -17,7 +17,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormRegistrarDatosMedico : Form
     {
         public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
         public Medico medicoSeleccionado;
 
@@ -48,7 +48,7 @@ namespace SistemaGestionTurnosClinica
                 Apellido = m.Usuario.Apellido,
                 Telefono = m.Usuario.Telefono,
                 Email = m.Usuario.Mail,
-                Estado = m.Usuario.Estado.Nombre
+                Estado = m.Usuario.EstadoUsuario.Nombre
 
             }).ToList();
 
@@ -103,7 +103,7 @@ namespace SistemaGestionTurnosClinica
             if (cmbEstado.SelectedIndex >= 0)
             {
                 int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(m => m.Usuario != null && m.Usuario.EstadoId == filtroEstado);
+                resultados = resultados.Where(m => m.Usuario != null && m.Usuario.EstadoUsuarioId == filtroEstado);
             }
 
             var listaAplanada = resultados.Select(m => new
@@ -114,7 +114,7 @@ namespace SistemaGestionTurnosClinica
                 Apellido = m.Usuario != null ? m.Usuario.Apellido : "",
                 Telefono = m.Usuario != null ? m.Usuario.Telefono : 0,
                 Email = m.Usuario != null ? m.Usuario.Mail : "",
-                Estado = (m.Usuario != null && m.Usuario.Estado != null) ? m.Usuario.Estado.Nombre : "Sin Estado"
+                Estado = (m.Usuario != null && m.Usuario.EstadoUsuario != null) ? m.Usuario.EstadoUsuario.Nombre : "Sin Estado"
             }).ToList();
 
             dgvMedicos.DataSource = null;
@@ -187,7 +187,7 @@ namespace SistemaGestionTurnosClinica
                 txtUsuario.Text = medicoSeleccionado.Usuario.NombreUsuario;
                 txtMail.Text = medicoSeleccionado.Usuario.Mail;
                 txtTelefono.Text = medicoSeleccionado.Usuario.Telefono.ToString();
-                cmbEstado.SelectedValue = medicoSeleccionado.Usuario.EstadoId;
+                cmbEstado.SelectedValue = medicoSeleccionado.Usuario.EstadoUsuarioId;
                 lblUsuarioMedicoSeleccionado.Text = medicoSeleccionado.Usuario.NombreUsuario;
 
                 if (medicoSeleccionado.Matricula != 0)

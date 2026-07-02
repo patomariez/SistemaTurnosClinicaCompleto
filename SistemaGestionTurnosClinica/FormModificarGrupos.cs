@@ -15,7 +15,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormModificarGrupos : Form
     {
         public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public ControladoraModulos controladoraModulos = new ControladoraModulos();
         public ControladoraAcciones controladoraAcciones = new ControladoraAcciones();
         public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
@@ -264,7 +264,7 @@ namespace SistemaGestionTurnosClinica
 
                 txtNombre.Text = grupoSeleccionado.Nombre;
                 txtDescripcion.Text = grupoSeleccionado.Descripcion;
-                cmbEstado.SelectedValue = grupoSeleccionado.EstadoId;
+                cmbEstado.SelectedValue = grupoSeleccionado.EstadoGrupoId;
 
                 listaAccionesGrupo.Clear();
 

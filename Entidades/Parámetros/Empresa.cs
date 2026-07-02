@@ -12,7 +12,7 @@ namespace Entidades.Parámetros
         public int EmpresaId { get; set; }
         public string Nombre { get; set; }
         public virtual ICollection<Plan> Planes { get; set; } = new List<Plan>();
-        public Estado Estado { get; set; }
-        public int EstadoId { get; set; }
+        /*public Estado Estado { get; set; }
+        public int EstadoId { get; set; }*/
     }
 }

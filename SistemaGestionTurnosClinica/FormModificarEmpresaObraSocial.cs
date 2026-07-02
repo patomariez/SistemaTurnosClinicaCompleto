@@ -16,7 +16,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormModificarEmpresaObraSocial : Form
     {
         public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public Empresa empresaSeleccionada;
 
         public FormModificarEmpresaObraSocial()
@@ -50,8 +50,7 @@ namespace SistemaGestionTurnosClinica
             {
                 EmpresaId = e.EmpresaId,
 
-                Nombre = e.Nombre,
-                Estado = e.Estado.Nombre
+                Nombre = e.Nombre
 
             }).ToList();
         }
@@ -116,7 +115,6 @@ namespace SistemaGestionTurnosClinica
                 empresaSeleccionada = controladoraEmpresas.BuscarEmpresaPorId(idSeleccionado);
 
                 txtNombre.Text = empresaSeleccionada.Nombre;
-                cmbEstado.SelectedValue = empresaSeleccionada.EstadoId;
             }
         }
     }

@@ -23,7 +23,6 @@ namespace Modelo
         {
             return context.Planes
                 .Include(p => p.Empresa)
-                .Include(p => p.Estado)
                 .ToList()
                 .AsReadOnly();
         }
@@ -50,7 +49,6 @@ namespace Modelo
         {
             return context.Planes
                 .Include(p => p.Empresa)
-                .Include(p => p.Estado)
                 .FirstOrDefault(p => p.PlanId == idPlan);
         }
 

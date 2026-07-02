@@ -15,7 +15,6 @@ namespace SistemaGestionTurnosClinica
     public partial class FormModificarTipoSanguineo : Form
     {
         public ControladoraTiposSangre controladoraTiposSangre = new ControladoraTiposSangre();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
         public TipoSangre tipoSanguineoSeleccionado;
 
         public FormModificarTipoSanguineo()
@@ -53,11 +52,6 @@ namespace SistemaGestionTurnosClinica
 
             dgvTiposSanguineo.DataSource = null;
             dgvTiposSanguineo.DataSource = controladoraTiposSangre.ListarTiposSanguineos();
-
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -120,7 +114,6 @@ namespace SistemaGestionTurnosClinica
 
                 txtGrupo.Text = tipoSanguineoSeleccionado.Grupo;
                 cmbFactor.SelectedItem = tipoSanguineoSeleccionado.Factor;
-                cmbEstado.SelectedValue = tipoSanguineoSeleccionado.EstadoId;
             }
         }
     }

@@ -35,11 +35,12 @@
             lblMedico = new Label();
             lblFecha = new Label();
             dgvHoras = new DataGridView();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
             btnConfirmarTurno = new Button();
             btnVolver = new Button();
             btnBuscar = new Button();
+            Column2 = new DataGridViewTextBoxColumn();
+            Especialidad = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvHoras).BeginInit();
             SuspendLayout();
             // 
@@ -97,29 +98,15 @@
             // 
             // dgvHoras
             // 
+            dgvHoras.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvHoras.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvHoras.Columns.AddRange(new DataGridViewColumn[] { Column2, Column1 });
+            dgvHoras.Columns.AddRange(new DataGridViewColumn[] { Column2, Especialidad, Column1 });
             dgvHoras.Location = new Point(534, 22);
             dgvHoras.Name = "dgvHoras";
             dgvHoras.RowHeadersWidth = 51;
-            dgvHoras.Size = new Size(304, 186);
+            dgvHoras.Size = new Size(625, 186);
             dgvHoras.TabIndex = 6;
             dgvHoras.CellClick += dgvHoras_CellClick;
-            // 
-            // Column2
-            // 
-            Column2.DataPropertyName = "MedicoNombre";
-            Column2.HeaderText = "Médico";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.Width = 125;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Hora";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.Width = 125;
             // 
             // btnConfirmarTurno
             // 
@@ -151,12 +138,33 @@
             btnBuscar.UseVisualStyleBackColor = true;
             btnBuscar.Click += btnBuscar_Click;
             // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "Medico";
+            Column2.HeaderText = "Médico";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            // 
+            // Especialidad
+            // 
+            Especialidad.DataPropertyName = "Especialidad";
+            Especialidad.HeaderText = "Especialidad";
+            Especialidad.MinimumWidth = 6;
+            Especialidad.Name = "Especialidad";
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "Hora";
+            Column1.HeaderText = "Hora";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
             // FormRegistrarTurno
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(850, 290);
+            ClientSize = new Size(1171, 290);
             Controls.Add(btnBuscar);
             Controls.Add(btnVolver);
             Controls.Add(btnConfirmarTurno);
@@ -188,6 +196,7 @@
         private Button btnVolver;
         private Button btnBuscar;
         private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Especialidad;
         private DataGridViewTextBoxColumn Column1;
     }
 }

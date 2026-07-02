@@ -15,7 +15,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormModificarPlanObraSocial : Form
     {
         public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
         public Plan planSeleccionado;
 
@@ -33,12 +33,6 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
-            cmbEstado.SelectedIndex = -1;
-
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
             cmbEmpresa.DataSource = null;
@@ -60,8 +54,7 @@ namespace SistemaGestionTurnosClinica
                 Nombre = p.Nombre,
                 Descuento = p.Descuento,
 
-                NombreEmpresa = p.Empresa.Nombre,
-                Estado = p.Estado.Nombre
+                NombreEmpresa = p.Empresa.Nombre
 
             }).ToList();
         }
@@ -88,12 +81,6 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(e => e.EmpresaId == filtroEmpresa);
             }
 
-            if (cmbEstado.SelectedIndex >= 0)
-            {
-                int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(e => e.EstadoId == filtroEstado);
-            }
-
             var resultadosAplanados = resultados.Select(p => new
             {
                 PlanId = p.PlanId,
@@ -101,9 +88,7 @@ namespace SistemaGestionTurnosClinica
                 Nombre = p.Nombre,
                 Descuento = p.Descuento,
 
-                NombreEmpresa = p.Empresa.Nombre,
-                Estado = p.Estado.Nombre
-
+                NombreEmpresa = p.Empresa.Nombre
             }).ToList();
 
             dgvPlanes.DataSource = null;
@@ -183,7 +168,6 @@ namespace SistemaGestionTurnosClinica
                 txtNombre.Text = planSeleccionado.Nombre;
                 txtDescuento.Text = planSeleccionado.Descuento.ToString();
                 cmbEmpresa.SelectedValue = planSeleccionado.EmpresaId;
-                cmbEstado.SelectedValue = planSeleccionado.EstadoId;
             }
         }
     }

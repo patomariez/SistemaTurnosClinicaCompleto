@@ -35,7 +35,6 @@ namespace Controladora
                 planNuevo.Nombre = nombre;
                 planNuevo.Descuento = descuento;
                 planNuevo.EmpresaId = idEmpresa;
-                planNuevo.EstadoId = 1;
 
                 repositorioPlanes.Agregar(planNuevo);
             }
@@ -51,7 +50,6 @@ namespace Controladora
                 planExistente.Nombre = nombre;
                 planExistente.Descuento = descuento;
                 planExistente.EmpresaId = idEmpresa;
-                planExistente.EstadoId = idEstado;
 
                 repositorioPlanes.Modificar(planExistente);
             }

@@ -14,7 +14,7 @@ namespace Entidades.Core
         public TurnoCancelado(Turno turno) : base(turno) { }
 
         public override void Confirmar() => throw new Exception("El turno ya finalizó");
-        public override void Cancelar() => throw new Exception("No podés cancelar un turno que ya fue atendido");
+        public override void Cancelar() => throw new Exception("No podés cancelar un turno que ya fue cancelado");
         public override void Atender() => throw new Exception("El turno ya finalizó");
         public override void MarcarAusente() => throw new Exception("El turno ya está finalizado");
     }

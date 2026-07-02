@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace Entidades.Seguridad
 {
-    public class Estado
+    public class EstadoGrupo
     {
-        public int EstadoId { get; set; }
+        public int EstadoGrupoId { get; set; }
         public string Nombre { get; set; }
 
         public override string ToString()

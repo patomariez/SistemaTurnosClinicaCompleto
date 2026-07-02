@@ -37,7 +37,7 @@ namespace Controladora
                 Grupo grupoNuevo = new Grupo();
                 grupoNuevo.Nombre = nombre;
                 grupoNuevo.Descripcion = descripcion;
-                grupoNuevo.EstadoId = 1;
+                grupoNuevo.EstadoGrupoId = 1;
 
                 foreach (var id in idsAccionesSeleccionadas)
                 {
@@ -70,7 +70,7 @@ namespace Controladora
                 {
                     grupo.Nombre = nombre;
                     grupo.Descripcion = descripcion;
-                    grupo.EstadoId = idEstado;
+                    grupo.EstadoGrupoId = idEstado;
 
 
                     var accionesParaQuitar = grupo.Acciones.Where(a => !idsAccionesFinales.Contains(a.AccionId)).ToList();

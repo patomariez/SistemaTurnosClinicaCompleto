@@ -12,12 +12,12 @@ namespace Entidades.Parámetros
         public int TipoSangreId { get; set; }
         public string Grupo { get; set; }
         public string Factor {  get; set; }
-        public Estado Estado { get; set; }
-        public int EstadoId { get; set; }
+        /*public Estado Estado { get; set; }
+        public int EstadoId { get; set; }*/
 
-        public string GrupoYFactor()
+        public string GrupoYFactor
         {
-            return $"{Grupo}{Factor}";
+            get { return $"{Grupo}{Factor}"; }
         }
     }
 }

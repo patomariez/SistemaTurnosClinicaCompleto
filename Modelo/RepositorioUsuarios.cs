@@ -23,7 +23,7 @@ namespace Modelo
             return context.Usuarios
                 .Include(u => u.Grupos)
                 .Include(u => u.Acciones)
-                .Include(u => u.Estado)
+                .Include(u => u.EstadoUsuario)
                 .ToList()
                 .AsReadOnly();
         }

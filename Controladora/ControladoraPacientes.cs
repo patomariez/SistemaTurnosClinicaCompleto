@@ -26,7 +26,7 @@ namespace Controladora
             }
         }
 
-        public void RegistrarDatos(int idUsuario, int dni, DateOnly fechaNacimiento, string direccion, int idTipoSangre, int idPlan, string historial)
+        public void RegistrarDatos(int idUsuario, int dni, DateOnly fechaNacimiento, string direccion, int idTipoSangre, int? idPlan, string historial)
         {
             using (var context = new Context())
             {
@@ -109,7 +109,7 @@ namespace Controladora
             }
         }
 
-        public bool ValidarTipoEnUso(int idTipo)
+        public bool ValidarTipoSangreEnUso(int idTipo)
         {
             using (var context = new Context())
             {

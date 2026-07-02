@@ -12,8 +12,8 @@ namespace Entidades.Seguridad
         public int GrupoId { get; set; }
         public string Nombre { get; set; }
         public string Descripcion { get; set; }
-        public Estado Estado { get; set; }
-        public int EstadoId { get; set; }
+        public EstadoGrupo EstadoGrupo { get; set; }
+        public int EstadoGrupoId { get; set; }
         public virtual ICollection<Usuario> Usuarios { get; set; } = new List<Usuario>();
         public virtual ICollection<Accion> Acciones { get; set; } = new List<Accion>();
         public virtual ICollection<Grupo> Subgrupos { get; set; } = new List<Grupo>();

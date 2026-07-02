@@ -16,7 +16,7 @@ namespace SistemaGestionTurnosClinica
     {
         public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
         public ControladoraAcciones controladoraAcciones = new ControladoraAcciones();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public ControladoraModulos controladoraModulos = new ControladoraModulos();
         public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
         public Usuario usuarioSeleccionado;
@@ -130,12 +130,6 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(u => u.Apellido.ToLower().Contains(filtroApellido));
             }
 
-            if (cmbEstado.SelectedIndex >= 0)
-            {
-                int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(u => u.EstadoId == filtroEstado);
-            }
-
             dgvUsuarios.DataSource = null;
             dgvUsuarios.DataSource = resultados.ToList();
         }
@@ -186,7 +180,7 @@ namespace SistemaGestionTurnosClinica
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
-                cmbEstado.SelectedValue = usuarioSeleccionado.EstadoId;
+                cmbEstado.SelectedValue = usuarioSeleccionado.EstadoUsuarioId;
 
                 listaAccionesUsuario.Clear();
 

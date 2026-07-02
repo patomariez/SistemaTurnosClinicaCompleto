@@ -36,7 +36,7 @@ namespace SistemaGestionTurnosClinica
         public void RefrescarGrilla()
         {
             var misTurnos = controladoraTurnos.ListarTurnos()
-                .Where(t => t.PacienteId == idPacienteActual && t.EstadoTurno.Nombre == "Pendiente")
+                .Where(t => t.PacienteId == idPacienteActual && t.EstadoLogico is not TurnoPendiente)
                 .ToList();
 
             CargarDataGrid(misTurnos);
@@ -118,6 +118,17 @@ namespace SistemaGestionTurnosClinica
                 if (turnoSeleccionado == null)
                 {
                     MessageBox.Show("Recuerde seleccionar un turno de la lista para cancelar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DateTime fechaHoraTurno = turnoSeleccionado.Fecha.ToDateTime(turnoSeleccionado.Hora);
+
+                TimeSpan tiempoRestante = fechaHoraTurno - DateTime.Now;
+
+                if (tiempoRestante.TotalHours < 24)
+                {
+                    MessageBox.Show("Lo sentimos, los turnos solo se pueden cancelar o reprogramar con al menos 24 horas de anticipación",
+                                    "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 

@@ -16,7 +16,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormGestionarDatosPacienteVISTASUPERIOR : Form
     {
         public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
         public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
         public ControladoraTiposSangre controladoraTipoSanguineo = new ControladoraTiposSangre();
@@ -51,7 +51,7 @@ namespace SistemaGestionTurnosClinica
                 Telefono = p.Usuario != null ? p.Usuario.Telefono : 0,
                 Email = p.Usuario != null ? p.Usuario.Mail : "",
 
-                Estado = (p.Usuario != null && p.Usuario.Estado != null) ? p.Usuario.Estado.Nombre : "Sin Estado"
+                Estado = (p.Usuario != null && p.Usuario.EstadoUsuario != null) ? p.Usuario.EstadoUsuario.Nombre : "Sin Estado"
 
             }).ToList();
 
@@ -117,7 +117,7 @@ namespace SistemaGestionTurnosClinica
             if (cmbEstado.SelectedIndex >= 0)
             {
                 int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.EstadoId == filtroEstado);
+                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.EstadoUsuarioId == filtroEstado);
             }
 
             var listaAplanada = resultados.Select(p => new
@@ -128,7 +128,7 @@ namespace SistemaGestionTurnosClinica
                 Apellido = p.Usuario != null ? p.Usuario.Apellido : "",
                 Telefono = p.Usuario != null ? p.Usuario.Telefono : 0,
                 Email = p.Usuario != null ? p.Usuario.Mail : "",
-                Estado = (p.Usuario != null && p.Usuario.Estado != null) ? p.Usuario.Estado.Nombre : "Sin Estado"
+                Estado = (p.Usuario != null && p.Usuario.EstadoUsuario != null) ? p.Usuario.EstadoUsuario.Nombre : "Sin Estado"
             }).ToList();
 
             dgvPacientes.DataSource = null;
@@ -207,7 +207,7 @@ namespace SistemaGestionTurnosClinica
                 txtUsuario.Text = pacienteSeleccionado.Usuario.NombreUsuario;
                 txtMail.Text = pacienteSeleccionado.Usuario.Mail;
                 txtTelefono.Text = pacienteSeleccionado.Usuario.Telefono.ToString();
-                cmbEstado.SelectedValue = pacienteSeleccionado.Usuario.EstadoId;
+                cmbEstado.SelectedValue = pacienteSeleccionado.Usuario.EstadoUsuarioId;
 
                 lblUsuarioPaciente.Text = pacienteSeleccionado.Usuario.NombreUsuario;
 

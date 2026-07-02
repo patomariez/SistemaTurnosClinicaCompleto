@@ -17,7 +17,7 @@ namespace SistemaGestionTurnosClinica
     {
         public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
         public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public Grupo grupoSeleccionado;
 
         public FormEliminarGrupo()

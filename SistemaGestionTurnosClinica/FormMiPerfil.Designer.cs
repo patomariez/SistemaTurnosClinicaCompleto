@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            TreeNode treeNode5 = new TreeNode("Crear");
-            TreeNode treeNode6 = new TreeNode("Reprogramar");
-            TreeNode treeNode7 = new TreeNode("Cancelar");
-            TreeNode treeNode8 = new TreeNode("Turnos", new TreeNode[] { treeNode5, treeNode6, treeNode7 });
+            TreeNode treeNode1 = new TreeNode("Crear");
+            TreeNode treeNode2 = new TreeNode("Reprogramar");
+            TreeNode treeNode3 = new TreeNode("Cancelar");
+            TreeNode treeNode4 = new TreeNode("Turnos", new TreeNode[] { treeNode1, treeNode2, treeNode3 });
             btnGuardar = new Button();
             lblUsuario = new Label();
             lblApellido = new Label();
@@ -100,6 +100,7 @@
             // 
             txtUsuario.Location = new Point(126, 40);
             txtUsuario.Name = "txtUsuario";
+            txtUsuario.ReadOnly = true;
             txtUsuario.Size = new Size(210, 27);
             txtUsuario.TabIndex = 4;
             // 
@@ -135,6 +136,7 @@
             // 
             txtEmail.Location = new Point(491, 95);
             txtEmail.Name = "txtEmail";
+            txtEmail.ReadOnly = true;
             txtEmail.Size = new Size(237, 27);
             txtEmail.TabIndex = 8;
             // 
@@ -281,16 +283,16 @@
             // 
             treeViewAcciones.Location = new Point(18, 16);
             treeViewAcciones.Name = "treeViewAcciones";
-            treeNode5.Name = "Nodo1";
-            treeNode5.Text = "Crear";
-            treeNode6.Name = "Nodo2";
-            treeNode6.Text = "Reprogramar";
-            treeNode7.Name = "Nodo3";
-            treeNode7.Text = "Cancelar";
-            treeNode8.Name = "Nodo0";
-            treeNode8.Text = "Turnos";
-            treeViewAcciones.Nodes.AddRange(new TreeNode[] { treeNode8 });
-            treeViewAcciones.Size = new Size(292, 197);
+            treeNode1.Name = "Nodo1";
+            treeNode1.Text = "Crear";
+            treeNode2.Name = "Nodo2";
+            treeNode2.Text = "Reprogramar";
+            treeNode3.Name = "Nodo3";
+            treeNode3.Text = "Cancelar";
+            treeNode4.Name = "Nodo0";
+            treeNode4.Text = "Turnos";
+            treeViewAcciones.Nodes.AddRange(new TreeNode[] { treeNode4 });
+            treeViewAcciones.Size = new Size(342, 197);
             treeViewAcciones.TabIndex = 0;
             // 
             // FormMiPerfil

@@ -8,28 +8,28 @@ using System.Threading.Tasks;
 
 namespace Controladora
 {
-    public class ControladoraEstados
+    public class ControladoraEstadosUsuario
     {
-        private static ControladoraEstados instancia;
+        private static ControladoraEstadosUsuario instancia;
 
-        public static ControladoraEstados Instancia
+        public static ControladoraEstadosUsuario Instancia
         {
             get
             {
                 if (instancia == null)
                 {
-                    return instancia = new ControladoraEstados();
+                    return instancia = new ControladoraEstadosUsuario();
                 }
 
                 return instancia;
             }
         }
 
-        public IReadOnlyCollection<Estado> ListarEstados()
+        public IReadOnlyCollection<EstadoUsuario> ListarEstados()
         {
             using (var context = new Context())
             {
-                var repositorioEstados = new RepositorioEstados(context);
+                var repositorioEstados = new RepositorioEstadosUsuario(context);
                 return repositorioEstados.Listar();
             }
         }

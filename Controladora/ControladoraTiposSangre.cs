@@ -33,7 +33,6 @@ namespace Controladora
                 TipoSangre tipoNuevo = new TipoSangre();
                 tipoNuevo.Grupo = grupo;
                 tipoNuevo.Factor = factor;
-                tipoNuevo.EstadoId = 1;
 
                 repositorioTiposSangre.Agregar(tipoNuevo);
             }
@@ -48,7 +47,6 @@ namespace Controladora
 
                 tipoExistente.Grupo = grupo;
                 tipoExistente.Factor = factor;
-                tipoExistente.EstadoId = idEstado;
 
                 repositorioTiposSangre.Modificar(tipoExistente);
             }

@@ -50,6 +50,9 @@ namespace Modelo
         {
             return context.Pacientes
                 .Include(p => p.Usuario)
+                .Include(p => p.TipoSangre)
+                .Include(p => p.PlanObraSocial)
+                    .ThenInclude(pl => pl.Empresa)
                 .FirstOrDefault(p => p.UsuarioId == idUsuario);
         }
 
@@ -67,7 +70,7 @@ namespace Modelo
         {
             return context.Pacientes
                           .Include(p => p.Usuario)
-                          .Include(p => p.Usuario.Estado)
+                          .Include(p => p.Usuario.EstadoUsuario)
                           .ToList();
         }
 

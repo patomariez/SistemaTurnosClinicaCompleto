@@ -85,6 +85,7 @@ namespace SistemaGestionTurnosClinica
             dgvGruposPadre.DataSource = controladoraGrupos.ListarGrupos().ToList();
         }
 
+
         public void CargarCombobox()
         {
             cmbModulo.DisplayMember = "Nombre";
@@ -173,7 +174,7 @@ namespace SistemaGestionTurnosClinica
                 if (accionGrilla != null)
                 {
                     bool yaEstaSeleccionada = listaAccionesGrupo.Any(a => a.AccionId == accionGrilla.AccionId);
-                    fila.Cells["Estado"].Value = yaEstaSeleccionada;
+                    fila.Cells["Asignado"].Value = yaEstaSeleccionada;
                 }
             }
 

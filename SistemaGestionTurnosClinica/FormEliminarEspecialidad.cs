@@ -17,7 +17,7 @@ namespace SistemaGestionTurnosClinica
     {
         public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
         public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosEspecialidad controladoraEstadosEspecialidad = new ControladoraEstadosEspecialidad();
         public Especialidad especialidadSeleccionada;
 
         public FormEliminarEspecialidad()
@@ -51,9 +51,9 @@ namespace SistemaGestionTurnosClinica
             dgvEspecialidades.DataSource = controladoraEspecialidades.ListarEspecialidades();
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = controladoraEstadosEspecialidad.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
+            cmbEstado.ValueMember = "EstadoEspecialidadId";
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -64,12 +64,6 @@ namespace SistemaGestionTurnosClinica
             {
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
                 resultados = resultados.Where(e => e.Nombre.ToLower().Contains(filtroNombre));
-            }
-
-            if (cmbEstado.SelectedIndex >= 0)
-            {
-                int filtroEstado = Convert.ToInt32(cmbEstado.SelectedItem);
-                resultados = resultados.Where(e => e.EstadoId == filtroEstado);
             }
 
             dgvEspecialidades.DataSource = null;
@@ -133,7 +127,7 @@ namespace SistemaGestionTurnosClinica
                 especialidadSeleccionada = (Especialidad)dgvEspecialidades.Rows[e.RowIndex].DataBoundItem;
 
                 txtNombre.Text = especialidadSeleccionada.Nombre;
-                cmbEstado.SelectedValue = especialidadSeleccionada.EstadoId;
+                cmbEstado.SelectedValue = especialidadSeleccionada.EstadoEspecialidadId;
             }
         }
     }

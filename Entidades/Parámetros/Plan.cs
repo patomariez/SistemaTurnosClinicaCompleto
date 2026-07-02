@@ -15,8 +15,8 @@ namespace Entidades.Parámetros
         public Empresa Empresa { get; set; }
         public int EmpresaId { get; set; }
         public decimal Descuento { get; set; }
-        public Estado Estado { get; set; }
-        public int EstadoId { get; set; }
+        /*public Estado Estado { get; set; }
+        public int EstadoId { get; set; }*/
         public virtual ICollection<Paciente> Pacientes { get; set; } = new List<Paciente>();
 
         public override string ToString() 

@@ -89,7 +89,7 @@ namespace SistemaGestionTurnosClinica
                     lblNombreCompletar.Text = paciente.Usuario.Nombre;
                     lblDniCompletar.Text = paciente.DNI.ToString();
                     lblFechaNacimientoCompletar.Text = paciente.FechaNacimiento.ToString();
-                    lblTipoSangreCompletar.Text = paciente.TipoSangre.GrupoYFactor();
+                    lblTipoSangreCompletar.Text = paciente.TipoSangre.GrupoYFactor;
                     lblTelefonoCompletar.Text = paciente.Usuario.Telefono.ToString();
                     lblEmailCompletar.Text = paciente.Usuario.Mail;
                     lblEmpresaCompletar.Text = paciente.PlanObraSocial.Empresa.Nombre;

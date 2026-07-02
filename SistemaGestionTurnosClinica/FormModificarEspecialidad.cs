@@ -16,7 +16,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormModificarEspecialidad : Form
     {
         public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosEspecialidad controladoraEstadosEspecialidad = new ControladoraEstadosEspecialidad();
         public Especialidad especialidadSeleccionada;
 
         public FormModificarEspecialidad()
@@ -48,11 +48,6 @@ namespace SistemaGestionTurnosClinica
 
             dgvEspecialidades.DataSource = null;
             dgvEspecialidades.DataSource = controladoraEspecialidades.ListarEspecialidades();
-
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -64,11 +59,10 @@ namespace SistemaGestionTurnosClinica
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
                 resultados = resultados.Where(e => e.Nombre.ToLower().Contains(filtroNombre));
             }
-
             if (cmbEstado.SelectedIndex >= 0)
             {
                 int filtroEstado = Convert.ToInt32(cmbEstado.SelectedItem);
-                resultados = resultados.Where(e => e.EstadoId == filtroEstado);
+                resultados = resultados.Where(e => e.EstadoEspecialidadId == filtroEstado);
             }
 
             dgvEspecialidades.DataSource = null;
@@ -137,7 +131,7 @@ namespace SistemaGestionTurnosClinica
                 especialidadSeleccionada = (Especialidad)dgvEspecialidades.Rows[e.RowIndex].DataBoundItem;
 
                 txtNombre.Text = especialidadSeleccionada.Nombre;
-                cmbEstado.SelectedValue = especialidadSeleccionada.EstadoId;
+                cmbEstado.SelectedValue = especialidadSeleccionada.EstadoEspecialidadId;
             }
         }
     }

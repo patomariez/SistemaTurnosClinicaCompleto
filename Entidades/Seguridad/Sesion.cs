@@ -8,7 +8,7 @@ namespace Entidades.Seguridad
 {
     public class Sesion
     {
-        private static Sesion _instancia;
+        private static Sesion instancia;
 
         public Usuario UsuarioLogueado { get; private set; }
         public List<Accion> PermisosEfectivos { get; set; }
@@ -19,11 +19,11 @@ namespace Entidades.Seguridad
         {
             get
             {
-                if (_instancia == null)
+                if (instancia == null)
                 {
-                    _instancia = new Sesion();
+                    instancia = new Sesion();
                 }
-                return _instancia;
+                return instancia;
             }
         }
 

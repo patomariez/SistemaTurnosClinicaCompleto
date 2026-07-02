@@ -33,7 +33,6 @@ namespace Controladora
                 var repositorioEmpresas = new RepositorioEmpresas(context);
                 Empresa empresaNueva = new Empresa();
                 empresaNueva.Nombre = nombre;
-                empresaNueva.EstadoId = 1;
 
                 repositorioEmpresas.Agregar(empresaNueva);
             }
@@ -47,7 +46,6 @@ namespace Controladora
                 var empresaExistente = repositorioEmpresas.BuscarEmpresaPorId(empresaId);
 
                 empresaExistente.Nombre = nombre;
-                empresaExistente.EstadoId = idEstado;
 
                 repositorioEmpresas.Modificar(empresaExistente);
             }

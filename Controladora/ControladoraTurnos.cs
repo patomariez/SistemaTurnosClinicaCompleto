@@ -165,12 +165,12 @@ namespace Controladora
             }
         }
 
-        public void MarcarAsistencia(int turnoId, bool estaPresente)
+        public void MarcarAsistencia(int idTurno, bool estaPresente)
         {
             using (var context = new Context())
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
-                Turno turno = repositorioTurnos.BuscarTurnoPorId(turnoId);
+                Turno turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
                 turno.RestaurarEstadoDesdeBD();
 

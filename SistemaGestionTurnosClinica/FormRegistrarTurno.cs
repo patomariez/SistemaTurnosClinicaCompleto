@@ -45,10 +45,17 @@ namespace SistemaGestionTurnosClinica
             cmbEspecialidad.DataSource = controladoraEspecialidades.ListarEspecialidades();
             cmbEspecialidad.SelectedIndex = -1;
 
-            cmbMedico.DisplayMember = "Usuario.NombreUsuario";
-            cmbMedico.ValueMember = "MedicoId";
+            var listaMedicos = controladoraMedicos.ListarMedicosConUsuario();
+
             cmbMedico.DataSource = null;
-            cmbMedico.DataSource = controladoraMedicos.ListarMedicosConUsuario();
+            cmbMedico.DataSource = listaMedicos.Select(m => new
+            {
+                MedicoId = m.PersonaId,
+                NombreCompleto = m.Usuario.NombreCompleto
+            }).ToList();
+
+            cmbMedico.DisplayMember = "NombreCompleto";
+            cmbMedico.ValueMember = "MedicoId";
             cmbMedico.SelectedIndex = -1;
         }
 
@@ -100,9 +107,17 @@ namespace SistemaGestionTurnosClinica
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
 
+
+                var listaMedicos = controladoraMedicos.ListarMedicosPorEspecialidad(idEspecialidad);
+
                 cmbMedico.DataSource = null;
-                cmbMedico.DataSource = controladoraMedicos.ListarMedicosPorEspecialidad(idEspecialidad);
-                cmbMedico.DisplayMember = "Usuario.NombreCompleto";
+                cmbMedico.DataSource = listaMedicos.Select(m => new
+                {
+                    MedicoId = m.PersonaId,
+                    NombreCompleto = m.Usuario.NombreCompleto
+                }).ToList();
+
+                cmbMedico.DisplayMember = "NombreCompleto";
                 cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.SelectedIndex = -1;
             }
@@ -119,9 +134,8 @@ namespace SistemaGestionTurnosClinica
                 int idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
                 Medico medico = controladoraMedicos.BuscarMedicoPorId(idMedico);
 
-                int idEspecialidad = cmbEspecialidad.SelectedIndex >= 0
-                                     ? Convert.ToInt32(cmbEspecialidad.SelectedValue)
-                                     : medico.Especialidades.First().EspecialidadId;
+                int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
+                var especialidad = controladoraEspecialidades.BuscarEspecialidadPorId(idEspecialidad);
 
                 var horasDisponibles = controladoraTurnos.ObtenerHorariosDisponibles(idMedico, fechaElegida);
 
@@ -130,8 +144,9 @@ namespace SistemaGestionTurnosClinica
                     listaParaGrilla.Add(new
                     {
                         MedicoId = idMedico,
-                        EspecialidadId = idEspecialidad,
-                        MedicoNombre = $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}",
+                        Especialidad = especialidad.Nombre,
+                        EspecialidadId = especialidad.EspecialidadId,
+                        Medico = medico.Usuario.NombreCompleto,
                         Hora = hora.ToString("HH:mm")
                     });
                 }
@@ -151,7 +166,7 @@ namespace SistemaGestionTurnosClinica
                         {
                             MedicoId = medico.PersonaId,
                             EspecialidadId = idEspecialidad,
-                            MedicoNombre = $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}",
+                            MedicoNombre = medico.Usuario.NombreCompleto,
                             Hora = hora.ToString("HH:mm")
                         });
                     }

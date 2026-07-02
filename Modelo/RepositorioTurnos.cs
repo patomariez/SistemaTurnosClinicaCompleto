@@ -19,7 +19,14 @@ namespace Modelo
 
         public IReadOnlyCollection<Turno> Listar()
         {
-            return context.Turnos.ToList().AsReadOnly();
+            return context.Turnos
+                .Include(t => t.Paciente)
+                    .ThenInclude(p => p.Usuario)
+                .Include(t => t.Medico)
+                    .ThenInclude(m => m.Usuario)
+                .Include(t => t.Especialidad)
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Turno turno)

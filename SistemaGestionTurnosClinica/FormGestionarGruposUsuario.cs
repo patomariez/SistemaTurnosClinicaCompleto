@@ -15,7 +15,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormGestionarGruposUsuario : Form
     {
         public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
         public Usuario usuarioSeleccionado;
 
@@ -81,7 +81,7 @@ namespace SistemaGestionTurnosClinica
                 Usuario = u.NombreUsuario,
                 Nombre = u.Nombre,
                 Apellido = u.Apellido,
-                Estado = u.Estado.Nombre
+                Estado = u.EstadoUsuario.Nombre
 
             }).ToList();
 
@@ -145,7 +145,7 @@ namespace SistemaGestionTurnosClinica
             if (cmbEstado.SelectedIndex >= 0)
             {
                 int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(u => u.EstadoId == filtroEstado);
+                resultados = resultados.Where(u => u.EstadoUsuarioId == filtroEstado);
             }
 
             var resultadosAplanados = resultados.Select(u => new
@@ -158,7 +158,7 @@ namespace SistemaGestionTurnosClinica
                 Telefono = u.Telefono,
                 Mail = u.Mail,
 
-                Estado = u.Estado.Nombre
+                Estado = u.EstadoUsuario.Nombre
             }).ToList();
 
             dgvUsuarios.DataSource = null;
@@ -182,7 +182,7 @@ namespace SistemaGestionTurnosClinica
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
-                cmbEstado.SelectedValue = usuarioSeleccionado.EstadoId;
+                cmbEstado.SelectedValue = usuarioSeleccionado.EstadoUsuarioId;
 
                 MarcarGruposDelUsuario();
             }

@@ -30,11 +30,12 @@
         {
             lblAcciones = new Label();
             dgvAcciones = new DataGridView();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column5 = new DataGridViewTextBoxColumn();
-            Column6 = new DataGridViewTextBoxColumn();
-            Column7 = new DataGridViewTextBoxColumn();
-            Column8 = new DataGridViewCheckBoxColumn();
+            Nombre = new DataGridViewTextBoxColumn();
+            Descripcion = new DataGridViewTextBoxColumn();
+            Modulo = new DataGridViewTextBoxColumn();
+            Formulario = new DataGridViewTextBoxColumn();
+            Asignado = new DataGridViewCheckBoxColumn();
+            AccionId = new DataGridViewTextBoxColumn();
             btnVolver = new Button();
             txtNombre = new TextBox();
             btnAgregar = new Button();
@@ -51,6 +52,10 @@
             dgvGruposPadre = new DataGridView();
             lstGruposPadre = new ListBox();
             lblDependeDe = new Label();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column8 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewCheckBoxColumn();
+            GrupoId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvGruposPadre).BeginInit();
             SuspendLayout();
@@ -68,7 +73,7 @@
             // 
             dgvAcciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAcciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAcciones.Columns.AddRange(new DataGridViewColumn[] { Column4, Column5, Column6, Column7, Column8 });
+            dgvAcciones.Columns.AddRange(new DataGridViewColumn[] { Nombre, Descripcion, Modulo, Formulario, Asignado, AccionId });
             dgvAcciones.Location = new Point(16, 173);
             dgvAcciones.Name = "dgvAcciones";
             dgvAcciones.RowHeadersWidth = 51;
@@ -77,35 +82,47 @@
             dgvAcciones.CellValueChanged += dgvAcciones_CellValueChanged;
             dgvAcciones.CurrentCellDirtyStateChanged += dgvAcciones_CurrentCellDirtyStateChanged;
             // 
-            // Column4
+            // Nombre
             // 
-            Column4.HeaderText = "Nombre";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
+            Nombre.DataPropertyName = "Nombre";
+            Nombre.HeaderText = "Nombre";
+            Nombre.MinimumWidth = 6;
+            Nombre.Name = "Nombre";
             // 
-            // Column5
+            // Descripcion
             // 
-            Column5.HeaderText = "Descripción";
-            Column5.MinimumWidth = 6;
-            Column5.Name = "Column5";
+            Descripcion.DataPropertyName = "Descripcion";
+            Descripcion.HeaderText = "Descripción";
+            Descripcion.MinimumWidth = 6;
+            Descripcion.Name = "Descripcion";
             // 
-            // Column6
+            // Modulo
             // 
-            Column6.HeaderText = "Módulo";
-            Column6.MinimumWidth = 6;
-            Column6.Name = "Column6";
+            Modulo.DataPropertyName = "Modulo";
+            Modulo.HeaderText = "Módulo";
+            Modulo.MinimumWidth = 6;
+            Modulo.Name = "Modulo";
             // 
-            // Column7
+            // Formulario
             // 
-            Column7.HeaderText = "Formulario";
-            Column7.MinimumWidth = 6;
-            Column7.Name = "Column7";
+            Formulario.DataPropertyName = "Formulario";
+            Formulario.HeaderText = "Formulario";
+            Formulario.MinimumWidth = 6;
+            Formulario.Name = "Formulario";
             // 
-            // Column8
+            // Asignado
             // 
-            Column8.HeaderText = "Estado";
-            Column8.MinimumWidth = 6;
-            Column8.Name = "Column8";
+            Asignado.HeaderText = "Asignado";
+            Asignado.MinimumWidth = 6;
+            Asignado.Name = "Asignado";
+            // 
+            // AccionId
+            // 
+            AccionId.DataPropertyName = "AccionId";
+            AccionId.HeaderText = "AccionId";
+            AccionId.MinimumWidth = 6;
+            AccionId.Name = "AccionId";
+            AccionId.Visible = false;
             // 
             // btnVolver
             // 
@@ -119,7 +136,7 @@
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(122, 25);
+            txtNombre.Location = new Point(200, 32);
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(151, 27);
             txtNombre.TabIndex = 50;
@@ -136,7 +153,7 @@
             // 
             // txtDescripcion
             // 
-            txtDescripcion.Location = new Point(423, 22);
+            txtDescripcion.Location = new Point(501, 29);
             txtDescripcion.Name = "txtDescripcion";
             txtDescripcion.Size = new Size(151, 27);
             txtDescripcion.TabIndex = 47;
@@ -144,7 +161,7 @@
             // lblDescripcion
             // 
             lblDescripcion.AutoSize = true;
-            lblDescripcion.Location = new Point(327, 25);
+            lblDescripcion.Location = new Point(405, 32);
             lblDescripcion.Name = "lblDescripcion";
             lblDescripcion.Size = new Size(90, 20);
             lblDescripcion.TabIndex = 46;
@@ -153,7 +170,7 @@
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(47, 25);
+            lblNombre.Location = new Point(125, 32);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 45;
@@ -196,7 +213,7 @@
             // 
             // btnTodos
             // 
-            btnTodos.Location = new Point(731, 86);
+            btnTodos.Location = new Point(704, 132);
             btnTodos.Name = "btnTodos";
             btnTodos.Size = new Size(94, 29);
             btnTodos.TabIndex = 65;
@@ -206,7 +223,7 @@
             // 
             // btnFiltrar
             // 
-            btnFiltrar.Location = new Point(731, 40);
+            btnFiltrar.Location = new Point(704, 86);
             btnFiltrar.Name = "btnFiltrar";
             btnFiltrar.Size = new Size(94, 29);
             btnFiltrar.TabIndex = 64;
@@ -217,7 +234,7 @@
             // lstAccionesGrupo
             // 
             lstAccionesGrupo.FormattingEnabled = true;
-            lstAccionesGrupo.Location = new Point(911, 173);
+            lstAccionesGrupo.Location = new Point(902, 173);
             lstAccionesGrupo.Name = "lstAccionesGrupo";
             lstAccionesGrupo.Size = new Size(259, 244);
             lstAccionesGrupo.TabIndex = 66;
@@ -226,6 +243,7 @@
             // 
             dgvGruposPadre.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvGruposPadre.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvGruposPadre.Columns.AddRange(new DataGridViewColumn[] { Column2, Column8, Column3, GrupoId });
             dgvGruposPadre.Location = new Point(16, 491);
             dgvGruposPadre.Name = "dgvGruposPadre";
             dgvGruposPadre.RowHeadersWidth = 51;
@@ -237,7 +255,7 @@
             // lstGruposPadre
             // 
             lstGruposPadre.FormattingEnabled = true;
-            lstGruposPadre.Location = new Point(911, 491);
+            lstGruposPadre.Location = new Point(902, 491);
             lstGruposPadre.Name = "lstGruposPadre";
             lstGruposPadre.Size = new Size(259, 184);
             lstGruposPadre.TabIndex = 68;
@@ -250,6 +268,34 @@
             lblDependeDe.Size = new Size(94, 20);
             lblDependeDe.TabIndex = 69;
             lblDependeDe.Text = "Depende de:";
+            // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "Nombre";
+            Column2.HeaderText = "Nombre";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            // 
+            // Column8
+            // 
+            Column8.DataPropertyName = "Descripcion";
+            Column8.HeaderText = "Descripción";
+            Column8.MinimumWidth = 6;
+            Column8.Name = "Column8";
+            // 
+            // Column3
+            // 
+            Column3.HeaderText = "Asignado";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            // 
+            // GrupoId
+            // 
+            GrupoId.DataPropertyName = "GrupoId";
+            GrupoId.HeaderText = "GrupoId";
+            GrupoId.MinimumWidth = 6;
+            GrupoId.Name = "GrupoId";
+            GrupoId.Visible = false;
             // 
             // FormAgregarGrupo
             // 
@@ -288,11 +334,6 @@
 
         private Label lblAcciones;
         private DataGridView dgvAcciones;
-        private DataGridViewTextBoxColumn Column4;
-        private DataGridViewTextBoxColumn Column5;
-        private DataGridViewTextBoxColumn Column6;
-        private DataGridViewTextBoxColumn Column7;
-        private DataGridViewCheckBoxColumn Column8;
         private Button btnVolver;
         private TextBox txtNombre;
         private Button btnAgregar;
@@ -309,5 +350,15 @@
         private DataGridView dgvGruposPadre;
         private ListBox lstGruposPadre;
         private Label lblDependeDe;
+        private DataGridViewTextBoxColumn Nombre;
+        private DataGridViewTextBoxColumn Descripcion;
+        private DataGridViewTextBoxColumn Modulo;
+        private DataGridViewTextBoxColumn Formulario;
+        private DataGridViewCheckBoxColumn Asignado;
+        private DataGridViewTextBoxColumn AccionId;
+        private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Column8;
+        private DataGridViewCheckBoxColumn Column3;
+        private DataGridViewTextBoxColumn GrupoId;
     }
 }

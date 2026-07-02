@@ -39,7 +39,7 @@ namespace Controladora
                 usuarioNuevo.Mail = mail;
                 usuarioNuevo.Telefono = telefono;
                 usuarioNuevo.NombreUsuario = usuario;
-                usuarioNuevo.EstadoId = 1;
+                usuarioNuevo.EstadoUsuarioId = 1;
                 usuarioNuevo.Contraseña = autenticador.HashContraseña(claveAleatoria);
 
                 repositorioUsuarios.Agregar(usuarioNuevo);
@@ -61,7 +61,7 @@ namespace Controladora
                 usuarioExistente.NombreUsuario = usuario;
                 usuarioExistente.Mail = mail;
                 usuarioExistente.Telefono = telefono;
-                usuarioExistente.EstadoId = idEstado;
+                usuarioExistente.EstadoUsuarioId = idEstado;
 
                 repositorioUsuarios.Modificar(usuarioExistente);
             }

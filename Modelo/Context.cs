@@ -15,7 +15,9 @@ namespace Modelo
         public DbSet<Modulo> Modulos { get; set; }
         public DbSet<Grupo> Grupos { get; set; }
         public DbSet<Formulario> Formularios { get; set; }
-        public DbSet<Estado> Estados { get; set; }
+        public DbSet<EstadoUsuario> Estados_Usuario { get; set; }
+        public DbSet<EstadoGrupo> Estados_Grupo { get; set; }
+        public DbSet<EstadoEspecialidad> Estados_Especialidad { get; set; }
         public DbSet<Accion> Acciones { get; set; }
         public DbSet<Persona> Personas { get; set; }
         public DbSet<Medico> Medicos { get; set; }
@@ -79,9 +81,19 @@ namespace Modelo
             // =========================================================================
 
             // A. Estados Generales del Sistema
-            modelBuilder.Entity<Estado>().HasData(
-                new Estado { EstadoId = 1, Nombre = "Activo" },
-                new Estado { EstadoId = 2, Nombre = "Inactivo" }
+            modelBuilder.Entity<EstadoUsuario>().HasData(
+                new EstadoUsuario { EstadoUsuarioId = 1, Nombre = "Activo" },
+                new EstadoUsuario { EstadoUsuarioId = 2, Nombre = "Inactivo" }
+            );
+
+            modelBuilder.Entity<EstadoGrupo>().HasData(
+                new EstadoGrupo { EstadoGrupoId = 1, Nombre = "Activo" },
+                new EstadoGrupo { EstadoGrupoId = 2, Nombre = "Inactivo" }
+            );
+
+            modelBuilder.Entity<EstadoEspecialidad>().HasData(
+                new EstadoEspecialidad { EstadoEspecialidadId = 1, Nombre = "Activo" },
+                new EstadoEspecialidad { EstadoEspecialidadId = 2, Nombre = "Inactivo" }
             );
 
             // B. Estados específicos del ciclo de vida del Turno (Para el Patrón State)
@@ -110,9 +122,9 @@ namespace Modelo
 
             // E. Roles/Grupos Base
             modelBuilder.Entity<Grupo>().HasData(
-                new Grupo { GrupoId = 1, Nombre = "Administrador", Descripcion = "Acceso total al sistema", EstadoId = 1 },
-                new Grupo { GrupoId = 2, Nombre = "Medico", Descripcion = "Perfil de atención médica", EstadoId = 1 },
-                new Grupo { GrupoId = 3, Nombre = "Paciente", Descripcion = "Perfil de autogestión de turnos", EstadoId = 1 }
+                new Grupo { GrupoId = 1, Nombre = "Administrador", Descripcion = "Acceso total al sistema", EstadoGrupoId = 1 },
+                new Grupo { GrupoId = 2, Nombre = "Medico", Descripcion = "Perfil de atención médica", EstadoGrupoId = 1 },
+                new Grupo { GrupoId = 3, Nombre = "Paciente", Descripcion = "Perfil de autogestión de turnos", EstadoGrupoId = 1 }
             );
 
             // F. Usuario Administrador Inicial
@@ -127,31 +139,10 @@ namespace Modelo
                     NombreUsuario = "admin",
                     Mail = "docturno562@gmail.com",
                     Telefono = 11223344,
-                    EstadoId = 1,
+                    EstadoUsuarioId = 1,
                     Contraseña = "$2a$11$fw9DlixrUcMSroIRNPstnOAZAFr1gdH2EVzf0C5Qao/E3O1IG0DHa"
                 }
             );
-
-            // Plan -> Estado (RESTRINGIDO)
-            modelBuilder.Entity<Plan>()
-                .HasOne(p => p.Estado)
-                .WithMany()
-                .HasForeignKey(p => p.EstadoId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            // Plan -> Empresa (RESTRINGIDO)
-            modelBuilder.Entity<Plan>()
-                .HasOne(p => p.Empresa)
-                .WithMany(e => e.Planes)
-                .HasForeignKey(p => p.EmpresaId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            // Empresa -> Estado (RESTRINGIDO)
-            modelBuilder.Entity<Empresa>()
-                .HasOne(e => e.Estado)
-                .WithMany()
-                .HasForeignKey(e => e.EstadoId)
-                .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Turno>()
                 .HasOne(t => t.EstadoTurno)
@@ -167,6 +158,19 @@ namespace Modelo
             {
                 fk.DeleteBehavior = DeleteBehavior.Restrict;
             }
+
+            // Plan -> Empresa (RESTRINGIDO)
+            modelBuilder.Entity<Plan>()
+                .HasOne(p => p.Empresa)
+                .WithMany(e => e.Planes)
+                .HasForeignKey(p => p.EmpresaId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Paciente>()
+                .HasOne(p => p.PlanObraSocial) // Usá el nombre exacto de tu propiedad de navegación
+                .WithMany()
+                .HasForeignKey(p => p.PlanObraSocialId) // Usá el nombre exacto de tu clave foránea (que debe ser int?)
+                .OnDelete(DeleteBehavior.SetNull);
 
             base.OnModelCreating(modelBuilder);
         }

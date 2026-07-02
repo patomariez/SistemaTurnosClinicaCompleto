@@ -33,7 +33,7 @@ namespace Controladora
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
                 Especialidad especialidadNueva = new Especialidad();
                 especialidadNueva.Nombre = nombre;
-                especialidadNueva.EstadoId = 1;
+                especialidadNueva.EstadoEspecialidadId = 1;
 
                 repositorioEspecialidades.Agregar(especialidadNueva);
             }
@@ -47,7 +47,7 @@ namespace Controladora
                 var especialidadExistente = repositorioEspecialidades.BuscarEspecialidadPorId(especialidadId);
 
                 especialidadExistente.Nombre = nombre;
-                especialidadExistente.EstadoId = idEstado;
+                especialidadExistente.EstadoEspecialidadId = idEstado;
 
                 repositorioEspecialidades.Modificar(especialidadExistente);
             }
@@ -70,6 +70,15 @@ namespace Controladora
             {
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
                 return repositorioEspecialidades.Listar();
+            }
+        }
+
+        public Especialidad BuscarEspecialidadPorId(int id)
+        {
+            using (var context = new Context())
+            {
+                var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                return repositorioEspecialidades.BuscarEspecialidadPorId(id);
             }
         }
     }

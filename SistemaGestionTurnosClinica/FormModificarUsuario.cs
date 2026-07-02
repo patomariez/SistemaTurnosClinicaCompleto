@@ -16,7 +16,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormModificarUsuario : Form
     {
         public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public Usuario usuarioSeleccionado;
 
         public FormModificarUsuario()
@@ -57,7 +57,7 @@ namespace SistemaGestionTurnosClinica
                 Mail = u.Mail,
                 Telefono = u.Telefono,
 
-                Estado = u.Estado.Nombre
+                Estado = u.EstadoUsuario.Nombre
             }).ToList();
         }
 
@@ -137,7 +137,7 @@ namespace SistemaGestionTurnosClinica
                 txtMail.Text = usuarioSeleccionado.Mail;
                 txtTelefono.Text = usuarioSeleccionado.Telefono.ToString();
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
-                cmbEstado.SelectedValue = usuarioSeleccionado.EstadoId;
+                cmbEstado.SelectedValue = usuarioSeleccionado.EstadoUsuarioId;
             }
         }
 
@@ -183,7 +183,7 @@ namespace SistemaGestionTurnosClinica
             if (cmbEstado.SelectedIndex >= 0)
             {
                 int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(u => u.EstadoId == filtroEstado);
+                resultados = resultados.Where(u => u.EstadoUsuarioId == filtroEstado);
             }
 
             var resultadosAplanados = resultados.Select(u => new
@@ -196,7 +196,7 @@ namespace SistemaGestionTurnosClinica
                 Telefono = u.Telefono,
                 Mail = u.Mail,
 
-                Estado = u.Estado.Nombre
+                Estado = u.EstadoUsuario.Nombre
             }).ToList();
 
             dgvUsuarios.DataSource = null;

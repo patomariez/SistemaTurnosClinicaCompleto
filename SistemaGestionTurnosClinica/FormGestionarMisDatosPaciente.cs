@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -41,17 +42,25 @@ namespace SistemaGestionTurnosClinica
             cmbTipoSanguineo.ValueMember = "TipoSangreId";
             cmbTipoSanguineo.SelectedIndex = -1;
 
-            cmbEmpresa.DataSource = null;
-            cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
+            var listaEmpresas = controladoraEmpresas.ListarEmpresas().ToList();
+
+            var empresaComodin = new Empresa
+            {
+                EmpresaId = 0,
+                Nombre = "Particular / Sin Obra Social"
+            };
+
+            listaEmpresas.Insert(0, empresaComodin);
+
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
+            cmbEmpresa.DataSource = null;
+            cmbEmpresa.DataSource = listaEmpresas;
             cmbEmpresa.SelectedIndex = -1;
 
             cmbPlan.DataSource = null;
-            cmbPlan.DataSource = controladoraPlanes.ListarPlanes();
             cmbPlan.DisplayMember = "Nombre";
             cmbPlan.ValueMember = "PlanId";
-            cmbPlan.SelectedIndex = -1;
         }
 
         public void CargarDatosRegistrados()
@@ -65,7 +74,16 @@ namespace SistemaGestionTurnosClinica
                 txtDireccion.Text = pacienteSeleccionado.Direccion;
                 cmbTipoSanguineo.SelectedValue = pacienteSeleccionado.TipoSangreId;
                 txtHistorial.Text = pacienteSeleccionado.HistorialMedico;
-                cmbPlan.SelectedValue = pacienteSeleccionado.PlanObraSocialId;
+
+                if (pacienteSeleccionado.PlanObraSocial.EmpresaId == null)
+                {
+                    cmbEmpresa.SelectedValue = 0;
+                }
+                else
+                {
+                    cmbEmpresa.SelectedValue = pacienteSeleccionado.PlanObraSocial.EmpresaId;
+                    cmbPlan.SelectedValue = pacienteSeleccionado.PlanObraSocialId;
+                }
             }
             else
             {
@@ -82,9 +100,15 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
-                if (string.IsNullOrEmpty(txtDni.Text) || string.IsNullOrEmpty(txtDireccion.Text) || cmbTipoSanguineo.SelectedIndex < 0 || cmbPlan.SelectedIndex < 0)
+                if (string.IsNullOrEmpty(txtDni.Text) || string.IsNullOrEmpty(txtDireccion.Text) || cmbTipoSanguineo.SelectedIndex < 0)
                 {
                     MessageBox.Show("Recuerde completar todos los campos y seleccionar solo un plan", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (cmbEmpresa.SelectedIndex < 0)
+                {
+                    MessageBox.Show("Seleccione una obra social o la opción Particular", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
@@ -92,6 +116,19 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaNacimiento = DateOnly.FromDateTime(dtpFechaNacimiento.Value);
                 string direccion = txtDireccion.Text;
                 int idTipoSangre = Convert.ToInt32(cmbTipoSanguineo.SelectedValue);
+                int idEmpresaSeleccionada = Convert.ToInt32(cmbEmpresa.SelectedValue);
+                int? idPlanSeleccionado = null;
+
+                if (idEmpresaSeleccionada != 0 && cmbPlan.SelectedIndex < 0)
+                {
+                    MessageBox.Show("Seleccione un plan correspondiente a la obra social", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (idEmpresaSeleccionada != 0)
+                {
+                    idPlanSeleccionado = Convert.ToInt32(cmbPlan.SelectedValue);
+                }
 
                 string historial;
                 if (string.IsNullOrWhiteSpace(txtHistorial.Text))
@@ -103,9 +140,7 @@ namespace SistemaGestionTurnosClinica
                     historial = txtHistorial.Text;
                 }
 
-                int idPlan = Convert.ToInt32(cmbPlan.SelectedValue);
-
-                controladoraPacientes.RegistrarDatos(idUsuario, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial);
+                controladoraPacientes.RegistrarDatos(idUsuario, dni, fechaNacimiento, direccion, idTipoSangre, idPlanSeleccionado, historial);
                 MessageBox.Show("Datos clínicos modificados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
@@ -123,13 +158,24 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbEmpresa_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbEmpresa.SelectedItem is Empresa empresaSeleccionada)
+            int idEmpresa = Convert.ToInt32(cmbEmpresa.SelectedValue);
+
+            if (idEmpresa == 0)
             {
                 cmbPlan.DataSource = null;
-                cmbPlan.DataSource = controladoraPlanes.ListarPlanesPorEmpresa(empresaSeleccionada.EmpresaId);
-                cmbPlan.DisplayMember = "Nombre";
-                cmbPlan.ValueMember = "PlanId";
             }
+            else
+            {
+                if (cmbEmpresa.SelectedItem is Empresa empresaSeleccionada)
+                {
+                    cmbPlan.DataSource = null;
+                    cmbPlan.DataSource = controladoraPlanes.ListarPlanesPorEmpresa(empresaSeleccionada.EmpresaId);
+                    cmbPlan.DisplayMember = "Nombre";
+                    cmbPlan.ValueMember = "PlanId";
+                    cmbPlan.SelectedIndex = -1;
+                }
+            }
+
         }
     }
 }

@@ -11,7 +11,6 @@ namespace Controladora
 {
     public class ControladoraEstadosTurno
     {
-        private RepositorioEstadosTurnos repositorioEstadosTurnos = new RepositorioEstadosTurnos();
         private static ControladoraEstadosTurno instancia;
 
         public static ControladoraEstadosTurno Instancia
@@ -29,7 +28,11 @@ namespace Controladora
 
         public IReadOnlyCollection<EstadoTurno> ListarEstadosTurno()
         {
-            return repositorioEstadosTurnos.Listar();
+            using (var context = new Context())
+            {
+                var repositorioEstadosTurnos = new RepositorioEstadosTurno(context);
+                return repositorioEstadosTurnos.Listar();
+            }
         }
 
     }

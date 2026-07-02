@@ -8,13 +8,13 @@ using System.Threading.Tasks;
 
 namespace Modelo
 {
-    public class RepositorioEstadosTurnos
+    public class RepositorioEstadosTurno
     {
         private Context context;
 
-        public RepositorioEstadosTurnos()
+        public RepositorioEstadosTurno(Context contextCompartido)
         {
-            context = new Context();
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<EstadoTurno> Listar()

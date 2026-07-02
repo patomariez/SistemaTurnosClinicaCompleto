@@ -14,7 +14,7 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormMiPerfil : Form
     {
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
         public Usuario usuario;
 
@@ -38,7 +38,7 @@ namespace SistemaGestionTurnosClinica
             cmbEstado.DataSource = controladoraEstados.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
-            cmbEstado.SelectedValue = usuario.EstadoId;
+            cmbEstado.SelectedValue = usuario.EstadoUsuarioId;
 
             CargarGrupos();
             CargarAcciones();

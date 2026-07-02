@@ -33,11 +33,17 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
+            var listaMedicos = controladoraMedicos.ListarMedicosConUsuario();
+
             cmbMedico.DataSource = null;
-            cmbMedico.DataSource = controladoraMedicos.ListarMedicosConUsuario();
-            cmbMedico.DisplayMember = "Usuario.NombreUsuario";
+            cmbMedico.DataSource = listaMedicos.Select(m => new
+            {
+                MedicoId = m.PersonaId,
+                NombreCompleto = m.Usuario.NombreCompleto
+            }).ToList();
+
+            cmbMedico.DisplayMember = "NombreCompleto";
             cmbMedico.ValueMember = "MedicoId";
-            cmbMedico.SelectedIndex = -1;
 
             cmbDia.SelectedIndex = -1;
         }
@@ -49,7 +55,7 @@ namespace SistemaGestionTurnosClinica
             dgvHorarios.DataSource = null;
             dgvHorarios.DataSource = listaHorarios.Select(h => new
             {
-                Medico = h.Medico != null && h.Medico.Usuario != null ? $"{h.Medico.Usuario.Nombre} {h.Medico.Usuario.Apellido}" : "Desconocido",
+                Medico = h.Medico.Usuario.NombreCompleto,
                 Dia = h.Dia,
                 HoraInicio = h.HoraInicio.ToString("HH:mm"),
                 HoraFin = h.HoraFin.ToString("HH:mm")
@@ -89,7 +95,7 @@ namespace SistemaGestionTurnosClinica
             dgvHorarios.DataSource = null;
             dgvHorarios.DataSource = resultados.Select(h => new
             {
-                Medico = h.Medico != null && h.Medico.Usuario != null ? $"{h.Medico.Usuario.Nombre} {h.Medico.Usuario.Apellido}" : "Desconocido",
+                Medico = h.Medico.Usuario.NombreCompleto,
                 Dia = h.Dia,
                 HoraInicio = h.HoraInicio.ToString("HH:mm"),
                 HoraFin = h.HoraFin.ToString("HH:mm")

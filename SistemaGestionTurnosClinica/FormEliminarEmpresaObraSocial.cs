@@ -41,8 +41,6 @@ namespace SistemaGestionTurnosClinica
                 EmpresaId = e.EmpresaId,
 
                 Nombre = e.Nombre,
-                Estado = e.Estado.Nombre
-
             }).ToList();
         }
 

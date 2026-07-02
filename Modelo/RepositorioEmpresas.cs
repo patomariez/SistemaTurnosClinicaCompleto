@@ -21,10 +21,7 @@ namespace Modelo
 
         public IReadOnlyCollection<Empresa> Listar()
         {
-            return context.Empresas
-                .Include(e => e.Estado)
-                .ToList()
-                .AsReadOnly();
+            return context.Empresas.ToList().AsReadOnly();
         }
 
         public void Agregar(Empresa empresa)

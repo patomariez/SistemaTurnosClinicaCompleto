@@ -16,7 +16,7 @@ namespace SistemaGestionTurnosClinica
     {
         public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
         public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
-        public ControladoraEstados controladoraEstados = new ControladoraEstados();
+        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
         public Plan planSeleccionado;
 
@@ -61,8 +61,7 @@ namespace SistemaGestionTurnosClinica
                 Nombre = p.Nombre,
                 Descuento = p.Descuento,
 
-                NombreEmpresa = p.Empresa.Nombre,
-                Estado = p.Estado.Nombre
+                NombreEmpresa = p.Empresa.Nombre
 
             }).ToList();
         }
@@ -90,12 +89,6 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(e => e.EmpresaId == filtroEmpresa);
             }
 
-            if (cmbEstado.SelectedIndex >= 0)
-            {
-                int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(e => e.EstadoId == filtroEstado);
-            }
-
             var resultadosAplanados = resultados.Select(p => new
             {
                 PlanId = p.PlanId,
@@ -104,7 +97,6 @@ namespace SistemaGestionTurnosClinica
                 Descuento = p.Descuento,
 
                 NombreEmpresa = p.Empresa.Nombre,
-                Estado = p.Estado.Nombre
 
             }).ToList();
 
@@ -177,7 +169,6 @@ namespace SistemaGestionTurnosClinica
                 txtNombre.Text = planSeleccionado.Nombre;
                 txtDescuento.Text = planSeleccionado.Descuento.ToString();
                 cmbEmpresa.SelectedValue = planSeleccionado.EmpresaId;
-                cmbEstado.SelectedValue = planSeleccionado.EstadoId;
             }
         }
     }

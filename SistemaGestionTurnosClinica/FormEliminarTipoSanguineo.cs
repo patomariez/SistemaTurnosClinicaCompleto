@@ -67,7 +67,7 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (controladoraPacientes.ValidarTipoEnUso(tipoSangreSeleccionado.TipoSangreId))
+                    if (controladoraPacientes.ValidarTipoSangreEnUso(tipoSangreSeleccionado.TipoSangreId))
                     {
                         MessageBox.Show("No se puede eliminar el tipo sanguíneo porque tiene pacientes asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;

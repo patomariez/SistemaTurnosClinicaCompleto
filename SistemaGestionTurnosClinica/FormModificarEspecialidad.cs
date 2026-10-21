@@ -15,8 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormModificarEspecialidad : Form
     {
-        public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
-        public ControladoraEstadosEspecialidad controladoraEstadosEspecialidad = new ControladoraEstadosEspecialidad();
         public Especialidad especialidadSeleccionada;
 
         public FormModificarEspecialidad()
@@ -47,12 +45,12 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvEspecialidades.DataSource = null;
-            dgvEspecialidades.DataSource = controladoraEspecialidades.ListarEspecialidades();
+            dgvEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Especialidad> resultados = controladoraEspecialidades.ListarEspecialidades();
+            IEnumerable<Especialidad> resultados = ControladoraEspecialidades.Instancia.ListarEspecialidades();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -91,7 +89,7 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    var especialidadRepetida = controladoraEspecialidades.ListarEspecialidades().Any(e => e.Nombre == txtNombre.Text);
+                    var especialidadRepetida = ControladoraEspecialidades.Instancia.ListarEspecialidades().Any(e => e.Nombre == txtNombre.Text);
 
                     if (especialidadRepetida)
                     {
@@ -102,7 +100,7 @@ namespace SistemaGestionTurnosClinica
                     string nombre = txtNombre.Text;
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
-                    controladoraEspecialidades.ModificarEspecialidad(especialidadSeleccionada.EspecialidadId, nombre, idEstado);
+                    ControladoraEspecialidades.Instancia.ModificarEspecialidad(especialidadSeleccionada.EspecialidadId, nombre, idEstado);
                     MessageBox.Show("Especialidad modificada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtNombre.Clear();

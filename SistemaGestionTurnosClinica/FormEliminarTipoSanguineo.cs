@@ -14,8 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormEliminarTipoSanguineo : Form
     {
-        public ControladoraTiposSangre controladoraTiposSangre = new ControladoraTiposSangre();
-        public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
         public TipoSangre tipoSangreSeleccionado;
 
         public FormEliminarTipoSanguineo()
@@ -52,7 +50,7 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvTiposSanguineo.DataSource = null;
-            dgvTiposSanguineo.DataSource = controladoraTiposSangre.ListarTiposSanguineos();
+            dgvTiposSanguineo.DataSource = ControladoraTiposSangre.Instancia.ListarTiposSanguineos();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -67,7 +65,7 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (controladoraPacientes.ValidarTipoSangreEnUso(tipoSangreSeleccionado.TipoSangreId))
+                    if (ControladoraPacientes.Instancia.ValidarTipoSangreEnUso(tipoSangreSeleccionado.TipoSangreId))
                     {
                         MessageBox.Show("No se puede eliminar el tipo sanguíneo porque tiene pacientes asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
@@ -78,7 +76,7 @@ namespace SistemaGestionTurnosClinica
                     if (respuesta == DialogResult.Yes)
                     {
 
-                        controladoraTiposSangre.EliminarTipo(tipoSangreSeleccionado.TipoSangreId);
+                        ControladoraTiposSangre.Instancia.EliminarTipo(tipoSangreSeleccionado.TipoSangreId);
                         MessageBox.Show("Tipo sanguíneo eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         txtGrupo.Clear();

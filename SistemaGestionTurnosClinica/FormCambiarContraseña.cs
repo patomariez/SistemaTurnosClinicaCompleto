@@ -15,8 +15,6 @@ namespace Vista
 {
     public partial class FormCambiarContraseña : Form
     {
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-
         public FormCambiarContraseña()
         {
             InitializeComponent();
@@ -45,7 +43,7 @@ namespace Vista
             {
                 int idUsuarioLogueado = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
-                controladoraUsuarios.CambiarContraseña(idUsuarioLogueado, contraseñaActual, contraseñaNueva);
+                ControladoraUsuarios.Instancia.CambiarContraseña(idUsuarioLogueado, contraseñaActual, contraseñaNueva);
 
                 this.Close();
             }

@@ -6,9 +6,6 @@ namespace Vista
 {
     public partial class FormIniciarSesion : Form
     {
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
-
         public FormIniciarSesion()
         {
             InitializeComponent();
@@ -20,7 +17,7 @@ namespace Vista
             string usuario = txtUsuario.Text;
             string contraseña = txtContraseña.Text;
 
-            Usuario usuarioALoguear = controladoraUsuarios.IniciarSesion(usuario, contraseña);
+            Usuario usuarioALoguear = ControladoraUsuarios.Instancia.IniciarSesion(usuario, contraseña);
 
             if (usuarioALoguear == null)
             {

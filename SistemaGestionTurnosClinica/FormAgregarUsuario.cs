@@ -13,8 +13,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormAgregarUsuario : Form
     {
-        public ControladoraUsuarios controladora = new ControladoraUsuarios();
-
         public FormAgregarUsuario()
         {
             InitializeComponent();
@@ -31,8 +29,8 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var usuarioRepetido = controladora.ListarUsuarios().Any(u => u.NombreUsuario == txtUsuario.Text);
-                var mailRepetido = controladora.ListarUsuarios().Any(u => u.Mail == txtMail.Text);
+                var usuarioRepetido = ControladoraUsuarios.Instancia.ListarUsuarios().Any(u => u.NombreUsuario == txtUsuario.Text);
+                var mailRepetido = ControladoraUsuarios.Instancia.ListarUsuarios().Any(u => u.Mail == txtMail.Text);
 
                 if (usuarioRepetido)
                 {
@@ -51,7 +49,7 @@ namespace SistemaGestionTurnosClinica
                 string mail = txtMail.Text;
                 int telefono = int.Parse(txtTelefono.Text);
 
-                await controladora.AgregarUsuario(usuario, nombre, apellido, mail, telefono);
+                await ControladoraUsuarios.Instancia.AgregarUsuario(usuario, nombre, apellido, mail, telefono);
                 MessageBox.Show("Usuario agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

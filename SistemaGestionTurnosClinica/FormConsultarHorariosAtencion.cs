@@ -14,9 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormConsultarHorariosAtencion : Form
     {
-        public ControladoraHorariosAtencion controladoraHorarios = new ControladoraHorariosAtencion();
-        public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-
         public FormConsultarHorariosAtencion()
         {
             InitializeComponent();
@@ -33,7 +30,7 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            var listaMedicos = controladoraMedicos.ListarMedicosConUsuario();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
 
             cmbMedico.DataSource = null;
             cmbMedico.DataSource = listaMedicos.Select(m => new
@@ -50,7 +47,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var listaHorarios = controladoraHorarios.ListarHorarios();
+            var listaHorarios = ControladoraHorariosAtencion.Instancia.ListarHorarios();
 
             dgvHorarios.DataSource = null;
             dgvHorarios.DataSource = listaHorarios.Select(h => new
@@ -64,7 +61,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            IEnumerable<HorarioAtencion> resultados = controladoraHorarios.ListarHorarios();
+            IEnumerable<HorarioAtencion> resultados = ControladoraHorariosAtencion.Instancia.ListarHorarios();
 
             if (cmbMedico.SelectedIndex >= 0)
             {

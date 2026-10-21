@@ -16,9 +16,6 @@ namespace Vista
 {
     public partial class FormModificarAcciones : Form
     {
-        public ControladoraAcciones controladoraAcciones = new ControladoraAcciones();
-        public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
-        public ControladoraModulos controladoraModulos = new ControladoraModulos();
         public Accion accionSeleccionada;
 
         public FormModificarAcciones()
@@ -36,7 +33,7 @@ namespace Vista
         public void CargarCombobox()
         {
             cmbModulo.DataSource = null;
-            cmbModulo.DataSource = controladoraModulos.ListarModulos();
+            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
             cmbModulo.ValueMember = "ModuloId";
         }
@@ -70,13 +67,13 @@ namespace Vista
             });
 
             dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = controladoraAcciones.ListarAcciones();
+            dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAcciones();
         }
 
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Accion> resultados = controladoraAcciones.ListarAcciones();
+            IEnumerable<Accion> resultados = ControladoraAcciones.Instancia.ListarAcciones();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -128,7 +125,7 @@ namespace Vista
                         return;
                     }
 
-                    var accionRepetida = controladoraAcciones.ListarAcciones().Any(a => a.Nombre == txtNombre.Text && a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
+                    var accionRepetida = ControladoraAcciones.Instancia.ListarAcciones().Any(a => a.Nombre == txtNombre.Text && a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
 
                     if (accionRepetida)
                     {
@@ -140,7 +137,7 @@ namespace Vista
                     string descripcion = txtDescripcion.Text;
                     int idFormulario = Convert.ToInt32(cmbFormulario.SelectedValue);
 
-                    controladoraAcciones.ModificarAccion(accionSeleccionada.AccionId, nombre, descripcion, idFormulario);
+                    ControladoraAcciones.Instancia.ModificarAccion(accionSeleccionada.AccionId, nombre, descripcion, idFormulario);
                     MessageBox.Show("Acción agregada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtNombre.Clear();
@@ -168,7 +165,7 @@ namespace Vista
             if (cmbModulo.SelectedItem is Modulo moduloSeleccionado)
             {
                 cmbFormulario.DataSource = null;
-                cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
                 cmbFormulario.ValueMember = "FormularioId";
             }

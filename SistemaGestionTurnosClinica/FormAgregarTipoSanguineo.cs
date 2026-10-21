@@ -14,8 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormAgregarTipoSanguineo : Form
     {
-        public ControladoraTiposSangre controladoraTiposSangre = new ControladoraTiposSangre();
-
         public FormAgregarTipoSanguineo()
         {
             InitializeComponent();
@@ -32,7 +30,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var tipoRepetido = controladoraTiposSangre.ListarTiposSanguineos().Any(t => t.Grupo == txtGrupo.Text && t.Factor == cmbFactor.SelectedItem.ToString());
+                var tipoRepetido = ControladoraTiposSangre.Instancia.ListarTiposSanguineos().Any(t => t.Grupo == txtGrupo.Text && t.Factor == cmbFactor.SelectedItem.ToString());
 
                 if (tipoRepetido)
                 {
@@ -43,7 +41,7 @@ namespace SistemaGestionTurnosClinica
                 string grupo = txtGrupo.Text;
                 string factor = cmbFactor.SelectedItem.ToString();
 
-                controladoraTiposSangre.AgregarTipo(grupo, factor);
+                ControladoraTiposSangre.Instancia.AgregarTipo(grupo, factor);
                 MessageBox.Show("Tipo sanguíneo agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

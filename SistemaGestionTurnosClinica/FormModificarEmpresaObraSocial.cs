@@ -15,8 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormModificarEmpresaObraSocial : Form
     {
-        public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public Empresa empresaSeleccionada;
 
         public FormModificarEmpresaObraSocial()
@@ -36,7 +34,7 @@ namespace SistemaGestionTurnosClinica
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
         }
 
         public void RefrescarGrilla()
@@ -44,7 +42,7 @@ namespace SistemaGestionTurnosClinica
             dgvEmpresas.AutoGenerateColumns = false;
             dgvEmpresas.DataSource = null;
 
-            var listaEmpresas = controladoraEmpresas.ListarEmpresas();
+            var listaEmpresas = ControladoraEmpresas.Instancia.ListarEmpresas();
 
             dgvEmpresas.DataSource = listaEmpresas.Select(e => new
             {
@@ -72,7 +70,7 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    var empresaRepetida = controladoraEmpresas.ListarEmpresas().Any(e => e.Nombre == txtNombre.Text && e.EmpresaId != empresaSeleccionada.EmpresaId);
+                    var empresaRepetida = ControladoraEmpresas.Instancia.ListarEmpresas().Any(e => e.Nombre == txtNombre.Text && e.EmpresaId != empresaSeleccionada.EmpresaId);
 
                     if (empresaRepetida)
                     {
@@ -83,7 +81,7 @@ namespace SistemaGestionTurnosClinica
                     string nombre = txtNombre.Text;
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
-                    controladoraEmpresas.ModificarEmpresa(empresaSeleccionada.EmpresaId, nombre, idEstado);
+                    ControladoraEmpresas.Instancia.ModificarEmpresa(empresaSeleccionada.EmpresaId, nombre, idEstado);
                     MessageBox.Show("Empresa modificada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtNombre.Clear();
@@ -112,7 +110,7 @@ namespace SistemaGestionTurnosClinica
 
                 dynamic filaOculta = dgvEmpresas.Rows[e.RowIndex].DataBoundItem;
                 int idSeleccionado = filaOculta.EmpresaId;
-                empresaSeleccionada = controladoraEmpresas.BuscarEmpresaPorId(idSeleccionado);
+                empresaSeleccionada = ControladoraEmpresas.Instancia.BuscarEmpresaPorId(idSeleccionado);
 
                 txtNombre.Text = empresaSeleccionada.Nombre;
             }

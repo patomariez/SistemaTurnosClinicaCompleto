@@ -14,9 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormGestionarGruposUsuario : Form
     {
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
-        public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
         public Usuario usuarioSeleccionado;
 
         public FormGestionarGruposUsuario()
@@ -34,13 +31,13 @@ namespace SistemaGestionTurnosClinica
         public void CargarComboboxyCheckedListBox()
         {
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
+            cmbEstado.ValueMember = "EstadoUsuarioId";
             cmbEstado.SelectedIndex = -1;
 
             clbGrupos.DataSource = null;
-            clbGrupos.DataSource = controladoraGrupos.ListarGrupos();
+            clbGrupos.DataSource = ControladoraGrupos.Instancia.ListarGrupos();
             clbGrupos.DisplayMember = "Nombre";
             clbGrupos.ValueMember = "GrupoId";
         }
@@ -72,7 +69,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvUsuarios.AutoGenerateColumns = false;
             dgvUsuarios.DataSource = null;
-            var listaUsuarios = controladoraUsuarios.ListarUsuarios();
+            var listaUsuarios = ControladoraUsuarios.Instancia.ListarUsuarios();
 
             dgvUsuarios.DataSource = listaUsuarios.Select(u => new
             {
@@ -105,7 +102,7 @@ namespace SistemaGestionTurnosClinica
                     idsGruposSeleccionados.Add(grupo.GrupoId);
                 }
 
-                controladoraUsuarios.GuardarGruposUsuario(usuarioSeleccionado.UsuarioId, idsGruposSeleccionados);
+                ControladoraUsuarios.Instancia.GuardarGruposUsuario(usuarioSeleccionado.UsuarioId, idsGruposSeleccionados);
 
                 MessageBox.Show("Grupos actualizados correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -122,7 +119,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Usuario> resultados = controladoraUsuarios.ListarUsuarios();
+            IEnumerable<Usuario> resultados = ControladoraUsuarios.Instancia.ListarUsuarios();
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
@@ -177,7 +174,7 @@ namespace SistemaGestionTurnosClinica
             {
                 dynamic filaOculta = dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
                 int idSeleccionado = filaOculta.UsuarioId;
-                usuarioSeleccionado = controladoraUsuarios.BuscarUsuarioPorId(idSeleccionado);
+                usuarioSeleccionado = ControladoraUsuarios.Instancia.BuscarUsuarioPorId(idSeleccionado);
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;

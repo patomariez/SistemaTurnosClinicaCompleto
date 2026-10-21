@@ -14,11 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormAgregarGrupo : Form
     {
-        public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
-        public ControladoraAcciones controladoraAcciones = new ControladoraAcciones();
-        public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
-        public ControladoraModulos controladoraModulos = new ControladoraModulos();
-
         public BindingList<Accion> listaAccionesGrupo = new BindingList<Accion>();
         public BindingList<Grupo> listaPadresGrupo = new BindingList<Grupo>();
 
@@ -56,7 +51,7 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = controladoraAcciones.ListarAcciones();
+            dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAcciones();
 
             lstAccionesGrupo.DataSource = listaAccionesGrupo;
             lstAccionesGrupo.DisplayMember = "Nombre";
@@ -82,7 +77,7 @@ namespace SistemaGestionTurnosClinica
             lstGruposPadre.ValueMember = "GrupoId";
             lstGruposPadre.DataSource = listaPadresGrupo;
 
-            dgvGruposPadre.DataSource = controladoraGrupos.ListarGrupos().ToList();
+            dgvGruposPadre.DataSource = ControladoraGrupos.Instancia.ListarGrupos().ToList();
         }
 
 
@@ -91,17 +86,17 @@ namespace SistemaGestionTurnosClinica
             cmbModulo.DisplayMember = "Nombre";
             cmbModulo.ValueMember = "ModuloId";
             cmbModulo.DataSource = null;
-            cmbModulo.DataSource = controladoraModulos.ListarModulos();
+            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Accion> resultados = controladoraAcciones.ListarAcciones();
+            IEnumerable<Accion> resultados = ControladoraAcciones.Instancia.ListarAcciones();
 
             if (cmbModulo.SelectedIndex >= 0)
             {
                 int filtroModulo = Convert.ToInt32(cmbModulo.SelectedValue);
-                var formulariosModulo = controladoraFormularios.ListarFormulariosPorModulo(filtroModulo);
+                var formulariosModulo = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(filtroModulo);
                 List<int> idsFormularios = formulariosModulo.Select(f => f.FormularioId).ToList();
                 resultados = resultados.Where(a => idsFormularios.Contains(a.FormularioId));
             }
@@ -136,7 +131,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var nombreRepetido = controladoraGrupos.ListarGrupos().Any(g => g.Nombre == txtNombre.Text);
+                var nombreRepetido = ControladoraGrupos.Instancia.ListarGrupos().Any(g => g.Nombre == txtNombre.Text);
 
                 if (nombreRepetido)
                 {
@@ -151,7 +146,7 @@ namespace SistemaGestionTurnosClinica
 
                 List<int> idsPadres = listaPadresGrupo.Select(g => g.GrupoId).ToList();
 
-                controladoraGrupos.AgregarGrupo(nombre, descripcion, idsAccionesFinales, idsPadres);
+                ControladoraGrupos.Instancia.AgregarGrupo(nombre, descripcion, idsAccionesFinales, idsPadres);
                 MessageBox.Show("Grupo agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
@@ -190,7 +185,7 @@ namespace SistemaGestionTurnosClinica
         {
             cmbFormulario.DataSource = null;
             var idModulo = Convert.ToInt32(cmbModulo.SelectedValue);
-            cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(idModulo);
+            cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
             cmbFormulario.DisplayMember = "Nombre";
             cmbFormulario.ValueMember = "FormularioId";
         }

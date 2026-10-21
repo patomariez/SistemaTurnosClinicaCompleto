@@ -15,10 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormRegistrarTurno : Form
     {
-        public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
-        public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
-
         int idPacienteActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
         TimeOnly horaSeleccionada;
@@ -42,10 +38,10 @@ namespace SistemaGestionTurnosClinica
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
             cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = controladoraEspecialidades.ListarEspecialidades();
+            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             cmbEspecialidad.SelectedIndex = -1;
 
-            var listaMedicos = controladoraMedicos.ListarMedicosConUsuario();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
 
             cmbMedico.DataSource = null;
             cmbMedico.DataSource = listaMedicos.Select(m => new
@@ -71,7 +67,7 @@ namespace SistemaGestionTurnosClinica
 
                 DateOnly fecha = DateOnly.FromDateTime(dtpFecha.Value);
 
-                controladoraTurnos.RegistrarTurno(idPacienteActual, idMedicoSeleccionado, idEspecialidadSeleccionada, fecha, horaSeleccionada);
+                ControladoraTurnos.Instancia.RegistrarTurno(idPacienteActual, idMedicoSeleccionado, idEspecialidadSeleccionada, fecha, horaSeleccionada);
 
                 MessageBox.Show($"¡Turno reservado con éxito!\n\nFecha: {fecha.ToString("dd/MM/yyyy")}\nHora: {horaSeleccionada.ToString("HH:mm")}",
                                 "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -107,8 +103,7 @@ namespace SistemaGestionTurnosClinica
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
 
-
-                var listaMedicos = controladoraMedicos.ListarMedicosPorEspecialidad(idEspecialidad);
+                var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad);
 
                 cmbMedico.DataSource = null;
                 cmbMedico.DataSource = listaMedicos.Select(m => new
@@ -132,12 +127,12 @@ namespace SistemaGestionTurnosClinica
             if (cmbMedico.SelectedIndex >= 0)
             {
                 int idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
-                Medico medico = controladoraMedicos.BuscarMedicoPorId(idMedico);
+                Medico medico = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedico);
 
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
-                var especialidad = controladoraEspecialidades.BuscarEspecialidadPorId(idEspecialidad);
+                var especialidad = ControladoraEspecialidades.Instancia.BuscarEspecialidadPorId(idEspecialidad);
 
-                var horasDisponibles = controladoraTurnos.ObtenerHorariosDisponibles(idMedico, fechaElegida);
+                var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(idMedico, fechaElegida);
 
                 foreach (var hora in horasDisponibles)
                 {
@@ -154,11 +149,11 @@ namespace SistemaGestionTurnosClinica
             else if (cmbEspecialidad.SelectedIndex >= 0)
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
-                var medicosDeLaEspecialidad = controladoraMedicos.ListarMedicosPorEspecialidad(idEspecialidad);
+                var medicosDeLaEspecialidad = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad);
 
                 foreach (var medico in medicosDeLaEspecialidad)
                 {
-                    var horasDisponibles = controladoraTurnos.ObtenerHorariosDisponibles(medico.PersonaId, fechaElegida);
+                    var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(medico.PersonaId, fechaElegida);
 
                     foreach (var hora in horasDisponibles)
                     {

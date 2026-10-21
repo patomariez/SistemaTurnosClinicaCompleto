@@ -15,9 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormEliminarEspecialidad : Form
     {
-        public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
-        public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-        public ControladoraEstadosEspecialidad controladoraEstadosEspecialidad = new ControladoraEstadosEspecialidad();
         public Especialidad especialidadSeleccionada;
 
         public FormEliminarEspecialidad()
@@ -48,17 +45,17 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvEspecialidades.DataSource = null;
-            dgvEspecialidades.DataSource = controladoraEspecialidades.ListarEspecialidades();
+            dgvEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstadosEspecialidad.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosEspecialidad.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoEspecialidadId";
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Especialidad> resultados = controladoraEspecialidades.ListarEspecialidades();
+            IEnumerable<Especialidad> resultados = ControladoraEspecialidades.Instancia.ListarEspecialidades();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -87,7 +84,7 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (controladoraMedicos.ValidarEspecialidadEnUso(especialidadSeleccionada.EspecialidadId))
+                    if (ControladoraMedicos.Instancia.ValidarEspecialidadEnUso(especialidadSeleccionada.EspecialidadId))
                     {
                         MessageBox.Show("No se puede eliminar la especialidad porque tiene médicos asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
@@ -98,7 +95,7 @@ namespace SistemaGestionTurnosClinica
                     if (respuesta == DialogResult.Yes)
                     {
 
-                        controladoraEspecialidades.EliminarEspecialidad(especialidadSeleccionada.EspecialidadId);
+                        ControladoraEspecialidades.Instancia.EliminarEspecialidad(especialidadSeleccionada.EspecialidadId);
                         MessageBox.Show("Especialidad eliminada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         txtNombre.Clear();

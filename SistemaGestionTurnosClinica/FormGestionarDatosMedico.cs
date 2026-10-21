@@ -16,9 +16,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormRegistrarDatosMedico : Form
     {
-        public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
-        public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
         public Medico medicoSeleccionado;
 
         public FormRegistrarDatosMedico()
@@ -37,7 +34,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvMedicos.AutoGenerateColumns = false;
 
-            var listaMedicos = controladoraMedicos.ListarMedicosConUsuario();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
 
             dgvMedicos.DataSource = listaMedicos.Select(m => new
             {
@@ -53,7 +50,7 @@ namespace SistemaGestionTurnosClinica
             }).ToList();
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
         }
@@ -61,14 +58,14 @@ namespace SistemaGestionTurnosClinica
         public void CargarCheckedListBox()
         {
             clbEspecialidades.DataSource = null;
-            clbEspecialidades.DataSource = controladoraEspecialidades.ListarEspecialidades();
+            clbEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             clbEspecialidades.DisplayMember = "Nombre";
             clbEspecialidades.ValueMember = "EspecialidadId";
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Medico> resultados = controladoraMedicos.ListarMedicosConUsuario();
+            IEnumerable<Medico> resultados = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -155,7 +152,7 @@ namespace SistemaGestionTurnosClinica
                     idsEspecialidades.Add(especialidadTildada.EspecialidadId);
                 }
 
-                controladoraMedicos.RegistrarDatos(idMedicoActual, matricula, idsEspecialidades);
+                ControladoraMedicos.Instancia.RegistrarDatos(idMedicoActual, matricula, idsEspecialidades);
                 MessageBox.Show("Datos profesionales guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
@@ -178,7 +175,7 @@ namespace SistemaGestionTurnosClinica
                 dynamic filaOculta = dgvMedicos.Rows[e.RowIndex].DataBoundItem;
 
                 int idSeleccionado = filaOculta.MedicoId;
-                medicoSeleccionado = controladoraMedicos.BuscarMedicoPorId(idSeleccionado);
+                medicoSeleccionado = ControladoraMedicos.Instancia.BuscarMedicoPorId(idSeleccionado);
 
                 if (medicoSeleccionado == null) return;
 

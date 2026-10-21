@@ -14,8 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormMiPerfil : Form
     {
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
         public Usuario usuario;
 
         public FormMiPerfil()
@@ -35,7 +33,7 @@ namespace SistemaGestionTurnosClinica
             txtTelefono.Text = usuario.Telefono.ToString();
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
             cmbEstado.SelectedValue = usuario.EstadoUsuarioId;
@@ -104,7 +102,7 @@ namespace SistemaGestionTurnosClinica
                 int telefono = Convert.ToInt32(txtTelefono.Text);
                 int estadoId = (int)cmbEstado.SelectedValue;
 
-                controladoraUsuarios.ModificarUsuario(usuario.UsuarioId, usuarioUsuario, nombreUsuario, apellidoUsuario, emailUsuario, telefono, estadoId);
+                ControladoraUsuarios.Instancia.ModificarUsuario(usuario.UsuarioId, usuarioUsuario, nombreUsuario, apellidoUsuario, emailUsuario, telefono, estadoId);
 
                 usuario.NombreUsuario = txtUsuario.Text;
                 usuario.Nombre = txtNombre.Text;

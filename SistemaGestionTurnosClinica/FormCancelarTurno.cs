@@ -15,7 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormCancelarTurno : Form
     {
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
         int idPacienteActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
         public Turno turnoSeleccionado;
 
@@ -35,7 +34,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var misTurnos = controladoraTurnos.ListarTurnos()
+            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos()
                 .Where(t => t.PacienteId == idPacienteActual && t.EstadoLogico is not TurnoPendiente)
                 .ToList();
 
@@ -91,7 +90,7 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaDesde = DateOnly.FromDateTime(dtpFechaDesde.Value);
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
-                var resultados = controladoraTurnos.ListarTurnos()
+                var resultados = ControladoraTurnos.Instancia.ListarTurnos()
                     .Where(t => t.PacienteId == idPacienteActual
                              && t.Fecha >= fechaDesde
                              && t.Fecha <= fechaHasta
@@ -140,7 +139,7 @@ namespace SistemaGestionTurnosClinica
 
                 if (respuesta == DialogResult.Yes)
                 {
-                    controladoraTurnos.CancelarTurno(turnoSeleccionado.TurnoId);
+                    ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
 
                     MessageBox.Show("Turno cancelado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -165,7 +164,7 @@ namespace SistemaGestionTurnosClinica
                 dynamic filaOculta = dgvTurnos.Rows[e.RowIndex].DataBoundItem;
                 int idSeleccionado = filaOculta.TurnoId;
 
-                turnoSeleccionado = controladoraTurnos.BuscarTurnoPorId(idSeleccionado);
+                turnoSeleccionado = ControladoraTurnos.Instancia.BuscarTurnoPorId(idSeleccionado);
             }
         }
     }

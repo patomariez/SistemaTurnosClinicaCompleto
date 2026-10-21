@@ -14,6 +14,5 @@ namespace Entidades.Parámetros
         public string Nombre { get; set; }
         public EstadoEspecialidad Estado { get; set; }
         public int EstadoEspecialidadId { get; set; }
-        public virtual ICollection<Medico> Medicos { get; set; } = new List<Medico>();
     }
 }

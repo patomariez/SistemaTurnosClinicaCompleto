@@ -14,10 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormEliminarPlanObraSocial : Form
     {
-        public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
-        public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
-        public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
         public Plan planSeleccionado;
 
         public FormEliminarPlanObraSocial()
@@ -37,13 +33,13 @@ namespace SistemaGestionTurnosClinica
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
             cmbEmpresa.DataSource = null;
-            cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
+            cmbEmpresa.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
             cmbEmpresa.SelectedIndex = -1;
 
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.SelectedIndex = -1;
         }
 
@@ -51,7 +47,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvPlanes.AutoGenerateColumns = false;
 
-            var listaPlanes = controladoraPlanes.ListarPlanes();
+            var listaPlanes = ControladoraPlanes.Instancia.ListarPlanes();
             dgvPlanes.DataSource = null;
 
             dgvPlanes.DataSource = listaPlanes.Select(p => new
@@ -69,7 +65,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Plan> resultados = controladoraPlanes.ListarPlanes();
+            IEnumerable<Plan> resultados = ControladoraPlanes.Instancia.ListarPlanes();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -122,7 +118,7 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (controladoraPacientes.ValidarPlanEnUso(planSeleccionado.PlanId))
+                    if (ControladoraPacientes.Instancia.ValidarPlanEnUso(planSeleccionado.PlanId))
                     {
                         MessageBox.Show("No se puede eliminar el plan porque tiene pacientes asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
@@ -133,7 +129,7 @@ namespace SistemaGestionTurnosClinica
                     if (respuesta == DialogResult.Yes)
                     {
 
-                        controladoraPlanes.EliminarPlan(planSeleccionado.PlanId);
+                        ControladoraPlanes.Instancia.EliminarPlan(planSeleccionado.PlanId);
                         MessageBox.Show("Plan eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         txtNombre.Clear();
@@ -164,7 +160,7 @@ namespace SistemaGestionTurnosClinica
                 dynamic filaOculta = dgvPlanes.Rows[e.RowIndex].DataBoundItem;
 
                 int idSeleccionado = filaOculta.PlanId;
-                planSeleccionado = controladoraPlanes.BuscarPlanPorId(idSeleccionado);
+                planSeleccionado = ControladoraPlanes.Instancia.BuscarPlanPorId(idSeleccionado);
 
                 txtNombre.Text = planSeleccionado.Nombre;
                 txtDescuento.Text = planSeleccionado.Descuento.ToString();

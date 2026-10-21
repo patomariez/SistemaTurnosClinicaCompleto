@@ -13,8 +13,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormConsultarMédicos : Form
     {
-        public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-
         public FormConsultarMédicos()
         {
             InitializeComponent();
@@ -30,7 +28,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvMedicos.AutoGenerateColumns = false;
 
-            var listaMedicos = controladoraMedicos.ListarMedicos();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicos();
 
             if (!string.IsNullOrWhiteSpace(textoBuscado))
             {
@@ -72,7 +70,7 @@ namespace SistemaGestionTurnosClinica
             {
                 int idSeleccionado = Convert.ToInt32(dgvMedicos.Rows[e.RowIndex].Cells["PersonaId"].Value);
 
-                var medico = controladoraMedicos.BuscarMedicoPorId(idSeleccionado);
+                var medico = ControladoraMedicos.Instancia.BuscarMedicoPorId(idSeleccionado);
 
                 if (medico != null)
                 {

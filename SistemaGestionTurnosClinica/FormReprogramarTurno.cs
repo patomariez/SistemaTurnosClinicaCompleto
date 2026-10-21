@@ -16,8 +16,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormReprogramarTurno : Form
     {
-        public ControladoraHorariosAtencion controladoraHorariosAtencion = new ControladoraHorariosAtencion();
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
         private Turno turnoAReprogramar;
         public DateOnly fechaSeleccionada;
         public TimeOnly horaSeleccionada;
@@ -45,7 +43,7 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarHoras()
         {
-            List<TimeOnly> horariosDisponibles = controladoraTurnos.ObtenerHorariosDisponibles(turnoAReprogramar.MedicoId, fechaSeleccionada);
+            List<TimeOnly> horariosDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(turnoAReprogramar.MedicoId, fechaSeleccionada);
 
             if (!horariosDisponibles.Any())
             {
@@ -91,7 +89,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                controladoraTurnos.ReprogramarTurno(turnoAReprogramar.TurnoId, fechaSeleccionada, horaSeleccionada);
+                ControladoraTurnos.Instancia.ReprogramarTurno(turnoAReprogramar.TurnoId, fechaSeleccionada, horaSeleccionada);
 
                 MessageBox.Show($"Turno reprogramado exitosamente para el {fechaSeleccionada:dd/MM/yyyy} a las {horaSeleccionada:HH:mm}.",
                                 "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);

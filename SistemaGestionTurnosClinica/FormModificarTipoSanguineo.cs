@@ -14,7 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormModificarTipoSanguineo : Form
     {
-        public ControladoraTiposSangre controladoraTiposSangre = new ControladoraTiposSangre();
         public TipoSangre tipoSanguineoSeleccionado;
 
         public FormModificarTipoSanguineo()
@@ -51,7 +50,7 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvTiposSanguineo.DataSource = null;
-            dgvTiposSanguineo.DataSource = controladoraTiposSangre.ListarTiposSanguineos();
+            dgvTiposSanguineo.DataSource = ControladoraTiposSangre.Instancia.ListarTiposSanguineos();
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -71,7 +70,7 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    var tipoRepetido = controladoraTiposSangre.ListarTiposSanguineos().Any(t => t.Grupo == txtGrupo.Text && t.Factor == cmbFactor.SelectedItem.ToString());
+                    var tipoRepetido = ControladoraTiposSangre.Instancia.ListarTiposSanguineos().Any(t => t.Grupo == txtGrupo.Text && t.Factor == cmbFactor.SelectedItem.ToString());
 
                     if (tipoRepetido)
                     {
@@ -83,7 +82,7 @@ namespace SistemaGestionTurnosClinica
                     string factor = cmbFactor.SelectedItem.ToString();
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
-                    controladoraTiposSangre.ModificarTipo(tipoSanguineoSeleccionado.TipoSangreId, grupo, factor, idEstado);
+                    ControladoraTiposSangre.Instancia.ModificarTipo(tipoSanguineoSeleccionado.TipoSangreId, grupo, factor, idEstado);
                     MessageBox.Show("Tipo sanguíneo modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtGrupo.Clear();

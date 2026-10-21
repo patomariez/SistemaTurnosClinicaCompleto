@@ -5,7 +5,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormGestionarHorarios : Form
     {
-        public ControladoraHorariosAtencion controladoraHorarios = new ControladoraHorariosAtencion();
         int idMedico = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
         public FormGestionarHorarios()
@@ -34,7 +33,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var horarioRepetido = controladoraHorarios.ListarHorarios().Any(h => h.MedicoId == idMedico && h.Dia == dia && (horaInicio < h.HoraFin && horaFin > h.HoraInicio));
+                var horarioRepetido = ControladoraHorariosAtencion.Instancia.ListarHorarios().Any(h => h.MedicoId == idMedico && h.Dia == dia && (horaInicio < h.HoraFin && horaFin > h.HoraInicio));
 
                 if (horarioRepetido)
                 {
@@ -42,7 +41,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                controladoraHorarios.AgregarHorario(idMedico, dia, horaInicio, horaFin);
+                ControladoraHorariosAtencion.Instancia.AgregarHorario(idMedico, dia, horaInicio, horaFin);
                 MessageBox.Show("Horario agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

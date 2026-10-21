@@ -16,7 +16,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormMisTurnos : Form
     {
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
         public Turno turnoSeleccionado;
 
         int idPacienteActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
@@ -64,7 +63,7 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Especialidad"
             });
 
-            var listaAplanada = controladoraTurnos.ListarTurnos().Select(t => new
+            var listaAplanada = ControladoraTurnos.Instancia.ListarTurnos().Select(t => new
             {
                 TurnoId = t.TurnoId,
                 Fecha = t.Fecha,
@@ -79,7 +78,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Turno> resultados = controladoraTurnos.ListarTurnos().Where(t => t.PacienteId == idPacienteActual).ToList();
+            IEnumerable<Turno> resultados = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual).ToList();
 
             if (dtpFechaDesde.Value <= dtpFechaHasta.Value)
             {
@@ -125,7 +124,7 @@ namespace SistemaGestionTurnosClinica
             {
                 dynamic filaOculta = dgvTurnos.Rows[e.RowIndex].DataBoundItem;
                 int idSeleccionado = filaOculta.TurnoId;
-                turnoSeleccionado = controladoraTurnos.BuscarTurnoPorId(idSeleccionado);
+                turnoSeleccionado = ControladoraTurnos.Instancia.BuscarTurnoPorId(idSeleccionado);
             }
         }
 

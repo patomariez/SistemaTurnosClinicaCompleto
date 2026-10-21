@@ -10,12 +10,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Vista;
 
 namespace SistemaGestionTurnosClinica
 {
     public partial class FormAgendaMedica : Form
     {
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
         public Turno turnoSeleccionado;
         int idMedico = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
@@ -28,12 +28,15 @@ namespace SistemaGestionTurnosClinica
         private void FormAgendaMedica_Load(object sender, EventArgs e)
         {
             dtpFecha.Value = DateTime.Now;
-        }
-
-        public void RefrescarGrilla(int idMedico, DateTime fechaElegida)
-        {
             dgvTurnos.AutoGenerateColumns = false;
             dgvTurnos.Columns.Clear();
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "TurnoId",
+                DataPropertyName = "TurnoId",
+                HeaderText = "TurnoId"
+            });
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Fecha",
@@ -60,7 +63,12 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Estado"
             });
 
-            var datosParaGrilla = controladoraTurnos.ObtenerAgendaPorFecha(idMedico, fechaElegida).Select(t => new
+            dgvTurnos.Columns["TurnoId"].Visible = false;
+        }
+
+        public void RefrescarGrilla(int idMedico, DateTime fechaElegida)
+        {
+            var datosParaGrilla = ControladoraTurnos.Instancia.ObtenerAgendaPorFecha(idMedico, fechaElegida).Select(t => new
             {
                 TurnoId = t.TurnoId,
                 Fecha = t.Fecha.ToString("dd/MM/yyyy"),
@@ -72,12 +80,11 @@ namespace SistemaGestionTurnosClinica
 
             dgvTurnos.DataSource = null;
             dgvTurnos.DataSource = datosParaGrilla;
-            dgvTurnos.Columns["TurnoId"].Visible = false;
-
         }
 
         private void btnHoy_Click(object sender, EventArgs e)
         {
+            dtpFecha.Value = DateTime.Today;
             RefrescarGrilla(idMedico, DateTime.Today);
         }
 
@@ -109,10 +116,9 @@ namespace SistemaGestionTurnosClinica
 
             try
             {
-                controladoraTurnos.MarcarAsistencia(turnoSeleccionado.TurnoId, true);
-
-                DateTime fechaElegida = dtpFecha.Value;
-                RefrescarGrilla(idMedico, fechaElegida);
+                var formularioAtencion = new FormHistoriaClinica(turnoSeleccionado.TurnoId);
+                formularioAtencion.ShowDialog();
+                ControladoraTurnos.Instancia.MarcarAsistencia(turnoSeleccionado.TurnoId, true);
             }
             catch (Exception ex)
             {
@@ -130,7 +136,7 @@ namespace SistemaGestionTurnosClinica
 
             try
             {
-                controladoraTurnos.MarcarAsistencia(turnoSeleccionado.TurnoId, false);
+                ControladoraTurnos.Instancia.MarcarAsistencia(turnoSeleccionado.TurnoId, false);
 
                 DateTime fechaElegida = dtpFecha.Value;
                 RefrescarGrilla(idMedico, fechaElegida);
@@ -145,7 +151,9 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
-                turnoSeleccionado = (Turno)dgvTurnos.Rows[e.RowIndex].DataBoundItem;
+                int idTurno = Convert.ToInt32(dgvTurnos.Rows[e.RowIndex].Cells["TurnoId"].Value);
+
+                turnoSeleccionado = ControladoraTurnos.Instancia.BuscarTurnoPorId(idTurno);
             }
         }
     }

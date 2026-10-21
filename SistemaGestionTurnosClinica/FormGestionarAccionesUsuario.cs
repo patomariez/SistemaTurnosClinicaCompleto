@@ -14,11 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormGestionarAccionesUsuario : Form
     {
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraAcciones controladoraAcciones = new ControladoraAcciones();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
-        public ControladoraModulos controladoraModulos = new ControladoraModulos();
-        public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
         public Usuario usuarioSeleccionado;
 
         public BindingList<Accion> listaAccionesUsuario = new BindingList<Accion>();
@@ -40,7 +35,7 @@ namespace SistemaGestionTurnosClinica
         public void CargarComboBox()
         {
             cmbModulo.DataSource = null;
-            cmbModulo.DataSource = controladoraModulos.ListarModulos();
+            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
         }
 
@@ -79,10 +74,10 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvUsuarios.DataSource = null;
-            dgvUsuarios.DataSource = controladoraUsuarios.ListarUsuarios();
+            dgvUsuarios.DataSource = ControladoraUsuarios.Instancia.ListarUsuarios();
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
 
@@ -110,7 +105,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Usuario> resultados = controladoraUsuarios.ListarUsuarios();
+            IEnumerable<Usuario> resultados = ControladoraUsuarios.Instancia.ListarUsuarios();
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
@@ -153,7 +148,7 @@ namespace SistemaGestionTurnosClinica
                 List<int> idsAccionesFinales = listaAccionesUsuario.Select(a => a.AccionId).ToList();
 
                 // Le mandamos todo a la controladora
-                controladoraUsuarios.GuardarAccionesUsuario(usuarioSeleccionado.UsuarioId, idsAccionesFinales);
+                ControladoraUsuarios.Instancia.GuardarAccionesUsuario(usuarioSeleccionado.UsuarioId, idsAccionesFinales);
 
                 MessageBox.Show("Acciones actualizadas correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -258,7 +253,7 @@ namespace SistemaGestionTurnosClinica
             if (cmbModulo.SelectedItem is Modulo moduloSeleccionado)
             {
                 cmbFormulario.DataSource = null;
-                cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
             }
         }
@@ -269,7 +264,7 @@ namespace SistemaGestionTurnosClinica
             if (cmbFormulario.SelectedItem is Formulario formularioSeleccionado)
             {
                 dgvAcciones.DataSource = null;
-                dgvAcciones.DataSource = controladoraAcciones.ListarAccionesPorFormulario(formularioSeleccionado.FormularioId);
+                dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(formularioSeleccionado.FormularioId);
 
                 MarcarAccionesEnGrilla();
             }

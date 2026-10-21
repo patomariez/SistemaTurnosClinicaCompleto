@@ -22,34 +22,36 @@ namespace Modelo.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("AccionGrupo", b =>
+            modelBuilder.Entity("Entidades.Core.Certificado", b =>
                 {
-                    b.Property<int>("AccionesAccionId")
+                    b.Property<int>("CertificadoId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<int>("GrupoId")
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CertificadoId"));
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Diagnostico")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DiasReposo")
                         .HasColumnType("int");
 
-                    b.HasKey("AccionesAccionId", "GrupoId");
-
-                    b.HasIndex("GrupoId");
-
-                    b.ToTable("GRUPOS_ACCIONES", (string)null);
-                });
-
-            modelBuilder.Entity("AccionUsuario", b =>
-                {
-                    b.Property<int>("AccionesAccionId")
+                    b.Property<int>("EvolucionId")
                         .HasColumnType("int");
 
-                    b.Property<int>("UsuarioId")
-                        .HasColumnType("int");
+                    b.Property<DateTime>("FechaEmision")
+                        .HasColumnType("datetime2");
 
-                    b.HasKey("AccionesAccionId", "UsuarioId");
+                    b.HasKey("CertificadoId");
 
-                    b.HasIndex("UsuarioId");
+                    b.HasIndex("EvolucionId");
 
-                    b.ToTable("USUARIOS_ACCIONES", (string)null);
+                    b.ToTable("Certificados");
                 });
 
             modelBuilder.Entity("Entidades.Core.EstadoTurno", b =>
@@ -96,6 +98,40 @@ namespace Modelo.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Entidades.Core.Evolucion", b =>
+                {
+                    b.Property<int>("EvolucionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EvolucionId"));
+
+                    b.Property<string>("Diagnostico")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("FechaRegistro")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Observaciones")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Sintomas")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TurnoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EvolucionId");
+
+                    b.HasIndex("TurnoId")
+                        .IsUnique();
+
+                    b.ToTable("Evoluciones");
+                });
+
             modelBuilder.Entity("Entidades.Core.HorarioAtencion", b =>
                 {
                     b.Property<int>("HorarioAtencionId")
@@ -122,6 +158,31 @@ namespace Modelo.Migrations
                     b.HasIndex("MedicoId");
 
                     b.ToTable("Horarios_Atencion");
+                });
+
+            modelBuilder.Entity("Entidades.Core.Receta", b =>
+                {
+                    b.Property<int>("RecetaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RecetaId"));
+
+                    b.Property<int>("EvolucionId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaEmision")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Prescripcion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("RecetaId");
+
+                    b.HasIndex("EvolucionId");
+
+                    b.ToTable("Recetas");
                 });
 
             modelBuilder.Entity("Entidades.Core.Turno", b =>
@@ -561,49 +622,79 @@ namespace Modelo.Migrations
                         });
                 });
 
-            modelBuilder.Entity("EspecialidadMedico", b =>
+            modelBuilder.Entity("GRUPOS_ACCIONES", b =>
                 {
-                    b.Property<int>("EspecialidadesEspecialidadId")
+                    b.Property<int>("AccionId")
                         .HasColumnType("int");
 
-                    b.Property<int>("MedicosPersonaId")
+                    b.Property<int>("GrupoId")
                         .HasColumnType("int");
 
-                    b.HasKey("EspecialidadesEspecialidadId", "MedicosPersonaId");
+                    b.HasKey("AccionId", "GrupoId");
 
-                    b.HasIndex("MedicosPersonaId");
+                    b.HasIndex("GrupoId");
 
-                    b.ToTable("MEDICOS_ESPECIALIDADES", (string)null);
+                    b.ToTable("GRUPOS_ACCIONES");
                 });
 
-            modelBuilder.Entity("GrupoGrupo", b =>
+            modelBuilder.Entity("GRUPOS_GRUPOS", b =>
+                {
+                    b.Property<int>("GrupoHijoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("GrupoPadreId")
+                        .HasColumnType("int");
+
+                    b.HasKey("GrupoHijoId", "GrupoPadreId");
+
+                    b.HasIndex("GrupoPadreId");
+
+                    b.ToTable("GRUPOS_GRUPOS");
+                });
+
+            modelBuilder.Entity("MEDICOS_ESPECIALIDADES", b =>
+                {
+                    b.Property<int>("EspecialidadId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PersonaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EspecialidadId", "PersonaId");
+
+                    b.HasIndex("PersonaId");
+
+                    b.ToTable("MEDICOS_ESPECIALIDADES");
+                });
+
+            modelBuilder.Entity("USUARIOS_ACCIONES", b =>
+                {
+                    b.Property<int>("AccionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AccionId", "UsuarioId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("USUARIOS_ACCIONES");
+                });
+
+            modelBuilder.Entity("USUARIOS_GRUPOS", b =>
                 {
                     b.Property<int>("GrupoId")
                         .HasColumnType("int");
 
-                    b.Property<int>("SubgruposGrupoId")
+                    b.Property<int>("UsuarioId")
                         .HasColumnType("int");
 
-                    b.HasKey("GrupoId", "SubgruposGrupoId");
+                    b.HasKey("GrupoId", "UsuarioId");
 
-                    b.HasIndex("SubgruposGrupoId");
+                    b.HasIndex("UsuarioId");
 
-                    b.ToTable("GRUPOS_GRUPOS", (string)null);
-                });
-
-            modelBuilder.Entity("GrupoUsuario", b =>
-                {
-                    b.Property<int>("GruposGrupoId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("UsuariosUsuarioId")
-                        .HasColumnType("int");
-
-                    b.HasKey("GruposGrupoId", "UsuariosUsuarioId");
-
-                    b.HasIndex("UsuariosUsuarioId");
-
-                    b.ToTable("USUARIOS_GRUPOS", (string)null);
+                    b.ToTable("USUARIOS_GRUPOS");
                 });
 
             modelBuilder.Entity("Entidades.Personas.Medico", b =>
@@ -634,16 +725,11 @@ namespace Modelo.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("PlanId")
-                        .HasColumnType("int");
-
                     b.Property<int?>("PlanObraSocialId")
                         .HasColumnType("int");
 
                     b.Property<int>("TipoSangreId")
                         .HasColumnType("int");
-
-                    b.HasIndex("PlanId");
 
                     b.HasIndex("PlanObraSocialId");
 
@@ -652,34 +738,26 @@ namespace Modelo.Migrations
                     b.HasDiscriminator().HasValue("Paciente");
                 });
 
-            modelBuilder.Entity("AccionGrupo", b =>
+            modelBuilder.Entity("Entidades.Core.Certificado", b =>
                 {
-                    b.HasOne("Entidades.Seguridad.Accion", null)
-                        .WithMany()
-                        .HasForeignKey("AccionesAccionId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                    b.HasOne("Entidades.Core.Evolucion", "Evolucion")
+                        .WithMany("Certificados")
+                        .HasForeignKey("EvolucionId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Entidades.Seguridad.Grupo", null)
-                        .WithMany()
-                        .HasForeignKey("GrupoId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("Evolucion");
                 });
 
-            modelBuilder.Entity("AccionUsuario", b =>
+            modelBuilder.Entity("Entidades.Core.Evolucion", b =>
                 {
-                    b.HasOne("Entidades.Seguridad.Accion", null)
-                        .WithMany()
-                        .HasForeignKey("AccionesAccionId")
+                    b.HasOne("Entidades.Core.Turno", "Turno")
+                        .WithOne("Evolucion")
+                        .HasForeignKey("Entidades.Core.Evolucion", "TurnoId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Entidades.Seguridad.Usuario", null)
-                        .WithMany()
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("Turno");
                 });
 
             modelBuilder.Entity("Entidades.Core.HorarioAtencion", b =>
@@ -691,6 +769,17 @@ namespace Modelo.Migrations
                         .IsRequired();
 
                     b.Navigation("Medico");
+                });
+
+            modelBuilder.Entity("Entidades.Core.Receta", b =>
+                {
+                    b.HasOne("Entidades.Core.Evolucion", "Evolucion")
+                        .WithMany("Recetas")
+                        .HasForeignKey("EvolucionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Evolucion");
                 });
 
             modelBuilder.Entity("Entidades.Core.Turno", b =>
@@ -805,22 +894,67 @@ namespace Modelo.Migrations
                     b.Navigation("EstadoUsuario");
                 });
 
-            modelBuilder.Entity("EspecialidadMedico", b =>
+            modelBuilder.Entity("GRUPOS_ACCIONES", b =>
+                {
+                    b.HasOne("Entidades.Seguridad.Accion", null)
+                        .WithMany()
+                        .HasForeignKey("AccionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Entidades.Seguridad.Grupo", null)
+                        .WithMany()
+                        .HasForeignKey("GrupoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GRUPOS_GRUPOS", b =>
+                {
+                    b.HasOne("Entidades.Seguridad.Grupo", null)
+                        .WithMany()
+                        .HasForeignKey("GrupoHijoId")
+                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .IsRequired();
+
+                    b.HasOne("Entidades.Seguridad.Grupo", null)
+                        .WithMany()
+                        .HasForeignKey("GrupoPadreId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MEDICOS_ESPECIALIDADES", b =>
                 {
                     b.HasOne("Entidades.Parámetros.Especialidad", null)
                         .WithMany()
-                        .HasForeignKey("EspecialidadesEspecialidadId")
+                        .HasForeignKey("EspecialidadId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Entidades.Personas.Medico", null)
                         .WithMany()
-                        .HasForeignKey("MedicosPersonaId")
+                        .HasForeignKey("PersonaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("GrupoGrupo", b =>
+            modelBuilder.Entity("USUARIOS_ACCIONES", b =>
+                {
+                    b.HasOne("Entidades.Seguridad.Accion", null)
+                        .WithMany()
+                        .HasForeignKey("AccionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Entidades.Seguridad.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("USUARIOS_GRUPOS", b =>
                 {
                     b.HasOne("Entidades.Seguridad.Grupo", null)
                         .WithMany()
@@ -828,34 +962,15 @@ namespace Modelo.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Entidades.Seguridad.Grupo", null)
-                        .WithMany()
-                        .HasForeignKey("SubgruposGrupoId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("GrupoUsuario", b =>
-                {
-                    b.HasOne("Entidades.Seguridad.Grupo", null)
-                        .WithMany()
-                        .HasForeignKey("GruposGrupoId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Entidades.Seguridad.Usuario", null)
                         .WithMany()
-                        .HasForeignKey("UsuariosUsuarioId")
+                        .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
             modelBuilder.Entity("Entidades.Personas.Paciente", b =>
                 {
-                    b.HasOne("Entidades.Parámetros.Plan", null)
-                        .WithMany("Pacientes")
-                        .HasForeignKey("PlanId");
-
                     b.HasOne("Entidades.Parámetros.Plan", "PlanObraSocial")
                         .WithMany()
                         .HasForeignKey("PlanObraSocialId")
@@ -872,14 +987,22 @@ namespace Modelo.Migrations
                     b.Navigation("TipoSangre");
                 });
 
+            modelBuilder.Entity("Entidades.Core.Evolucion", b =>
+                {
+                    b.Navigation("Certificados");
+
+                    b.Navigation("Recetas");
+                });
+
+            modelBuilder.Entity("Entidades.Core.Turno", b =>
+                {
+                    b.Navigation("Evolucion")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Entidades.Parámetros.Empresa", b =>
                 {
                     b.Navigation("Planes");
-                });
-
-            modelBuilder.Entity("Entidades.Parámetros.Plan", b =>
-                {
-                    b.Navigation("Pacientes");
                 });
 #pragma warning restore 612, 618
         }

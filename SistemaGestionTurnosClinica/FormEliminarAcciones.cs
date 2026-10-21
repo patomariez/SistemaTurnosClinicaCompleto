@@ -15,11 +15,6 @@ namespace Vista
 {
     public partial class FormEliminarAcciones : Form
     {
-        public ControladoraAcciones controladoraAcciones = new ControladoraAcciones();
-        public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
-        public ControladoraModulos controladoraModulos = new ControladoraModulos();
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
         public Accion accionSeleccionada;
 
         public FormEliminarAcciones()
@@ -37,7 +32,7 @@ namespace Vista
         public void CargarCombobox()
         {
             cmbModulo.DataSource = null;
-            cmbModulo.DataSource = controladoraModulos.ListarModulos();
+            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
             cmbModulo.ValueMember = "ModuloId";
         }
@@ -71,12 +66,12 @@ namespace Vista
             });
 
             dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = controladoraAcciones.ListarAcciones();
+            dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAcciones();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Accion> resultados = controladoraAcciones.ListarAcciones();
+            IEnumerable<Accion> resultados = ControladoraAcciones.Instancia.ListarAcciones();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -123,12 +118,12 @@ namespace Vista
 
                 else
                 {
-                    if (controladoraUsuarios.ValidarAccionEnUso(accionSeleccionada.AccionId))
+                    if (ControladoraUsuarios.Instancia.ValidarAccionEnUso(accionSeleccionada.AccionId))
                     {
                         MessageBox.Show("No se puede eliminar la acción porque tiene usuarios asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
-                    else if (controladoraGrupos.ValidarAccionEnUso(accionSeleccionada.AccionId))
+                    else if (ControladoraGrupos.Instancia.ValidarAccionEnUso(accionSeleccionada.AccionId))
                     {
                         MessageBox.Show("No se puede eliminar la acción porque tiene grupos asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
@@ -139,7 +134,7 @@ namespace Vista
                     if (respuesta == DialogResult.Yes)
                     {
 
-                        controladoraAcciones.EliminarAccion(accionSeleccionada.AccionId);
+                        ControladoraAcciones.Instancia.EliminarAccion(accionSeleccionada.AccionId);
                         MessageBox.Show("Acción eliminada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         txtNombre.Clear();
@@ -180,7 +175,7 @@ namespace Vista
             if (cmbModulo.SelectedItem is Modulo moduloSeleccionado)
             {
                 cmbFormulario.DataSource = null;
-                cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
                 cmbFormulario.ValueMember = "FormularioId";
             }

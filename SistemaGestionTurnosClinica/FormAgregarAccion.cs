@@ -15,10 +15,6 @@ namespace Vista
 {
     public partial class FormAgregarAccion : Form
     {
-        public ControladoraModulos controladoraModulos = new ControladoraModulos();
-        public ControladoraFormularios controladoraFormularios = new ControladoraFormularios();
-        public ControladoraAcciones controladoraAcciones = new ControladoraAcciones();
-
         public FormAgregarAccion()
         {
             InitializeComponent();
@@ -33,7 +29,7 @@ namespace Vista
         public void CargarCombobox()
         {
             cmbModulo.DataSource = null;
-            cmbModulo.DataSource = controladoraModulos.ListarModulos();
+            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
         }
 
@@ -47,7 +43,7 @@ namespace Vista
                     return;
                 }
 
-                var accionRepetida = controladoraAcciones.ListarAcciones().Any(a => a.Nombre == txtNombre.Text && a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
+                var accionRepetida = ControladoraAcciones.Instancia.ListarAcciones().Any(a => a.Nombre == txtNombre.Text && a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
 
                 if (accionRepetida)
                 {
@@ -59,7 +55,7 @@ namespace Vista
                 string descripcion = txtDescripcion.Text;
                 int idFormulario = Convert.ToInt32(cmbFormulario.SelectedValue);
 
-                controladoraAcciones.AgregarAccion(nombre, descripcion, idFormulario);
+                ControladoraAcciones.Instancia.AgregarAccion(nombre, descripcion, idFormulario);
                 MessageBox.Show("Acción agregada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
@@ -80,7 +76,7 @@ namespace Vista
             if (cmbModulo.SelectedItem is Modulo moduloSeleccionado)
             {
                 cmbFormulario.DataSource = null;
-                cmbFormulario.DataSource = controladoraFormularios.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
                 cmbFormulario.ValueMember = "FormularioId";
             }

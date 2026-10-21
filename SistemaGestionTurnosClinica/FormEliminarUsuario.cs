@@ -14,8 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormEliminarUsuario : Form
     {
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public Usuario usuarioSeleccionado;
 
         public FormEliminarUsuario()
@@ -33,7 +31,7 @@ namespace SistemaGestionTurnosClinica
         private void CargarCombobox()
         {
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
             cmbEstado.SelectedIndex = -1;
@@ -44,7 +42,7 @@ namespace SistemaGestionTurnosClinica
             dgvUsuarios.AutoGenerateColumns = false;
             dgvUsuarios.DataSource = null;
 
-            var listaUsuarios = controladoraUsuarios.ListarUsuarios();
+            var listaUsuarios = ControladoraUsuarios.Instancia.ListarUsuarios();
 
             dgvUsuarios.DataSource = listaUsuarios.Select(u => new
             {
@@ -74,7 +72,7 @@ namespace SistemaGestionTurnosClinica
 
                     if (respuesta == DialogResult.Yes)
                     {
-                        controladoraUsuarios.EliminarUsuario(usuarioSeleccionado.UsuarioId);
+                        ControladoraUsuarios.Instancia.EliminarUsuario(usuarioSeleccionado.UsuarioId);
                         MessageBox.Show("Usuario eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         txtNombre.Clear();
@@ -100,7 +98,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Usuario> resultados = controladoraUsuarios.ListarUsuarios();
+            IEnumerable<Usuario> resultados = ControladoraUsuarios.Instancia.ListarUsuarios();
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
@@ -166,7 +164,7 @@ namespace SistemaGestionTurnosClinica
             {
                 dynamic filaOculta = dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
                 int idUsuario = filaOculta.UsuarioId;
-                usuarioSeleccionado = controladoraUsuarios.BuscarUsuarioPorId(idUsuario);
+                usuarioSeleccionado = ControladoraUsuarios.Instancia.BuscarUsuarioPorId(idUsuario);
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;

@@ -14,8 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormAgregarEspecialidad : Form
     {
-        public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
-
         public FormAgregarEspecialidad()
         {
             InitializeComponent();
@@ -32,7 +30,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var nombreRepetido = controladoraEspecialidades.ListarEspecialidades().Any(e => e.Nombre == txtNombre.Text);
+                var nombreRepetido = ControladoraEspecialidades.Instancia.ListarEspecialidades().Any(e => e.Nombre == txtNombre.Text);
 
                 if (nombreRepetido)
                 {
@@ -42,7 +40,7 @@ namespace SistemaGestionTurnosClinica
 
                 string nombre = txtNombre.Text;
 
-                controladoraEspecialidades.AgregarEspecialidad(nombre);
+                ControladoraEspecialidades.Instancia.AgregarEspecialidad(nombre);
                 MessageBox.Show("Especialidad agregada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

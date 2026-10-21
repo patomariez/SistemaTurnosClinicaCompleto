@@ -15,9 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormEliminarGrupo : Form
     {
-        public ControladoraGrupos controladoraGrupos = new ControladoraGrupos();
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public Grupo grupoSeleccionado;
 
         public FormEliminarGrupo()
@@ -54,10 +51,10 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvGrupos.DataSource = null;
-            dgvGrupos.DataSource = controladoraGrupos.ListarGrupos();
+            dgvGrupos.DataSource = ControladoraGrupos.Instancia.ListarGrupos();
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
         }
@@ -74,7 +71,7 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (controladoraUsuarios.ValidarGrupoEnUso(grupoSeleccionado.GrupoId))
+                    if (ControladoraUsuarios.Instancia.ValidarGrupoEnUso(grupoSeleccionado.GrupoId))
                     {
                         MessageBox.Show("No se puede eliminar el grupo porque tiene usuarios asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
@@ -84,7 +81,7 @@ namespace SistemaGestionTurnosClinica
 
                     if (respuesta == DialogResult.Yes)
                     {
-                        controladoraGrupos.EliminarGrupo(grupoSeleccionado.GrupoId);
+                        ControladoraGrupos.Instancia.EliminarGrupo(grupoSeleccionado.GrupoId);
                         MessageBox.Show("Grupo eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         txtNombre.Clear();

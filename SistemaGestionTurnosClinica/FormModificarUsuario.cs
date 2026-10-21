@@ -15,8 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormModificarUsuario : Form
     {
-        public ControladoraUsuarios controladoraUsuarios = new ControladoraUsuarios();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
         public Usuario usuarioSeleccionado;
 
         public FormModificarUsuario()
@@ -34,7 +32,7 @@ namespace SistemaGestionTurnosClinica
         private void CargarCombobox()
         {
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
             cmbEstado.SelectedIndex = -1;
@@ -45,7 +43,7 @@ namespace SistemaGestionTurnosClinica
             dgvUsuarios.AutoGenerateColumns = false;
 
             dgvUsuarios.DataSource = null;
-            var listaUsuarios = controladoraUsuarios.ListarUsuarios();
+            var listaUsuarios = ControladoraUsuarios.Instancia.ListarUsuarios();
 
             dgvUsuarios.DataSource = listaUsuarios.Select(u => new
             {
@@ -78,8 +76,8 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    var usuarioRepetido = controladoraUsuarios.ListarUsuarios().Any(u => u.NombreUsuario == txtUsuario.Text && u.UsuarioId != usuarioSeleccionado.UsuarioId);
-                    var mailRepetido = controladoraUsuarios.ListarUsuarios().Any(u => u.Mail == txtMail.Text && u.UsuarioId != usuarioSeleccionado.UsuarioId);
+                    var usuarioRepetido = ControladoraUsuarios.Instancia.ListarUsuarios().Any(u => u.NombreUsuario == txtUsuario.Text && u.UsuarioId != usuarioSeleccionado.UsuarioId);
+                    var mailRepetido = ControladoraUsuarios.Instancia.ListarUsuarios().Any(u => u.Mail == txtMail.Text && u.UsuarioId != usuarioSeleccionado.UsuarioId);
 
                     if (usuarioRepetido)
                     {
@@ -99,7 +97,7 @@ namespace SistemaGestionTurnosClinica
                     int telefono = int.Parse(txtTelefono.Text);
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
-                    controladoraUsuarios.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, nombre, apellido, mail, telefono, idEstado);
+                    ControladoraUsuarios.Instancia.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, nombre, apellido, mail, telefono, idEstado);
                     MessageBox.Show("Usuario modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtUsuario.Clear();
@@ -130,7 +128,7 @@ namespace SistemaGestionTurnosClinica
             {
                 dynamic filaOculta = dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
                 int idUsuario = filaOculta.UsuarioId;
-                usuarioSeleccionado = controladoraUsuarios.BuscarUsuarioPorId(idUsuario);
+                usuarioSeleccionado = ControladoraUsuarios.Instancia.BuscarUsuarioPorId(idUsuario);
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
@@ -148,7 +146,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Usuario> resultados = controladoraUsuarios.ListarUsuarios();
+            IEnumerable<Usuario> resultados = ControladoraUsuarios.Instancia.ListarUsuarios();
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {

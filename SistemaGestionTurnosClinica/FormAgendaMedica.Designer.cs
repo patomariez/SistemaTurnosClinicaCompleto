@@ -31,16 +31,17 @@
             lblFecha = new Label();
             dtpFecha = new DateTimePicker();
             dgvTurnos = new DataGridView();
-            Column6 = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
             btnHoy = new Button();
             btnBuscar = new Button();
             btnVolver = new Button();
             btnMarcarAtendido = new Button();
             btnMarcarAusente = new Button();
+            TurnoId = new DataGridViewTextBoxColumn();
+            Column6 = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             SuspendLayout();
             // 
@@ -64,43 +65,13 @@
             // 
             dgvTurnos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTurnos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTurnos.Columns.AddRange(new DataGridViewColumn[] { Column6, Column1, Column2, Column3, Column4 });
+            dgvTurnos.Columns.AddRange(new DataGridViewColumn[] { TurnoId, Column6, Column1, Column2, Column3, Column4 });
             dgvTurnos.Location = new Point(12, 106);
             dgvTurnos.Name = "dgvTurnos";
             dgvTurnos.RowHeadersWidth = 51;
             dgvTurnos.Size = new Size(826, 156);
             dgvTurnos.TabIndex = 2;
             dgvTurnos.CellClick += dgvTurnos_CellClick;
-            // 
-            // Column6
-            // 
-            Column6.HeaderText = "Fecha";
-            Column6.MinimumWidth = 6;
-            Column6.Name = "Column6";
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Hora";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Paciente";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Especialidad";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Estado";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
             // 
             // btnHoy
             // 
@@ -152,6 +123,49 @@
             btnMarcarAusente.UseVisualStyleBackColor = true;
             btnMarcarAusente.Click += btnMarcarAusente_Click;
             // 
+            // TurnoId
+            // 
+            TurnoId.DataPropertyName = "TurnoId";
+            TurnoId.HeaderText = "TurnoId";
+            TurnoId.MinimumWidth = 6;
+            TurnoId.Name = "TurnoId";
+            TurnoId.Visible = false;
+            // 
+            // Column6
+            // 
+            Column6.DataPropertyName = "Fecha";
+            Column6.HeaderText = "Fecha";
+            Column6.MinimumWidth = 6;
+            Column6.Name = "Column6";
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "Hora";
+            Column1.HeaderText = "Hora";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "Paciente";
+            Column2.HeaderText = "Paciente";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            // 
+            // Column3
+            // 
+            Column3.DataPropertyName = "Especialidad";
+            Column3.HeaderText = "Especialidad";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Estado";
+            Column4.HeaderText = "Estado";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            // 
             // FormAgendaMedica
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -182,12 +196,13 @@
         private Button btnHoy;
         private Button btnBuscar;
         private Button btnVolver;
+        private Button btnMarcarAtendido;
+        private Button btnMarcarAusente;
+        private DataGridViewTextBoxColumn TurnoId;
         private DataGridViewTextBoxColumn Column6;
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
-        private Button btnMarcarAtendido;
-        private Button btnMarcarAusente;
     }
 }

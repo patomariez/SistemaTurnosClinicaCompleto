@@ -14,9 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormModificarPlanObraSocial : Form
     {
-        public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
-        public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
         public Plan planSeleccionado;
 
         public FormModificarPlanObraSocial()
@@ -36,7 +33,7 @@ namespace SistemaGestionTurnosClinica
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
             cmbEmpresa.DataSource = null;
-            cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
+            cmbEmpresa.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
             cmbEmpresa.SelectedIndex = -1;
         }
 
@@ -44,7 +41,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvPlanes.AutoGenerateColumns = false;
 
-            var listaPlanes = controladoraPlanes.ListarPlanes();
+            var listaPlanes = ControladoraPlanes.Instancia.ListarPlanes();
             dgvPlanes.DataSource = null;
 
             dgvPlanes.DataSource = listaPlanes.Select(p => new
@@ -61,7 +58,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Plan> resultados = controladoraPlanes.ListarPlanes();
+            IEnumerable<Plan> resultados = ControladoraPlanes.Instancia.ListarPlanes();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -118,7 +115,7 @@ namespace SistemaGestionTurnosClinica
                     }
 
                     int idEmpresaSeleccionada = Convert.ToInt32(cmbEmpresa.SelectedValue);
-                    var planRepetido = controladoraPlanes.ListarPlanes().Any(p => p.Nombre == txtNombre.Text && p.EmpresaId == idEmpresaSeleccionada && p.PlanId != planSeleccionado.PlanId);
+                    var planRepetido = ControladoraPlanes.Instancia.ListarPlanes().Any(p => p.Nombre == txtNombre.Text && p.EmpresaId == idEmpresaSeleccionada && p.PlanId != planSeleccionado.PlanId);
 
                     if (planRepetido)
                     {
@@ -131,7 +128,7 @@ namespace SistemaGestionTurnosClinica
                     int idEmpresa = Convert.ToInt32(cmbEmpresa.SelectedValue);
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
-                    controladoraPlanes.ModificarPlan(planSeleccionado.PlanId, nombre, descuento, idEmpresa, idEstado);
+                    ControladoraPlanes.Instancia.ModificarPlan(planSeleccionado.PlanId, nombre, descuento, idEmpresa, idEstado);
                     MessageBox.Show("Plan modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtNombre.Clear();
@@ -163,7 +160,7 @@ namespace SistemaGestionTurnosClinica
                 dynamic filaOculta = dgvPlanes.Rows[e.RowIndex].DataBoundItem;
 
                 int idSeleccionado = filaOculta.PlanId;
-                planSeleccionado = controladoraPlanes.BuscarPlanPorId(idSeleccionado);
+                planSeleccionado = ControladoraPlanes.Instancia.BuscarPlanPorId(idSeleccionado);
                 
                 txtNombre.Text = planSeleccionado.Nombre;
                 txtDescuento.Text = planSeleccionado.Descuento.ToString();

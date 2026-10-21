@@ -49,7 +49,11 @@ namespace Modelo
 
         public Turno BuscarTurnoPorId(int id)
         {
-            return context.Turnos.Find(id);
+            return context.Turnos
+                .Include(t => t.Paciente)
+                    .ThenInclude(p => p.Usuario)
+                .Include(t => t.Especialidad)
+                .FirstOrDefault(t => t.TurnoId == id);
         }
 
         public bool TieneTurnosPendientes(HorarioAtencion horarioAEliminar)
@@ -100,9 +104,11 @@ namespace Modelo
         public List<Turno> BuscarTurnosMedicoPorFecha(int idMedico, DateTime fechaSeleccionada)
         {
             return context.Turnos
-                .Include(t => t.Paciente)     
+                .Include(t => t.Paciente)
+                    .ThenInclude(p => p.Usuario)
                 .Include(t => t.Especialidad) 
                 .Include(t => t.EstadoTurno)  
+                .Include(t => t.Evolucion)
                 .Where(t => t.MedicoId == idMedico && t.Fecha == DateOnly.FromDateTime(fechaSeleccionada))
                 .OrderBy(t => t.Hora)
                 .ToList();

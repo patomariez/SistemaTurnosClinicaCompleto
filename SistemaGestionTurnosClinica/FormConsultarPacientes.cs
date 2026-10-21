@@ -14,8 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormConsultarPacientes : Form
     {
-        public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
-
         public FormConsultarPacientes()
         {
             InitializeComponent();
@@ -40,7 +38,7 @@ namespace SistemaGestionTurnosClinica
 
             dgvPacientes.AutoGenerateColumns = false;
 
-            var listaPacientes = controladoraPacientes.ListarPacientes();
+            var listaPacientes = ControladoraPacientes.Instancia.ListarPacientes();
 
             if (!string.IsNullOrWhiteSpace(textoBuscado))
             {
@@ -82,7 +80,7 @@ namespace SistemaGestionTurnosClinica
             {
                 dynamic filaOculta = dgvPacientes.Rows[e.RowIndex].DataBoundItem;
                 int idPaciente = filaOculta.PacienteId;
-                var paciente = controladoraPacientes.BuscarPacientePorId(idPaciente);
+                var paciente = ControladoraPacientes.Instancia.BuscarPacientePorId(idPaciente);
 
                 if (paciente != null)
                 {

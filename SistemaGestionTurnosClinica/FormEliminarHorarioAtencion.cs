@@ -15,8 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormEliminarHorarioAtencion : Form
     {
-        public ControladoraHorariosAtencion controladoraHorarios = new ControladoraHorariosAtencion();
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
         int idMedico = Sesion.Instancia.UsuarioLogueado.UsuarioId;
         public HorarioAtencion horarioSeleccionado;
 
@@ -33,7 +31,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var misHorarios = controladoraHorarios.ListarHorarios().Where(h => h.MedicoId == idMedico).ToList();
+            var misHorarios = ControladoraHorariosAtencion.Instancia.ListarHorarios().Where(h => h.MedicoId == idMedico).ToList();
 
             dgvHorariosAtencion.DataSource = misHorarios.Select(h => new
             {
@@ -57,7 +55,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                bool turnoEnHorario = controladoraTurnos.TurnoEnHorario(horarioSeleccionado.HorarioAtencionId);
+                bool turnoEnHorario = ControladoraTurnos.Instancia.TurnoEnHorario(horarioSeleccionado.HorarioAtencionId);
 
                 if (turnoEnHorario)
                 {
@@ -65,7 +63,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                controladoraHorarios.EliminarHorario(horarioSeleccionado.HorarioAtencionId);
+                ControladoraHorariosAtencion.Instancia.EliminarHorario(horarioSeleccionado.HorarioAtencionId);
                 MessageBox.Show("Horario eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 RefrescarGrilla();
@@ -90,7 +88,7 @@ namespace SistemaGestionTurnosClinica
                 dynamic filaOculta = dgvHorariosAtencion.Rows[e.RowIndex].DataBoundItem;
                 int idSeleccionado = filaOculta.HorarioId;
 
-                horarioSeleccionado = controladoraHorarios.BuscarHorarioPorId(idSeleccionado);
+                horarioSeleccionado = ControladoraHorariosAtencion.Instancia.BuscarHorarioPorId(idSeleccionado);
 
                 if (horarioSeleccionado != null)
                 {

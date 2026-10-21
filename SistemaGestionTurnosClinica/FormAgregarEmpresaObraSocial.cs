@@ -13,8 +13,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormAgregarEmpresaObraSocial : Form
     {
-        public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
-
         public FormAgregarEmpresaObraSocial()
         {
             InitializeComponent();
@@ -31,7 +29,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var nombreRepetido = controladoraEmpresas.ListarEmpresas().Any(e => e.Nombre == txtNombre.Text);
+                var nombreRepetido = ControladoraEmpresas.Instancia.ListarEmpresas().Any(e => e.Nombre == txtNombre.Text);
 
                 if (nombreRepetido)
                 {
@@ -41,7 +39,7 @@ namespace SistemaGestionTurnosClinica
 
                 string nombre = txtNombre.Text;
 
-                controladoraEmpresas.AgregarEmpresa(nombre);
+                ControladoraEmpresas.Instancia.AgregarEmpresa(nombre);
                 MessageBox.Show("Empresa agregada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

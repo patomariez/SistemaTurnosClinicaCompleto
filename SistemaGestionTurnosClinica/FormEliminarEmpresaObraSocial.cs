@@ -14,8 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormEliminarEmpresaObraSocial : Form
     {
-        public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
-        public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
         public Empresa empresaSeleccionada;
 
         public FormEliminarEmpresaObraSocial()
@@ -33,7 +31,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvEmpresas.AutoGenerateColumns = false;
 
-            var listaEmpresas = controladoraEmpresas.ListarEmpresas();
+            var listaEmpresas = ControladoraEmpresas.Instancia.ListarEmpresas();
             dgvEmpresas.DataSource = null;
 
             dgvEmpresas.DataSource = listaEmpresas.Select(e => new
@@ -56,7 +54,7 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (controladoraPlanes.ValidarEmpresaEnUso(empresaSeleccionada.EmpresaId))
+                    if (ControladoraPlanes.Instancia.ValidarEmpresaEnUso(empresaSeleccionada.EmpresaId))
                     {
                         MessageBox.Show("No se puede eliminar la empresa porque tiene planes asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
@@ -67,7 +65,7 @@ namespace SistemaGestionTurnosClinica
                     if (respuesta == DialogResult.Yes)
                     {
 
-                        controladoraEmpresas.EliminarEmpresa(empresaSeleccionada.EmpresaId);
+                        ControladoraEmpresas.Instancia.EliminarEmpresa(empresaSeleccionada.EmpresaId);
                         MessageBox.Show("Empresa eliminada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         txtNombre.Clear();
@@ -90,7 +88,7 @@ namespace SistemaGestionTurnosClinica
                 dynamic filaOculta = dgvEmpresas.Rows[e.RowIndex].DataBoundItem;
                 int idSeleccionado = filaOculta.EmpresaId;
 
-                empresaSeleccionada = controladoraEmpresas.BuscarEmpresaPorId(idSeleccionado);
+                empresaSeleccionada = ControladoraEmpresas.Instancia.BuscarEmpresaPorId(idSeleccionado);
                 txtNombre.Text = empresaSeleccionada.Nombre;
             }
         }

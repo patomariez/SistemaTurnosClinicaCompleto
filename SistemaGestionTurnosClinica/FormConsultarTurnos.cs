@@ -14,12 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormConsultarTurnos : Form
     {
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
-        public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-        public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
-        public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
-        public ControladoraEstadosTurno controladoraEstados = new ControladoraEstadosTurno();
-
         public FormConsultarTurnos()
         {
             InitializeComponent();
@@ -35,13 +29,13 @@ namespace SistemaGestionTurnosClinica
         private void CargarCombobox()
         {
             cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = controladoraEspecialidades.ListarEspecialidades();
+            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
             cmbEspecialidad.SelectedIndex = -1;
 
             cmbPaciente.DataSource = null;
-            cmbPaciente.DataSource = controladoraPacientes.ListarPacientesConUsuario().Select(p => new
+            cmbPaciente.DataSource = ControladoraPacientes.Instancia.ListarPacientesConUsuario().Select(p => new
             {
                 PacienteId = p.PersonaId,
                 NombreCompleto = p.Usuario.NombreCompleto
@@ -51,13 +45,13 @@ namespace SistemaGestionTurnosClinica
             cmbPaciente.SelectedIndex = -1;
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstadosTurno();
+            cmbEstado.DataSource = ControladoraEstadosTurno.Instancia.ListarEstadosTurno();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoTurnoId";
             cmbEstado.SelectedIndex = -1;
 
             cmbMedico.DataSource = null;
-            cmbMedico.DataSource = controladoraMedicos.ListarMedicosConUsuario().Select(m => new
+            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario.NombreCompleto
@@ -69,7 +63,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Turno> resultados = controladoraTurnos.ListarTurnos();
+            IEnumerable<Turno> resultados = ControladoraTurnos.Instancia.ListarTurnos();
 
             if (cmbEspecialidad.SelectedIndex >= 0)
             {
@@ -116,7 +110,7 @@ namespace SistemaGestionTurnosClinica
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
                 cmbMedico.DataSource = null;
-                cmbMedico.DataSource = controladoraMedicos.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
+                cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
                 {
                     MedicoId = m.PersonaId,
                     NombreCompleto = m.Usuario.NombreCompleto

@@ -14,11 +14,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormRegistrarTurnoPaciente : Form
     {
-        public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
-        public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
-        public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
-
         int idPacienteSeleccionado;
         TimeOnly horaSeleccionada;
         int idMedicoSeleccionado;
@@ -88,7 +83,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var pacientes = controladoraPacientes.ListarPacientesConUsuario();
+            var pacientes = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
             CargarDataGridPacientes(pacientes.ToList());
         }
 
@@ -97,10 +92,10 @@ namespace SistemaGestionTurnosClinica
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
             cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = controladoraEspecialidades.ListarEspecialidades();
+            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
 
             cmbMedico.DataSource = null;
-            cmbMedico.DataSource = controladoraMedicos.ListarMedicosConUsuario().Select(m => new
+            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario != null ? $"{m.Usuario.Nombre} {m.Usuario.Apellido}" : "Sin Nombre"
@@ -113,7 +108,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Paciente> resultados = controladoraPacientes.ListarPacientesConUsuario();
+            IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(txtNombre.Text.Trim().ToLower()));
@@ -146,10 +141,10 @@ namespace SistemaGestionTurnosClinica
             if (cmbMedico.SelectedIndex >= 0)
             {
                 int idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
-                Medico medico = controladoraMedicos.BuscarMedicoPorId(idMedico);
+                Medico medico = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedico);
                 int idEspecialidad = cmbEspecialidad.SelectedIndex >= 0 ? Convert.ToInt32(cmbEspecialidad.SelectedValue) : medico.Especialidades.First().EspecialidadId;
 
-                var horasDisponibles = controladoraTurnos.ObtenerHorariosDisponibles(idMedico, fechaElegida);
+                var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(idMedico, fechaElegida);
 
                 foreach (var hora in horasDisponibles)
                 {
@@ -165,11 +160,11 @@ namespace SistemaGestionTurnosClinica
             else if (cmbEspecialidad.SelectedIndex >= 0)
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
-                var medicosDeLaEspecialidad = controladoraMedicos.ListarMedicosPorEspecialidad(idEspecialidad);
+                var medicosDeLaEspecialidad = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad);
 
                 foreach (var medico in medicosDeLaEspecialidad)
                 {
-                    var horasDisponibles = controladoraTurnos.ObtenerHorariosDisponibles(medico.PersonaId, fechaElegida);
+                    var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(medico.PersonaId, fechaElegida);
                     foreach (var hora in horasDisponibles)
                     {
                         listaParaGrilla.Add(new
@@ -211,7 +206,7 @@ namespace SistemaGestionTurnosClinica
 
                 DateOnly fecha = DateOnly.FromDateTime(dtpFecha.Value);
 
-                controladoraTurnos.RegistrarTurno(idPacienteSeleccionado, idMedicoSeleccionado, idEspecialidadSeleccionada, fecha, horaSeleccionada);
+                ControladoraTurnos.Instancia.RegistrarTurno(idPacienteSeleccionado, idMedicoSeleccionado, idEspecialidadSeleccionada, fecha, horaSeleccionada);
 
                 MessageBox.Show($"¡Turno reservado con éxito para el paciente!\n\nFecha: {fecha.ToString("dd/MM/yyyy")}\nHora: {horaSeleccionada.ToString("HH:mm")}",
                                 "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -246,7 +241,7 @@ namespace SistemaGestionTurnosClinica
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
                 cmbMedico.DataSource = null;
-                cmbMedico.DataSource = controladoraMedicos.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
+                cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
                 {
                     MedicoId = m.PersonaId,
                     NombreCompleto = m.Usuario != null ? $"{m.Usuario.Nombre} {m.Usuario.Apellido}" : "Sin Nombre"

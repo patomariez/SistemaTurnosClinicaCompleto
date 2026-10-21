@@ -16,8 +16,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormGestionarMisDatosMédico : Form
     {
-        public ControladoraMedicos controladoraMedicos = new ControladoraMedicos();
-        public ControladoraEspecialidades controladoraEspecialidades = new ControladoraEspecialidades();
         int idMedicoActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
         public FormGestionarMisDatosMédico()
@@ -35,14 +33,14 @@ namespace SistemaGestionTurnosClinica
         public void CargarCheckedListBox()
         {
             clbEspecialidades.DataSource = null;
-            clbEspecialidades.DataSource = controladoraEspecialidades.ListarEspecialidades();
+            clbEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             clbEspecialidades.DisplayMember = "Nombre";
             clbEspecialidades.ValueMember = "EspecialidadId";
         }
 
         public void CargarDatosRegistrados()
         {
-            var medicoActual = controladoraMedicos.BuscarMedicoPorId(idMedicoActual);
+            var medicoActual = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedicoActual);
 
             if (medicoActual != null && medicoActual.Matricula != 0)
             {
@@ -86,7 +84,7 @@ namespace SistemaGestionTurnosClinica
                     idsEspecialidades.Add(especialidadTildada.EspecialidadId);
                 }
 
-                controladoraMedicos.RegistrarDatos(idMedicoActual, matricula, idsEspecialidades);
+                ControladoraMedicos.Instancia.RegistrarDatos(idMedicoActual, matricula, idsEspecialidades);
 
                 MessageBox.Show($"Datos profesionales guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

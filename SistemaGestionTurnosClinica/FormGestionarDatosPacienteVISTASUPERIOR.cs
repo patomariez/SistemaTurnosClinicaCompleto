@@ -15,11 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormGestionarDatosPacienteVISTASUPERIOR : Form
     {
-        public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
-        public ControladoraEstadosUsuario controladoraEstados = new ControladoraEstadosUsuario();
-        public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
-        public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
-        public ControladoraTiposSangre controladoraTipoSanguineo = new ControladoraTiposSangre();
         public Paciente pacienteSeleccionado;
 
         public FormGestionarDatosPacienteVISTASUPERIOR()
@@ -36,7 +31,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var listaPacientes = controladoraPacientes.ListarPacientesConUsuario();
+            var listaPacientes = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
 
             dgvPacientes.AutoGenerateColumns = false;
             dgvPacientes.Columns.Clear();
@@ -56,7 +51,7 @@ namespace SistemaGestionTurnosClinica
             }).ToList();
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = controladoraEstados.ListarEstados();
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoId";
         }
@@ -64,17 +59,17 @@ namespace SistemaGestionTurnosClinica
         public void CargarCombobox()
         {
             cmbEmpresa.DataSource = null;
-            cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
+            cmbEmpresa.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
 
             cmbPlan.DataSource = null;
-            cmbPlan.DataSource = controladoraPlanes.ListarPlanes();
+            cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanes();
             cmbPlan.DisplayMember = "Nombre";
             cmbPlan.ValueMember = "PlanId";
 
             cmbTipoSanguineo.DataSource = null;
-            cmbTipoSanguineo.DataSource = controladoraTipoSanguineo.ListarTiposSanguineos();
+            cmbTipoSanguineo.DataSource = ControladoraTiposSangre.Instancia.ListarTiposSanguineos();
             cmbTipoSanguineo.DisplayMember = "Nombre";
             cmbTipoSanguineo.ValueMember = "TipoSangreId";
         }
@@ -82,7 +77,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Paciente> resultados = controladoraPacientes.ListarPacientesConUsuario();
+            IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -175,7 +170,7 @@ namespace SistemaGestionTurnosClinica
 
                 int idPlan = Convert.ToInt32(cmbPlan.SelectedValue);
 
-                controladoraPacientes.RegistrarDatos(idPacienteActual, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial);
+                ControladoraPacientes.Instancia.RegistrarDatos(idPacienteActual, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial);
                 MessageBox.Show("Datos clínicos modificados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
@@ -199,7 +194,7 @@ namespace SistemaGestionTurnosClinica
                 dynamic filaOculta = dgvPacientes.Rows[e.RowIndex].DataBoundItem;
 
                 int idSeleccionado = filaOculta.PacienteId;
-                pacienteSeleccionado = controladoraPacientes.BuscarPacientePorId(idSeleccionado);
+                pacienteSeleccionado = ControladoraPacientes.Instancia.BuscarPacientePorId(idSeleccionado);
                 if (pacienteSeleccionado == null) return;
 
                 txtNombre.Text = pacienteSeleccionado.Usuario.Nombre;
@@ -237,7 +232,7 @@ namespace SistemaGestionTurnosClinica
             if (cmbEmpresa.SelectedItem is Empresa empresaSeleccionada)
             {
                 cmbPlan.DataSource = null;
-                cmbPlan.DataSource = controladoraPlanes.ListarPlanesPorEmpresa(empresaSeleccionada.EmpresaId);
+                cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanesPorEmpresa(empresaSeleccionada.EmpresaId);
                 cmbPlan.DisplayMember = "Nombre";
                 cmbPlan.ValueMember = "PlanId";
             }

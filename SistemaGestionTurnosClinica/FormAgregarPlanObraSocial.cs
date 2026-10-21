@@ -13,9 +13,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormAgregarPlanObraSocial : Form
     {
-        public ControladoraEmpresas controladoraEmpresas = new ControladoraEmpresas();
-        public ControladoraPlanes controladoraPlanes = new ControladoraPlanes();
-
         public FormAgregarPlanObraSocial()
         {
             InitializeComponent();
@@ -32,7 +29,7 @@ namespace SistemaGestionTurnosClinica
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
             cmbEmpresa.DataSource = null;
-            cmbEmpresa.DataSource = controladoraEmpresas.ListarEmpresas();
+            cmbEmpresa.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
             cmbEmpresa.SelectedIndex = -1;
         }
 
@@ -46,7 +43,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var nombreRepetido = controladoraPlanes.ListarPlanes().Any(p => p.Nombre == txtNombre.Text);
+                var nombreRepetido = ControladoraPlanes.Instancia.ListarPlanes().Any(p => p.Nombre == txtNombre.Text);
 
                 if (nombreRepetido)
                 {
@@ -58,7 +55,7 @@ namespace SistemaGestionTurnosClinica
                 decimal descuento = decimal.Parse(txtDescuento.Text);
                 int idEmpresa = Convert.ToInt32(cmbEmpresa.SelectedValue);
 
-                controladoraPlanes.AgregarPlan(nombre, descuento, idEmpresa);
+                ControladoraPlanes.Instancia.AgregarPlan(nombre, descuento, idEmpresa);
                 MessageBox.Show("Plan agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

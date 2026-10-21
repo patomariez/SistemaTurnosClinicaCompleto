@@ -15,9 +15,6 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormCancelarTurnoPaciente : Form
     {
-        public ControladoraPacientes controladoraPacientes = new ControladoraPacientes();
-        public ControladoraTurnos controladoraTurnos = new ControladoraTurnos();
-
         public int idPacienteSeleccionado;
         public Turno turnoSeleccionado;
 
@@ -37,7 +34,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrillaPacientes()
         {
-            var pacientes = controladoraPacientes.ListarPacientesConUsuario();
+            var pacientes = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
             CargarDataGridPacientes(pacientes.ToList());
         }
 
@@ -94,7 +91,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Paciente> resultados = controladoraPacientes.ListarPacientesConUsuario();
+            IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(txtNombre.Text.Trim().ToLower()));
@@ -132,7 +129,7 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaDesde = DateOnly.FromDateTime(dtpFechaDesde.Value);
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
-                var resultados = controladoraTurnos.ListarTurnos()
+                var resultados = ControladoraTurnos.Instancia.ListarTurnos()
                     .Where(t => t.PacienteId == idPacienteSeleccionado
                              && t.Fecha >= fechaDesde
                              && t.Fecha <= fechaHasta
@@ -151,7 +148,7 @@ namespace SistemaGestionTurnosClinica
         {
             if (idPacienteSeleccionado == null) return;
 
-            var turnosDelPaciente = controladoraTurnos.ListarTurnos()
+            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnos()
                                     .Where(t => t.PacienteId == idPacienteSeleccionado && t.EstadoTurno.Nombre != "Cancelado")
                                     .ToList();
 
@@ -224,7 +221,7 @@ namespace SistemaGestionTurnosClinica
 
                 if (respuesta == DialogResult.Yes)
                 {
-                    controladoraTurnos.CancelarTurno(turnoSeleccionado.TurnoId);
+                    ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
 
                     MessageBox.Show("Turno cancelado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -260,7 +257,7 @@ namespace SistemaGestionTurnosClinica
                 dynamic filaOculta = dgvTurnos.Rows[e.RowIndex].DataBoundItem;
                 int idSeleccionado = filaOculta.TurnoId;
 
-                turnoSeleccionado = controladoraTurnos.BuscarTurnoPorId(idSeleccionado);
+                turnoSeleccionado = ControladoraTurnos.Instancia.BuscarTurnoPorId(idSeleccionado);
             }
         }
     }

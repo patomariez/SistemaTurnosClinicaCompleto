@@ -102,6 +102,7 @@
             // 
             // FormIniciarSesion
             // 
+            AcceptButton = btnIniciarSesion;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);

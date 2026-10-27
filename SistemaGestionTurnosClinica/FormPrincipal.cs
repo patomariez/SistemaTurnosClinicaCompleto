@@ -1,5 +1,7 @@
-﻿using Entidades.Seguridad;
+﻿using Controladora;
+using Entidades.Seguridad;
 using Entidades.Servicios;
+using Microsoft.Identity.Client;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -56,6 +58,7 @@ namespace SistemaGestionTurnosClinica
                 médicosToolStripMenuItem.Visible = true;
             }
         }
+
         private void AplicarSeguridad()
         {
             var usuario = Sesion.Instancia.UsuarioLogueado;
@@ -620,7 +623,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
-            Sesion.Instancia.CerrarSesion();
+            ControladoraUsuarios.Instancia.CerrarSesion();
             this.Close();
         }
     }

@@ -22,7 +22,8 @@ namespace Entidades.Core
         public int EspecialidadId { get; set; }
         public EstadoTurno EstadoTurno { get; set; }
         public int EstadoTurnoId { get; set; }
-        public Evolucion Evolucion { get; set; }
+        public Evolucion? Evolucion { get; set; }
+        public int? EvolucionId { get; set; }
 
         [NotMapped]
         public EstadoTurnoBase EstadoLogico { get; set; }

@@ -32,6 +32,8 @@ namespace Modelo
         public DbSet<Evolucion> Evoluciones { get; set; }
         public DbSet<Receta> Recetas { get; set; }
         public DbSet<Certificado> Certificados { get; set; }
+        public DbSet<BitacoraSesion> Bitacoras_Sesiones { get; set; }
+        public DbSet<AuditoriaTurno> Auditorias_Turnos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -51,8 +53,7 @@ namespace Modelo
             modelBuilder.Entity<Usuario>()
                 .HasMany(u => u.Acciones)
                 .WithMany()
-                .UsingEntity<Dictionary<string, object>>(
-                    "USUARIOS_ACCIONES",
+                .UsingEntity<Dictionary<string, object>>("USUARIOS_ACCIONES",
                     j => j.HasOne<Accion>().WithMany().HasForeignKey("AccionId"),  // Clave limpia de Acción
                     j => j.HasOne<Usuario>().WithMany().HasForeignKey("UsuarioId") // Clave limpia de Usuario
                 );
@@ -61,8 +62,7 @@ namespace Modelo
             modelBuilder.Entity<Grupo>()
                 .HasMany(g => g.Acciones)
                 .WithMany()
-                .UsingEntity<Dictionary<string, object>>(
-                    "GRUPOS_ACCIONES",
+                .UsingEntity<Dictionary<string, object>>("GRUPOS_ACCIONES",
                     j => j.HasOne<Accion>().WithMany().HasForeignKey("AccionId"),  // Clave limpia de Acción
                     j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoId")     // Clave limpia de Grupo
                 );
@@ -70,8 +70,7 @@ namespace Modelo
             modelBuilder.Entity<Medico>()
                 .HasMany(m => m.Especialidades)
                 .WithMany() // Escribí (e => e.Medicos) acá adentro si la relación es bidireccional en tus clases
-                .UsingEntity<Dictionary<string, object>>(
-                    "MEDICOS_ESPECIALIDADES",
+                .UsingEntity<Dictionary<string, object>>("MEDICOS_ESPECIALIDADES",
                     j => j.HasOne<Especialidad>().WithMany().HasForeignKey("EspecialidadId"), // Clave del Destino
                     j => j.HasOne<Medico>().WithMany().HasForeignKey("PersonaId")              // Clave del Origen
                 );
@@ -80,8 +79,7 @@ namespace Modelo
             modelBuilder.Entity<Grupo>()
                 .HasMany(g => g.Subgrupos)
                 .WithMany()
-                .UsingEntity<Dictionary<string, object>>(
-                    "GRUPOS_GRUPOS",
+                .UsingEntity<Dictionary<string, object>>("GRUPOS_GRUPOS",
                     j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoHijoId"),  // Clave del Destino (El subgrupo)
                     j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoPadreId")  // Clave del Origen (El grupo que lo contiene)
                 );
@@ -242,6 +240,38 @@ namespace Modelo
                 .WithOne(c => c.Evolucion) // Tu propiedad Evolucion en la clase Certificado
                 .HasForeignKey(c => c.EvolucionId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<AuditoriaTurno>()
+                .HasOne(a => a.Turno)
+                .WithMany()
+                .HasForeignKey(a => a.TurnoId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<AuditoriaTurno>()
+                .HasOne(a => a.UsuarioAuditoria)
+                .WithMany()
+                .HasForeignKey(a => a.UsuarioAuditoriaId)
+                .IsRequired(false) // Permite null para cuando el sistema IMAP modifica el turno
+                .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<AuditoriaTurno>()
+                .HasOne(a => a.Paciente)
+                .WithMany()
+                .HasForeignKey(a => a.PacienteId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<AuditoriaTurno>()
+                .HasOne(a => a.Medico)
+                .WithMany()
+                .HasForeignKey(a => a.MedicoId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<AuditoriaTurno>()
+                .HasOne(a => a.Evolucion)
+                .WithMany()
+                .HasForeignKey(a => a.EvolucionId)
+                .IsRequired(false) // Permite null al dar de alta el turno sin evolución
+                .OnDelete(DeleteBehavior.NoAction);
 
             base.OnModelCreating(modelBuilder);
         }

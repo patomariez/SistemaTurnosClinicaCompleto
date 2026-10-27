@@ -1,5 +1,6 @@
 ﻿using Entidades.Core;
 using Entidades.Seguridad;
+using Entidades.Servicios;
 using Microsoft.EntityFrameworkCore;
 using Modelo;
 using System;
@@ -12,6 +13,8 @@ namespace Controladora
 {
     public class ControladoraTurnos
     {
+        public event Action TurnosActualizadosDesdeCorreo;
+
         private static ControladoraTurnos instancia;
 
         public static ControladoraTurnos Instancia
@@ -32,6 +35,8 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
                 Turno nuevoTurno = new Turno();
                 nuevoTurno.PacienteId = idPaciente;
                 nuevoTurno.MedicoId = idMedico;
@@ -41,6 +46,22 @@ namespace Controladora
                 nuevoTurno.EstadoTurnoId = 1;
 
                 repositorioTurnos.Agregar(nuevoTurno);
+
+                var auditoria = new AuditoriaTurno
+                {
+                    TurnoId = nuevoTurno.TurnoId,
+                    PacienteId = nuevoTurno.PacienteId,
+                    MedicoId = nuevoTurno.MedicoId,
+                    EspecialidadId = nuevoTurno.EspecialidadId,
+                    Fecha = nuevoTurno.Fecha,
+                    Hora = nuevoTurno.Hora,
+                    EstadoTurnoId = nuevoTurno.EstadoTurnoId,
+                    UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
+                    FechaMovimientoAuditoria = DateTime.Now,
+                    TipoMovimientoAuditoria = TipoMovimiento.Alta
+                };
+
+                repositorioAuditorias.Agregar(auditoria);
             }
 
         }
@@ -50,12 +71,30 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
                 var turnoExistente = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
                 turnoExistente.Fecha = fecha;
                 turnoExistente.Hora = hora;
 
                 repositorioTurnos.Modificar(turnoExistente);
+
+                var auditoria = new AuditoriaTurno
+                {
+                    TurnoId = turnoExistente.TurnoId,
+                    PacienteId = turnoExistente.PacienteId,
+                    MedicoId = turnoExistente.MedicoId,
+                    EspecialidadId = turnoExistente.EspecialidadId,
+                    Fecha = turnoExistente.Fecha,
+                    Hora = turnoExistente.Hora,
+                    EstadoTurnoId = turnoExistente.EstadoTurnoId,
+                    UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
+                    FechaMovimientoAuditoria = DateTime.Now,
+                    TipoMovimientoAuditoria = TipoMovimiento.Modificacion
+                };
+
+                repositorioAuditorias.Agregar(auditoria);
             }
 
         }
@@ -65,10 +104,32 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
                 var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
                 turno.RestaurarEstadoDesdeBD();
                 turno.Cancelar();
                 repositorioTurnos.Modificar(turno);
+
+                int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null
+                             ? Sesion.Instancia.UsuarioLogueado.UsuarioId
+                             : null;
+
+                var auditoria = new AuditoriaTurno
+                {
+                    TurnoId = turno.TurnoId,
+                    PacienteId = turno.PacienteId,
+                    MedicoId = turno.MedicoId,
+                    EspecialidadId = turno.EspecialidadId,
+                    Fecha = turno.Fecha,
+                    Hora = turno.Hora,
+                    EstadoTurnoId = turno.EstadoTurnoId,
+                    UsuarioAuditoriaId = idUsuarioActual,
+                    FechaMovimientoAuditoria = DateTime.Now,
+                    TipoMovimientoAuditoria = TipoMovimiento.Baja
+                };
+
+                repositorioAuditorias.Agregar(auditoria);
             }
 
         }
@@ -170,6 +231,8 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
                 Turno turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
                 turno.RestaurarEstadoDesdeBD();
@@ -184,6 +247,22 @@ namespace Controladora
                 }
 
                 repositorioTurnos.Modificar(turno);
+
+                var auditoria = new AuditoriaTurno
+                {
+                    TurnoId = turno.TurnoId,
+                    PacienteId = turno.PacienteId,
+                    MedicoId = turno.MedicoId,
+                    EspecialidadId = turno.EspecialidadId,
+                    Fecha = turno.Fecha,
+                    Hora = turno.Hora,
+                    EstadoTurnoId = turno.EstadoTurnoId,
+                    UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
+                    FechaMovimientoAuditoria = DateTime.Now,
+                    TipoMovimientoAuditoria = TipoMovimiento.Modificacion
+                };
+
+                repositorioAuditorias.Agregar(auditoria);
             }
         }
     }

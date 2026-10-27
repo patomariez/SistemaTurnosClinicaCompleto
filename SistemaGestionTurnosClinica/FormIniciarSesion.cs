@@ -26,8 +26,6 @@ namespace Vista
             }
             else
             {
-                Sesion.Instancia.IniciarSesion(usuarioALoguear);
-
                 FormPrincipal formPrincipal = new FormPrincipal();
                 formPrincipal.FormClosed += (s, args) => this.Close();
                 formPrincipal.Show();

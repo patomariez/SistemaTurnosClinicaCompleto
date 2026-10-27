@@ -1,4 +1,5 @@
 ﻿using Entidades.Core;
+using Entidades.Seguridad;
 using Modelo;
 using System;
 using System.Collections.Generic;
@@ -30,7 +31,26 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioEvoluciones = new RepositorioEvoluciones(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
                 repositorioEvoluciones.Agregar(evolucion);
+
+                var auditoria = new AuditoriaTurno
+                {
+                    TurnoId = evolucion.Turno.TurnoId,
+                    PacienteId = evolucion.Turno.PacienteId,
+                    MedicoId = evolucion.Turno.MedicoId,
+                    EspecialidadId = evolucion.Turno.EspecialidadId,
+                    Fecha = evolucion.Turno.Fecha,
+                    Hora = evolucion.Turno.Hora,
+                    EstadoTurnoId = evolucion.Turno.EstadoTurnoId,
+                    EvolucionId = evolucion.EvolucionId,
+                    UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
+                    FechaMovimientoAuditoria = DateTime.Now,
+                    TipoMovimientoAuditoria = TipoMovimiento.Modificacion
+                };
+
+                repositorioAuditorias.Agregar(auditoria);
             }
         }
 

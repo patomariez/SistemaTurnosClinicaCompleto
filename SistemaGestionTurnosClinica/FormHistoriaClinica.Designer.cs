@@ -596,9 +596,9 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(98, 18);
+            btnGuardar.Location = new Point(65, 18);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(216, 39);
+            btnGuardar.Size = new Size(249, 39);
             btnGuardar.TabIndex = 3;
             btnGuardar.Text = "Finalizar Atención y Guardar";
             btnGuardar.UseVisualStyleBackColor = true;

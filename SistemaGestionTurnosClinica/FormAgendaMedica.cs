@@ -64,6 +64,8 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvTurnos.Columns["TurnoId"].Visible = false;
+
+            RefrescarGrilla(idMedico, DateTime.Today);
         }
 
         public void RefrescarGrilla(int idMedico, DateTime fechaElegida)
@@ -111,6 +113,11 @@ namespace SistemaGestionTurnosClinica
             if (turnoSeleccionado == null)
             {
                 MessageBox.Show("Recuerde seleccionar un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            else if (turnoSeleccionado.EstadoTurno.Nombre != "Confirmado")
+            {
+                MessageBox.Show("Solo se puede atender un turno si fue confirmado previamente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

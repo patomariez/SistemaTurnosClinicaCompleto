@@ -13,9 +13,9 @@ namespace Modelo
     {
         private Context context;
 
-        public RepositorioGrupos(Context contextoCompartido)
+        public RepositorioGrupos(Context contextCompartido)
         {
-            context = contextoCompartido;
+            context = contextCompartido;
         }
 
         public IReadOnlyCollection<Grupo> Listar()

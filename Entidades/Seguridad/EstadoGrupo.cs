@@ -11,9 +11,9 @@ namespace Entidades.Seguridad
         public int EstadoGrupoId { get; set; }
         public string Nombre { get; set; }
 
-        public override string ToString()
+        /*public override string ToString()
         {
             return Nombre;
-        }
+        }*/
     }
 }

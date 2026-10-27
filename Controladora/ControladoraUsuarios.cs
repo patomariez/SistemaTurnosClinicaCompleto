@@ -252,6 +252,18 @@ namespace Controladora
                 if (usuarioLogueado != null && BCrypt.Net.BCrypt.Verify(claveIngresada, usuarioLogueado.Contraseña))
                 {
                     // usuarioLogueado.ConstruirComposite();
+                    Sesion.Instancia.IniciarSesion(usuarioLogueado);
+
+                    var login = new BitacoraSesion
+                    {
+                        UsuarioId = usuarioLogueado.UsuarioId,
+                        FechaMovimiento = DateTime.Now,
+                        TipoMovimiento = TipoMovimiento.Login
+                    };
+
+                    var repositorioBitacora = new RepositorioBitacoras(context);
+                    repositorioBitacora.Agregar(login);
+
                     return usuarioLogueado;
                 }
 
@@ -277,6 +289,47 @@ namespace Controladora
                 repositorioUsuarios.Modificar(usuario);
 
                 Sesion.Instancia.UsuarioLogueado.Contraseña = hashNuevo;
+            }
+        }
+
+        public void RecuperarContraseña(string nombreUsuario, string mailUsuario)
+        {
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                var usuario = repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
+
+                if (usuario == null || !usuario.Mail.Equals(mailUsuario, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new Exception("Los datos ingresados no coinciden con los registros");
+                }
+
+                string nuevaContraseña = autenticador.GenerarContraseñaTemporal();
+                usuario.Contraseña = BCrypt.Net.BCrypt.HashPassword(nuevaContraseña);
+
+                repositorioUsuarios.Modificar(usuario);
+                servicioMail.EnviarEmailRecuperacion(usuario.Mail, nuevaContraseña);
+            }
+        }
+
+        public void CerrarSesion()
+        {
+            if (Sesion.Instancia.UsuarioLogueado != null)
+            {
+                using (var context = new Context())
+                {
+                    var logout = new BitacoraSesion
+                    {
+                        UsuarioId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
+                        FechaMovimiento = DateTime.Now,
+                        TipoMovimiento = TipoMovimiento.Logout
+                    };
+
+                    var repositorioBitacora = new RepositorioBitacoras(context);
+                    repositorioBitacora.Agregar(logout);
+                }
+
+                Sesion.Instancia.CerrarSesion();
             }
         }
     }

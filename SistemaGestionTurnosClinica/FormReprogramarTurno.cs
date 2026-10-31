@@ -78,17 +78,6 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                DateTime fechaHoraTurno = turnoAReprogramar.Fecha.ToDateTime(turnoAReprogramar.Hora);
-
-                TimeSpan tiempoRestante = fechaHoraTurno - DateTime.Now;
-
-                if (tiempoRestante.TotalHours < 24)
-                {
-                    MessageBox.Show("Lo sentimos, los turnos solo se pueden cancelar o reprogramar con al menos 24 horas de anticipación",
-                                    "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
                 ControladoraTurnos.Instancia.ReprogramarTurno(turnoAReprogramar.TurnoId, fechaSeleccionada, horaSeleccionada);
 
                 MessageBox.Show($"Turno reprogramado exitosamente para el {fechaSeleccionada:dd/MM/yyyy} a las {horaSeleccionada:HH:mm}.",

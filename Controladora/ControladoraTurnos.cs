@@ -13,7 +13,8 @@ namespace Controladora
 {
     public class ControladoraTurnos
     {
-        public event Action TurnosActualizadosDesdeCorreo;
+        private ServicioEmail servicioEmail = new ServicioEmail();
+        private ServicioWhatsApp servicioWhatsApp = new ServicioWhatsApp();
 
         private static ControladoraTurnos instancia;
 
@@ -30,7 +31,7 @@ namespace Controladora
             }
         }
 
-        public void RegistrarTurno(int idPaciente, int idMedico, int idEspecialidad, DateOnly fecha, TimeOnly hora)
+        public async Task RegistrarTurno(int idPaciente, int idMedico, int idEspecialidad, DateOnly fecha, TimeOnly hora)
         {
             using (var context = new Context())
             {
@@ -46,6 +47,8 @@ namespace Controladora
                 nuevoTurno.EstadoTurnoId = 1;
 
                 repositorioTurnos.Agregar(nuevoTurno);
+
+                await servicioEmail.NotificarTurnoCreadoAsync(nuevoTurno);
 
                 var auditoria = new AuditoriaTurno
                 {
@@ -66,7 +69,7 @@ namespace Controladora
 
         }
 
-        public void ReprogramarTurno(int idTurno, DateOnly fecha, TimeOnly hora)
+        public async Task ReprogramarTurno(int idTurno, DateOnly fecha, TimeOnly hora)
         {
             using (var context = new Context())
             {
@@ -75,10 +78,19 @@ namespace Controladora
 
                 var turnoExistente = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
+                DateTime fechaHoraTurno = turnoExistente.Fecha.ToDateTime(turnoExistente.Hora);
+
+                if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
+                {
+                    throw new InvalidOperationException("Lo sentimos, los turnos solo se pueden reprogramar con al menos 24 horas de anticipación");
+                }
+
                 turnoExistente.Fecha = fecha;
                 turnoExistente.Hora = hora;
 
                 repositorioTurnos.Modificar(turnoExistente);
+
+                await servicioEmail.NotificarTurnoModificadoAsync(turnoExistente);
 
                 var auditoria = new AuditoriaTurno
                 {
@@ -99,7 +111,7 @@ namespace Controladora
 
         }
 
-        public void CancelarTurno(int idTurno)
+        public async Task CancelarTurno(int idTurno)
         {
             using (var context = new Context())
             {
@@ -107,9 +119,19 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
 
                 var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+
+                DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
+
+                if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
+                {
+                    throw new InvalidOperationException("Lo sentimos, los turnos solo se pueden cancelar con al menos 24 horas de anticipación");
+                }
+
                 turno.RestaurarEstadoDesdeBD();
                 turno.Cancelar();
                 repositorioTurnos.Modificar(turno);
+
+                await servicioEmail.NotificarTurnoCanceladoAsync(turno);
 
                 int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null
                              ? Sesion.Instancia.UsuarioLogueado.UsuarioId
@@ -131,7 +153,6 @@ namespace Controladora
 
                 repositorioAuditorias.Agregar(auditoria);
             }
-
         }
 
         public List<TimeOnly> ObtenerHorariosDisponibles(int idMedico, DateOnly fechaElegida)
@@ -263,6 +284,105 @@ namespace Controladora
                 };
 
                 repositorioAuditorias.Agregar(auditoria);
+            }
+        }
+
+        public async Task ProcesarMensajeEntranteAsync(string numeroPaciente, string textoRecibido)
+        {
+            string textoNormalizado = textoRecibido.ToLower().Trim();
+
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                // 1. Identificamos el turno pendiente del paciente buscando por su número de teléfono
+                Turno turnoPendiente = repositorioTurnos.BuscarTurnoPendientePorTelefono(numeroPaciente); //En caso de que haya más de un turno pendiente se selecciona el más próximo a la fecha actual
+
+                turnoPendiente.RestaurarEstadoDesdeBD();
+
+                if (turnoPendiente == null)
+                {
+                    await servicioWhatsApp.EnviarNotificacionTurnoAsync(numeroPaciente, "No se encontraron turnos pendientes asociados a este número de teléfono");
+                    return;
+                }
+
+                if (textoNormalizado.Contains("quiero confirmar"))
+                {
+                    string menu = $"Para gestionar su turno del {turnoPendiente.Fecha:dd/MM/yyyy} a las {turnoPendiente.Hora:HH:mm} hs con el Dr/a. {turnoPendiente.Medico.Usuario.NombreCompleto} en la especialidad {turnoPendiente.Especialidad.Nombre} :\n\n" +
+                                  $"Mande *1* si desea CONFIRMAR.\n" +
+                                  $"Mande *2* si desea CANCELAR. \n" +
+                                  $"Se le permite confirmar hasta 24 horas antes del turno, de lo contrario se cancelará automáticamente.";
+
+                    await servicioWhatsApp.EnviarNotificacionTurnoAsync(numeroPaciente, menu);
+                }
+                else if (textoNormalizado == "1")
+                {
+                    DateTime fechaHoraTurno = turnoPendiente.Fecha.ToDateTime(turnoPendiente.Hora);
+
+                    if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
+                    {
+                        throw new InvalidOperationException("Lo sentimos, los turnos solo se pueden confirmar con al menos 24 horas de anticipación. Su turno será cancelado.");
+                    }
+
+                    turnoPendiente.Confirmar();
+
+                    repositorioTurnos.Modificar(turnoPendiente);
+
+                    int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null
+                             ? Sesion.Instancia.UsuarioLogueado.UsuarioId
+                             : null;
+
+                    var auditoria = new AuditoriaTurno
+                    {
+                        TurnoId = turnoPendiente.TurnoId,
+                        PacienteId = turnoPendiente.PacienteId,
+                        MedicoId = turnoPendiente.MedicoId,
+                        EspecialidadId = turnoPendiente.EspecialidadId,
+                        Fecha = turnoPendiente.Fecha,
+                        Hora = turnoPendiente.Hora,
+                        EstadoTurnoId = turnoPendiente.EstadoTurnoId,
+                        UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
+                        FechaMovimientoAuditoria = DateTime.Now,
+                        TipoMovimientoAuditoria = TipoMovimiento.Modificacion
+                    };
+
+                    repositorioAuditorias.Agregar(auditoria);
+
+                    await servicioWhatsApp.EnviarNotificacionTurnoAsync(numeroPaciente, "Su turno ha sido confirmado exitosamente. ¡Lo esperamos!");
+                }
+                else if (textoNormalizado == "2")
+                {
+                    turnoPendiente.Cancelar();
+
+                    repositorioTurnos.Modificar(turnoPendiente);
+
+                    int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null
+                             ? Sesion.Instancia.UsuarioLogueado.UsuarioId
+                             : null;
+
+                    var auditoria = new AuditoriaTurno
+                    {
+                        TurnoId = turnoPendiente.TurnoId,
+                        PacienteId = turnoPendiente.PacienteId,
+                        MedicoId = turnoPendiente.MedicoId,
+                        EspecialidadId = turnoPendiente.EspecialidadId,
+                        Fecha = turnoPendiente.Fecha,
+                        Hora = turnoPendiente.Hora,
+                        EstadoTurnoId = turnoPendiente.EstadoTurnoId,
+                        UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
+                        FechaMovimientoAuditoria = DateTime.Now,
+                        TipoMovimientoAuditoria = TipoMovimiento.Baja
+                    };
+
+                    repositorioAuditorias.Agregar(auditoria);
+
+                    await servicioWhatsApp.EnviarNotificacionTurnoAsync(numeroPaciente, "Su turno ha sido cancelado exitosamente. El espacio ha sido liberado.");
+                }
+                else
+                {
+                    await servicioWhatsApp.EnviarNotificacionTurnoAsync(numeroPaciente, "Respuesta no reconocida. Por favor, mande 1 para confirmar o 2 para cancelar su turno.");
+                }
             }
         }
     }

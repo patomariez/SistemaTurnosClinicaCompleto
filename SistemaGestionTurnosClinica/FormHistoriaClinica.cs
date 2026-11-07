@@ -34,6 +34,7 @@ namespace Vista
             GestorDeEstilo.AplicarEstiloMedico(this);
 
             QuestPDF.Settings.License = LicenseType.Community;
+            QuestPDF.Settings.UseSystemFonts = true;
 
             _idTurnoSeleccionado = idTurnoSeleccionado;
         }
@@ -332,6 +333,24 @@ namespace Vista
         private void ActualizarGrillaRecetas()
         {
             dgvRecetas.AutoGenerateColumns = false;
+            dgvRecetas.Columns.Clear();
+
+            dgvRecetas.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "FechaEmision",
+                HeaderText = "Fecha",
+                DataPropertyName = "FechaEmision",
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy" }
+            });
+
+            dgvRecetas.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Prescripcion",
+                HeaderText = "Prescripción",
+                DataPropertyName = "Prescripcion",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
             dgvRecetas.DataSource = null;
             dgvRecetas.DataSource = recetasTemporales;
         }
@@ -341,16 +360,20 @@ namespace Vista
             if (recetaSeleccionada != null)
             {
                 recetasTemporales.Remove(recetaSeleccionada);
+                recetaSeleccionada = null;
                 ActualizarGrillaRecetas();
+            }
+            else
+            {
+                MessageBox.Show("Por favor, seleccione una receta de la lista para eliminar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
         private void dgvRecetas_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvRecetas.Rows[e.RowIndex].DataBoundItem != null)
             {
-                dynamic filaOculta = dgvRecetas.Rows[e.RowIndex].DataBoundItem;
-                recetaSeleccionada = ControladoraRecetas.Instancia.BuscarRecetaPorId(filaOculta.RecetaId);
+                recetaSeleccionada = (Receta)dgvRecetas.Rows[e.RowIndex].DataBoundItem;
             }
         }
 
@@ -392,6 +415,30 @@ namespace Vista
         private void ActualizarGrillaCertificados()
         {
             dgvCertificados.AutoGenerateColumns = false;
+            dgvCertificados.Columns.Clear();
+
+            dgvCertificados.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "DiasReposo",
+                HeaderText = "Días Reposo",
+                DataPropertyName = "DiasReposo"
+            });
+
+            dgvCertificados.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Diagnostico",
+                HeaderText = "Diagnóstico",
+                DataPropertyName = "Diagnostico"
+            });
+
+            dgvCertificados.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Descripcion",
+                HeaderText = "Detalle",
+                DataPropertyName = "Descripcion",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
             dgvCertificados.DataSource = null;
             dgvCertificados.DataSource = certificadosTemporales;
         }
@@ -401,16 +448,20 @@ namespace Vista
             if (certificadoSeleccionado != null)
             {
                 certificadosTemporales.Remove(certificadoSeleccionado);
+                certificadoSeleccionado = null;
                 ActualizarGrillaCertificados();
+            }
+            else
+            {
+                MessageBox.Show("Por favor, seleccione un certificado de la lista para eliminar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
         private void dgvCertificados_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvCertificados.Rows[e.RowIndex].DataBoundItem != null)
             {
-                dynamic filaOculta = dgvCertificados.Rows[e.RowIndex].DataBoundItem;
-                certificadoSeleccionado = ControladoraCertificados.Instancia.BuscarCertificadoPorId(filaOculta.CertificadoId);
+                certificadoSeleccionado = (Certificado)dgvCertificados.Rows[e.RowIndex].DataBoundItem;
             }
         }
 
@@ -447,6 +498,8 @@ namespace Vista
                         ExportarDocumentosLote(nuevaEvolucion);
                     }
                 }
+
+                ControladoraTurnos.Instancia.MarcarAsistencia(_idTurnoSeleccionado, true);
 
                 this.Close();
             }

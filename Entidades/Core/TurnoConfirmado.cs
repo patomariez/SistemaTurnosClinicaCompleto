@@ -32,7 +32,8 @@ namespace Entidades.Core
 
         public override void MarcarAusente()
         {
-            throw new Exception("No podés marcar como ausente un turno que ya fue atendido.");
+            turnoContexto.EstadoTurnoId = 4;
+            turnoContexto.CambiarEstado(new TurnoAusente(turnoContexto));
         }
     }
 }

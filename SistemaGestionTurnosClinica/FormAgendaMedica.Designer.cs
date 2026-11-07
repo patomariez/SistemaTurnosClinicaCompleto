@@ -42,6 +42,7 @@
             btnVolver = new Button();
             btnMarcarAtendido = new Button();
             btnMarcarAusente = new Button();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             SuspendLayout();
             // 
@@ -166,12 +167,23 @@
             btnMarcarAusente.UseVisualStyleBackColor = true;
             btnMarcarAusente.Click += btnMarcarAusente_Click;
             // 
+            // button1
+            // 
+            button1.Location = new Point(692, 46);
+            button1.Name = "button1";
+            button1.Size = new Size(158, 43);
+            button1.TabIndex = 9;
+            button1.Text = "CONFIRMAR TURNO";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // FormAgendaMedica
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(862, 338);
+            Controls.Add(button1);
             Controls.Add(btnMarcarAusente);
             Controls.Add(btnMarcarAtendido);
             Controls.Add(btnVolver);
@@ -204,5 +216,6 @@
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
+        private Button button1;
     }
 }

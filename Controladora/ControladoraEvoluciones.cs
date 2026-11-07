@@ -32,8 +32,11 @@ namespace Controladora
             {
                 var repositorioEvoluciones = new RepositorioEvoluciones(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+                var repositorioTurnos = new RepositorioTurnos(context);
 
                 repositorioEvoluciones.Agregar(evolucion);
+
+                Turno turno = repositorioTurnos.BuscarTurnoPorId(evolucion.TurnoId);
 
                 var auditoria = new AuditoriaTurno
                 {

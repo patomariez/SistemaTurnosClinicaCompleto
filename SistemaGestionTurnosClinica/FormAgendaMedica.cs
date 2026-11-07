@@ -125,7 +125,6 @@ namespace SistemaGestionTurnosClinica
             {
                 var formularioAtencion = new FormHistoriaClinica(turnoSeleccionado.TurnoId);
                 formularioAtencion.ShowDialog();
-                ControladoraTurnos.Instancia.MarcarAsistencia(turnoSeleccionado.TurnoId, true);
             }
             catch (Exception ex)
             {
@@ -137,7 +136,7 @@ namespace SistemaGestionTurnosClinica
         {
             if (turnoSeleccionado == null)
             {
-                MessageBox.Show("Recuerde seleccionar un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Recuerde seleccionar un turno de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -161,6 +160,34 @@ namespace SistemaGestionTurnosClinica
                 int idTurno = Convert.ToInt32(dgvTurnos.Rows[e.RowIndex].Cells["TurnoId"].Value);
 
                 turnoSeleccionado = ControladoraTurnos.Instancia.BuscarTurnoPorId(idTurno);
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (turnoSeleccionado == null)
+            {
+                MessageBox.Show("Recuerde seleccionar un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                // 1. Cambiamos el estado en la base de datos
+                ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
+
+                MessageBox.Show("Turno confirmado correctamente para pruebas.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                // 2. Actualizamos la grilla para reflejar el estado "Confirmado"
+                DateTime fechaElegida = dtpFecha.Value;
+                RefrescarGrilla(idMedico, fechaElegida);
+
+                // 3. Reseteamos la selección actual
+                turnoSeleccionado = null;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al confirmar turno: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

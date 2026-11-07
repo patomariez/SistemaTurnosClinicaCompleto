@@ -8,7 +8,7 @@ namespace Entidades.Seguridad
 {
     public class BitacoraSesion
     {
-        public int BitacoraId { get; set; }
+        public int BitacoraSesionId { get; set; }
         public Usuario Usuario { get; set; }
         public int UsuarioId { get; set; }
         public DateTime FechaMovimiento { get; set; }

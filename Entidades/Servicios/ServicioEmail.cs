@@ -52,7 +52,7 @@ namespace Entidades.Servicios
 
         public async Task NotificarTurnoCreadoAsync(Turno turno)
         {
-            string textoPredefinido = $"Hola, soy {turno.Paciente.Usuario.NombreCompleto} (DNI: {turno.Paciente.DNI}). Quiero confirmar mi turno del {turno.Fecha:dd/MM/yyyy} a las {turno.Hora:hh\\:mm} con el Dr/a. {turno.Medico.Usuario.Apellido}.";
+            string textoPredefinido = $"Hola, soy {turno.Paciente.Usuario.NombreCompleto} (DNI: {turno.Paciente.DNI}). Quiero confirmar mi turno del {turno.Fecha:dd/MM/yyyy} a las {turno.Hora:hh:mm} con el Dr/a. {turno.Medico.Usuario.Apellido}.";
             string urlWhatsApp = $"https://wa.me/{numeroWhatsAppClinica}?text={Uri.EscapeDataString(textoPredefinido)}";
 
             string asunto = "Turno Creado - DocTurno";
@@ -78,7 +78,7 @@ namespace Entidades.Servicios
 
         public async Task NotificarTurnoModificadoAsync(Turno turno)
         {
-            string textoPredefinido = $"Hola, soy {turno.Paciente.Usuario.NombreCompleto} (DNI: {turno.Paciente.DNI}). Quiero confirmar mi turno del {turno.Fecha:dd/MM/yyyy} a las {turno.Hora:hh\\:mm} con el Dr/a. {turno.Medico.Usuario.Apellido}.";
+            string textoPredefinido = $"Hola, soy {turno.Paciente.Usuario.NombreCompleto} (DNI: {turno.Paciente.DNI}). Quiero confirmar mi turno del {turno.Fecha:dd/MM/yyyy} a las {turno.Hora:hh:mm} con el Dr/a. {turno.Medico.Usuario.Apellido}.";
             string urlWhatsApp = $"https://wa.me/{numeroWhatsAppClinica}?text={Uri.EscapeDataString(textoPredefinido)}";
 
             string asunto = "Turno Reprogramado - DocTurno";
@@ -110,6 +110,20 @@ namespace Entidades.Servicios
                 <h3>Notificación de Turno</h3>
                 <h3>Hola {turno.Paciente.Usuario.Nombre},</h3>
                 <p>Le informamos que su turno del <b>{turno.Fecha:dd/MM/yyyy}</b> a las <b>{turno.Hora:hh\:mm} hs</b> con el Dr/a. {turno.Medico.Usuario.NombreCompleto} en la especialidad {turno.Especialidad.Nombre} ha sido cancelado.</p>"";
+                <br>
+                <p>Saludos,<br>El equipo de DocTurno.</p>";
+
+            await EnviarCorreoAsync(turno.Paciente.Usuario.Mail, asunto, cuerpo);
+        }
+
+        public async Task NotificarTurnoConfirmadoAsync(Turno turno)
+        {
+            string asunto = "Turno Confirmado - DocTurno";
+
+            string cuerpo = $@"
+                <h3>Notificación de Turno</h3>
+                <h3>Hola {turno.Paciente.Usuario.Nombre},</h3>
+                <p>Le informamos que su turno del <b>{turno.Fecha:dd/MM/yyyy}</b> a las <b>{turno.Hora:hh\:mm} hs</b> con el Dr/a. {turno.Medico.Usuario.NombreCompleto} en la especialidad {turno.Especialidad.Nombre} ha sido confirmado exitosamente.</p>""
                 <br>
                 <p>Saludos,<br>El equipo de DocTurno.</p>";
 

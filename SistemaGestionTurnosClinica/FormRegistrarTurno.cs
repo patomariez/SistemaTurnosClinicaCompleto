@@ -55,7 +55,7 @@ namespace SistemaGestionTurnosClinica
             cmbMedico.SelectedIndex = -1;
         }
 
-        private void btnConfirmarTurno_Click(object sender, EventArgs e)
+        private async void btnConfirmarTurno_Click(object sender, EventArgs e)
         {
             try
             {
@@ -67,7 +67,7 @@ namespace SistemaGestionTurnosClinica
 
                 DateOnly fecha = DateOnly.FromDateTime(dtpFecha.Value);
 
-                ControladoraTurnos.Instancia.RegistrarTurno(idPacienteActual, idMedicoSeleccionado, idEspecialidadSeleccionada, fecha, horaSeleccionada);
+                await ControladoraTurnos.Instancia.RegistrarTurno(idPacienteActual, idMedicoSeleccionado, idEspecialidadSeleccionada, fecha, horaSeleccionada);
 
                 MessageBox.Show($"¡Turno reservado con éxito!\n\nFecha: {fecha.ToString("dd/MM/yyyy")}\nHora: {horaSeleccionada.ToString("HH:mm")}",
                                 "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -76,7 +76,10 @@ namespace SistemaGestionTurnosClinica
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // Si es un error de base de datos, mostramos la InnerException que contiene el error real de SQL
+                string mensajeDetallado = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+
+                MessageBox.Show($"Error en SQL Server: {mensajeDetallado}", "Error al Guardar", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

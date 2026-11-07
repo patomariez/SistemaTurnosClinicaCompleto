@@ -199,6 +199,9 @@ namespace Modelo.Migrations
                     b.Property<int>("EstadoTurnoId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("EvolucionId")
+                        .HasColumnType("int");
+
                     b.Property<DateOnly>("Fecha")
                         .HasColumnType("date");
 
@@ -376,6 +379,92 @@ namespace Modelo.Migrations
                             FormularioId = 1,
                             Nombre = "agregarToolStripMenuItem"
                         });
+                });
+
+            modelBuilder.Entity("Entidades.Seguridad.AuditoriaTurno", b =>
+                {
+                    b.Property<int>("AuditoriaTurnoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AuditoriaTurnoId"));
+
+                    b.Property<int>("EspecialidadId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EstadoTurnoId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("EvolucionId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("Fecha")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime>("FechaMovimientoAuditoria")
+                        .HasColumnType("datetime2");
+
+                    b.Property<TimeOnly>("Hora")
+                        .HasColumnType("time");
+
+                    b.Property<int>("MedicoId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PacienteId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TipoMovimientoAuditoria")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TurnoId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UsuarioAuditoriaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AuditoriaTurnoId");
+
+                    b.HasIndex("EspecialidadId");
+
+                    b.HasIndex("EstadoTurnoId");
+
+                    b.HasIndex("EvolucionId");
+
+                    b.HasIndex("MedicoId");
+
+                    b.HasIndex("PacienteId");
+
+                    b.HasIndex("TurnoId");
+
+                    b.HasIndex("UsuarioAuditoriaId");
+
+                    b.ToTable("Auditorias_Turnos");
+                });
+
+            modelBuilder.Entity("Entidades.Seguridad.BitacoraSesion", b =>
+                {
+                    b.Property<int>("BitacoraSesionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BitacoraSesionId"));
+
+                    b.Property<DateTime>("FechaMovimiento")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TipoMovimiento")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("BitacoraSesionId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Bitacoras_Sesiones");
                 });
 
             modelBuilder.Entity("Entidades.Seguridad.EstadoEspecialidad", b =>
@@ -861,6 +950,74 @@ namespace Modelo.Migrations
                     b.Navigation("Formulario");
                 });
 
+            modelBuilder.Entity("Entidades.Seguridad.AuditoriaTurno", b =>
+                {
+                    b.HasOne("Entidades.Parámetros.Especialidad", "Especialidad")
+                        .WithMany()
+                        .HasForeignKey("EspecialidadId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Entidades.Core.EstadoTurno", "EstadoTurno")
+                        .WithMany()
+                        .HasForeignKey("EstadoTurnoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Entidades.Core.Evolucion", "Evolucion")
+                        .WithMany()
+                        .HasForeignKey("EvolucionId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("Entidades.Personas.Medico", "Medico")
+                        .WithMany()
+                        .HasForeignKey("MedicoId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Entidades.Personas.Paciente", "Paciente")
+                        .WithMany()
+                        .HasForeignKey("PacienteId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Entidades.Core.Turno", "Turno")
+                        .WithMany()
+                        .HasForeignKey("TurnoId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Entidades.Seguridad.Usuario", "UsuarioAuditoria")
+                        .WithMany()
+                        .HasForeignKey("UsuarioAuditoriaId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Especialidad");
+
+                    b.Navigation("EstadoTurno");
+
+                    b.Navigation("Evolucion");
+
+                    b.Navigation("Medico");
+
+                    b.Navigation("Paciente");
+
+                    b.Navigation("Turno");
+
+                    b.Navigation("UsuarioAuditoria");
+                });
+
+            modelBuilder.Entity("Entidades.Seguridad.BitacoraSesion", b =>
+                {
+                    b.HasOne("Entidades.Seguridad.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("Entidades.Seguridad.Formulario", b =>
                 {
                     b.HasOne("Entidades.Seguridad.Modulo", "Modulo")
@@ -899,7 +1056,7 @@ namespace Modelo.Migrations
                     b.HasOne("Entidades.Seguridad.Accion", null)
                         .WithMany()
                         .HasForeignKey("AccionId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Entidades.Seguridad.Grupo", null)
@@ -914,7 +1071,7 @@ namespace Modelo.Migrations
                     b.HasOne("Entidades.Seguridad.Grupo", null)
                         .WithMany()
                         .HasForeignKey("GrupoHijoId")
-                        .OnDelete(DeleteBehavior.ClientCascade)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Entidades.Seguridad.Grupo", null)
@@ -996,8 +1153,7 @@ namespace Modelo.Migrations
 
             modelBuilder.Entity("Entidades.Core.Turno", b =>
                 {
-                    b.Navigation("Evolucion")
-                        .IsRequired();
+                    b.Navigation("Evolucion");
                 });
 
             modelBuilder.Entity("Entidades.Parámetros.Empresa", b =>

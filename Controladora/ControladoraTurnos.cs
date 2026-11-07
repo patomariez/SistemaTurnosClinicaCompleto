@@ -14,7 +14,7 @@ namespace Controladora
     public class ControladoraTurnos
     {
         private ServicioEmail servicioEmail = new ServicioEmail();
-        private ServicioWhatsApp servicioWhatsApp = new ServicioWhatsApp();
+        //private ServicioWhatsApp servicioWhatsApp = new ServicioWhatsApp();
 
         private static ControladoraTurnos instancia;
 
@@ -48,7 +48,9 @@ namespace Controladora
 
                 repositorioTurnos.Agregar(nuevoTurno);
 
-                await servicioEmail.NotificarTurnoCreadoAsync(nuevoTurno);
+                var turnoCompleto = repositorioTurnos.BuscarTurnoPorId(nuevoTurno.TurnoId);
+
+                await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto);
 
                 var auditoria = new AuditoriaTurno
                 {
@@ -247,6 +249,50 @@ namespace Controladora
             }
         }
 
+        public async Task ConfirmarTurno(int idTurno)
+        {
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+
+                DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
+
+                if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
+                {
+                    throw new InvalidOperationException("Lo sentimos, su turno fue cancelado ya que transcurrió el plazo de 24 horas previas");
+                }
+
+                turno.RestaurarEstadoDesdeBD();
+                turno.Confirmar();
+                repositorioTurnos.Modificar(turno);
+
+                await servicioEmail.NotificarTurnoConfirmadoAsync(turno);
+
+                int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null
+                             ? Sesion.Instancia.UsuarioLogueado.UsuarioId
+                             : null;
+
+                var auditoria = new AuditoriaTurno
+                {
+                    TurnoId = turno.TurnoId,
+                    PacienteId = turno.PacienteId,
+                    MedicoId = turno.MedicoId,
+                    EspecialidadId = turno.EspecialidadId,
+                    Fecha = turno.Fecha,
+                    Hora = turno.Hora,
+                    EstadoTurnoId = turno.EstadoTurnoId,
+                    UsuarioAuditoriaId = idUsuarioActual,
+                    FechaMovimientoAuditoria = DateTime.Now,
+                    TipoMovimientoAuditoria = TipoMovimiento.Baja
+                };
+
+                repositorioAuditorias.Agregar(auditoria);
+            }
+        }
+
         public void MarcarAsistencia(int idTurno, bool estaPresente)
         {
             using (var context = new Context())
@@ -287,7 +333,7 @@ namespace Controladora
             }
         }
 
-        public async Task ProcesarMensajeEntranteAsync(string numeroPaciente, string textoRecibido)
+        /*public async Task ProcesarMensajeEntranteAsync(string numeroPaciente, string textoRecibido)
         {
             string textoNormalizado = textoRecibido.ToLower().Trim();
 
@@ -384,6 +430,6 @@ namespace Controladora
                     await servicioWhatsApp.EnviarNotificacionTurnoAsync(numeroPaciente, "Respuesta no reconocida. Por favor, mande 1 para confirmar o 2 para cancelar su turno.");
                 }
             }
-        }
+        }*/
     }
 }

@@ -52,7 +52,10 @@ namespace Modelo
             return context.Turnos
                 .Include(t => t.Paciente)
                     .ThenInclude(p => p.Usuario)
+                .Include(t => t.Medico)
+                    .ThenInclude(m => m.Usuario)
                 .Include(t => t.Especialidad)
+                .Include(t => t.EstadoTurno)
                 .FirstOrDefault(t => t.TurnoId == id);
         }
 

@@ -36,7 +36,34 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioHorarios = new RepositorioHorariosAtencion(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                if (fecha.ToDateTime(hora) <= DateTime.Now)
+                {
+                    throw new InvalidOperationException("No se puede registrar un turno en una fecha u hora anterior a la actual");
+                }
+
+                // 2. Validar que el médico atienda ese día y en esa franja horaria
+                string diaTexto = TraducirDiaSemana(fecha.DayOfWeek);
+                var horarioAtencion = repositorioHorarios.ObtenerHorarioPorMedicoYDia(idMedico, diaTexto);
+
+                if (horarioAtencion == null || hora < horarioAtencion.HoraInicio || hora >= horarioAtencion.HoraFin)
+                {
+                    throw new InvalidOperationException("El médico seleccionado no atiende en el día u horario elegido");
+                }
+
+                // 3. Validar que el médico no tenga otro turno no cancelado en esa fecha y hora
+                if (repositorioTurnos.MedicoTieneTurnoEnFechaYHora(idMedico, fecha, hora))
+                {
+                    throw new InvalidOperationException("El médico ya tiene un turno asignado en esa fecha y horario");
+                }
+
+                // 4. Validar que el paciente no tenga otro turno superpuesto en esa fecha y hora
+                if (repositorioTurnos.PacienteTieneTurnoEnFechaYHora(idPaciente, fecha, hora))
+                {
+                    throw new InvalidOperationException("El paciente ya posee otro turno registrado en esa misma fecha y horario");
+                }
 
                 Turno nuevoTurno = new Turno();
                 nuevoTurno.PacienteId = idPaciente;
@@ -47,10 +74,6 @@ namespace Controladora
                 nuevoTurno.EstadoTurnoId = 1;
 
                 repositorioTurnos.Agregar(nuevoTurno);
-
-                var turnoCompleto = repositorioTurnos.BuscarTurnoPorId(nuevoTurno.TurnoId);
-
-                await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto);
 
                 var auditoria = new AuditoriaTurno
                 {
@@ -67,6 +90,10 @@ namespace Controladora
                 };
 
                 repositorioAuditorias.Agregar(auditoria);
+
+                var turnoCompleto = repositorioTurnos.BuscarTurnoPorId(nuevoTurno.TurnoId);
+
+                await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto);
             }
 
         }
@@ -76,15 +103,43 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioHorarios = new RepositorioHorariosAtencion(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
 
                 var turnoExistente = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
-                DateTime fechaHoraTurno = turnoExistente.Fecha.ToDateTime(turnoExistente.Hora);
+                if (turnoExistente.EstadoTurnoId != 1 && turnoExistente.EstadoTurnoId != 2)
+                {
+                    throw new InvalidOperationException("Solo se pueden reprogramar turnos en estado Pendiente o Confirmado");
+                }
 
+                DateTime fechaHoraTurno = turnoExistente.Fecha.ToDateTime(turnoExistente.Hora);
                 if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
                 {
                     throw new InvalidOperationException("Lo sentimos, los turnos solo se pueden reprogramar con al menos 24 horas de anticipación");
+                }
+
+                if (fecha.ToDateTime(hora) <= DateTime.Now)
+                {
+                    throw new InvalidOperationException("La nueva fecha y hora del turno debe ser posterior a la actual");
+                }
+
+                string diaTexto = TraducirDiaSemana(fecha.DayOfWeek);
+                var horarioAtencion = repositorioHorarios.ObtenerHorarioPorMedicoYDia(turnoExistente.MedicoId, diaTexto);
+
+                if (horarioAtencion == null || hora < horarioAtencion.HoraInicio || hora >= horarioAtencion.HoraFin)
+                {
+                    throw new InvalidOperationException("El médico no atiende en el nuevo día u horario seleccionado");
+                }
+
+                if (repositorioTurnos.MedicoTieneTurnoEnFechaYHora(turnoExistente.MedicoId, fecha, hora, idTurno))
+                {
+                    throw new InvalidOperationException("El médico ya tiene otro turno asignado en esa fecha y horario");
+                }
+
+                if (repositorioTurnos.PacienteTieneTurnoEnFechaYHora(turnoExistente.PacienteId, fecha, hora, idTurno))
+                {
+                    throw new InvalidOperationException("El paciente ya posee otro turno registrado en esa misma fecha y horario");
                 }
 
                 turnoExistente.Fecha = fecha;
@@ -182,6 +237,8 @@ namespace Controladora
 
                 while (horaActual < horaFin)
                 {
+                    bool esHorarioPasadoHoy = (fechaElegida == DateOnly.FromDateTime(DateTime.Now) && horaActual <= TimeOnly.FromDateTime(DateTime.Now));
+
                     if (!horasOcupadas.Contains(horaActual))
                     {
                         horariosDisponibles.Add(horaActual);
@@ -286,7 +343,7 @@ namespace Controladora
                     EstadoTurnoId = turno.EstadoTurnoId,
                     UsuarioAuditoriaId = idUsuarioActual,
                     FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoAuditoria = TipoMovimiento.Baja
+                    TipoMovimientoAuditoria = TipoMovimiento.Modificacion
                 };
 
                 repositorioAuditorias.Agregar(auditoria);

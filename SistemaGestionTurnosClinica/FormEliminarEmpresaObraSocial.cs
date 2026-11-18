@@ -54,12 +54,6 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (ControladoraPlanes.Instancia.ValidarEmpresaEnUso(empresaSeleccionada.EmpresaId))
-                    {
-                        MessageBox.Show("No se puede eliminar la empresa porque tiene planes asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
                     DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar la empresa {empresaSeleccionada.Nombre}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if (respuesta == DialogResult.Yes)

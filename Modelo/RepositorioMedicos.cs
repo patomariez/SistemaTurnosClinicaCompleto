@@ -75,6 +75,11 @@ namespace Modelo
                           .FirstOrDefault(m => m.PersonaId == id);
         }
 
+        public bool MatriculaRepetida(Medico medico)
+        {
+            return context.Medicos.Any(m => m.Matricula == medico.Matricula && m.UsuarioId != medico.UsuarioId);
+        }
+
         public bool EspecialidadTieneMedicosAsignados(int idEspecialidad)
         {
             return context.Medicos.Any(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad));

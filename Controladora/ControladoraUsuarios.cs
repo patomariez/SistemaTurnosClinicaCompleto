@@ -26,11 +26,12 @@ namespace Controladora
             }
         }
 
-        public async Task AgregarUsuario(string usuario, string nombre, string apellido, string mail, int telefono)
+        public async Task AgregarUsuario(string usuario, string nombre, string apellido, string mail, long telefono)
         {
             using (var context = new Context())
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
+
                 string claveAleatoria = autenticador.GenerarContraseñaTemporal();
 
                 Usuario usuarioNuevo = new Usuario();
@@ -42,6 +43,18 @@ namespace Controladora
                 usuarioNuevo.EstadoUsuarioId = 1;
                 usuarioNuevo.Contraseña = autenticador.HashContraseña(claveAleatoria);
 
+                bool usuarioRepetido = repositorioUsuarios.NombreUsuarioRepetido(usuarioNuevo);
+                if (usuarioRepetido)
+                {
+                    throw new Exception("Ya existe un usuario registrado con ese nombre de usuario");
+                }
+
+                bool mailRepetido = repositorioUsuarios.MailRepetido(usuarioNuevo);
+                if (mailRepetido)
+                {
+                    throw new Exception("Ya existe un usuario registrado con ese correo electrónico");
+                }
+
                 repositorioUsuarios.Agregar(usuarioNuevo);
 
                 await servicioMail.EnviarClavePorEmail(mail, claveAleatoria);
@@ -49,7 +62,7 @@ namespace Controladora
 
         }
 
-        public void ModificarUsuario(int usuarioId, string usuario, string nombre, string apellido, string mail, int telefono, int idEstado)
+        public void ModificarUsuario(int usuarioId, string usuario, string nombre, string apellido, string mail, long telefono, int idEstado)
         {
             using (var context = new Context())
             {
@@ -62,6 +75,18 @@ namespace Controladora
                 usuarioExistente.Mail = mail;
                 usuarioExistente.Telefono = telefono;
                 usuarioExistente.EstadoUsuarioId = idEstado;
+
+                bool usuarioRepetido = repositorioUsuarios.NombreUsuarioRepetido(usuarioExistente);
+                if (usuarioRepetido)
+                {
+                    throw new Exception("Ya existe un usuario registrado con ese nombre de usuario");
+                }
+
+                bool mailRepetido = repositorioUsuarios.MailRepetido(usuarioExistente);
+                if (mailRepetido)
+                {
+                    throw new Exception("Ya existe un usuario registrado con ese correo electrónico");
+                }
 
                 repositorioUsuarios.Modificar(usuarioExistente);
             }

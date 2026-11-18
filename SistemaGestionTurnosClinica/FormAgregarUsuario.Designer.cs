@@ -90,6 +90,7 @@
             // txtUsuario
             // 
             txtUsuario.Location = new Point(361, 89);
+            txtUsuario.MaxLength = 20;
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(125, 27);
             txtUsuario.TabIndex = 5;
@@ -118,6 +119,7 @@
             // txtTelefono
             // 
             txtTelefono.Location = new Point(124, 107);
+            txtTelefono.MaxLength = 13;
             txtTelefono.Name = "txtTelefono";
             txtTelefono.Size = new Size(125, 27);
             txtTelefono.TabIndex = 9;

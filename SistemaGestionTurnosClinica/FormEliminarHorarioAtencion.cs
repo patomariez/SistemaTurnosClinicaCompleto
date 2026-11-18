@@ -55,14 +55,6 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                bool turnoEnHorario = ControladoraTurnos.Instancia.TurnoEnHorario(horarioSeleccionado.HorarioAtencionId);
-
-                if (turnoEnHorario)
-                {
-                    MessageBox.Show("No se puede eliminar el horario porque contiene turnos pendientes de atender", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
                 ControladoraHorariosAtencion.Instancia.EliminarHorario(horarioSeleccionado.HorarioAtencionId);
                 MessageBox.Show("Horario eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

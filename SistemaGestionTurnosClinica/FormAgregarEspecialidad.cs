@@ -7,6 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -24,17 +25,10 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
-                if (string.IsNullOrEmpty(txtNombre.Text))
+                if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]{3,60}$"))
                 {
-                    MessageBox.Show("Recuerde completar el campo", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                var nombreRepetido = ControladoraEspecialidades.Instancia.ListarEspecialidades().Any(e => e.Nombre == txtNombre.Text);
-
-                if (nombreRepetido)
-                {
-                    MessageBox.Show("Ya existe una especialidad con ese nombre", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ingrese un nombre de especialidad válido (entre 3 y 60 letras, sin números ni símbolos", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtNombre.Focus();
                     return;
                 }
 

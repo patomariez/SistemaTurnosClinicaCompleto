@@ -31,11 +31,18 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
+
                 HorarioAtencion horarioNuevo = new HorarioAtencion();
                 horarioNuevo.MedicoId = idMedico;
                 horarioNuevo.Dia = dia;
                 horarioNuevo.HoraInicio = horaInicio;
                 horarioNuevo.HoraFin = horaFin;
+
+                var horarioSolapado = repositorioHorarios.HorarioSolapado(horarioNuevo);
+                if (horarioSolapado)
+                {
+                    throw new Exception($"Ya existe un horario cargado para el día {dia} que se superpone con esa franja horaria");
+                }
 
                 repositorioHorarios.Agregar(horarioNuevo);
             }
@@ -46,11 +53,31 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
+                var repositorioTurnos = new RepositorioTurnos(context);
+
                 var horarioExistente = repositorioHorarios.BuscarHorarioPorId(idHorario);
+
+                if (horaInicio >= horaFin)
+                {
+                    throw new Exception("La hora de inicio debe ser anterior a la hora de fin");
+                }
+
+                bool acortaHorario = horarioExistente.Dia != dia || horaInicio > horarioExistente.HoraInicio || horaFin < horarioExistente.HoraFin;
+
+                if (acortaHorario && repositorioTurnos.TieneTurnosPendientes(horarioExistente))
+                {
+                    throw new Exception("No se puede reducir ni cambiar de día el horario porque tiene turnos pendientes o confirmados asignados");
+                }
 
                 horarioExistente.Dia = dia;
                 horarioExistente.HoraInicio = horaInicio;
                 horarioExistente.HoraFin = horaFin;
+
+                var horarioSolapado = repositorioHorarios.HorarioSolapado(horarioExistente);
+                if (horarioSolapado)
+                {
+                    throw new Exception($"Esta modificación se superpone con otro horario cargado para el día {dia}");
+                }
 
                 repositorioHorarios.Modificar(horarioExistente);
             }
@@ -62,7 +89,14 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
+                var repositorioTurnos = new RepositorioTurnos(context);
+
                 var horario = repositorioHorarios.BuscarHorarioPorId(idHorario);
+
+                if (repositorioTurnos.TieneTurnosPendientes(horario))
+                {
+                    throw new Exception("No se puede eliminar el horario porque contiene turnos pendientes o confirmados");
+                }
 
                 repositorioHorarios.Eliminar(horario);
             }

@@ -34,11 +34,17 @@ namespace Controladora
                 tipoNuevo.Grupo = grupo;
                 tipoNuevo.Factor = factor;
 
+                var tipoRepetido = repositorioTiposSangre.TipoRepetido(tipoNuevo);
+                if (tipoRepetido)
+                {
+                    throw new Exception($"El tipo sanguíneo '{grupo.Trim().ToUpper()}{factor.Trim()}' ya se encuentra registrado");
+                }
+
                 repositorioTiposSangre.Agregar(tipoNuevo);
             }
         }
 
-        public void ModificarTipo(int tipoId, string grupo, string factor, int idEstado)
+        public void ModificarTipo(int tipoId, string grupo, string factor)
         {
             using (var context = new Context())
             {
@@ -47,6 +53,13 @@ namespace Controladora
 
                 tipoExistente.Grupo = grupo;
                 tipoExistente.Factor = factor;
+
+                var tipoRepetido = repositorioTiposSangre.TipoRepetido(tipoExistente);
+                if (tipoRepetido)
+                {
+                    throw new Exception($"El tipo sanguíneo '{grupo.Trim().ToUpper()}{factor.Trim()}' ya se encuentra registrado");
+                }
+
 
                 repositorioTiposSangre.Modificar(tipoExistente);
             }
@@ -58,7 +71,14 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioTiposSangre = new RepositorioTiposSangre(context);
+                var repositorioPacientes = new RepositorioPacientes(context);
+
                 var tipoSangre = repositorioTiposSangre.BuscarTipoSangrePorId(idTipo);
+
+                if (repositorioPacientes.TipoSangreTienePacientes(idTipo))
+                {
+                    throw new Exception($"No se puede eliminar el tipo sanguíneo '{tipoSangre.Grupo}{tipoSangre.Factor}' porque tiene pacientes asignados");
+                }
 
                 repositorioTiposSangre.Eliminar(tipoSangre);
             }

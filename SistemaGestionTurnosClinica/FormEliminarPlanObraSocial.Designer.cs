@@ -82,6 +82,7 @@
             // txtDescuento
             // 
             txtDescuento.Location = new Point(386, 87);
+            txtDescuento.MaxLength = 10;
             txtDescuento.Name = "txtDescuento";
             txtDescuento.Size = new Size(113, 27);
             txtDescuento.TabIndex = 25;
@@ -108,6 +109,7 @@
             // txtNombre
             // 
             txtNombre.Location = new Point(360, 36);
+            txtNombre.MaxLength = 60;
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(232, 27);
             txtNombre.TabIndex = 22;

@@ -52,9 +52,6 @@ namespace Entidades.Servicios
 
         public async Task NotificarTurnoCreadoAsync(Turno turno)
         {
-            string textoPredefinido = $"Hola, soy {turno.Paciente.Usuario.NombreCompleto} (DNI: {turno.Paciente.DNI}). Quiero confirmar mi turno del {turno.Fecha:dd/MM/yyyy} a las {turno.Hora:hh:mm} con el Dr/a. {turno.Medico.Usuario.Apellido}.";
-            string urlWhatsApp = $"https://wa.me/{numeroWhatsAppClinica}?text={Uri.EscapeDataString(textoPredefinido)}";
-
             string asunto = "Turno Creado - DocTurno";
 
             string cuerpo = $@"
@@ -62,14 +59,11 @@ namespace Entidades.Servicios
                 <p>Hola {turno.Paciente.Usuario.Nombre},</p>
                 <p>Se ha creado un nuevo turno para ti:</p>
                 <ul>
-                    <li><strong>Fecha:</strong> {turno.Fecha.ToString("f")}</li>
-                    <li><strong>Hora: </strong> {turno.Hora.ToString("t")}</li>
+                    <li><strong>Fecha:</strong> {turno.Fecha:dd/MM/yyyy}</li>
+                    <li><strong>Hora: </strong> {turno.Hora:HH:mm}</li>
                     <li><strong>Médico:</strong> {turno.Medico.Usuario.NombreCompleto}</li>
                     <li><strong>Especialidad:</strong> {turno.Especialidad.Nombre}</li>
                 </ul>
-                <p>Para confirmar su asistencia, haga clic en el siguiente enlace para enviarnos un WhatsApp:</p>
-                <br>
-                <a href='{{urlWhatsApp}}' style='background-color:#25D366; color:white; padding:10px 20px; text-decoration:none; border-radius:5px; font-weight:bold;'>Confirmar por WhatsApp</a>"";
                 <br>
                 <p>Saludos,<br>El equipo de DocTurno.</p>";
 
@@ -78,9 +72,6 @@ namespace Entidades.Servicios
 
         public async Task NotificarTurnoModificadoAsync(Turno turno)
         {
-            string textoPredefinido = $"Hola, soy {turno.Paciente.Usuario.NombreCompleto} (DNI: {turno.Paciente.DNI}). Quiero confirmar mi turno del {turno.Fecha:dd/MM/yyyy} a las {turno.Hora:hh:mm} con el Dr/a. {turno.Medico.Usuario.Apellido}.";
-            string urlWhatsApp = $"https://wa.me/{numeroWhatsAppClinica}?text={Uri.EscapeDataString(textoPredefinido)}";
-
             string asunto = "Turno Reprogramado - DocTurno";
 
             string cuerpo = $@"
@@ -93,9 +84,6 @@ namespace Entidades.Servicios
                     <li><strong>Médico:</strong> {turno.Medico.Usuario.NombreCompleto}</li>
                     <li><strong>Especialidad:</strong> {turno.Especialidad.Nombre}</li>
                 </ul>
-                <p>Para confirmar su asistencia, haga clic en el siguiente enlace para enviarnos un WhatsApp:</p>
-                <br>
-                <a href='{{urlWhatsApp}}' style='background-color:#25D366; color:white; padding:10px 20px; text-decoration:none; border-radius:5px; font-weight:bold;'>Confirmar por WhatsApp</a>"";
                 <br>
                 <p>Saludos,<br>El equipo de DocTurno.</p>";
 

@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -145,16 +146,52 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                if (string.IsNullOrEmpty(txtDni.Text) || string.IsNullOrEmpty(txtDireccion.Text) || cmbTipoSanguineo.SelectedIndex < 0 || cmbPlan.SelectedIndex < 0)
+                if (string.IsNullOrWhiteSpace(txtDni.Text) || !Regex.IsMatch(txtDni.Text.Trim(), @"^\d{7,8}$"))
                 {
-                    MessageBox.Show("Recuerde completar todos los campos y seleccionar solo un plan", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ingrese un DNI válido (sin puntos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtDni.Focus();
+                    return;
+                }
+
+                DateOnly fechaNacimiento = DateOnly.FromDateTime(dtpFechaNacimiento.Value);
+                DateOnly hoy = DateOnly.FromDateTime(DateTime.Today);
+
+                if (fechaNacimiento > hoy)
+                {
+                    MessageBox.Show("La fecha de nacimiento no puede ser posterior al día de hoy", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    dtpFechaNacimiento.Focus();
+                    return;
+                }
+
+                if (fechaNacimiento < hoy.AddYears(-120))
+                {
+                    MessageBox.Show("Ingrese una fecha de nacimiento válida", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    dtpFechaNacimiento.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtDireccion.Text) || !Regex.IsMatch(txtDireccion.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.,°]{3,100}$"))
+                {
+                    MessageBox.Show("Ingrese una dirección válida (sin símbolos como * / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtDireccion.Focus();
+                    return;
+                }
+
+                if (cmbTipoSanguineo.SelectedIndex < 0)
+                {
+                    MessageBox.Show("Seleccione un tipo sanguíneo", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                if (cmbEmpresa.SelectedIndex < 0)
+                {
+                    MessageBox.Show("Seleccione una obra social o la opción Particular", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
                 int idPacienteActual = pacienteSeleccionado.PersonaId;
 
                 int dni = int.Parse(txtDni.Text);
-                DateOnly fechaNacimiento = DateOnly.FromDateTime(dtpFechaNacimiento.Value);
                 string direccion = txtDireccion.Text;
                 int idTipoSangre = Convert.ToInt32(cmbTipoSanguineo.SelectedValue);
 
@@ -165,6 +202,13 @@ namespace SistemaGestionTurnosClinica
                 }
                 else
                 {
+                    if (!Regex.IsMatch(txtHistorial.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.,:;()]+$"))
+                    {
+                        MessageBox.Show("El historial clínico contiene caracteres no permitidos (evite símbolos como * / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtHistorial.Focus();
+                        return;
+                    }
+
                     historial = txtHistorial.Text;
                 }
 

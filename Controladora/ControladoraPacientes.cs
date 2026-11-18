@@ -47,6 +47,12 @@ namespace Controladora
                     pacienteNuevo.PlanObraSocialId = idPlan;
                     pacienteNuevo.HistorialMedico = historial;
 
+                    bool dniEnUso = repositorioPacientes.DniEnUso(pacienteNuevo);
+                    if (dniEnUso)
+                    {
+                        throw new Exception($"El DNI {dni} ya se encuentra registrado en otro usuario del sistema");
+                    }
+
                     repositorioPacientes.Agregar(pacienteNuevo);
                 }
                 else
@@ -57,6 +63,12 @@ namespace Controladora
                     pacienteExistente.TipoSangreId = idTipoSangre;
                     pacienteExistente.PlanObraSocialId = idPlan;
                     pacienteExistente.HistorialMedico = historial;
+
+                    bool dniEnUso = repositorioPacientes.DniEnUso(pacienteExistente);
+                    if (dniEnUso)
+                    {
+                        throw new Exception($"El DNI {dni} ya se encuentra registrado en otro usuario del sistema");
+                    }
 
                     repositorioPacientes.Modificar(pacienteExistente);
                 }

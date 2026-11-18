@@ -100,6 +100,7 @@
             // txtTelefono
             // 
             txtTelefono.Location = new Point(375, 58);
+            txtTelefono.MaxLength = 13;
             txtTelefono.Name = "txtTelefono";
             txtTelefono.Size = new Size(125, 27);
             txtTelefono.TabIndex = 84;
@@ -128,6 +129,7 @@
             // txtUsuario
             // 
             txtUsuario.Location = new Point(614, 62);
+            txtUsuario.MaxLength = 20;
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(125, 27);
             txtUsuario.TabIndex = 80;
@@ -252,6 +254,7 @@
             // txtMatricula
             // 
             txtMatricula.Location = new Point(184, 425);
+            txtMatricula.MaxLength = 9;
             txtMatricula.Name = "txtMatricula";
             txtMatricula.Size = new Size(151, 27);
             txtMatricula.TabIndex = 65;

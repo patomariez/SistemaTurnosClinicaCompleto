@@ -38,6 +38,7 @@
             // 
             // cmbFactor
             // 
+            cmbFactor.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFactor.FormattingEnabled = true;
             cmbFactor.Items.AddRange(new object[] { "+", "-" });
             cmbFactor.Location = new Point(120, 71);
@@ -48,6 +49,7 @@
             // txtGrupo
             // 
             txtGrupo.Location = new Point(120, 28);
+            txtGrupo.MaxLength = 2;
             txtGrupo.Name = "txtGrupo";
             txtGrupo.Size = new Size(47, 27);
             txtGrupo.TabIndex = 13;

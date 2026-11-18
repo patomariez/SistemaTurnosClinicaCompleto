@@ -50,12 +50,12 @@
             btnFiltrar = new Button();
             lstAccionesGrupo = new ListBox();
             dgvGruposPadre = new DataGridView();
-            lstGruposPadre = new ListBox();
-            lblDependeDe = new Label();
             Column2 = new DataGridViewTextBoxColumn();
             Column8 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewCheckBoxColumn();
             GrupoId = new DataGridViewTextBoxColumn();
+            lstGruposPadre = new ListBox();
+            lblDependeDe = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvGruposPadre).BeginInit();
             SuspendLayout();
@@ -137,6 +137,7 @@
             // txtNombre
             // 
             txtNombre.Location = new Point(200, 32);
+            txtNombre.MaxLength = 50;
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(151, 27);
             txtNombre.TabIndex = 50;
@@ -154,6 +155,7 @@
             // txtDescripcion
             // 
             txtDescripcion.Location = new Point(501, 29);
+            txtDescripcion.MaxLength = 150;
             txtDescripcion.Name = "txtDescripcion";
             txtDescripcion.Size = new Size(151, 27);
             txtDescripcion.TabIndex = 47;
@@ -252,23 +254,6 @@
             dgvGruposPadre.CellValueChanged += dgvGruposPadre_CellValueChanged;
             dgvGruposPadre.CurrentCellDirtyStateChanged += dgvGruposPadre_CurrentCellDirtyStateChanged;
             // 
-            // lstGruposPadre
-            // 
-            lstGruposPadre.FormattingEnabled = true;
-            lstGruposPadre.Location = new Point(902, 491);
-            lstGruposPadre.Name = "lstGruposPadre";
-            lstGruposPadre.Size = new Size(259, 184);
-            lstGruposPadre.TabIndex = 68;
-            // 
-            // lblDependeDe
-            // 
-            lblDependeDe.AutoSize = true;
-            lblDependeDe.Location = new Point(43, 468);
-            lblDependeDe.Name = "lblDependeDe";
-            lblDependeDe.Size = new Size(94, 20);
-            lblDependeDe.TabIndex = 69;
-            lblDependeDe.Text = "Depende de:";
-            // 
             // Column2
             // 
             Column2.DataPropertyName = "Nombre";
@@ -296,6 +281,23 @@
             GrupoId.MinimumWidth = 6;
             GrupoId.Name = "GrupoId";
             GrupoId.Visible = false;
+            // 
+            // lstGruposPadre
+            // 
+            lstGruposPadre.FormattingEnabled = true;
+            lstGruposPadre.Location = new Point(902, 491);
+            lstGruposPadre.Name = "lstGruposPadre";
+            lstGruposPadre.Size = new Size(259, 184);
+            lstGruposPadre.TabIndex = 68;
+            // 
+            // lblDependeDe
+            // 
+            lblDependeDe.AutoSize = true;
+            lblDependeDe.Location = new Point(43, 468);
+            lblDependeDe.Name = "lblDependeDe";
+            lblDependeDe.Size = new Size(94, 20);
+            lblDependeDe.TabIndex = 69;
+            lblDependeDe.Text = "Depende de:";
             // 
             // FormAgregarGrupo
             // 

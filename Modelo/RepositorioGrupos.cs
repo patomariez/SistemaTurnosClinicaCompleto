@@ -150,5 +150,16 @@ namespace Modelo
 
             return idsDescendientes.ToList();
         }
+
+        public bool GrupoRepetido(Grupo grupo)
+        {
+            return context.Grupos.Any(g => g.Nombre.ToLower() == grupo.Nombre.ToLower() && g.GrupoId != grupo.GrupoId);
+        }
+
+        public bool TieneRelacionesJerarquicas(int idGrupo)
+        {
+            return context.Grupos.Any(g => (g.GrupoId == idGrupo && g.Subgrupos.Any()) || g.Subgrupos.Any(s => s.GrupoId == idGrupo));
+        }
+
     }
 }

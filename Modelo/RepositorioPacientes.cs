@@ -1,5 +1,6 @@
 ﻿using Entidades.Core;
 using Entidades.Personas;
+using Entidades.Seguridad;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -72,6 +73,11 @@ namespace Modelo
                           .Include(p => p.Usuario)
                           .Include(p => p.Usuario.EstadoUsuario)
                           .ToList();
+        }
+
+        public bool DniEnUso(Paciente paciente)
+        {
+            return context.Pacientes.Any(p => p.DNI == paciente.DNI && p.UsuarioId != paciente.UsuarioId);
         }
 
         public bool PlanTienePacientes(int idPlan)

@@ -84,12 +84,6 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (ControladoraMedicos.Instancia.ValidarEspecialidadEnUso(especialidadSeleccionada.EspecialidadId))
-                    {
-                        MessageBox.Show("No se puede eliminar la especialidad porque tiene médicos asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
                     DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar la especialidad {especialidadSeleccionada.Nombre}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if (respuesta == DialogResult.Yes)
@@ -109,7 +103,6 @@ namespace SistemaGestionTurnosClinica
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         private void btnVolver_Click(object sender, EventArgs e)

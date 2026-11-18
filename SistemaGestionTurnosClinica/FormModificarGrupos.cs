@@ -7,6 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -159,22 +160,29 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                if (string.IsNullOrEmpty(txtNombre.Text) || string.IsNullOrEmpty(txtDescripcion.Text) || (cmbEstado.SelectedIndex == -1))
+                if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s]{3,50}$"))
                 {
-                    MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ingrese un nombre de grupo válido (entre 3 y 50 caracteres)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtNombre.Focus();
                     return;
                 }
 
-                var grupoRepetido = ControladoraGrupos.Instancia.ListarGrupos().Any(g => g.Nombre == txtNombre.Text && g.GrupoId != grupoSeleccionado.GrupoId);
-
-                if (grupoRepetido)
+                if (string.IsNullOrWhiteSpace(txtDescripcion.Text) || !Regex.IsMatch(txtDescripcion.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.,:;]{3,150}$"))
                 {
-                    MessageBox.Show("Ya existe un grupo con ese nombre", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ingrese una descripción válida (entre 3 y 150 caracteres)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtDescripcion.Focus();
                     return;
                 }
 
-                string nombre = txtNombre.Text;
-                string descripcion = txtDescripcion.Text;
+                if (cmbEstado.SelectedIndex == -1)
+                {
+                    MessageBox.Show("Seleccione un estado para el grupo", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    cmbEstado.Focus();
+                    return;
+                }
+
+                string nombre = txtNombre.Text.Trim();
+                string descripcion = txtDescripcion.Text.Trim();
                 int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
                 List<int> idsAccionesFinales = listaAccionesGrupo.Select(a => a.AccionId).ToList();
@@ -186,7 +194,10 @@ namespace SistemaGestionTurnosClinica
                 txtNombre.Clear();
                 txtDescripcion.Clear();
                 cmbEstado.SelectedIndex = -1;
+                listaAccionesGrupo.Clear();
+                listaPadresSeleccionados.Clear();
                 dgvAcciones.DataSource = null;
+                dgvGruposPadre.DataSource = null;
                 grupoSeleccionado = null;
 
                 RefrescarGrilla();

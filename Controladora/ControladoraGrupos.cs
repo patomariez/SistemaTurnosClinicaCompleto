@@ -39,6 +39,12 @@ namespace Controladora
                 grupoNuevo.Descripcion = descripcion;
                 grupoNuevo.EstadoGrupoId = 1;
 
+                var grupoRepetido = repositorioGrupos.GrupoRepetido(grupoNuevo);
+                if (grupoRepetido)
+                {
+                    throw new Exception($"Ya existe un grupo registrado con el nombre '{nombre.Trim()}'");
+                }
+
                 foreach (var id in idsAccionesSeleccionadas)
                 {
                     var accion = repositorioAcciones.BuscarAccionPorId(id);
@@ -53,7 +59,6 @@ namespace Controladora
 
                 repositorioGrupos.Agregar(grupoNuevo);
             }
-
         }
 
         public void ModificarGrupo(int idGrupo, string nombre, string descripcion, int idEstado, List<int> idsAccionesFinales, List<int> idsPadresFinales)
@@ -63,15 +68,37 @@ namespace Controladora
             {
                 var repositorioGrupos = new RepositorioGrupos(context);
                 var repositorioAcciones = new RepositorioAcciones(context);
+                var repositorioUsuarios = new RepositorioUsuarios(context);
 
                 var grupo = repositorioGrupos.BuscarGrupoPorId(idGrupo);
 
                 if (grupo != null)
                 {
+                    var grupoRepetido = repositorioGrupos.GrupoRepetido(grupo);
+                    if (grupoRepetido)
+                    {
+                        throw new Exception($"Ya existe otro grupo registrado con el nombre '{nombre.Trim()}'");
+                    }
+
+                    if (idsPadresFinales.Contains(idGrupo))
+                    {
+                        throw new Exception("Un grupo no puede asignarse como padre de sí mismo");
+                    }
+
+                    var idsDescendientes = repositorioGrupos.ObtenerIdsDescendientes(idGrupo);
+                    if (idsPadresFinales.Any(idPadre => idsDescendientes.Contains(idPadre)))
+                    {
+                        throw new Exception("No se puede asignar un subgrupo descendiente como grupo padre, ya que generaría una referencia circular");
+                    }
+
+                    if (idEstado == 2 && repositorioUsuarios.GrupoTieneUsuarios(idGrupo))
+                    {
+                        throw new Exception("No se puede inactivar el grupo porque tiene usuarios asignados");
+                    }
+
                     grupo.Nombre = nombre;
                     grupo.Descripcion = descripcion;
                     grupo.EstadoGrupoId = idEstado;
-
 
                     var accionesParaQuitar = grupo.Acciones.Where(a => !idsAccionesFinales.Contains(a.AccionId)).ToList();
 
@@ -130,7 +157,19 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioGrupos = new RepositorioGrupos(context);
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+
                 var grupo = repositorioGrupos.BuscarGrupoPorId(idGrupo);
+
+                if (repositorioUsuarios.GrupoTieneUsuarios(idGrupo))
+                {
+                    throw new Exception($"No se puede eliminar el grupo '{grupo.Nombre}' porque tiene usuarios asignados");
+                }
+
+                if (repositorioGrupos.TieneRelacionesJerarquicas(idGrupo))
+                {
+                    throw new Exception($"No se puede eliminar el grupo '{grupo.Nombre}' porque tiene grupos padres o subgrupos asociados. Desvincule su jerarquía primero");
+                }
 
                 repositorioGrupos.Eliminar(grupo);
             }

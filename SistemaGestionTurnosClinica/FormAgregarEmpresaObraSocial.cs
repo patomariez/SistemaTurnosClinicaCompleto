@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -23,17 +24,10 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
-                if (string.IsNullOrEmpty(txtNombre.Text))
+                if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.]{2,60}$"))
                 {
-                    MessageBox.Show("Recuerde completar el campo", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                var nombreRepetido = ControladoraEmpresas.Instancia.ListarEmpresas().Any(e => e.Nombre == txtNombre.Text);
-
-                if (nombreRepetido)
-                {
-                    MessageBox.Show("Ya existe una empresa con ese nombre", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ingrese un nombre de empresa válido", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtNombre.Focus();
                     return;
                 }
 

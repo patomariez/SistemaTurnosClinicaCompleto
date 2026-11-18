@@ -64,13 +64,14 @@
             // 
             // dgvTurnos
             // 
+            dgvTurnos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvTurnos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTurnos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTurnos.Columns.AddRange(new DataGridViewColumn[] { TurnoId, Column6, Column1, Column2, Column3, Column4 });
             dgvTurnos.Location = new Point(12, 106);
             dgvTurnos.Name = "dgvTurnos";
             dgvTurnos.RowHeadersWidth = 51;
-            dgvTurnos.Size = new Size(826, 156);
+            dgvTurnos.Size = new Size(829, 198);
             dgvTurnos.TabIndex = 2;
             dgvTurnos.CellClick += dgvTurnos_CellClick;
             // 
@@ -139,7 +140,8 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(702, 280);
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnVolver.Location = new Point(705, 322);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(93, 34);
             btnVolver.TabIndex = 6;
@@ -149,7 +151,8 @@
             // 
             // btnMarcarAtendido
             // 
-            btnMarcarAtendido.Location = new Point(127, 277);
+            btnMarcarAtendido.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnMarcarAtendido.Location = new Point(127, 319);
             btnMarcarAtendido.Name = "btnMarcarAtendido";
             btnMarcarAtendido.Size = new Size(177, 49);
             btnMarcarAtendido.TabIndex = 7;
@@ -159,7 +162,8 @@
             // 
             // btnMarcarAusente
             // 
-            btnMarcarAusente.Location = new Point(422, 277);
+            btnMarcarAusente.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnMarcarAusente.Location = new Point(422, 319);
             btnMarcarAusente.Name = "btnMarcarAusente";
             btnMarcarAusente.Size = new Size(177, 49);
             btnMarcarAusente.TabIndex = 8;
@@ -169,7 +173,8 @@
             // 
             // button1
             // 
-            button1.Location = new Point(692, 46);
+            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button1.Location = new Point(695, 46);
             button1.Name = "button1";
             button1.Size = new Size(158, 43);
             button1.TabIndex = 9;
@@ -182,7 +187,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(862, 338);
+            ClientSize = new Size(865, 380);
             Controls.Add(button1);
             Controls.Add(btnMarcarAusente);
             Controls.Add(btnMarcarAtendido);

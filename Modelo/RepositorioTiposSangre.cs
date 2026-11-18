@@ -45,5 +45,10 @@ namespace Modelo
             return context.Tipos_Sangre.Find(id);
         }
 
+        public bool TipoRepetido(TipoSangre tipoSangre)
+        {
+            return context.Tipos_Sangre.Any(t => t.Grupo == tipoSangre.Grupo && t.Factor == tipoSangre.Factor && t.TipoSangreId != tipoSangre.TipoSangreId);
+        }
+
     }
 }

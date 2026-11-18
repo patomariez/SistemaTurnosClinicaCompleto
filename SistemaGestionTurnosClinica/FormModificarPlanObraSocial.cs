@@ -7,6 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -108,23 +109,36 @@ namespace SistemaGestionTurnosClinica
                 }
                 else
                 {
-                    if (string.IsNullOrEmpty(txtNombre.Text) || string.IsNullOrEmpty(txtDescuento.Text) || cmbEmpresa.SelectedIndex < 0 || cmbEstado.SelectedIndex < 0)
+                    if (cmbEmpresa.SelectedIndex < 0)
                     {
-                        MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Seleccione una empresa de obra social", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        cmbEmpresa.Focus();
+                        return;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s]{2,60}$"))
+                    {
+                        MessageBox.Show("Ingrese un nombre de plan válido (entre 2 y 60 caracteres, solo letras, números y espacios)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtNombre.Focus();
+                        return;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(txtDescuento.Text) || !decimal.TryParse(txtDescuento.Text.Trim(), out decimal descuento))
+                    {
+                        MessageBox.Show("Ingrese un valor numérico válido para el descuento", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtDescuento.Focus();
+                        return;
+                    }
+
+                    if (descuento < 0 || descuento > 100)
+                    {
+                        MessageBox.Show("El porcentaje de descuento debe estar comprendido entre 0 y 100", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtDescuento.Focus();
                         return;
                     }
 
                     int idEmpresaSeleccionada = Convert.ToInt32(cmbEmpresa.SelectedValue);
-                    var planRepetido = ControladoraPlanes.Instancia.ListarPlanes().Any(p => p.Nombre == txtNombre.Text && p.EmpresaId == idEmpresaSeleccionada && p.PlanId != planSeleccionado.PlanId);
-
-                    if (planRepetido)
-                    {
-                        MessageBox.Show("Ya existe un plan con ese nombre en esa empresa", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
                     string nombre = txtNombre.Text;
-                    decimal descuento = decimal.Parse(txtDescuento.Text);
                     int idEmpresa = Convert.ToInt32(cmbEmpresa.SelectedValue);
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 

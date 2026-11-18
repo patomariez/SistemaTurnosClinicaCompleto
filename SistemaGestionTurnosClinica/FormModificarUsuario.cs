@@ -76,25 +76,11 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    var usuarioRepetido = ControladoraUsuarios.Instancia.ListarUsuarios().Any(u => u.NombreUsuario == txtUsuario.Text && u.UsuarioId != usuarioSeleccionado.UsuarioId);
-                    var mailRepetido = ControladoraUsuarios.Instancia.ListarUsuarios().Any(u => u.Mail == txtMail.Text && u.UsuarioId != usuarioSeleccionado.UsuarioId);
-
-                    if (usuarioRepetido)
-                    {
-                        MessageBox.Show("Ya existe un usuario con ese usuario", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-                    else if (mailRepetido)
-                    {
-                        MessageBox.Show("Ya existe un usuario con ese mail", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
                     string usuario = txtUsuario.Text;
                     string nombre = txtNombre.Text;
                     string apellido = txtApellido.Text;
                     string mail = txtMail.Text;
-                    int telefono = int.Parse(txtTelefono.Text);
+                    long telefono = long.Parse(txtTelefono.Text);
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
                     ControladoraUsuarios.Instancia.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, nombre, apellido, mail, telefono, idEstado);

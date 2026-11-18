@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Text.RegularExpressions;
 
 namespace SistemaGestionTurnosClinica
 {
@@ -23,23 +24,39 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
-                if (string.IsNullOrEmpty(txtNombre.Text) || string.IsNullOrEmpty(txtApellido.Text) || string.IsNullOrEmpty(txtMail.Text) || string.IsNullOrEmpty(txtTelefono.Text) || string.IsNullOrEmpty(txtUsuario.Text))
+                if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
                 {
-                    MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("El nombre es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtNombre.Focus();
                     return;
                 }
 
-                var usuarioRepetido = ControladoraUsuarios.Instancia.ListarUsuarios().Any(u => u.NombreUsuario == txtUsuario.Text);
-                var mailRepetido = ControladoraUsuarios.Instancia.ListarUsuarios().Any(u => u.Mail == txtMail.Text);
-
-                if (usuarioRepetido)
+                if (string.IsNullOrWhiteSpace(txtApellido.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
                 {
-                    MessageBox.Show("Ya existe un usuario con ese usuario", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("El apellido es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtApellido.Focus();
                     return;
                 }
-                else if (mailRepetido)
+
+                if (string.IsNullOrWhiteSpace(txtUsuario.Text) || !Regex.IsMatch(txtUsuario.Text.Trim(), @"^[a-zA-Z0-9._]{4,20}$"))
                 {
-                    MessageBox.Show("Ya existe un usuario con ese mail", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("El nombre de usuario debe tener entre 4 y 20 caracteres y contener solo letras, números, puntos o guiones bajos", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtUsuario.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtTelefono.Text) || !Regex.IsMatch(txtTelefono.Text.Trim(), @"^\d{8,13}$"))
+                {
+                    MessageBox.Show("Ingrese un número de teléfono válido (solo números, entre 8 y 13 dígitos, sin guiones ni símbolos).", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtTelefono.Focus();
+                    return;
+                }
+
+                // 2. Validar Mail: solo letras, números, puntos, guiones y un único '@' con dominio válido (bloquea */+ y espacios)
+                if (string.IsNullOrWhiteSpace(txtMail.Text) || !Regex.IsMatch(txtMail.Text.Trim(), @"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"))
+                {
+                    MessageBox.Show("Ingrese un correo electrónico válido (usuario@dominio.com) y sin símbolos extraños", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtMail.Focus();
                     return;
                 }
 
@@ -47,7 +64,7 @@ namespace SistemaGestionTurnosClinica
                 string nombre = txtNombre.Text;
                 string apellido = txtApellido.Text;
                 string mail = txtMail.Text;
-                int telefono = int.Parse(txtTelefono.Text);
+                long telefono = long.Parse(txtTelefono.Text);
 
                 await ControladoraUsuarios.Instancia.AgregarUsuario(usuario, nombre, apellido, mail, telefono);
                 MessageBox.Show("Usuario agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);

@@ -7,6 +7,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -24,22 +25,22 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
-                if (string.IsNullOrEmpty(txtGrupo.Text) || cmbFactor.SelectedIndex < 0)
+                string grupo = txtGrupo.Text.Trim().ToUpper();
+                if (string.IsNullOrWhiteSpace(grupo) || !Regex.IsMatch(grupo, @"^(A|B|AB|O)$"))
                 {
-                    MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ingrese un grupo sanguíneo válido (A, B, AB, O)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtGrupo.Focus();
                     return;
                 }
 
-                var tipoRepetido = ControladoraTiposSangre.Instancia.ListarTiposSanguineos().Any(t => t.Grupo == txtGrupo.Text && t.Factor == cmbFactor.SelectedItem.ToString());
-
-                if (tipoRepetido)
+                if (cmbFactor.SelectedIndex < 0)
                 {
-                    MessageBox.Show("Ya existe ese tipo sanguíneo", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Seleccione un factor válido", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    cmbFactor.Focus();
                     return;
                 }
 
-                string grupo = txtGrupo.Text;
-                string factor = cmbFactor.SelectedItem.ToString();
+                string factor = cmbFactor.SelectedItem.ToString().Trim();
 
                 ControladoraTiposSangre.Instancia.AgregarTipo(grupo, factor);
                 MessageBox.Show("Tipo sanguíneo agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);

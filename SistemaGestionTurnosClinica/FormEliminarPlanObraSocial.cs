@@ -118,12 +118,6 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (ControladoraPacientes.Instancia.ValidarPlanEnUso(planSeleccionado.PlanId))
-                    {
-                        MessageBox.Show("No se puede eliminar el plan porque tiene pacientes asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
                     DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar el plan {planSeleccionado.Nombre} de la empresa {planSeleccionado.Empresa.Nombre}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if (respuesta == DialogResult.Yes)
@@ -145,7 +139,6 @@ namespace SistemaGestionTurnosClinica
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         private void btnVolver_Click(object sender, EventArgs e)

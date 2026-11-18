@@ -71,12 +71,6 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (ControladoraUsuarios.Instancia.ValidarGrupoEnUso(grupoSeleccionado.GrupoId))
-                    {
-                        MessageBox.Show("No se puede eliminar el grupo porque tiene usuarios asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
                     DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar el grupo {grupoSeleccionado.Nombre}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if (respuesta == DialogResult.Yes)

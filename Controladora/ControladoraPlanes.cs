@@ -31,10 +31,18 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioPlanes = new RepositorioPlanes(context);
+
                 Plan planNuevo = new Plan();
                 planNuevo.Nombre = nombre;
                 planNuevo.Descuento = descuento;
                 planNuevo.EmpresaId = idEmpresa;
+
+                var planRepetido = repositorioPlanes.PlanRepetido(planNuevo);
+
+                if (planRepetido)
+                {
+                    throw new Exception($"La obra social seleccionada ya tiene registrado un plan llamado '{nombre.Trim()}'");
+                }
 
                 repositorioPlanes.Agregar(planNuevo);
             }
@@ -51,6 +59,13 @@ namespace Controladora
                 planExistente.Descuento = descuento;
                 planExistente.EmpresaId = idEmpresa;
 
+                var planRepetido = repositorioPlanes.PlanRepetido(planExistente);
+
+                if (planRepetido)
+                {
+                    throw new Exception($"La obra social seleccionada ya tiene registrado un plan llamado '{nombre.Trim()}'");
+                }
+
                 repositorioPlanes.Modificar(planExistente);
             }
 
@@ -61,7 +76,15 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioPlanes = new RepositorioPlanes(context);
+                var repositorioPacientes = new RepositorioPacientes(context);
+
                 var plan = repositorioPlanes.BuscarPlanPorId(idPlan);
+
+                var planEnUso = repositorioPacientes.PlanTienePacientes(idPlan);
+                if (planEnUso)
+                {
+                    throw new Exception($"No se puede eliminar el plan '{plan.Nombre}' porque hay pacientes que lo tienen asignado");
+                }
 
                 repositorioPlanes.Eliminar(plan);
             }

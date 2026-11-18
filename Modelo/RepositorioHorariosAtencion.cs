@@ -55,5 +55,10 @@ namespace Modelo
             return context.Horarios_Atencion.FirstOrDefault(h => h.MedicoId == idMedico && h.Dia == dia);
         }
 
+        public bool HorarioSolapado(HorarioAtencion horario)
+        {
+            return context.Horarios_Atencion.Any(h => h.MedicoId == horario.MedicoId && h.Dia == horario.Dia 
+            && h.HorarioAtencionId != horario.HorarioAtencionId && (horario.HoraInicio < h.HoraFin && horario.HoraFin > h.HoraInicio));
+        }
     }
 }

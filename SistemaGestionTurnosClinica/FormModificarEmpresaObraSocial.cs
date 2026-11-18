@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -64,17 +65,17 @@ namespace SistemaGestionTurnosClinica
                 }
                 else
                 {
-                    if (string.IsNullOrEmpty(txtNombre.Text) || cmbEstado.SelectedIndex < 0)
+                    if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.]{2,60}$"))
                     {
-                        MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Ingrese un nombre de empresa válido", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtNombre.Focus();
                         return;
                     }
 
-                    var empresaRepetida = ControladoraEmpresas.Instancia.ListarEmpresas().Any(e => e.Nombre == txtNombre.Text && e.EmpresaId != empresaSeleccionada.EmpresaId);
-
-                    if (empresaRepetida)
+                    if (cmbEstado.SelectedIndex < 0)
                     {
-                        MessageBox.Show("Ya existe una empresa con ese nombre", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Seleccione un estado para la empresa", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        cmbEstado.Focus();
                         return;
                     }
 

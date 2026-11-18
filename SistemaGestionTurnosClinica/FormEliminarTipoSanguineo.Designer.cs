@@ -37,12 +37,12 @@
             dgvTiposSanguineo = new DataGridView();
             Column1 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvTiposSanguineo).BeginInit();
             SuspendLayout();
             // 
             // cmbFactor
             // 
+            cmbFactor.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFactor.FormattingEnabled = true;
             cmbFactor.Location = new Point(601, 95);
             cmbFactor.Name = "cmbFactor";
@@ -52,6 +52,7 @@
             // txtGrupo
             // 
             txtGrupo.Location = new Point(601, 52);
+            txtGrupo.MaxLength = 2;
             txtGrupo.Name = "txtGrupo";
             txtGrupo.Size = new Size(47, 27);
             txtGrupo.TabIndex = 13;
@@ -98,7 +99,7 @@
             // 
             dgvTiposSanguineo.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTiposSanguineo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTiposSanguineo.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3 });
+            dgvTiposSanguineo.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2 });
             dgvTiposSanguineo.Location = new Point(23, 29);
             dgvTiposSanguineo.Name = "dgvTiposSanguineo";
             dgvTiposSanguineo.RowHeadersWidth = 51;
@@ -117,12 +118,6 @@
             Column2.HeaderText = "Factor";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Estado";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
             // 
             // FormEliminarTipoSanguineo
             // 
@@ -156,6 +151,5 @@
         private DataGridView dgvTiposSanguineo;
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column2;
-        private DataGridViewTextBoxColumn Column3;
     }
 }

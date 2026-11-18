@@ -62,5 +62,10 @@ namespace Modelo
             return context.Planes.Where(p => p.EmpresaId == idEmpresa).ToList();
         }
 
+        public bool PlanRepetido(Plan plan)
+        {
+            return context.Planes.Any(p => p.Nombre == plan.Nombre && p.PlanId != plan.PlanId);
+        }
+
     }
 }

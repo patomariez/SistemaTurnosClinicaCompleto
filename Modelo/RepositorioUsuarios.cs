@@ -57,6 +57,16 @@ namespace Modelo
                 .FirstOrDefault(u => u.UsuarioId == id);
         }
 
+        public bool NombreUsuarioRepetido(Usuario usuarioAValidar)
+        {
+            return context.Usuarios.Any(u => u.NombreUsuario == usuarioAValidar.NombreUsuario && u.UsuarioId != usuarioAValidar.UsuarioId);
+        }
+
+        public bool MailRepetido(Usuario usuarioAValidar)
+        {
+            return context.Usuarios.Any(u => u.Mail == usuarioAValidar.Mail && u.UsuarioId != usuarioAValidar.UsuarioId);
+        }
+
         public bool GrupoTieneUsuarios(int idGrupo)
         {
             return context.Usuarios.Any(u => u.Grupos.Any(g => g.GrupoId == idGrupo));
@@ -70,6 +80,7 @@ namespace Modelo
         public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)
         {
             return context.Usuarios
+                .AsNoTracking()
                 .Include(u => u.Acciones)
                     .ThenInclude(a => a.Formulario)
                 .Include(u => u.Grupos)

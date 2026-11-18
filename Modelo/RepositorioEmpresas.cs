@@ -47,5 +47,10 @@ namespace Modelo
             return context.Empresas.Find(id);
         }
 
+        public bool EmpresaRepetida(Empresa empresa)
+        {
+            return context.Empresas.Any(e => e.Nombre == empresa.Nombre && e.EmpresaId != empresa.EmpresaId);
+        }
+
     }
 }

@@ -140,6 +140,7 @@
             // txtDni
             // 
             txtDni.Location = new Point(251, 62);
+            txtDni.MaxLength = 8;
             txtDni.Name = "txtDni";
             txtDni.Size = new Size(151, 27);
             txtDni.TabIndex = 96;
@@ -147,6 +148,7 @@
             // txtDireccion
             // 
             txtDireccion.Location = new Point(251, 149);
+            txtDireccion.MaxLength = 100;
             txtDireccion.Name = "txtDireccion";
             txtDireccion.Size = new Size(201, 27);
             txtDireccion.TabIndex = 95;
@@ -207,7 +209,7 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
-            // FormModificarMisDatosPaciente
+            // FormGestionarMisDatosPaciente
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -227,7 +229,7 @@
             Controls.Add(lblTipoSanguineo);
             Controls.Add(btnGuardar);
             Controls.Add(btnVolver);
-            Name = "FormModificarMisDatosPaciente";
+            Name = "FormGestionarMisDatosPaciente";
             Text = "Modificar Mis Datos Paciente";
             Load += FormModificarMisDatosPaciente_Load;
             grbObraSocial.ResumeLayout(false);

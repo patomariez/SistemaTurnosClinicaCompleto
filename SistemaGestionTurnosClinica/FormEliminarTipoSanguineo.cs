@@ -43,12 +43,6 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Factor"
             });
 
-            dgvTiposSanguineo.Columns.Add(new DataGridViewCheckBoxColumn
-            {
-                DataPropertyName = "Estado",
-                HeaderText = "Estado"
-            });
-
             dgvTiposSanguineo.DataSource = null;
             dgvTiposSanguineo.DataSource = ControladoraTiposSangre.Instancia.ListarTiposSanguineos();
         }
@@ -65,12 +59,6 @@ namespace SistemaGestionTurnosClinica
 
                 else
                 {
-                    if (ControladoraPacientes.Instancia.ValidarTipoSangreEnUso(tipoSangreSeleccionado.TipoSangreId))
-                    {
-                        MessageBox.Show("No se puede eliminar el tipo sanguíneo porque tiene pacientes asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
                     DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar el tipo sanguíneo {tipoSangreSeleccionado.Grupo}{tipoSangreSeleccionado.Factor}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if (respuesta == DialogResult.Yes)

@@ -40,6 +40,11 @@ namespace Modelo
             context.SaveChanges();
         }
 
+        public bool EspecialidadRepetida(Especialidad especialidad)
+        {
+            return context.Especialidades.Any(e => e.Nombre.Trim().ToLower() == especialidad.Nombre.Trim().ToLower() && e.EspecialidadId != especialidad.EspecialidadId);
+        }
+
         public Especialidad BuscarEspecialidadPorId(int id)
         {
             return context.Especialidades.Find(id);

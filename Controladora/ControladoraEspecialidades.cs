@@ -35,6 +35,13 @@ namespace Controladora
                 especialidadNueva.Nombre = nombre;
                 especialidadNueva.EstadoEspecialidadId = 1;
 
+                bool especialidadRepetida = repositorioEspecialidades.EspecialidadRepetida(especialidadNueva);
+
+                if (especialidadRepetida)
+                {
+                    throw new Exception($"La especialidad '{especialidadNueva.Nombre.Trim()}' ya se encuentra registrada");
+                }
+
                 repositorioEspecialidades.Agregar(especialidadNueva);
             }
         }
@@ -44,10 +51,26 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                var repositorioTurnos = new RepositorioTurnos(context);
                 var especialidadExistente = repositorioEspecialidades.BuscarEspecialidadPorId(especialidadId);
 
                 especialidadExistente.Nombre = nombre;
                 especialidadExistente.EstadoEspecialidadId = idEstado;
+
+                bool especialidadRepetida = repositorioEspecialidades.EspecialidadRepetida(especialidadExistente);
+
+                if (especialidadRepetida)
+                {
+                    throw new Exception($"La especialidad '{especialidadExistente.Nombre.Trim()}' ya se encuentra registrada");
+                }
+
+                if (especialidadExistente.EstadoEspecialidadId == 2)
+                {
+                    if (repositorioTurnos.TieneTurnosActivosPorEspecialidad(especialidadExistente.EspecialidadId))
+                    {
+                        throw new Exception("No se puede inactivar la especialidad porque tiene turnos pendientes o confirmados asociados");
+                    }
+                }
 
                 repositorioEspecialidades.Modificar(especialidadExistente);
             }
@@ -58,7 +81,19 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioMedicos = new RepositorioMedicos(context);
                 var especialidad = repositorioEspecialidades.BuscarEspecialidadPorId(idEspecialidad);
+
+                if (repositorioMedicos.EspecialidadTieneMedicosAsignados(especialidad.EspecialidadId))
+                {
+                    throw new Exception("No se puede eliminar la especialidad porque hay médicos que la tienen asignada");
+                }
+
+                if (repositorioTurnos.TieneTurnosHistoricosPorEspecialidad(especialidad.EspecialidadId))
+                {
+                    throw new Exception("No se puede eliminar la especialidad porque existen turnos registrados con ella. Puede cambiar su estado a Inactivo");
+                }
 
                 repositorioEspecialidades.Eliminar(especialidad);
             }

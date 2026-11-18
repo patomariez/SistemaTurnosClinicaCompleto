@@ -71,18 +71,6 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                var horarioRepetido = ControladoraHorariosAtencion.Instancia.ListarHorarios().Any(h =>
-                    h.MedicoId == idMedico &&
-                    h.Dia == dia &&
-                    h.HorarioAtencionId != horarioSeleccionado.HorarioAtencionId && (horaInicio < h.HoraFin && horaFin > h.HoraInicio)
-                );
-
-                if (horarioRepetido)
-                {
-                    MessageBox.Show("Esta modificación se superpone con otro horario", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
                 ControladoraHorariosAtencion.Instancia.ModificarHorario(horarioSeleccionado.HorarioAtencionId, dia, horaInicio, horaFin);
                 MessageBox.Show("Horario modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

@@ -9,6 +9,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -69,9 +70,16 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
-                if (string.IsNullOrEmpty(txtMatricula.Text) || clbEspecialidades.CheckedItems.Count == 0)
+                if (string.IsNullOrWhiteSpace(txtMatricula.Text) || !Regex.IsMatch(txtMatricula.Text.Trim(), @"^\d{4,9}$"))
                 {
-                    MessageBox.Show("Recuerde completar el campo matrícula y seleccionar al menos una especialidad", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ingrese un número de matrícula válido (entre 4 y 9 dígitos numéricos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtMatricula.Focus();
+                    return;
+                }
+
+                if (clbEspecialidades.CheckedItems.Count == 0)
+                {
+                    MessageBox.Show("Debe seleccionar al menos una especialidad", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 

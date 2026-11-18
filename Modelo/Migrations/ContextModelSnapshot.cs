@@ -688,8 +688,8 @@ namespace Modelo.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Telefono")
-                        .HasColumnType("int");
+                    b.Property<long>("Telefono")
+                        .HasColumnType("bigint");
 
                     b.HasKey("UsuarioId");
 
@@ -707,7 +707,7 @@ namespace Modelo.Migrations
                             Mail = "docturno562@gmail.com",
                             Nombre = "Admin",
                             NombreUsuario = "admin",
-                            Telefono = 11223344
+                            Telefono = 11223344L
                         });
                 });
 

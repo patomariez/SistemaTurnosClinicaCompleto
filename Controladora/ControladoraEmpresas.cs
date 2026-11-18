@@ -31,8 +31,15 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioEmpresas = new RepositorioEmpresas(context);
+
                 Empresa empresaNueva = new Empresa();
                 empresaNueva.Nombre = nombre;
+
+                var empresaRepetida = repositorioEmpresas.EmpresaRepetida(empresaNueva);
+                if (empresaRepetida)
+                {
+                    throw new Exception($"Ya existe una empresa registrada con el nombre '{nombre.Trim()}'");
+                }
 
                 repositorioEmpresas.Agregar(empresaNueva);
             }
@@ -43,9 +50,21 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioEmpresas = new RepositorioEmpresas(context);
+                var repositorioPlanes = new RepositorioPlanes(context);
                 var empresaExistente = repositorioEmpresas.BuscarEmpresaPorId(empresaId);
 
                 empresaExistente.Nombre = nombre;
+
+                var empresaRepetida = repositorioEmpresas.EmpresaRepetida(empresaExistente);
+                if (empresaRepetida)
+                {
+                    throw new Exception($"Ya existe una empresa registrada con el nombre '{nombre.Trim()}'");
+                }
+
+                if (idEstado == 2 && repositorioPlanes.EmpresaTienePlanesAsignados(empresaId))
+                {
+                    throw new Exception("No se puede inactivar la empresa porque tiene planes de obra social asociados");
+                }
 
                 repositorioEmpresas.Modificar(empresaExistente);
             }
@@ -57,7 +76,14 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioEmpresas = new RepositorioEmpresas(context);
+                var repositorioPlanes = new RepositorioPlanes(context);
+
                 var empresa = repositorioEmpresas.BuscarEmpresaPorId(idEmpresa);
+
+                if (repositorioPlanes.EmpresaTienePlanesAsignados(idEmpresa))
+                {
+                    throw new Exception($"No se puede eliminar la empresa '{empresa.Nombre}' porque tiene planes asignados");
+                }
 
                 repositorioEmpresas.Eliminar(empresa);
             }

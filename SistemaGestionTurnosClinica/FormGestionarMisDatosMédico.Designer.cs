@@ -48,6 +48,7 @@
             // txtMatricula
             // 
             txtMatricula.Location = new Point(103, 22);
+            txtMatricula.MaxLength = 9;
             txtMatricula.Name = "txtMatricula";
             txtMatricula.Size = new Size(151, 27);
             txtMatricula.TabIndex = 100;

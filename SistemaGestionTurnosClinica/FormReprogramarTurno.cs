@@ -1,7 +1,6 @@
 ﻿using Controladora;
 using Entidades.Core;
 using Microsoft.IdentityModel.Tokens;
-using Modelo;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,8 +16,8 @@ namespace SistemaGestionTurnosClinica
     public partial class FormReprogramarTurno : Form
     {
         private Turno turnoAReprogramar;
-        public DateOnly fechaSeleccionada;
-        public TimeOnly horaSeleccionada;
+        public DateOnly? fechaSeleccionada;
+        public TimeOnly? horaSeleccionada;
 
         public FormReprogramarTurno(Turno turnoSeleccionado)
         {
@@ -29,25 +28,31 @@ namespace SistemaGestionTurnosClinica
 
         private void FormReprogramarTurno_Load(object sender, EventArgs e)
         {
+            dtpFecha.MinDate = DateTime.Today;
             lblFechaActual.Text = turnoAReprogramar.Fecha.ToString();
             lblHoraActual.Text = turnoAReprogramar.Hora.ToString();
             fechaSeleccionada = DateOnly.FromDateTime(dtpFecha.Value);
-            CargarHoras();
+            CargarHoras(false);
         }
 
         private void dtpFecha_ValueChanged(object sender, EventArgs e)
         {
+            horaSeleccionada = null;
             fechaSeleccionada = (DateOnly.FromDateTime(dtpFecha.Value));
-            CargarHoras();    
+            CargarHoras(true);    
         }
 
-        public void CargarHoras()
+        public void CargarHoras(bool mostrarAviso)
         {
-            List<TimeOnly> horariosDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(turnoAReprogramar.MedicoId, fechaSeleccionada);
+            List<TimeOnly> horariosDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(turnoAReprogramar.MedicoId, fechaSeleccionada.Value);
 
             if (!horariosDisponibles.Any())
             {
-                MessageBox.Show("El médico no tiene turnos disponibles ese día.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (mostrarAviso)
+                {
+                    MessageBox.Show("El médico no tiene turnos disponibles ese día", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+
                 dgvHoras.DataSource = null;
                 return;
             }
@@ -68,7 +73,7 @@ namespace SistemaGestionTurnosClinica
             }
         }
 
-        private void btnConfirmarReprogramacion_Click(object sender, EventArgs e)
+        private async void btnConfirmarReprogramacion_Click(object sender, EventArgs e)
         {
             try
             {
@@ -78,7 +83,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                ControladoraTurnos.Instancia.ReprogramarTurno(turnoAReprogramar.TurnoId, fechaSeleccionada, horaSeleccionada);
+                await ControladoraTurnos.Instancia.ReprogramarTurno(turnoAReprogramar.TurnoId, fechaSeleccionada.Value, horaSeleccionada.Value);
 
                 MessageBox.Show($"Turno reprogramado exitosamente para el {fechaSeleccionada:dd/MM/yyyy} a las {horaSeleccionada:HH:mm}.",
                                 "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);

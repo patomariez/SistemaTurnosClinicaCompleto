@@ -43,7 +43,6 @@ namespace SistemaGestionTurnosClinica
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         private void btnVolver_Click(object sender, EventArgs e)

@@ -133,7 +133,7 @@ namespace SistemaGestionTurnosClinica
                     .Where(t => t.PacienteId == idPacienteSeleccionado
                              && t.Fecha >= fechaDesde
                              && t.Fecha <= fechaHasta
-                             && t.EstadoTurno.Nombre != "Cancelado")
+                             && t.EstadoTurnoId != 5)
                     .ToList();
 
                 CargarDataGridTurnos(resultados);
@@ -148,8 +148,7 @@ namespace SistemaGestionTurnosClinica
         {
             if (idPacienteSeleccionado == null) return;
 
-            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnos()
-                                    .Where(t => t.PacienteId == idPacienteSeleccionado && t.EstadoTurno.Nombre != "Cancelado")
+            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteSeleccionado && t.EstadoTurnoId != 5)
                                     .ToList();
 
             CargarDataGridTurnos(turnosDelPaciente);
@@ -203,7 +202,7 @@ namespace SistemaGestionTurnosClinica
             RefrescarGrillaTurnos();
         }
 
-        private void btnCancelarTurno_Click(object sender, EventArgs e)
+        private async void btnCancelarTurno_Click(object sender, EventArgs e)
         {
             try
             {
@@ -221,7 +220,7 @@ namespace SistemaGestionTurnosClinica
 
                 if (respuesta == DialogResult.Yes)
                 {
-                    ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
+                    await ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
 
                     MessageBox.Show("Turno cancelado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -245,6 +244,7 @@ namespace SistemaGestionTurnosClinica
             {
                 dynamic filaOculta = dgvPacientes.Rows[e.RowIndex].DataBoundItem;
                 idPacienteSeleccionado = filaOculta.PacienteId;
+                turnoSeleccionado = null; //Limpia turno del paciente anterior
 
                 RefrescarGrillaTurnos();
             }

@@ -23,5 +23,10 @@ namespace Modelo
             context.SaveChanges();
         }
 
+        public bool TipoMovimientoEnUso(int idTipoMovimiento)
+        {
+            return context.Bitacoras_Sesiones.Any(b => b.TipoMovimientoId == idTipoMovimiento);
+        }
+
     }
 }

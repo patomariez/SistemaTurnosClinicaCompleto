@@ -15,11 +15,11 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormRegistrarTurno : Form
     {
-        int idPacienteActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
+        int? idPacienteActual;
 
-        TimeOnly horaSeleccionada;
-        int idMedicoSeleccionado;
-        int idEspecialidadSeleccionada;
+        TimeOnly? horaSeleccionada;
+        int? idMedicoSeleccionado;
+        int? idEspecialidadSeleccionada;
 
         public FormRegistrarTurno()
         {
@@ -29,6 +29,13 @@ namespace SistemaGestionTurnosClinica
 
         private void FormRegistrarTurno_Load(object sender, EventArgs e)
         {
+            var paciente = ControladoraPacientes.Instancia.ListarPacientesConUsuario().FirstOrDefault(p => p.UsuarioId == Sesion.Instancia.UsuarioLogueado.UsuarioId);
+
+            if (paciente != null)
+            {
+                idPacienteActual = paciente.PersonaId;
+            }
+
             dtpFecha.MinDate = DateTime.Today;
             CargarCombobox();
         }
@@ -67,19 +74,16 @@ namespace SistemaGestionTurnosClinica
 
                 DateOnly fecha = DateOnly.FromDateTime(dtpFecha.Value);
 
-                await ControladoraTurnos.Instancia.RegistrarTurno(idPacienteActual, idMedicoSeleccionado, idEspecialidadSeleccionada, fecha, horaSeleccionada);
+                await ControladoraTurnos.Instancia.RegistrarTurno(idPacienteActual.Value, idMedicoSeleccionado.Value, idEspecialidadSeleccionada.Value, fecha, horaSeleccionada.Value);
 
-                MessageBox.Show($"¡Turno reservado con éxito!\n\nFecha: {fecha.ToString("dd/MM/yyyy")}\nHora: {horaSeleccionada.ToString("HH:mm")}",
+                MessageBox.Show($"¡Turno reservado con éxito!\n\nFecha: {fecha.ToString("dd/MM/yyyy")}\nHora: {horaSeleccionada.Value.ToString("HH:mm")}",
                                 "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
             }
             catch (Exception ex)
             {
-                // Si es un error de base de datos, mostramos la InnerException que contiene el error real de SQL
-                string mensajeDetallado = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
-
-                MessageBox.Show($"Error en SQL Server: {mensajeDetallado}", "Error al Guardar", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -123,6 +127,10 @@ namespace SistemaGestionTurnosClinica
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
+            horaSeleccionada = null;
+            idMedicoSeleccionado = null;
+            idEspecialidadSeleccionada = null;
+
             DateOnly fechaElegida = DateOnly.FromDateTime(dtpFecha.Value);
 
             List<dynamic> listaParaGrilla = new List<dynamic>();
@@ -132,8 +140,10 @@ namespace SistemaGestionTurnosClinica
                 int idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
                 Medico medico = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedico);
 
-                int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
-                var especialidad = ControladoraEspecialidades.Instancia.BuscarEspecialidadPorId(idEspecialidad);
+                int idEspecialidad = cmbEspecialidad.SelectedIndex >= 0 ? Convert.ToInt32(cmbEspecialidad.SelectedValue)
+                    : medico.Especialidades.First().EspecialidadId;
+
+                //var especialidad = ControladoraEspecialidades.Instancia.BuscarEspecialidadPorId(idEspecialidad);
 
                 var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(idMedico, fechaElegida);
 
@@ -142,9 +152,9 @@ namespace SistemaGestionTurnosClinica
                     listaParaGrilla.Add(new
                     {
                         MedicoId = idMedico,
-                        Especialidad = especialidad.Nombre,
-                        EspecialidadId = especialidad.EspecialidadId,
-                        Medico = medico.Usuario.NombreCompleto,
+                        //Especialidad = especialidad.Nombre,
+                        EspecialidadId = idEspecialidad,
+                        MedicoNombre = medico.Usuario.NombreCompleto,
                         Hora = hora.ToString("HH:mm")
                     });
                 }

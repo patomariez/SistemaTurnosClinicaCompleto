@@ -34,6 +34,7 @@ namespace Modelo
         public DbSet<Certificado> Certificados { get; set; }
         public DbSet<BitacoraSesion> Bitacoras_Sesiones { get; set; }
         public DbSet<AuditoriaTurno> Auditorias_Turnos { get; set; }
+        public DbSet<TipoMovimiento> Tipos_Movimiento { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -272,6 +273,26 @@ namespace Modelo
                 .HasForeignKey(a => a.EvolucionId)
                 .IsRequired(false) // Permite null al dar de alta el turno sin evolución
                 .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<AuditoriaTurno>()
+                .HasOne(a => a.TipoMovimiento)
+                .WithMany()
+                .HasForeignKey(a => a.TipoMovimientoId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<BitacoraSesion>()
+                .HasOne(b => b.TipoMovimiento)
+                .WithMany()
+                .HasForeignKey(b => b.TipoMovimientoId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<TipoMovimiento>().HasData(
+                new TipoMovimiento { TipoMovimientoId = 1, Nombre = "ALTA" },
+                new TipoMovimiento { TipoMovimientoId = 2, Nombre = "BAJA" },
+                new TipoMovimiento { TipoMovimientoId = 3, Nombre = "MODIFICACION" },
+                new TipoMovimiento { TipoMovimientoId = 4, Nombre = "LOGIN" },
+                new TipoMovimiento { TipoMovimientoId = 5, Nombre = "LOGOUT" }
+            );
 
             base.OnModelCreating(modelBuilder);
         }

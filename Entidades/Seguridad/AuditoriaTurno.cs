@@ -29,6 +29,7 @@ namespace Entidades.Seguridad
         public Usuario? UsuarioAuditoria { get; set; }
         public int? UsuarioAuditoriaId { get; set; }
         public DateTime FechaMovimientoAuditoria { get; set; }
-        public string TipoMovimientoAuditoria { get; set; }
+        public TipoMovimiento TipoMovimiento { get; set; }
+        public int TipoMovimientoId { get; set; }
     }
 }

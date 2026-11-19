@@ -86,7 +86,7 @@ namespace Controladora
                     EstadoTurnoId = nuevoTurno.EstadoTurnoId,
                     UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
                     FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoAuditoria = TipoMovimiento.Alta
+                    TipoMovimientoId = 1
                 };
 
                 repositorioAuditorias.Agregar(auditoria);
@@ -160,7 +160,7 @@ namespace Controladora
                     EstadoTurnoId = turnoExistente.EstadoTurnoId,
                     UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
                     FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoAuditoria = TipoMovimiento.Modificacion
+                    TipoMovimientoId = 3
                 };
 
                 repositorioAuditorias.Agregar(auditoria);
@@ -205,7 +205,7 @@ namespace Controladora
                     EstadoTurnoId = turno.EstadoTurnoId,
                     UsuarioAuditoriaId = idUsuarioActual,
                     FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoAuditoria = TipoMovimiento.Baja
+                    TipoMovimientoId = 2
                 };
 
                 repositorioAuditorias.Agregar(auditoria);
@@ -343,7 +343,7 @@ namespace Controladora
                     EstadoTurnoId = turno.EstadoTurnoId,
                     UsuarioAuditoriaId = idUsuarioActual,
                     FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoAuditoria = TipoMovimiento.Modificacion
+                    TipoMovimientoId = 3
                 };
 
                 repositorioAuditorias.Agregar(auditoria);
@@ -383,7 +383,7 @@ namespace Controladora
                     EstadoTurnoId = turno.EstadoTurnoId,
                     UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
                     FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoAuditoria = TipoMovimiento.Modificacion
+                    TipoMovimientoId = 3
                 };
 
                 repositorioAuditorias.Agregar(auditoria);

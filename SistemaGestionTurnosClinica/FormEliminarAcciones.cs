@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -35,6 +36,7 @@ namespace Vista
             cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
             cmbModulo.ValueMember = "ModuloId";
+            cmbModulo.SelectedIndex = -1;
         }
 
         public void RefrescarGrilla()
@@ -118,14 +120,24 @@ namespace Vista
 
                 else
                 {
-                    if (ControladoraUsuarios.Instancia.ValidarAccionEnUso(accionSeleccionada.AccionId))
+                    if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s]{3,80}$"))
                     {
-                        MessageBox.Show("No se puede eliminar la acción porque tiene usuarios asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Ingrese un nombre válido", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtNombre.Focus();
                         return;
                     }
-                    else if (ControladoraGrupos.Instancia.ValidarAccionEnUso(accionSeleccionada.AccionId))
+
+                    if (string.IsNullOrWhiteSpace(txtDescripcion.Text) || !Regex.IsMatch(txtDescripcion.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.,:;]{3,150}$"))
                     {
-                        MessageBox.Show("No se puede eliminar la acción porque tiene grupos asignados", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Ingrese una descripción válida", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtDescripcion.Focus();
+                        return;
+                    }
+
+                    if (cmbFormulario.SelectedIndex < 0)
+                    {
+                        MessageBox.Show("Recuerde seleccionar un módulo y un formulario", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        cmbFormulario.Focus();
                         return;
                     }
 

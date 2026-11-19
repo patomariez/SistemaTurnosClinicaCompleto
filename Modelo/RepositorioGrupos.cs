@@ -59,6 +59,8 @@ namespace Modelo
         {
             return context.Grupos
                           .Include(p => p.Subgrupos)
+                          .Include(p => p.Acciones)
+                            .ThenInclude(a => a.Formulario) //Traigo las acciones tambien asi puedo reutilizar el metodo para armar ramas composite
                           .Where(p => p.Subgrupos.Any(s => s.GrupoId == idGrupo))
                           .ToList();
         }

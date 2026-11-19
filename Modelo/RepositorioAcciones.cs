@@ -55,5 +55,10 @@ namespace Modelo
             return context.Acciones.Where(a => a.FormularioId == idFormulario).ToList();
         }
 
+        public bool AccionRepetida(Accion accion)
+        {
+            return context.Acciones.Any(a => a.Nombre == accion.Nombre.Trim().ToLower() && a.FormularioId == accion.FormularioId && a.AccionId != accion.AccionId);
+        }
+
     }
 }

@@ -18,7 +18,7 @@ namespace SistemaGestionTurnosClinica
     {
         public Turno turnoSeleccionado;
 
-        int idPacienteActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
+        int? idPacienteActual;
 
         public FormMisTurnos()
         {
@@ -28,9 +28,17 @@ namespace SistemaGestionTurnosClinica
 
         private void FormMisTurnos_Load(object sender, EventArgs e)
         {
+            var paciente = ControladoraPacientes.Instancia.ListarPacientesConUsuario().FirstOrDefault(p => p.UsuarioId == Sesion.Instancia.UsuarioLogueado.UsuarioId);
+
+            if (paciente != null)
+            {
+                idPacienteActual = paciente.PersonaId;
+            }
+
             dtpFechaDesde.Value = DateTime.Today;
             dtpFechaDesde.MinDate = DateTime.Today;
             dtpFechaHasta.MinDate = DateTime.Today;
+
             RefrescarGrilla();
         }
 
@@ -63,29 +71,29 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Especialidad"
             });
 
-            var listaAplanada = ControladoraTurnos.Instancia.ListarTurnos().Select(t => new
-            {
-                TurnoId = t.TurnoId,
-                Fecha = t.Fecha,
-                Hora = t.Hora,
-                Medico = t.Medico.Usuario.NombreCompleto,
-                Especialidad = t.Especialidad.Nombre,
-            }).ToList();
+            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual).ToList();
 
             dgvTurnos.DataSource = null;
-            dgvTurnos.DataSource = listaAplanada;
+
+            dgvTurnos.DataSource = misTurnos.Select(t => new
+            {
+                TurnoId = t.TurnoId,
+                Fecha = t.Fecha.ToString("dd/MM/yyyy"),
+                Hora = t.Hora.ToString("HH:mm"),
+                Medico = t.Medico.Usuario.NombreCompleto,
+                Especialidad = t.Especialidad.Nombre
+            }).ToList();
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Turno> resultados = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual).ToList();
-
             if (dtpFechaDesde.Value <= dtpFechaHasta.Value)
             {
                 DateOnly fechaDesde = DateOnly.FromDateTime(dtpFechaDesde.Value);
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
-                resultados = resultados.Where(t => t.Fecha >= fechaDesde && t.Fecha < fechaHasta);
+                var resultados = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta)
+                .ToList();
 
                 dgvTurnos.DataSource = null;
                 dgvTurnos.DataSource = resultados.ToList();
@@ -109,6 +117,9 @@ namespace SistemaGestionTurnosClinica
             {
                 Form formularioReprogramarTurno = new FormReprogramarTurno(turnoSeleccionado);
                 formularioReprogramarTurno.ShowDialog();
+
+                turnoSeleccionado = null;
+                RefrescarGrilla();
             }
 
         }

@@ -36,6 +36,11 @@ namespace Controladora
                 accionNueva.Descripcion = descripcion;
                 accionNueva.FormularioId = idFormulario;
 
+                if (repositorioAcciones.AccionRepetida(accionNueva))
+                {
+                    throw new Exception($"Ya existe una acción registrada con el nombre '{accionNueva.Nombre}' en ese formulario");
+                }
+
                 repositorioAcciones.Agregar(accionNueva);
             }
 
@@ -53,9 +58,13 @@ namespace Controladora
                 accionExistente.Descripcion = descripcion;
                 accionExistente.FormularioId = idFormulario;
 
+                if (repositorioAcciones.AccionRepetida(accionExistente))
+                {
+                    throw new Exception($"Ya existe otra acción registrada con el nombre '{accionExistente.Nombre}' en ese formulario");
+                }
+
                 repositorioAcciones.Modificar(accionExistente);
             }
-
         }
 
         public void EliminarAccion(int idAccion)
@@ -63,7 +72,20 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioAcciones = new RepositorioAcciones(context);
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                var repositorioGrupos = new RepositorioGrupos(context);
+
                 var accion = repositorioAcciones.BuscarAccionPorId(idAccion);
+
+                if (repositorioUsuarios.AccionTieneUsuarios(idAccion))
+                {
+                    throw new Exception($"No se puede eliminar la acción '{accion.Nombre}' porque tiene usuarios asignados");
+                }
+
+                if (repositorioGrupos.ValidarAccionEnUso(idAccion))
+                {
+                    throw new Exception($"No se puede eliminar la acción '{accion.Nombre}' porque tiene grupos asignados");
+                }
 
                 repositorioAcciones.Eliminar(accion);
             }

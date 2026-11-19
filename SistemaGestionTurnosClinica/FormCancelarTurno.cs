@@ -15,7 +15,7 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormCancelarTurno : Form
     {
-        int idPacienteActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
+        int? idPacienteActual;
         public Turno turnoSeleccionado;
 
         public FormCancelarTurno()
@@ -26,6 +26,13 @@ namespace SistemaGestionTurnosClinica
 
         private void FormCancelarTurno_Load(object sender, EventArgs e)
         {
+            var paciente = ControladoraPacientes.Instancia.ListarPacientesConUsuario().FirstOrDefault(p => p.UsuarioId == Sesion.Instancia.UsuarioLogueado.UsuarioId);
+
+            if (paciente != null)
+            {
+                idPacienteActual = paciente.PersonaId;
+            }
+
             dtpFechaDesde.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
             dtpFechaHasta.Value = DateTime.Now.AddMonths(1);
 
@@ -34,8 +41,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos()
-                .Where(t => t.PacienteId == idPacienteActual && t.EstadoLogico is not TurnoPendiente)
+            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
                 .ToList();
 
             CargarDataGrid(misTurnos);
@@ -94,7 +100,7 @@ namespace SistemaGestionTurnosClinica
                     .Where(t => t.PacienteId == idPacienteActual
                              && t.Fecha >= fechaDesde
                              && t.Fecha <= fechaHasta
-                             && t.EstadoTurno.Nombre == "Pendiente")
+                             && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
                     .ToList();
 
                 CargarDataGrid(resultados);
@@ -110,24 +116,13 @@ namespace SistemaGestionTurnosClinica
             RefrescarGrilla();
         }
 
-        private void btnCancelarTurno_Click(object sender, EventArgs e)
+        private async void btnCancelarTurno_Click(object sender, EventArgs e)
         {
             try
             {
                 if (turnoSeleccionado == null)
                 {
                     MessageBox.Show("Recuerde seleccionar un turno de la lista para cancelar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                DateTime fechaHoraTurno = turnoSeleccionado.Fecha.ToDateTime(turnoSeleccionado.Hora);
-
-                TimeSpan tiempoRestante = fechaHoraTurno - DateTime.Now;
-
-                if (tiempoRestante.TotalHours < 24)
-                {
-                    MessageBox.Show("Lo sentimos, los turnos solo se pueden cancelar o reprogramar con al menos 24 horas de anticipación",
-                                    "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -139,7 +134,7 @@ namespace SistemaGestionTurnosClinica
 
                 if (respuesta == DialogResult.Yes)
                 {
-                    ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
+                    await ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
 
                     MessageBox.Show("Turno cancelado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

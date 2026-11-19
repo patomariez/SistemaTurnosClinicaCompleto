@@ -50,7 +50,7 @@ namespace Controladora
                     EvolucionId = evolucion.EvolucionId,
                     UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
                     FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoAuditoria = TipoMovimiento.Modificacion
+                    TipoMovimientoId = 3
                 };
 
                 repositorioAuditorias.Agregar(auditoria);

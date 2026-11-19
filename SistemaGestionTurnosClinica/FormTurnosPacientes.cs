@@ -179,7 +179,7 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
                 var resultados = ControladoraTurnos.Instancia.ListarTurnos()
-                    .Where(t => t.PacienteId == idPacienteSeleccionado && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && t.EstadoTurno.Nombre != "Cancelado")
+                    .Where(t => t.PacienteId == idPacienteSeleccionado && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && t.EstadoTurnoId != 5)
                     .ToList();
 
                 CargarDataGridTurnos(resultados);
@@ -206,6 +206,7 @@ namespace SistemaGestionTurnosClinica
             {
                 dynamic filaOculta = dgvPacientes.Rows[e.RowIndex].DataBoundItem;
                 idPacienteSeleccionado = filaOculta.PacienteId;
+                turnoSeleccionado = null;
 
                 RefrescarGrillaTurnos();
             }

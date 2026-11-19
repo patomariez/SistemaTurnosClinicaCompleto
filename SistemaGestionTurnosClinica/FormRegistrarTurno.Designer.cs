@@ -140,7 +140,7 @@
             // 
             // Column2
             // 
-            Column2.DataPropertyName = "Medico";
+            Column2.DataPropertyName = "MedicoNombre";
             Column2.HeaderText = "Médico";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";

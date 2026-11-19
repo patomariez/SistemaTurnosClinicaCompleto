@@ -1,6 +1,5 @@
 ﻿using Entidades.Seguridad;
 using Entidades.Servicios;
-using Microsoft.EntityFrameworkCore;
 using Modelo;
 using System.Net;
 
@@ -228,7 +227,7 @@ namespace Controladora
                     // 3. Agregamos las Ramas (Grupos) y disparamos la recursividad
                     foreach (var grupo in usuario.Grupos)
                     {
-                        ArmarRamasComposite(grupo, context);
+                        ArmarRamasComposite(grupo);
                         usuario.Permisos.Add(grupo);
                     }
                 }
@@ -237,33 +236,32 @@ namespace Controladora
 
         }
 
-        // EL MÉTODO MÁGICO QUE ENSAMBLA EL PATRÓN COMPOSITE
-        private void ArmarRamasComposite(Grupo grupo, Context context)
+        private void ArmarRamasComposite(Grupo grupo)
         {
-            grupo.Hijos.Clear();
-
-            // 1. Agregar las acciones propias del grupo (Las Hojas)
-            foreach (var accion in grupo.Acciones)
+            using (var context = new Context())
             {
-                grupo.AgregarHijo(accion);
-            }
+                var repositorioGrupos = new RepositorioGrupos(context);
 
-            // 2. Buscar a los Padres de este grupo en la BD (De quién hereda)
-            // Como EF guarda Padre.Subgrupos.Add(Hijo), buscamos qué Padres contienen a este Grupo
-            var gruposPadres = context.Grupos
-                .Include(g => g.Acciones).ThenInclude(a => a.Formulario)
-                .Where(p => p.Subgrupos.Any(s => s.GrupoId == grupo.GrupoId))
-                .ToList();
+                grupo.Hijos.Clear();
 
-            // 3. Recursividad pura para armar el árbol hacia arriba
-            foreach (var padre in gruposPadres)
-            {
-                // Armamos el árbol del padre (por si tiene abuelos)
-                ArmarRamasComposite(padre, context);
+                // 1. Agregar las acciones propias del grupo (Las Hojas)
+                foreach (var accion in grupo.Acciones)
+                {
+                    grupo.AgregarHijo(accion);
+                }
 
-                // Agregamos el Grupo Padre como un "Hijo" del componente actual
-                // (Esto significa que "Médico Turno Noche" ahora contiene adentro a "Médico")
-                grupo.AgregarHijo(padre);
+                // 2. Buscar a los Padres de este grupo en la BD (De quién hereda)
+                var gruposPadres = repositorioGrupos.ObtenerPadresDeGrupo(grupo.GrupoId);
+
+                // 3. Recursividad pura para armar el árbol hacia arriba
+                foreach (var padre in gruposPadres)
+                {
+                    // Armamos el árbol del padre (por si tiene abuelos)
+                    ArmarRamasComposite(padre);
+
+                    // Agregamos el Grupo Padre como un "Hijo" del componente actual
+                    grupo.AgregarHijo(padre);
+                }
             }
         }
 
@@ -283,7 +281,7 @@ namespace Controladora
                     {
                         UsuarioId = usuarioLogueado.UsuarioId,
                         FechaMovimiento = DateTime.Now,
-                        TipoMovimiento = TipoMovimiento.Login
+                        TipoMovimientoId = 4
                     };
 
                     var repositorioBitacora = new RepositorioBitacoras(context);
@@ -347,7 +345,7 @@ namespace Controladora
                     {
                         UsuarioId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
                         FechaMovimiento = DateTime.Now,
-                        TipoMovimiento = TipoMovimiento.Logout
+                        TipoMovimientoId = 5
                     };
 
                     var repositorioBitacora = new RepositorioBitacoras(context);

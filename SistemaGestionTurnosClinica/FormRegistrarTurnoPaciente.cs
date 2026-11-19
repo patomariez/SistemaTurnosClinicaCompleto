@@ -14,10 +14,10 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormRegistrarTurnoPaciente : Form
     {
-        int idPacienteSeleccionado;
-        TimeOnly horaSeleccionada;
-        int idMedicoSeleccionado;
-        int idEspecialidadSeleccionada;
+        int? idPacienteSeleccionado;
+        TimeOnly? horaSeleccionada;
+        int? idMedicoSeleccionado;
+        int? idEspecialidadSeleccionada;
 
         public FormRegistrarTurnoPaciente()
         {
@@ -135,6 +135,10 @@ namespace SistemaGestionTurnosClinica
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
+            horaSeleccionada = null;
+            idMedicoSeleccionado = null;
+            idEspecialidadSeleccionada = null;
+
             DateOnly fechaElegida = DateOnly.FromDateTime(dtpFecha.Value);
             List<dynamic> listaParaGrilla = new List<dynamic>();
 
@@ -142,7 +146,8 @@ namespace SistemaGestionTurnosClinica
             {
                 int idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
                 Medico medico = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedico);
-                int idEspecialidad = cmbEspecialidad.SelectedIndex >= 0 ? Convert.ToInt32(cmbEspecialidad.SelectedValue) : medico.Especialidades.First().EspecialidadId;
+                int idEspecialidad = cmbEspecialidad.SelectedIndex >= 0 ? Convert.ToInt32(cmbEspecialidad.SelectedValue) 
+                    : medico.Especialidades.First().EspecialidadId;
 
                 var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(idMedico, fechaElegida);
 
@@ -188,7 +193,7 @@ namespace SistemaGestionTurnosClinica
             dgvHoras.DataSource = listaParaGrilla;
         }
 
-        private void btnConfirmarTurno_Click(object sender, EventArgs e)
+        private async void btnConfirmarTurno_Click(object sender, EventArgs e)
         {
             try
             {
@@ -206,9 +211,9 @@ namespace SistemaGestionTurnosClinica
 
                 DateOnly fecha = DateOnly.FromDateTime(dtpFecha.Value);
 
-                ControladoraTurnos.Instancia.RegistrarTurno(idPacienteSeleccionado, idMedicoSeleccionado, idEspecialidadSeleccionada, fecha, horaSeleccionada);
+                await ControladoraTurnos.Instancia.RegistrarTurno(idPacienteSeleccionado.Value, idMedicoSeleccionado.Value, idEspecialidadSeleccionada.Value, fecha, horaSeleccionada.Value);
 
-                MessageBox.Show($"¡Turno reservado con éxito para el paciente!\n\nFecha: {fecha.ToString("dd/MM/yyyy")}\nHora: {horaSeleccionada.ToString("HH:mm")}",
+                MessageBox.Show($"¡Turno reservado con éxito para el paciente!\n\nFecha: {fecha.ToString("dd/MM/yyyy")}\nHora: {horaSeleccionada.Value.ToString("HH:mm")}",
                                 "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

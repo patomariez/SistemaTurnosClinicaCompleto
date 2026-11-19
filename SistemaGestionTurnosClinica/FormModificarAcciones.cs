@@ -9,6 +9,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -36,6 +37,7 @@ namespace Vista
             cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
             cmbModulo.ValueMember = "ModuloId";
+            cmbModulo.SelectedIndex = -1;
         }
 
         public void RefrescarGrilla()
@@ -78,7 +80,7 @@ namespace Vista
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 string filtroNombre = txtNombre.Text.Trim();
-                resultados = resultados.Where(a => a.Nombre.Contains(filtroNombre));
+                resultados = resultados.Where(a => a.Nombre.ToLower().Contains(filtroNombre.ToLower()));
             }
 
             if (!string.IsNullOrWhiteSpace(txtDescripcion.Text))
@@ -119,17 +121,24 @@ namespace Vista
                 }
                 else
                 {
-                    if (string.IsNullOrEmpty(txtDescripcion.Text) || string.IsNullOrEmpty(txtNombre.Text) || cmbFormulario.SelectedIndex < 0)
+                    if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s]{3,80}$"))
                     {
-                        MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Ingrese un nombre válido", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtNombre.Focus();
                         return;
                     }
 
-                    var accionRepetida = ControladoraAcciones.Instancia.ListarAcciones().Any(a => a.Nombre == txtNombre.Text && a.Formulario.FormularioId == Convert.ToInt32(cmbFormulario.SelectedValue));
-
-                    if (accionRepetida)
+                    if (string.IsNullOrWhiteSpace(txtDescripcion.Text) || !Regex.IsMatch(txtDescripcion.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.,:;]{3,150}$"))
                     {
-                        MessageBox.Show("Ya existe una acción con ese nombre en ese formulario", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Ingrese una descripción válida", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtDescripcion.Focus();
+                        return;
+                    }
+
+                    if (cmbFormulario.SelectedIndex < 0)
+                    {
+                        MessageBox.Show("Recuerde seleccionar un módulo y un formulario", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        cmbFormulario.Focus();
                         return;
                     }
 
@@ -138,7 +147,7 @@ namespace Vista
                     int idFormulario = Convert.ToInt32(cmbFormulario.SelectedValue);
 
                     ControladoraAcciones.Instancia.ModificarAccion(accionSeleccionada.AccionId, nombre, descripcion, idFormulario);
-                    MessageBox.Show("Acción agregada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Acción modificada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtNombre.Clear();
                     txtDescripcion.Clear();

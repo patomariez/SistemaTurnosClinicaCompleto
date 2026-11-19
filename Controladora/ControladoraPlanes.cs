@@ -53,7 +53,13 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioPlanes = new RepositorioPlanes(context);
+
                 var planExistente = repositorioPlanes.BuscarPlanPorId(idPlan);
+
+                if (planExistente == null)
+                {
+                    throw new Exception("No se encontró el plan seleccionado");
+                }
 
                 planExistente.Nombre = nombre;
                 planExistente.Descuento = descuento;
@@ -80,7 +86,13 @@ namespace Controladora
 
                 var plan = repositorioPlanes.BuscarPlanPorId(idPlan);
 
+                if (plan == null)
+                {
+                    throw new Exception("No se encontró el plan seleccionado");
+                }
+
                 var planEnUso = repositorioPacientes.PlanTienePacientes(idPlan);
+
                 if (planEnUso)
                 {
                     throw new Exception($"No se puede eliminar el plan '{plan.Nombre}' porque hay pacientes que lo tienen asignado");

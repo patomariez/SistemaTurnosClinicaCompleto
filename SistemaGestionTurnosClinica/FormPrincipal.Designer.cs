@@ -477,28 +477,28 @@
             // crearToolStripMenuItem
             // 
             crearToolStripMenuItem.Name = "crearToolStripMenuItem";
-            crearToolStripMenuItem.Size = new Size(201, 28);
+            crearToolStripMenuItem.Size = new Size(224, 28);
             crearToolStripMenuItem.Text = "Crear";
             crearToolStripMenuItem.Click += crearToolStripMenuItem_Click;
             // 
             // reprogramarToolStripMenuItem
             // 
             reprogramarToolStripMenuItem.Name = "reprogramarToolStripMenuItem";
-            reprogramarToolStripMenuItem.Size = new Size(201, 28);
+            reprogramarToolStripMenuItem.Size = new Size(224, 28);
             reprogramarToolStripMenuItem.Text = "Reprogramar";
             reprogramarToolStripMenuItem.Click += reprogramarToolStripMenuItem_Click;
             // 
             // eliminarToolStripMenuItem8
             // 
             eliminarToolStripMenuItem8.Name = "eliminarToolStripMenuItem8";
-            eliminarToolStripMenuItem8.Size = new Size(201, 28);
+            eliminarToolStripMenuItem8.Size = new Size(224, 28);
             eliminarToolStripMenuItem8.Text = "Cancelar";
             eliminarToolStripMenuItem8.Click += eliminarToolStripMenuItem8_Click;
             // 
             // consultarToolStripMenuItem2
             // 
             consultarToolStripMenuItem2.Name = "consultarToolStripMenuItem2";
-            consultarToolStripMenuItem2.Size = new Size(201, 28);
+            consultarToolStripMenuItem2.Size = new Size(224, 28);
             consultarToolStripMenuItem2.Tag = "Form Consultar Turnos";
             consultarToolStripMenuItem2.Text = "Consultar";
             consultarToolStripMenuItem2.Click += consultarToolStripMenuItem2_Click;
@@ -513,7 +513,7 @@
             // consultarToolStripMenuItem3
             // 
             consultarToolStripMenuItem3.Name = "consultarToolStripMenuItem3";
-            consultarToolStripMenuItem3.Size = new Size(170, 28);
+            consultarToolStripMenuItem3.Size = new Size(224, 28);
             consultarToolStripMenuItem3.Tag = "Form Consultar Agenda Médica";
             consultarToolStripMenuItem3.Text = "Consultar";
             consultarToolStripMenuItem3.Click += consultarToolStripMenuItem3_Click;
@@ -525,7 +525,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1365, 50);
+            panel1.Size = new Size(1403, 50);
             panel1.TabIndex = 5;
             // 
             // panel2
@@ -535,7 +535,7 @@
             panel2.Controls.Add(btnCambiarClave);
             panel2.Controls.Add(btnCerrarSesion);
             panel2.Dock = DockStyle.Right;
-            panel2.Location = new Point(1165, 50);
+            panel2.Location = new Point(1203, 50);
             panel2.Name = "panel2";
             panel2.Size = new Size(200, 463);
             panel2.TabIndex = 6;
@@ -546,7 +546,7 @@
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(0, 50);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(1165, 463);
+            pictureBox1.Size = new Size(1203, 463);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 7;
             pictureBox1.TabStop = false;
@@ -556,7 +556,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(1365, 513);
+            ClientSize = new Size(1403, 513);
             Controls.Add(pictureBox1);
             Controls.Add(panel2);
             Controls.Add(panel1);

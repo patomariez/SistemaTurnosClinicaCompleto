@@ -48,5 +48,15 @@ namespace Modelo
         {
             return context.Formularios.Where(f => f.ModuloId == idModulo).ToList();
         }
+
+        public bool FormularioRepetido(Formulario formulario)
+        {
+            return context.Formularios.Any(f => f.Nombre.Trim().ToLower() == formulario.Nombre.Trim().ToLower() && f.ModuloId == formulario.ModuloId && f.FormularioId != formulario.FormularioId);
+        }
+
+        public bool ModuloTieneFormularios(int idModulo)
+        {
+            return context.Formularios.Any(f => f.ModuloId == idModulo);
+        }
     }
 }

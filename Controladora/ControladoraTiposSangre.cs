@@ -49,7 +49,13 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioTiposSangre = new RepositorioTiposSangre(context);
+
                 var tipoExistente = repositorioTiposSangre.BuscarTipoSangrePorId(tipoId);
+
+                if (tipoExistente == null)
+                {
+                    throw new Exception("No se encontró el tipo sanguíneo seleccionado");
+                }
 
                 tipoExistente.Grupo = grupo;
                 tipoExistente.Factor = factor;
@@ -74,6 +80,11 @@ namespace Controladora
                 var repositorioPacientes = new RepositorioPacientes(context);
 
                 var tipoSangre = repositorioTiposSangre.BuscarTipoSangrePorId(idTipo);
+
+                if (tipoSangre == null)
+                {
+                    throw new Exception("No se encontró el tipo sanguíneo seleccionado");
+                }
 
                 if (repositorioPacientes.TipoSangreTienePacientes(idTipo))
                 {

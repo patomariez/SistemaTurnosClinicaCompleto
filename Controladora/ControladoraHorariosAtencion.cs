@@ -57,6 +57,11 @@ namespace Controladora
 
                 var horarioExistente = repositorioHorarios.BuscarHorarioPorId(idHorario);
 
+                if (horarioExistente == null)
+                {
+                    throw new Exception("No se encontró el horario seleccionado");
+                }
+
                 if (horaInicio >= horaFin)
                 {
                     throw new Exception("La hora de inicio debe ser anterior a la hora de fin");
@@ -92,6 +97,11 @@ namespace Controladora
                 var repositorioTurnos = new RepositorioTurnos(context);
 
                 var horario = repositorioHorarios.BuscarHorarioPorId(idHorario);
+
+                if (horario == null)
+                {
+                    throw new Exception("No se encontró el horario seleccionado");
+                }
 
                 if (repositorioTurnos.TieneTurnosPendientes(horario))
                 {

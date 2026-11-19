@@ -54,6 +54,11 @@ namespace Controladora
 
                 var accionExistente = repositorioAcciones.BuscarAccionPorId(accionId);
 
+                if (accionExistente == null)
+                {
+                    throw new Exception("No se encontró la acción seleccionada");
+                }
+
                 accionExistente.Nombre = nombre;
                 accionExistente.Descripcion = descripcion;
                 accionExistente.FormularioId = idFormulario;
@@ -75,19 +80,24 @@ namespace Controladora
                 var repositorioUsuarios = new RepositorioUsuarios(context);
                 var repositorioGrupos = new RepositorioGrupos(context);
 
-                var accion = repositorioAcciones.BuscarAccionPorId(idAccion);
+                var accionExistente = repositorioAcciones.BuscarAccionPorId(idAccion);
+
+                if (accionExistente == null)
+                {
+                    throw new Exception("No se encontró la acción seleccionada");
+                }
 
                 if (repositorioUsuarios.AccionTieneUsuarios(idAccion))
                 {
-                    throw new Exception($"No se puede eliminar la acción '{accion.Nombre}' porque tiene usuarios asignados");
+                    throw new Exception($"No se puede eliminar la acción '{accionExistente.Nombre}' porque tiene usuarios asignados");
                 }
 
                 if (repositorioGrupos.ValidarAccionEnUso(idAccion))
                 {
-                    throw new Exception($"No se puede eliminar la acción '{accion.Nombre}' porque tiene grupos asignados");
+                    throw new Exception($"No se puede eliminar la acción '{accionExistente.Nombre}' porque tiene grupos asignados");
                 }
 
-                repositorioAcciones.Eliminar(accion);
+                repositorioAcciones.Eliminar(accionExistente);
             }
 
         }

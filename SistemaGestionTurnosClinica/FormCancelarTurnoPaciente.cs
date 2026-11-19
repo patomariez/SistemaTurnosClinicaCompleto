@@ -146,7 +146,10 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrillaTurnos()
         {
-            if (idPacienteSeleccionado == null) return;
+            if (idPacienteSeleccionado == null)
+            {
+                return;
+            }
 
             var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteSeleccionado && t.EstadoTurnoId != 5)
                                     .ToList();

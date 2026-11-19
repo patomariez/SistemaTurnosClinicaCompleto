@@ -72,9 +72,14 @@ namespace Controladora
 
                 var grupo = repositorioGrupos.BuscarGrupoPorId(idGrupo);
 
-                if (grupo != null)
+                if (grupo == null)
+                {
+                    throw new Exception("No se encontró el grupo seleccionado");
+                }
+                else
                 {
                     var grupoRepetido = repositorioGrupos.GrupoRepetido(grupo);
+
                     if (grupoRepetido)
                     {
                         throw new Exception($"Ya existe otro grupo registrado con el nombre '{nombre.Trim()}'");
@@ -160,6 +165,11 @@ namespace Controladora
                 var repositorioUsuarios = new RepositorioUsuarios(context);
 
                 var grupo = repositorioGrupos.BuscarGrupoPorId(idGrupo);
+
+                if (grupo == null)
+                {
+                    throw new Exception("No se encontró el grupo seleccionado");
+                }
 
                 if (repositorioUsuarios.GrupoTieneUsuarios(idGrupo))
                 {

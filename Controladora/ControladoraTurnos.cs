@@ -108,6 +108,11 @@ namespace Controladora
 
                 var turnoExistente = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
+                if (turnoExistente == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
+
                 if (turnoExistente.EstadoTurnoId != 1 && turnoExistente.EstadoTurnoId != 2)
                 {
                     throw new InvalidOperationException("Solo se pueden reprogramar turnos en estado Pendiente o Confirmado");
@@ -176,6 +181,11 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
 
                 var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
 
                 DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
 

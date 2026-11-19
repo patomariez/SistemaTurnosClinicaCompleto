@@ -413,9 +413,8 @@ namespace Modelo.Migrations
                     b.Property<int>("PacienteId")
                         .HasColumnType("int");
 
-                    b.Property<string>("TipoMovimientoAuditoria")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("TipoMovimientoId")
+                        .HasColumnType("int");
 
                     b.Property<int>("TurnoId")
                         .HasColumnType("int");
@@ -435,6 +434,8 @@ namespace Modelo.Migrations
 
                     b.HasIndex("PacienteId");
 
+                    b.HasIndex("TipoMovimientoId");
+
                     b.HasIndex("TurnoId");
 
                     b.HasIndex("UsuarioAuditoriaId");
@@ -453,14 +454,15 @@ namespace Modelo.Migrations
                     b.Property<DateTime>("FechaMovimiento")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("TipoMovimiento")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("TipoMovimientoId")
+                        .HasColumnType("int");
 
                     b.Property<int>("UsuarioId")
                         .HasColumnType("int");
 
                     b.HasKey("BitacoraSesionId");
+
+                    b.HasIndex("TipoMovimientoId");
 
                     b.HasIndex("UsuarioId");
 
@@ -654,6 +656,50 @@ namespace Modelo.Migrations
                         {
                             ModuloId = 1,
                             Nombre = "Seguridad"
+                        });
+                });
+
+            modelBuilder.Entity("Entidades.Seguridad.TipoMovimiento", b =>
+                {
+                    b.Property<int>("TipoMovimientoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TipoMovimientoId"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("TipoMovimientoId");
+
+                    b.ToTable("Tipos_Movimiento");
+
+                    b.HasData(
+                        new
+                        {
+                            TipoMovimientoId = 1,
+                            Nombre = "ALTA"
+                        },
+                        new
+                        {
+                            TipoMovimientoId = 2,
+                            Nombre = "BAJA"
+                        },
+                        new
+                        {
+                            TipoMovimientoId = 3,
+                            Nombre = "MODIFICACION"
+                        },
+                        new
+                        {
+                            TipoMovimientoId = 4,
+                            Nombre = "LOGIN"
+                        },
+                        new
+                        {
+                            TipoMovimientoId = 5,
+                            Nombre = "LOGOUT"
                         });
                 });
 
@@ -981,6 +1027,12 @@ namespace Modelo.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("Entidades.Seguridad.TipoMovimiento", "TipoMovimiento")
+                        .WithMany()
+                        .HasForeignKey("TipoMovimientoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Entidades.Core.Turno", "Turno")
                         .WithMany()
                         .HasForeignKey("TurnoId")
@@ -1002,6 +1054,8 @@ namespace Modelo.Migrations
 
                     b.Navigation("Paciente");
 
+                    b.Navigation("TipoMovimiento");
+
                     b.Navigation("Turno");
 
                     b.Navigation("UsuarioAuditoria");
@@ -1009,11 +1063,19 @@ namespace Modelo.Migrations
 
             modelBuilder.Entity("Entidades.Seguridad.BitacoraSesion", b =>
                 {
+                    b.HasOne("Entidades.Seguridad.TipoMovimiento", "TipoMovimiento")
+                        .WithMany()
+                        .HasForeignKey("TipoMovimientoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Entidades.Seguridad.Usuario", "Usuario")
                         .WithMany()
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("TipoMovimiento");
 
                     b.Navigation("Usuario");
                 });

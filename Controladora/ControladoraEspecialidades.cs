@@ -52,7 +52,13 @@ namespace Controladora
             {
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
                 var repositorioTurnos = new RepositorioTurnos(context);
+
                 var especialidadExistente = repositorioEspecialidades.BuscarEspecialidadPorId(especialidadId);
+
+                if (especialidadExistente == null)
+                {
+                    throw new Exception("No se encontró la especialidad seleccionada");
+                }
 
                 especialidadExistente.Nombre = nombre;
                 especialidadExistente.EstadoEspecialidadId = idEstado;
@@ -83,7 +89,13 @@ namespace Controladora
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioMedicos = new RepositorioMedicos(context);
+
                 var especialidad = repositorioEspecialidades.BuscarEspecialidadPorId(idEspecialidad);
+
+                if (especialidad == null)
+                {
+                    throw new Exception("No se encontró la especialidad seleccionada");
+                }
 
                 if (repositorioMedicos.EspecialidadTieneMedicosAsignados(especialidad.EspecialidadId))
                 {

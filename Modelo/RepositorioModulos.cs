@@ -43,5 +43,10 @@ namespace Modelo
         {
             return context.Modulos.Find(id);
         }
+
+        public bool ModuloRepetido(Modulo modulo)
+        {
+            return context.Modulos.Any(m => m.Nombre.Trim().ToLower() == modulo.Nombre.Trim().ToLower() && m.ModuloId != modulo.ModuloId);
+        }
     }
 }

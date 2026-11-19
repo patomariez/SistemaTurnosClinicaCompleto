@@ -66,7 +66,13 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
+
                 var usuarioExistente = repositorioUsuarios.BuscarUsuarioPorId(usuarioId);
+
+                if (usuarioExistente == null)
+                {
+                    throw new Exception("No se encontró el usuario seleccionado");
+                }
 
                 usuarioExistente.Nombre = nombre;
                 usuarioExistente.Apellido = apellido;
@@ -98,6 +104,11 @@ namespace Controladora
                 var repositorioUsuarios = new RepositorioUsuarios(context);
 
                 var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
+
+                if (usuario == null)
+                {
+                    throw new Exception("No se encontró el usuario seleccionado");
+                }
 
                 repositorioUsuarios.Eliminar(usuario);
             }

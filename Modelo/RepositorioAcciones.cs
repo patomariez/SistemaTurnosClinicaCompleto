@@ -57,7 +57,12 @@ namespace Modelo
 
         public bool AccionRepetida(Accion accion)
         {
-            return context.Acciones.Any(a => a.Nombre == accion.Nombre.Trim().ToLower() && a.FormularioId == accion.FormularioId && a.AccionId != accion.AccionId);
+            return context.Acciones.Any(a => a.Nombre.Trim().ToLower() == accion.Nombre.Trim().ToLower() && a.FormularioId == accion.FormularioId && a.AccionId != accion.AccionId);
+        }
+
+        public bool FormularioTieneAcciones(int idFormulario)
+        {
+            return context.Acciones.Any(a => a.FormularioId == idFormulario);
         }
 
     }

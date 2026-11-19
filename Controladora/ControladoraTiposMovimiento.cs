@@ -51,6 +51,11 @@ namespace Controladora
 
                 var tipoExistente = repositorioTiposMovimiento.BuscarTipoMovimientoPorId(id);
 
+                if (tipoExistente == null)
+                {
+                    throw new Exception("No se encontró el tipo de movimiento seleccionado");
+                }
+
                 tipoExistente.Nombre = nombre.Trim().ToUpper();
 
                 if (repositorioTiposMovimiento.TipoMovimientoRepetido(tipoExistente))
@@ -71,6 +76,11 @@ namespace Controladora
                 var repositorioBitacoras = new RepositorioBitacoras(context);
 
                 var tipoExistente = repositorioTiposMovimiento.BuscarTipoMovimientoPorId(idTipo);
+
+                if (tipoExistente == null)
+                {
+                    throw new Exception("No se encontró el tipo de movimiento seleccionado");
+                }
 
                 if (repositorioAuditorias.TipoMovimientoEnUso(idTipo))
                 {

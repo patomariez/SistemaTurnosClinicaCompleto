@@ -51,7 +51,13 @@ namespace Controladora
             {
                 var repositorioEmpresas = new RepositorioEmpresas(context);
                 var repositorioPlanes = new RepositorioPlanes(context);
+
                 var empresaExistente = repositorioEmpresas.BuscarEmpresaPorId(empresaId);
+
+                if (empresaExistente == null)
+                {
+                    throw new Exception("No se encontró la empresa seleccionada");
+                }
 
                 empresaExistente.Nombre = nombre;
 
@@ -79,6 +85,11 @@ namespace Controladora
                 var repositorioPlanes = new RepositorioPlanes(context);
 
                 var empresa = repositorioEmpresas.BuscarEmpresaPorId(idEmpresa);
+
+                if (empresa == null)
+                {
+                    throw new Exception("No se encontró la empresa seleccionada");
+                }
 
                 if (repositorioPlanes.EmpresaTienePlanesAsignados(idEmpresa))
                 {

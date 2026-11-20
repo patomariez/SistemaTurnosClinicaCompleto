@@ -65,6 +65,16 @@ namespace Vista
 
         public void RefrescarGrilla()
         {
+            dgvTiposMovimiento.AutoGenerateColumns = false;
+            dgvTiposMovimiento.Columns.Clear();
+
+            dgvTiposMovimiento.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Nombre",
+                DataPropertyName = "Nombre",
+                HeaderText = "Nombre",
+            });
+
             dgvTiposMovimiento.DataSource = null;
             dgvTiposMovimiento.DataSource = ControladoraTiposMovimiento.Instancia.ListarTiposMovimiento();
         }

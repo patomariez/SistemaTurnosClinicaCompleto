@@ -44,5 +44,10 @@ namespace Modelo
         {
             return context.Estados_Turno.Find(id);
         }
+
+        public bool EstadoTurnoRepetido(EstadoTurno estadoTurno)
+        {
+            return context.Estados_Turno.Any(e => e.Nombre.Trim().ToLower() == estadoTurno.Nombre.Trim().ToLower() && e.EstadoTurnoId != estadoTurno.EstadoTurnoId);
+        }
     }
 }

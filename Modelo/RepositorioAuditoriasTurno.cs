@@ -27,5 +27,10 @@ namespace Modelo
             return context.Auditorias_Turnos.Any(a => a.TipoMovimientoId == idTipoMovimiento);
         }
 
+        public bool EstadoTurnoEnUso(int idEstadoTurno)
+        {
+            return context.Auditorias_Turnos.Any(a => a.EstadoTurnoId == idEstadoTurno);
+        }
+
     }
 }

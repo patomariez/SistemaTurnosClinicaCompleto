@@ -142,5 +142,10 @@ namespace Modelo
                 (!idTurnoExcluir.HasValue || t.TurnoId != idTurnoExcluir.Value));
         }
 
+        public bool EstadoTurnoEnUso(int idEstadoTurno)
+        {
+            return context.Turnos.Any(t => t.EstadoTurnoId == idEstadoTurno);
+        }
+
     }
 }

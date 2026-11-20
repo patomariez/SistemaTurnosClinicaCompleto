@@ -150,5 +150,16 @@ namespace Vista
                 }
             }
         }
+
+        private void dgvFormularios_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                formularioSeleccionado = (Formulario)dgvFormularios.Rows[e.RowIndex].DataBoundItem;
+
+                txtNombre.Text = formularioSeleccionado.Nombre;
+                cmbModulo.SelectedValue = formularioSeleccionado.ModuloId;
+            }
+        }
     }
 }

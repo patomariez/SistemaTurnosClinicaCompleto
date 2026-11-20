@@ -89,6 +89,7 @@ namespace Vista
                 cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
                 cmbFormulario.DisplayMember = "Nombre";
                 cmbFormulario.ValueMember = "FormularioId";
+                cmbFormulario.SelectedIndex = -1;
             }
 
         }

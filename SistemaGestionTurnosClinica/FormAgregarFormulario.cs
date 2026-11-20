@@ -50,6 +50,9 @@ namespace Vista
 
                 ControladoraFormularios.Instancia.AgregarFormulario(nombre, idModulo);
                 MessageBox.Show("Formulario agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                txtNombre.Clear();
+                cmbModulo.SelectedIndex = -1;
             }
             catch (Exception ex)
             {

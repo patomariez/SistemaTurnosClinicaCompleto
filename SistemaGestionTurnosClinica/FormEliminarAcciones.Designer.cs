@@ -166,6 +166,7 @@
             dgvAcciones.Size = new Size(912, 267);
             dgvAcciones.TabIndex = 41;
             dgvAcciones.CellClick += dgvAcciones_CellClick;
+            dgvAcciones.CellFormatting += dgvAcciones_CellFormatting;
             // 
             // Column2
             // 

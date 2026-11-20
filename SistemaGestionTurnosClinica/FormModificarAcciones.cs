@@ -58,13 +58,14 @@ namespace Vista
 
             dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Formulario",
                 DataPropertyName = "Formulario",
                 HeaderText = "Formulario"
             });
 
             dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Modulo",
+                Name = "Modulo",
                 HeaderText = "Módulo"
             });
 
@@ -190,6 +191,23 @@ namespace Vista
                 txtDescripcion.Text = accionSeleccionada.Descripcion;
                 cmbModulo.SelectedValue = accionSeleccionada.Formulario.Modulo.ModuloId;
                 cmbFormulario.SelectedValue = accionSeleccionada.Formulario.FormularioId;
+            }
+        }
+
+        private void dgvAcciones_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (dgvAcciones.Rows[e.RowIndex].DataBoundItem is Accion accion)
+            {
+                if (dgvAcciones.Columns[e.ColumnIndex].Name == "Formulario")
+                {
+                    e.Value = accion.Formulario?.Nombre;
+                    e.FormattingApplied = true;
+                }
+                else if (dgvAcciones.Columns[e.ColumnIndex].Name == "Modulo")
+                {
+                    e.Value = accion.Formulario?.Modulo?.Nombre;
+                    e.FormattingApplied = true;
+                }
             }
         }
     }

@@ -63,7 +63,7 @@ namespace SistemaGestionTurnosClinica
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Estado",
+                DataPropertyName = "EstadoUsuario",
                 HeaderText = "Estado"
             });
 
@@ -79,7 +79,7 @@ namespace SistemaGestionTurnosClinica
             cmbEstado.DataSource = null;
             cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
+            cmbEstado.ValueMember = "EstadoUsuarioId";
 
             lstAccionesAsignadas.DisplayMember = "Nombre";
             lstAccionesAsignadas.ValueMember = "AccionId";

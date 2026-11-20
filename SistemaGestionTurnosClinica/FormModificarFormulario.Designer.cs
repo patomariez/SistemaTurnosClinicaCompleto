@@ -124,6 +124,7 @@
             dgvFormularios.RowHeadersWidth = 51;
             dgvFormularios.Size = new Size(437, 267);
             dgvFormularios.TabIndex = 41;
+            dgvFormularios.CellClick += dgvFormularios_CellClick;
             dgvFormularios.CellFormatting += dgvFormularios_CellFormatting;
             // 
             // Column2

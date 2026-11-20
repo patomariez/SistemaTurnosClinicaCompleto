@@ -12,5 +12,10 @@ namespace Entidades.Seguridad
         public string Nombre { get; set; }
         public Modulo Modulo { get; set; }
         public int ModuloId { get; set; }
+
+        public override string ToString()
+        {
+            return Nombre;
+        }
     }
 }

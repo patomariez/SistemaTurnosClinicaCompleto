@@ -21,6 +21,22 @@ namespace SistemaGestionTurnosClinica
         public FormPrincipal()
         {
             InitializeComponent();
+            // 1. Meter Usuarios, Grupos y Acciones adentro de Seguridad (al principio)
+            seguridadToolStripMenuItem.DropDownItems.Insert(0, accionesToolStripMenuItem);
+            seguridadToolStripMenuItem.DropDownItems.Insert(0, gruposToolStripMenuItem);
+            seguridadToolStripMenuItem.DropDownItems.Insert(0, usuariosToolStripMenuItem);
+
+            // 2. Meter Especialidades, Obras Sociales y Tipo Sanguíneo adentro de Parámetros (al principio)
+            parámetrosToolStripMenuItem.DropDownItems.Insert(0, tipoSanguíneoToolStripMenuItem);
+            parámetrosToolStripMenuItem.DropDownItems.Insert(0, obrasSocialesToolStripMenuItem);
+            parámetrosToolStripMenuItem.DropDownItems.Insert(0, especialidadesToolStripMenuItem);
+
+            // 3. Meter Horarios de Atención adentro de Médicos (al final)
+            médicosToolStripMenuItem.DropDownItems.Add(horariosDeAtenciónToolStripMenuItem);
+
+            // 4. Ubicar Seguridad y Parámetros al principio de la barra superior
+            menuStrip1.Items.Insert(0, parámetrosToolStripMenuItem);
+            menuStrip1.Items.Insert(0, seguridadToolStripMenuItem);
             GestorDeEstilo.AplicarEstiloMenuPrincipal(this);
         }
 
@@ -625,6 +641,78 @@ namespace SistemaGestionTurnosClinica
         {
             ControladoraUsuarios.Instancia.CerrarSesion();
             this.Close();
+        }
+
+        private void agregarToolStripMenuItem7_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarModulo = new FormAgregarModulo();
+            formularioAgregarModulo.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem8_Click(object sender, EventArgs e)
+        {
+            var formularioModificarModulo = new FormModificarModulo();
+            formularioModificarModulo.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem9_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarModulo = new FormEliminarModulo();
+            formularioEliminarModulo.ShowDialog();
+        }
+
+        private void agregarToolStripMenuItem8_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarFormulario = new FormAgregarFormulario();
+            formularioAgregarFormulario.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem9_Click(object sender, EventArgs e)
+        {
+            var formularioModificarFormulario = new FormModificarFormulario();
+            formularioModificarFormulario.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem10_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarFormulario = new FormEliminarFormulario();
+            formularioEliminarFormulario.ShowDialog();
+        }
+
+        private void agregarToolStripMenuItem9_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarTipo = new FormAgregarTipoMovimiento();
+            formularioAgregarTipo.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem10_Click(object sender, EventArgs e)
+        {
+            var formularioModificarTipo = new FormModificarTipoMovimiento();
+            formularioModificarTipo.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem11_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarTipo = new FormEliminarTipoMovimiento();
+            formularioEliminarTipo.ShowDialog();
+        }
+
+        private void agregarToolStripMenuItem10_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarEstadoTurno = new FormAgregarEstadoTurno();
+            formularioAgregarEstadoTurno.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem11_Click(object sender, EventArgs e)
+        {
+            var formularioModificarEstadoTurno = new FormModificarEstadoTurno();
+            formularioModificarEstadoTurno.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem12_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarEstadoTurno = new FormEliminarEstadoTurno();
+            formularioEliminarEstadoTurno.ShowDialog();
         }
     }
 }

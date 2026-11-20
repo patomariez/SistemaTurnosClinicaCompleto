@@ -34,6 +34,7 @@
             btnCambiarClave = new Button();
             btnCerrarSesion = new Button();
             menuStrip1 = new MenuStrip();
+            seguridadToolStripMenuItem = new ToolStripMenuItem();
             usuariosToolStripMenuItem = new ToolStripMenuItem();
             agregarToolStripMenuItem = new ToolStripMenuItem();
             modificarToolStripMenuItem = new ToolStripMenuItem();
@@ -44,6 +45,24 @@
             agregarToolStripMenuItem5 = new ToolStripMenuItem();
             modificarToolStripMenuItem5 = new ToolStripMenuItem();
             eliminarToolStripMenuItem5 = new ToolStripMenuItem();
+            accionesToolStripMenuItem = new ToolStripMenuItem();
+            agregarToolStripMenuItem6 = new ToolStripMenuItem();
+            modificarToolStripMenuItem6 = new ToolStripMenuItem();
+            eliminarToolStripMenuItem6 = new ToolStripMenuItem();
+            asignarAUsuarioToolStripMenuItem = new ToolStripMenuItem();
+            módulosToolStripMenuItem = new ToolStripMenuItem();
+            agregarToolStripMenuItem7 = new ToolStripMenuItem();
+            modificarToolStripMenuItem8 = new ToolStripMenuItem();
+            eliminarToolStripMenuItem9 = new ToolStripMenuItem();
+            formulariosToolStripMenuItem = new ToolStripMenuItem();
+            agregarToolStripMenuItem8 = new ToolStripMenuItem();
+            modificarToolStripMenuItem9 = new ToolStripMenuItem();
+            eliminarToolStripMenuItem10 = new ToolStripMenuItem();
+            tiposDeMovimientoToolStripMenuItem = new ToolStripMenuItem();
+            agregarToolStripMenuItem9 = new ToolStripMenuItem();
+            modificarToolStripMenuItem10 = new ToolStripMenuItem();
+            eliminarToolStripMenuItem11 = new ToolStripMenuItem();
+            parámetrosToolStripMenuItem = new ToolStripMenuItem();
             especialidadesToolStripMenuItem = new ToolStripMenuItem();
             agregarToolStripMenuItem4 = new ToolStripMenuItem();
             modificarToolStripMenuItem4 = new ToolStripMenuItem();
@@ -61,11 +80,10 @@
             agregarToolStripMenuItem3 = new ToolStripMenuItem();
             modificarToolStripMenuItem3 = new ToolStripMenuItem();
             eliminarToolStripMenuItem3 = new ToolStripMenuItem();
-            accionesToolStripMenuItem = new ToolStripMenuItem();
-            agregarToolStripMenuItem6 = new ToolStripMenuItem();
-            modificarToolStripMenuItem6 = new ToolStripMenuItem();
-            eliminarToolStripMenuItem6 = new ToolStripMenuItem();
-            asignarAUsuarioToolStripMenuItem = new ToolStripMenuItem();
+            estadosDeTurnoToolStripMenuItem = new ToolStripMenuItem();
+            agregarToolStripMenuItem10 = new ToolStripMenuItem();
+            modificarToolStripMenuItem11 = new ToolStripMenuItem();
+            eliminarToolStripMenuItem12 = new ToolStripMenuItem();
             pacientesToolStripMenuItem = new ToolStripMenuItem();
             modificarDatosToolStripMenuItem1 = new ToolStripMenuItem();
             consultarToolStripMenuItem4 = new ToolStripMenuItem();
@@ -129,18 +147,25 @@
             menuStrip1.Dock = DockStyle.None;
             menuStrip1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { usuariosToolStripMenuItem, gruposToolStripMenuItem, especialidadesToolStripMenuItem, obrasSocialesToolStripMenuItem, tipoSanguíneoToolStripMenuItem, accionesToolStripMenuItem, pacientesToolStripMenuItem, médicosToolStripMenuItem, horariosDeAtenciónToolStripMenuItem, turnosToolStripMenuItem, agendaMédicaToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { seguridadToolStripMenuItem, parámetrosToolStripMenuItem, pacientesToolStripMenuItem, médicosToolStripMenuItem, turnosToolStripMenuItem, agendaMédicaToolStripMenuItem });
             menuStrip1.Location = new Point(23, 9);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1307, 31);
+            menuStrip1.Size = new Size(644, 31);
             menuStrip1.TabIndex = 4;
             menuStrip1.Text = "menuStrip1";
+            // 
+            // seguridadToolStripMenuItem
+            // 
+            seguridadToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { usuariosToolStripMenuItem, gruposToolStripMenuItem, accionesToolStripMenuItem, módulosToolStripMenuItem, formulariosToolStripMenuItem, tiposDeMovimientoToolStripMenuItem });
+            seguridadToolStripMenuItem.Name = "seguridadToolStripMenuItem";
+            seguridadToolStripMenuItem.Size = new Size(107, 27);
+            seguridadToolStripMenuItem.Text = "Seguridad";
             // 
             // usuariosToolStripMenuItem
             // 
             usuariosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem, modificarToolStripMenuItem, eliminarToolStripMenuItem, gestionarGruposToolStripMenuItem, gestionarAccionesToolStripMenuItem });
             usuariosToolStripMenuItem.Name = "usuariosToolStripMenuItem";
-            usuariosToolStripMenuItem.Size = new Size(91, 27);
+            usuariosToolStripMenuItem.Size = new Size(264, 28);
             usuariosToolStripMenuItem.Text = "Usuarios";
             // 
             // agregarToolStripMenuItem
@@ -187,7 +212,7 @@
             // 
             gruposToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem5, modificarToolStripMenuItem5, eliminarToolStripMenuItem5 });
             gruposToolStripMenuItem.Name = "gruposToolStripMenuItem";
-            gruposToolStripMenuItem.Size = new Size(81, 27);
+            gruposToolStripMenuItem.Size = new Size(264, 28);
             gruposToolStripMenuItem.Text = "Grupos";
             // 
             // agregarToolStripMenuItem5
@@ -214,11 +239,150 @@
             eliminarToolStripMenuItem5.Text = "Eliminar";
             eliminarToolStripMenuItem5.Click += eliminarToolStripMenuItem5_Click;
             // 
+            // accionesToolStripMenuItem
+            // 
+            accionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem6, modificarToolStripMenuItem6, eliminarToolStripMenuItem6, asignarAUsuarioToolStripMenuItem });
+            accionesToolStripMenuItem.Name = "accionesToolStripMenuItem";
+            accionesToolStripMenuItem.Size = new Size(264, 28);
+            accionesToolStripMenuItem.Text = "Acciones";
+            // 
+            // agregarToolStripMenuItem6
+            // 
+            agregarToolStripMenuItem6.Name = "agregarToolStripMenuItem6";
+            agregarToolStripMenuItem6.Size = new Size(234, 28);
+            agregarToolStripMenuItem6.Tag = "Form Agregar Acción";
+            agregarToolStripMenuItem6.Text = "Agregar";
+            agregarToolStripMenuItem6.Click += agregarToolStripMenuItem6_Click;
+            // 
+            // modificarToolStripMenuItem6
+            // 
+            modificarToolStripMenuItem6.Name = "modificarToolStripMenuItem6";
+            modificarToolStripMenuItem6.Size = new Size(234, 28);
+            modificarToolStripMenuItem6.Tag = "Form Modificar Acción";
+            modificarToolStripMenuItem6.Text = "Modificar";
+            modificarToolStripMenuItem6.Click += modificarToolStripMenuItem6_Click;
+            // 
+            // eliminarToolStripMenuItem6
+            // 
+            eliminarToolStripMenuItem6.Name = "eliminarToolStripMenuItem6";
+            eliminarToolStripMenuItem6.Size = new Size(234, 28);
+            eliminarToolStripMenuItem6.Tag = "Form Eliminar Acción";
+            eliminarToolStripMenuItem6.Text = "Eliminar";
+            eliminarToolStripMenuItem6.Click += eliminarToolStripMenuItem6_Click;
+            // 
+            // asignarAUsuarioToolStripMenuItem
+            // 
+            asignarAUsuarioToolStripMenuItem.Name = "asignarAUsuarioToolStripMenuItem";
+            asignarAUsuarioToolStripMenuItem.Size = new Size(234, 28);
+            asignarAUsuarioToolStripMenuItem.Tag = "Form Asignar Acción a Usuario";
+            asignarAUsuarioToolStripMenuItem.Text = "Asignar a Usuario";
+            asignarAUsuarioToolStripMenuItem.Click += asignarAUsuarioToolStripMenuItem_Click;
+            // 
+            // módulosToolStripMenuItem
+            // 
+            módulosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem7, modificarToolStripMenuItem8, eliminarToolStripMenuItem9 });
+            módulosToolStripMenuItem.Name = "módulosToolStripMenuItem";
+            módulosToolStripMenuItem.Size = new Size(264, 28);
+            módulosToolStripMenuItem.Text = "Módulos";
+            // 
+            // agregarToolStripMenuItem7
+            // 
+            agregarToolStripMenuItem7.Name = "agregarToolStripMenuItem7";
+            agregarToolStripMenuItem7.Size = new Size(172, 28);
+            agregarToolStripMenuItem7.Tag = "Form Agregar Módulo";
+            agregarToolStripMenuItem7.Text = "Agregar";
+            agregarToolStripMenuItem7.Click += agregarToolStripMenuItem7_Click;
+            // 
+            // modificarToolStripMenuItem8
+            // 
+            modificarToolStripMenuItem8.Name = "modificarToolStripMenuItem8";
+            modificarToolStripMenuItem8.Size = new Size(172, 28);
+            modificarToolStripMenuItem8.Tag = "Form Modificar Módulo";
+            modificarToolStripMenuItem8.Text = "Modificar";
+            modificarToolStripMenuItem8.Click += modificarToolStripMenuItem8_Click;
+            // 
+            // eliminarToolStripMenuItem9
+            // 
+            eliminarToolStripMenuItem9.Name = "eliminarToolStripMenuItem9";
+            eliminarToolStripMenuItem9.Size = new Size(172, 28);
+            eliminarToolStripMenuItem9.Tag = "Form Eliminar Módulo";
+            eliminarToolStripMenuItem9.Text = "Eliminar";
+            eliminarToolStripMenuItem9.Click += eliminarToolStripMenuItem9_Click;
+            // 
+            // formulariosToolStripMenuItem
+            // 
+            formulariosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem8, modificarToolStripMenuItem9, eliminarToolStripMenuItem10 });
+            formulariosToolStripMenuItem.Name = "formulariosToolStripMenuItem";
+            formulariosToolStripMenuItem.Size = new Size(264, 28);
+            formulariosToolStripMenuItem.Text = "Formularios";
+            // 
+            // agregarToolStripMenuItem8
+            // 
+            agregarToolStripMenuItem8.Name = "agregarToolStripMenuItem8";
+            agregarToolStripMenuItem8.Size = new Size(172, 28);
+            agregarToolStripMenuItem8.Tag = "Form Agregar Formulario";
+            agregarToolStripMenuItem8.Text = "Agregar";
+            agregarToolStripMenuItem8.Click += agregarToolStripMenuItem8_Click;
+            // 
+            // modificarToolStripMenuItem9
+            // 
+            modificarToolStripMenuItem9.Name = "modificarToolStripMenuItem9";
+            modificarToolStripMenuItem9.Size = new Size(172, 28);
+            modificarToolStripMenuItem9.Tag = "Form Modificar Formulario";
+            modificarToolStripMenuItem9.Text = "Modificar";
+            modificarToolStripMenuItem9.Click += modificarToolStripMenuItem9_Click;
+            // 
+            // eliminarToolStripMenuItem10
+            // 
+            eliminarToolStripMenuItem10.Name = "eliminarToolStripMenuItem10";
+            eliminarToolStripMenuItem10.Size = new Size(172, 28);
+            eliminarToolStripMenuItem10.Tag = "Form Eliminar Formulario";
+            eliminarToolStripMenuItem10.Text = "Eliminar";
+            eliminarToolStripMenuItem10.Click += eliminarToolStripMenuItem10_Click;
+            // 
+            // tiposDeMovimientoToolStripMenuItem
+            // 
+            tiposDeMovimientoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem9, modificarToolStripMenuItem10, eliminarToolStripMenuItem11 });
+            tiposDeMovimientoToolStripMenuItem.Name = "tiposDeMovimientoToolStripMenuItem";
+            tiposDeMovimientoToolStripMenuItem.Size = new Size(264, 28);
+            tiposDeMovimientoToolStripMenuItem.Text = "Tipos de Movimiento";
+            // 
+            // agregarToolStripMenuItem9
+            // 
+            agregarToolStripMenuItem9.Name = "agregarToolStripMenuItem9";
+            agregarToolStripMenuItem9.Size = new Size(172, 28);
+            agregarToolStripMenuItem9.Tag = "Form Agregar Tipo de Movimiento";
+            agregarToolStripMenuItem9.Text = "Agregar";
+            agregarToolStripMenuItem9.Click += agregarToolStripMenuItem9_Click;
+            // 
+            // modificarToolStripMenuItem10
+            // 
+            modificarToolStripMenuItem10.Name = "modificarToolStripMenuItem10";
+            modificarToolStripMenuItem10.Size = new Size(172, 28);
+            modificarToolStripMenuItem10.Tag = "Form Modificar Tipo de Movimiento";
+            modificarToolStripMenuItem10.Text = "Modificar";
+            modificarToolStripMenuItem10.Click += modificarToolStripMenuItem10_Click;
+            // 
+            // eliminarToolStripMenuItem11
+            // 
+            eliminarToolStripMenuItem11.Name = "eliminarToolStripMenuItem11";
+            eliminarToolStripMenuItem11.Size = new Size(172, 28);
+            eliminarToolStripMenuItem11.Tag = "Form Eliminar Tipo de Movimiento";
+            eliminarToolStripMenuItem11.Text = "Eliminar";
+            eliminarToolStripMenuItem11.Click += eliminarToolStripMenuItem11_Click;
+            // 
+            // parámetrosToolStripMenuItem
+            // 
+            parámetrosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { especialidadesToolStripMenuItem, obrasSocialesToolStripMenuItem, tipoSanguíneoToolStripMenuItem, estadosDeTurnoToolStripMenuItem });
+            parámetrosToolStripMenuItem.Name = "parámetrosToolStripMenuItem";
+            parámetrosToolStripMenuItem.Size = new Size(115, 27);
+            parámetrosToolStripMenuItem.Text = "Parámetros";
+            // 
             // especialidadesToolStripMenuItem
             // 
             especialidadesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem4, modificarToolStripMenuItem4, eliminarToolStripMenuItem4 });
             especialidadesToolStripMenuItem.Name = "especialidadesToolStripMenuItem";
-            especialidadesToolStripMenuItem.Size = new Size(139, 27);
+            especialidadesToolStripMenuItem.Size = new Size(230, 28);
             especialidadesToolStripMenuItem.Text = "Especialidades";
             // 
             // agregarToolStripMenuItem4
@@ -249,7 +413,7 @@
             // 
             obrasSocialesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { empresasToolStripMenuItem, planesToolStripMenuItem });
             obrasSocialesToolStripMenuItem.Name = "obrasSocialesToolStripMenuItem";
-            obrasSocialesToolStripMenuItem.Size = new Size(139, 27);
+            obrasSocialesToolStripMenuItem.Size = new Size(230, 28);
             obrasSocialesToolStripMenuItem.Text = "Obras Sociales";
             // 
             // empresasToolStripMenuItem
@@ -318,7 +482,7 @@
             // 
             tipoSanguíneoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem3, modificarToolStripMenuItem3, eliminarToolStripMenuItem3 });
             tipoSanguíneoToolStripMenuItem.Name = "tipoSanguíneoToolStripMenuItem";
-            tipoSanguíneoToolStripMenuItem.Size = new Size(149, 27);
+            tipoSanguíneoToolStripMenuItem.Size = new Size(230, 28);
             tipoSanguíneoToolStripMenuItem.Text = "Tipo Sanguíneo";
             // 
             // agregarToolStripMenuItem3
@@ -345,44 +509,36 @@
             eliminarToolStripMenuItem3.Text = "Eliminar";
             eliminarToolStripMenuItem3.Click += eliminarToolStripMenuItem3_Click;
             // 
-            // accionesToolStripMenuItem
+            // estadosDeTurnoToolStripMenuItem
             // 
-            accionesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem6, modificarToolStripMenuItem6, eliminarToolStripMenuItem6, asignarAUsuarioToolStripMenuItem });
-            accionesToolStripMenuItem.Name = "accionesToolStripMenuItem";
-            accionesToolStripMenuItem.Size = new Size(93, 27);
-            accionesToolStripMenuItem.Text = "Acciones";
+            estadosDeTurnoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { agregarToolStripMenuItem10, modificarToolStripMenuItem11, eliminarToolStripMenuItem12 });
+            estadosDeTurnoToolStripMenuItem.Name = "estadosDeTurnoToolStripMenuItem";
+            estadosDeTurnoToolStripMenuItem.Size = new Size(230, 28);
+            estadosDeTurnoToolStripMenuItem.Text = "Estados de Turno";
             // 
-            // agregarToolStripMenuItem6
+            // agregarToolStripMenuItem10
             // 
-            agregarToolStripMenuItem6.Name = "agregarToolStripMenuItem6";
-            agregarToolStripMenuItem6.Size = new Size(234, 28);
-            agregarToolStripMenuItem6.Tag = "Form Agregar Acción";
-            agregarToolStripMenuItem6.Text = "Agregar";
-            agregarToolStripMenuItem6.Click += agregarToolStripMenuItem6_Click;
+            agregarToolStripMenuItem10.Name = "agregarToolStripMenuItem10";
+            agregarToolStripMenuItem10.Size = new Size(224, 28);
+            agregarToolStripMenuItem10.Tag = "Form Agregar Estado Turno";
+            agregarToolStripMenuItem10.Text = "Agregar";
+            agregarToolStripMenuItem10.Click += agregarToolStripMenuItem10_Click;
             // 
-            // modificarToolStripMenuItem6
+            // modificarToolStripMenuItem11
             // 
-            modificarToolStripMenuItem6.Name = "modificarToolStripMenuItem6";
-            modificarToolStripMenuItem6.Size = new Size(234, 28);
-            modificarToolStripMenuItem6.Tag = "Form Modificar Acción";
-            modificarToolStripMenuItem6.Text = "Modificar";
-            modificarToolStripMenuItem6.Click += modificarToolStripMenuItem6_Click;
+            modificarToolStripMenuItem11.Name = "modificarToolStripMenuItem11";
+            modificarToolStripMenuItem11.Size = new Size(224, 28);
+            modificarToolStripMenuItem11.Tag = "Form Modificar Estado Turno";
+            modificarToolStripMenuItem11.Text = "Modificar";
+            modificarToolStripMenuItem11.Click += modificarToolStripMenuItem11_Click;
             // 
-            // eliminarToolStripMenuItem6
+            // eliminarToolStripMenuItem12
             // 
-            eliminarToolStripMenuItem6.Name = "eliminarToolStripMenuItem6";
-            eliminarToolStripMenuItem6.Size = new Size(234, 28);
-            eliminarToolStripMenuItem6.Tag = "Form Eliminar Acción";
-            eliminarToolStripMenuItem6.Text = "Eliminar";
-            eliminarToolStripMenuItem6.Click += eliminarToolStripMenuItem6_Click;
-            // 
-            // asignarAUsuarioToolStripMenuItem
-            // 
-            asignarAUsuarioToolStripMenuItem.Name = "asignarAUsuarioToolStripMenuItem";
-            asignarAUsuarioToolStripMenuItem.Size = new Size(234, 28);
-            asignarAUsuarioToolStripMenuItem.Tag = "Form Asignar Acción a Usuario";
-            asignarAUsuarioToolStripMenuItem.Text = "Asignar a Usuario";
-            asignarAUsuarioToolStripMenuItem.Click += asignarAUsuarioToolStripMenuItem_Click;
+            eliminarToolStripMenuItem12.Name = "eliminarToolStripMenuItem12";
+            eliminarToolStripMenuItem12.Size = new Size(224, 28);
+            eliminarToolStripMenuItem12.Tag = "Form Eliminar Estado Turno";
+            eliminarToolStripMenuItem12.Text = "Eliminar";
+            eliminarToolStripMenuItem12.Click += eliminarToolStripMenuItem12_Click;
             // 
             // pacientesToolStripMenuItem
             // 
@@ -408,7 +564,7 @@
             // 
             // médicosToolStripMenuItem
             // 
-            médicosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { modificarDatosToolStripMenuItem, consultarToolStripMenuItem });
+            médicosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { modificarDatosToolStripMenuItem, consultarToolStripMenuItem, horariosDeAtenciónToolStripMenuItem });
             médicosToolStripMenuItem.Name = "médicosToolStripMenuItem";
             médicosToolStripMenuItem.Size = new Size(90, 27);
             médicosToolStripMenuItem.Text = "Médicos";
@@ -416,14 +572,14 @@
             // modificarDatosToolStripMenuItem
             // 
             modificarDatosToolStripMenuItem.Name = "modificarDatosToolStripMenuItem";
-            modificarDatosToolStripMenuItem.Size = new Size(221, 28);
+            modificarDatosToolStripMenuItem.Size = new Size(263, 28);
             modificarDatosToolStripMenuItem.Text = "Gestionar Datos";
             modificarDatosToolStripMenuItem.Click += modificarDatosToolStripMenuItem_Click;
             // 
             // consultarToolStripMenuItem
             // 
             consultarToolStripMenuItem.Name = "consultarToolStripMenuItem";
-            consultarToolStripMenuItem.Size = new Size(221, 28);
+            consultarToolStripMenuItem.Size = new Size(263, 28);
             consultarToolStripMenuItem.Tag = "Form Consultar Médicos";
             consultarToolStripMenuItem.Text = "Consultar";
             consultarToolStripMenuItem.Click += consultarToolStripMenuItem_Click;
@@ -432,7 +588,7 @@
             // 
             horariosDeAtenciónToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { registrarToolStripMenuItem, modificarToolStripMenuItem7, eliminarToolStripMenuItem7, consultarToolStripMenuItem1 });
             horariosDeAtenciónToolStripMenuItem.Name = "horariosDeAtenciónToolStripMenuItem";
-            horariosDeAtenciónToolStripMenuItem.Size = new Size(193, 27);
+            horariosDeAtenciónToolStripMenuItem.Size = new Size(263, 28);
             horariosDeAtenciónToolStripMenuItem.Text = "Horarios de Atención";
             // 
             // registrarToolStripMenuItem
@@ -477,28 +633,28 @@
             // crearToolStripMenuItem
             // 
             crearToolStripMenuItem.Name = "crearToolStripMenuItem";
-            crearToolStripMenuItem.Size = new Size(224, 28);
+            crearToolStripMenuItem.Size = new Size(201, 28);
             crearToolStripMenuItem.Text = "Crear";
             crearToolStripMenuItem.Click += crearToolStripMenuItem_Click;
             // 
             // reprogramarToolStripMenuItem
             // 
             reprogramarToolStripMenuItem.Name = "reprogramarToolStripMenuItem";
-            reprogramarToolStripMenuItem.Size = new Size(224, 28);
+            reprogramarToolStripMenuItem.Size = new Size(201, 28);
             reprogramarToolStripMenuItem.Text = "Reprogramar";
             reprogramarToolStripMenuItem.Click += reprogramarToolStripMenuItem_Click;
             // 
             // eliminarToolStripMenuItem8
             // 
             eliminarToolStripMenuItem8.Name = "eliminarToolStripMenuItem8";
-            eliminarToolStripMenuItem8.Size = new Size(224, 28);
+            eliminarToolStripMenuItem8.Size = new Size(201, 28);
             eliminarToolStripMenuItem8.Text = "Cancelar";
             eliminarToolStripMenuItem8.Click += eliminarToolStripMenuItem8_Click;
             // 
             // consultarToolStripMenuItem2
             // 
             consultarToolStripMenuItem2.Name = "consultarToolStripMenuItem2";
-            consultarToolStripMenuItem2.Size = new Size(224, 28);
+            consultarToolStripMenuItem2.Size = new Size(201, 28);
             consultarToolStripMenuItem2.Tag = "Form Consultar Turnos";
             consultarToolStripMenuItem2.Text = "Consultar";
             consultarToolStripMenuItem2.Click += consultarToolStripMenuItem2_Click;
@@ -513,7 +669,7 @@
             // consultarToolStripMenuItem3
             // 
             consultarToolStripMenuItem3.Name = "consultarToolStripMenuItem3";
-            consultarToolStripMenuItem3.Size = new Size(224, 28);
+            consultarToolStripMenuItem3.Size = new Size(170, 28);
             consultarToolStripMenuItem3.Tag = "Form Consultar Agenda Médica";
             consultarToolStripMenuItem3.Text = "Consultar";
             consultarToolStripMenuItem3.Click += consultarToolStripMenuItem3_Click;
@@ -525,7 +681,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1403, 50);
+            panel1.Size = new Size(1444, 50);
             panel1.TabIndex = 5;
             // 
             // panel2
@@ -535,7 +691,7 @@
             panel2.Controls.Add(btnCambiarClave);
             panel2.Controls.Add(btnCerrarSesion);
             panel2.Dock = DockStyle.Right;
-            panel2.Location = new Point(1203, 50);
+            panel2.Location = new Point(1244, 50);
             panel2.Name = "panel2";
             panel2.Size = new Size(200, 463);
             panel2.TabIndex = 6;
@@ -546,7 +702,7 @@
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(0, 50);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(1203, 463);
+            pictureBox1.Size = new Size(1244, 463);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 7;
             pictureBox1.TabStop = false;
@@ -556,7 +712,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(1403, 513);
+            ClientSize = new Size(1444, 513);
             Controls.Add(pictureBox1);
             Controls.Add(panel2);
             Controls.Add(panel1);
@@ -633,5 +789,23 @@
         private Panel panel2;
         private PictureBox pictureBox1;
         private System.Windows.Forms.Timer timerSincronizacion;
+        private ToolStripMenuItem seguridadToolStripMenuItem;
+        private ToolStripMenuItem módulosToolStripMenuItem;
+        private ToolStripMenuItem agregarToolStripMenuItem7;
+        private ToolStripMenuItem modificarToolStripMenuItem8;
+        private ToolStripMenuItem eliminarToolStripMenuItem9;
+        private ToolStripMenuItem formulariosToolStripMenuItem;
+        private ToolStripMenuItem agregarToolStripMenuItem8;
+        private ToolStripMenuItem modificarToolStripMenuItem9;
+        private ToolStripMenuItem eliminarToolStripMenuItem10;
+        private ToolStripMenuItem tiposDeMovimientoToolStripMenuItem;
+        private ToolStripMenuItem agregarToolStripMenuItem9;
+        private ToolStripMenuItem modificarToolStripMenuItem10;
+        private ToolStripMenuItem eliminarToolStripMenuItem11;
+        private ToolStripMenuItem parámetrosToolStripMenuItem;
+        private ToolStripMenuItem estadosDeTurnoToolStripMenuItem;
+        private ToolStripMenuItem agregarToolStripMenuItem10;
+        private ToolStripMenuItem modificarToolStripMenuItem11;
+        private ToolStripMenuItem eliminarToolStripMenuItem12;
     }
 }

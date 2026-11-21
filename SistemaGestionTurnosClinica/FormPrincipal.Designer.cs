@@ -102,6 +102,7 @@
             consultarToolStripMenuItem2 = new ToolStripMenuItem();
             agendaMédicaToolStripMenuItem = new ToolStripMenuItem();
             consultarToolStripMenuItem3 = new ToolStripMenuItem();
+            reportesToolStripMenuItem = new ToolStripMenuItem();
             panel1 = new Panel();
             panel2 = new Panel();
             pictureBox1 = new PictureBox();
@@ -147,10 +148,10 @@
             menuStrip1.Dock = DockStyle.None;
             menuStrip1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { seguridadToolStripMenuItem, parámetrosToolStripMenuItem, pacientesToolStripMenuItem, médicosToolStripMenuItem, turnosToolStripMenuItem, agendaMédicaToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { seguridadToolStripMenuItem, parámetrosToolStripMenuItem, pacientesToolStripMenuItem, médicosToolStripMenuItem, turnosToolStripMenuItem, agendaMédicaToolStripMenuItem, reportesToolStripMenuItem });
             menuStrip1.Location = new Point(23, 9);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(644, 31);
+            menuStrip1.Size = new Size(889, 31);
             menuStrip1.TabIndex = 4;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -519,7 +520,7 @@
             // agregarToolStripMenuItem10
             // 
             agregarToolStripMenuItem10.Name = "agregarToolStripMenuItem10";
-            agregarToolStripMenuItem10.Size = new Size(224, 28);
+            agregarToolStripMenuItem10.Size = new Size(172, 28);
             agregarToolStripMenuItem10.Tag = "Form Agregar Estado Turno";
             agregarToolStripMenuItem10.Text = "Agregar";
             agregarToolStripMenuItem10.Click += agregarToolStripMenuItem10_Click;
@@ -527,7 +528,7 @@
             // modificarToolStripMenuItem11
             // 
             modificarToolStripMenuItem11.Name = "modificarToolStripMenuItem11";
-            modificarToolStripMenuItem11.Size = new Size(224, 28);
+            modificarToolStripMenuItem11.Size = new Size(172, 28);
             modificarToolStripMenuItem11.Tag = "Form Modificar Estado Turno";
             modificarToolStripMenuItem11.Text = "Modificar";
             modificarToolStripMenuItem11.Click += modificarToolStripMenuItem11_Click;
@@ -535,7 +536,7 @@
             // eliminarToolStripMenuItem12
             // 
             eliminarToolStripMenuItem12.Name = "eliminarToolStripMenuItem12";
-            eliminarToolStripMenuItem12.Size = new Size(224, 28);
+            eliminarToolStripMenuItem12.Size = new Size(172, 28);
             eliminarToolStripMenuItem12.Tag = "Form Eliminar Estado Turno";
             eliminarToolStripMenuItem12.Text = "Eliminar";
             eliminarToolStripMenuItem12.Click += eliminarToolStripMenuItem12_Click;
@@ -674,6 +675,14 @@
             consultarToolStripMenuItem3.Text = "Consultar";
             consultarToolStripMenuItem3.Click += consultarToolStripMenuItem3_Click;
             // 
+            // reportesToolStripMenuItem
+            // 
+            reportesToolStripMenuItem.Name = "reportesToolStripMenuItem";
+            reportesToolStripMenuItem.Size = new Size(95, 27);
+            reportesToolStripMenuItem.Tag = "Form Reportes";
+            reportesToolStripMenuItem.Text = "Reportes";
+            reportesToolStripMenuItem.Click += reportesToolStripMenuItem_Click;
+            // 
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(217, 226, 236);
@@ -807,5 +816,6 @@
         private ToolStripMenuItem agregarToolStripMenuItem10;
         private ToolStripMenuItem modificarToolStripMenuItem11;
         private ToolStripMenuItem eliminarToolStripMenuItem12;
+        private ToolStripMenuItem reportesToolStripMenuItem;
     }
 }

@@ -714,5 +714,11 @@ namespace SistemaGestionTurnosClinica
             var formularioEliminarEstadoTurno = new FormEliminarEstadoTurno();
             formularioEliminarEstadoTurno.ShowDialog();
         }
+
+        private void reportesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var formularioReportes = new FormReportes();
+            formularioReportes.ShowDialog();
+        }
     }
 }

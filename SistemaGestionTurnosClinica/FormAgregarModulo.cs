@@ -36,6 +36,8 @@ namespace Vista
 
                 ControladoraModulos.Instancia.AgregarModulo(nombre);
                 MessageBox.Show("Módulo agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                txtNombre.Clear();
             }
             catch (Exception ex)
             {

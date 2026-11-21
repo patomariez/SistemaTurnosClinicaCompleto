@@ -147,5 +147,28 @@ namespace Modelo
             return context.Turnos.Any(t => t.EstadoTurnoId == idEstadoTurno);
         }
 
+        public List<Turno> ObtenerTurnosPorRango(DateOnly desde, DateOnly hasta, int? idEspecialidad = null, int? idMedico = null)
+        {
+            var query = context.Turnos
+                .Include(t => t.Medico)
+                    .ThenInclude(m => m.Usuario)
+                .Include(t => t.Especialidad)
+                .Include(t => t.EstadoTurno)
+                .Where(t => t.Fecha >= desde && t.Fecha <= hasta)
+                .AsQueryable();
+
+            if (idEspecialidad.HasValue && idEspecialidad.Value > 0)
+            {
+                query = query.Where(t => t.EspecialidadId == idEspecialidad.Value);
+            }
+
+            if (idMedico.HasValue && idMedico.Value > 0)
+            {
+                query = query.Where(t => t.MedicoId == idMedico.Value);
+            }
+
+            return query.ToList();
+        }
+
     }
 }

@@ -214,7 +214,10 @@
             Controls.Add(btnFiltrar);
             Controls.Add(btnTodos);
             Controls.Add(dgvAcciones);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarAcciones";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "FormModificarAcciones";
             Load += FormModificarAcciones_Load;
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).EndInit();

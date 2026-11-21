@@ -29,14 +29,14 @@
         private void InitializeComponent()
         {
             dgvTiposSanguineo = new DataGridView();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
             btnGuardar = new Button();
             btnVolver = new Button();
             lblFactor = new Label();
             lblGrupo = new Label();
             txtGrupo = new TextBox();
             cmbFactor = new ComboBox();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvTiposSanguineo).BeginInit();
             SuspendLayout();
             // 
@@ -50,6 +50,20 @@
             dgvTiposSanguineo.Size = new Size(452, 188);
             dgvTiposSanguineo.TabIndex = 0;
             dgvTiposSanguineo.CellClick += dgvTiposSanguineo_CellClick;
+            // 
+            // Column1
+            // 
+            Column1.HeaderText = "Grupo";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.Width = 125;
+            // 
+            // Column2
+            // 
+            Column2.HeaderText = "Factor";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.Width = 125;
             // 
             // btnGuardar
             // 
@@ -107,20 +121,6 @@
             cmbFactor.Size = new Size(47, 28);
             cmbFactor.TabIndex = 7;
             // 
-            // Column1
-            // 
-            Column1.HeaderText = "Grupo";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.Width = 125;
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Factor";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.Width = 125;
-            // 
             // FormModificarTipoSanguineo
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -134,7 +134,10 @@
             Controls.Add(btnVolver);
             Controls.Add(btnGuardar);
             Controls.Add(dgvTiposSanguineo);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarTipoSanguineo";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "FormModificarTipoSanguineo";
             Load += FormModificarTipoSanguineo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTiposSanguineo).EndInit();

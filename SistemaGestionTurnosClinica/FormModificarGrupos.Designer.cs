@@ -352,7 +352,10 @@
             Controls.Add(lblNombre);
             Controls.Add(cmbEstado);
             Controls.Add(dgvGrupos);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarGrupos";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Grupos";
             Load += FormModificarGrupos_Load;
             ((System.ComponentModel.ISupportInitialize)dgvGrupos).EndInit();

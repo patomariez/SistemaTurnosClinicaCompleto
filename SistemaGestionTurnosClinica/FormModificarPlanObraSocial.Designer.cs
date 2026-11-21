@@ -224,7 +224,10 @@
             Controls.Add(lblEmpresa);
             Controls.Add(cmbEmpresa);
             Controls.Add(dgvPlanes);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarPlanObraSocial";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Plan de ObraSocial";
             Load += FormModificarPlanObraSocial_Load;
             ((System.ComponentModel.ISupportInitialize)dgvPlanes).EndInit();

@@ -41,10 +41,6 @@
             lblMail = new Label();
             lblUsuario = new Label();
             dgvUsuarios = new DataGridView();
-            btnFiltrar = new Button();
-            btnTodos = new Button();
-            lblEstado = new Label();
-            cmbEstado = new ComboBox();
             Column6 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
@@ -52,6 +48,10 @@
             Column5 = new DataGridViewTextBoxColumn();
             Column7 = new DataGridViewTextBoxColumn();
             UsuarioId = new DataGridViewTextBoxColumn();
+            btnFiltrar = new Button();
+            btnTodos = new Button();
+            lblEstado = new Label();
+            cmbEstado = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
             SuspendLayout();
             // 
@@ -167,43 +167,6 @@
             dgvUsuarios.TabIndex = 24;
             dgvUsuarios.CellClick += dgvUsuarios_CellClick;
             // 
-            // btnFiltrar
-            // 
-            btnFiltrar.Location = new Point(853, 5);
-            btnFiltrar.Name = "btnFiltrar";
-            btnFiltrar.Size = new Size(126, 45);
-            btnFiltrar.TabIndex = 25;
-            btnFiltrar.Text = "Filtrar";
-            btnFiltrar.UseVisualStyleBackColor = true;
-            btnFiltrar.Click += btnFiltrar_Click;
-            // 
-            // btnTodos
-            // 
-            btnTodos.Location = new Point(853, 61);
-            btnTodos.Name = "btnTodos";
-            btnTodos.Size = new Size(125, 47);
-            btnTodos.TabIndex = 26;
-            btnTodos.Text = "Todos";
-            btnTodos.UseVisualStyleBackColor = true;
-            btnTodos.Click += btnTodos_Click;
-            // 
-            // lblEstado
-            // 
-            lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(551, 65);
-            lblEstado.Name = "lblEstado";
-            lblEstado.Size = new Size(57, 20);
-            lblEstado.TabIndex = 27;
-            lblEstado.Text = "Estado:";
-            // 
-            // cmbEstado
-            // 
-            cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(633, 65);
-            cmbEstado.Name = "cmbEstado";
-            cmbEstado.Size = new Size(151, 28);
-            cmbEstado.TabIndex = 28;
-            // 
             // Column6
             // 
             Column6.DataPropertyName = "Usuario";
@@ -254,6 +217,43 @@
             UsuarioId.Name = "UsuarioId";
             UsuarioId.Visible = false;
             // 
+            // btnFiltrar
+            // 
+            btnFiltrar.Location = new Point(853, 5);
+            btnFiltrar.Name = "btnFiltrar";
+            btnFiltrar.Size = new Size(126, 45);
+            btnFiltrar.TabIndex = 25;
+            btnFiltrar.Text = "Filtrar";
+            btnFiltrar.UseVisualStyleBackColor = true;
+            btnFiltrar.Click += btnFiltrar_Click;
+            // 
+            // btnTodos
+            // 
+            btnTodos.Location = new Point(853, 61);
+            btnTodos.Name = "btnTodos";
+            btnTodos.Size = new Size(125, 47);
+            btnTodos.TabIndex = 26;
+            btnTodos.Text = "Todos";
+            btnTodos.UseVisualStyleBackColor = true;
+            btnTodos.Click += btnTodos_Click;
+            // 
+            // lblEstado
+            // 
+            lblEstado.AutoSize = true;
+            lblEstado.Location = new Point(551, 65);
+            lblEstado.Name = "lblEstado";
+            lblEstado.Size = new Size(57, 20);
+            lblEstado.TabIndex = 27;
+            lblEstado.Text = "Estado:";
+            // 
+            // cmbEstado
+            // 
+            cmbEstado.FormattingEnabled = true;
+            cmbEstado.Location = new Point(633, 65);
+            cmbEstado.Name = "cmbEstado";
+            cmbEstado.Size = new Size(151, 28);
+            cmbEstado.TabIndex = 28;
+            // 
             // FormModificarUsuario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -279,7 +279,10 @@
             Controls.Add(lblTelefono);
             Controls.Add(lblMail);
             Controls.Add(lblUsuario);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarUsuario";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Usuario";
             Load += FormModificarUsuario_Load;
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).EndInit();

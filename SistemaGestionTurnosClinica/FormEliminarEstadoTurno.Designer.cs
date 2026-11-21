@@ -102,7 +102,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnEliminar);
             Controls.Add(dgvEstados);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarEstadoTurno";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "FormEliminarEstadoTurno";
             Load += FormEliminarEstadoTurno_Load;
             ((System.ComponentModel.ISupportInitialize)dgvEstados).EndInit();

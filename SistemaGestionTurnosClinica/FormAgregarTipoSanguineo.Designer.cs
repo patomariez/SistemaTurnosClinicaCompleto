@@ -104,7 +104,10 @@
             Controls.Add(lblFactor);
             Controls.Add(btnVolver);
             Controls.Add(btnAgregar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarTipoSanguineo";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Tipo Sanguineo";
             ResumeLayout(false);
             PerformLayout();

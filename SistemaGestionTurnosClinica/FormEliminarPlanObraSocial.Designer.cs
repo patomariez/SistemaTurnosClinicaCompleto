@@ -224,7 +224,10 @@
             Controls.Add(lblEmpresa);
             Controls.Add(cmbEmpresa);
             Controls.Add(dgvPlanes);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarPlanObraSocial";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Plan de ObraSocial";
             Load += FormEliminarPlanObraSocial_Load;
             ((System.ComponentModel.ISupportInitialize)dgvPlanes).EndInit();

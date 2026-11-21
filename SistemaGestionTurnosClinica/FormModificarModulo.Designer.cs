@@ -102,7 +102,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnGuardar);
             Controls.Add(dgvModulos);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarModulo";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Módulo";
             Load += FormModificarModulo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvModulos).EndInit();

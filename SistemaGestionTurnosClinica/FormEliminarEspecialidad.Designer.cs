@@ -154,7 +154,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnEliminar);
             Controls.Add(dgvEspecialidades);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarEspecialidad";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Especialidad";
             Load += FormEliminarEspecialidad_Load;
             ((System.ComponentModel.ISupportInitialize)dgvEspecialidades).EndInit();

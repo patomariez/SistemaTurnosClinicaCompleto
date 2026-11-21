@@ -80,7 +80,10 @@
             Controls.Add(txtNombre);
             Controls.Add(lblNombre);
             Controls.Add(btnAgregar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarEstadoTurno";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Estado de Turno";
             ResumeLayout(false);
             PerformLayout();

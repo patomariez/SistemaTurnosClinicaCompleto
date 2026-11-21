@@ -211,7 +211,10 @@
             Controls.Add(btnFiltrar);
             Controls.Add(btnTodos);
             Controls.Add(dgvAcciones);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarAcciones";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "FormEliminarAcciones";
             Load += FormEliminarAcciones_Load;
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).EndInit();

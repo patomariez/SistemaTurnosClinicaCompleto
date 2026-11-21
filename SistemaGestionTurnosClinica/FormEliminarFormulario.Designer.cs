@@ -155,7 +155,10 @@
             Controls.Add(btnFiltrar);
             Controls.Add(btnTodos);
             Controls.Add(dgvFormularios);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarFormulario";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Formulario";
             Load += FormEliminarFormulario_Load;
             ((System.ComponentModel.ISupportInitialize)dgvFormularios).EndInit();

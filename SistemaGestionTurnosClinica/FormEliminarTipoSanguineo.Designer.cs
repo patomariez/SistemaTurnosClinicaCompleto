@@ -132,7 +132,10 @@
             Controls.Add(btnVolver);
             Controls.Add(btnEliminar);
             Controls.Add(dgvTiposSanguineo);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarTipoSanguineo";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Tipo Sanguineo";
             Load += FormEliminarTipoSanguineo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTiposSanguineo).EndInit();

@@ -80,7 +80,10 @@
             Controls.Add(txtNombre);
             Controls.Add(lblNombre);
             Controls.Add(btnAgregar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarEmpresaObraSocial";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Empresa de ObraSocial";
             ResumeLayout(false);
             PerformLayout();

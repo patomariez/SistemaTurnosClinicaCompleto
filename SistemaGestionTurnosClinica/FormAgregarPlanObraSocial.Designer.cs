@@ -123,7 +123,10 @@
             Controls.Add(lblNombre);
             Controls.Add(lblEmpresa);
             Controls.Add(cmbEmpresa);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarPlanObraSocial";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Plan de ObraSocial";
             Load += FormAgregarPlanObraSocial_Load;
             ResumeLayout(false);

@@ -80,7 +80,10 @@
             Controls.Add(txtNombre);
             Controls.Add(lblNombre);
             Controls.Add(btnAgregar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarModulo";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Módulo";
             ResumeLayout(false);
             PerformLayout();

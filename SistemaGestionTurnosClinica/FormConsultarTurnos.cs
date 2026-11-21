@@ -1,5 +1,6 @@
 ﻿using Controladora;
 using Entidades.Core;
+using Entidades.Parámetros;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -28,36 +29,36 @@ namespace SistemaGestionTurnosClinica
 
         private void CargarCombobox()
         {
-            cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
+            cmbEspecialidad.DataSource = null;
+            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             cmbEspecialidad.SelectedIndex = -1;
 
+            cmbPaciente.DisplayMember = "NombreCompleto";
+            cmbPaciente.ValueMember = "PacienteId";
             cmbPaciente.DataSource = null;
             cmbPaciente.DataSource = ControladoraPacientes.Instancia.ListarPacientesConUsuario().Select(p => new
             {
                 PacienteId = p.PersonaId,
                 NombreCompleto = p.Usuario.NombreCompleto
             }).ToList();
-            cmbPaciente.DisplayMember = "NombreCompleto";
-            cmbPaciente.ValueMember = "PacienteId";
             cmbPaciente.SelectedIndex = -1;
 
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosTurno.Instancia.ListarEstadosTurno();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoTurnoId";
+            cmbEstado.DataSource = null;
+            cmbEstado.DataSource = ControladoraEstadosTurno.Instancia.ListarEstadosTurno();
             cmbEstado.SelectedIndex = -1;
 
+            cmbMedico.DisplayMember = "NombreCompleto";
+            cmbMedico.ValueMember = "MedicoId";
             cmbMedico.DataSource = null;
             cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario.NombreCompleto
             }).ToList();
-            cmbMedico.DisplayMember = "NombreCompleto";
-            cmbMedico.ValueMember = "MedicoId";
             cmbMedico.SelectedIndex = -1;
         }
 
@@ -106,14 +107,14 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbEspecialidad_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbEspecialidad.SelectedIndex >= 0)
+            if (cmbEspecialidad.SelectedItem is Especialidad especialidadSeleccionada)
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
                 cmbMedico.DataSource = null;
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
                 {
                     MedicoId = m.PersonaId,
-                    NombreCompleto = m.Usuario.NombreCompleto
+                    NombreCompleto = m.Usuario.NombreCompleto // Creo un objeto temporal con esas dos propiedades para poder mostrarlas
                 }).ToList();
                 cmbMedico.DisplayMember = "NombreCompleto";
                 cmbMedico.ValueMember = "MedicoId";

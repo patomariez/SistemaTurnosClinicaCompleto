@@ -143,7 +143,10 @@
             Controls.Add(lblModulo);
             Controls.Add(btnVolver);
             Controls.Add(btnAgregar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarAccion";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Acción";
             Load += FormAgregarAccion_Load;
             ResumeLayout(false);

@@ -102,7 +102,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnEliminar);
             Controls.Add(dgvModulos);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarModulo";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Módulo";
             Load += FormEliminarModulo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvModulos).EndInit();

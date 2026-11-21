@@ -160,7 +160,10 @@
             Controls.Add(lblDescripcion);
             Controls.Add(lblNombre);
             Controls.Add(dgvGrupos);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarGrupo";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Grupo";
             Load += FormEliminarGrupo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvGrupos).EndInit();

@@ -167,7 +167,10 @@
             Controls.Add(dtpHoraFin);
             Controls.Add(cmbDia);
             Controls.Add(btnGuardar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarHorarioAtencion";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Horario de Atencion";
             Load += FormModificarHorarioAtencion_Load;
             ((System.ComponentModel.ISupportInitialize)dgvHorariosAtencion).EndInit();

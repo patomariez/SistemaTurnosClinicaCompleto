@@ -287,7 +287,10 @@
             Controls.Add(lblTelefono);
             Controls.Add(lblMail);
             Controls.Add(lblUsuario);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarUsuario";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Usuario";
             Load += FormEliminarUsuario_Load;
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).EndInit();

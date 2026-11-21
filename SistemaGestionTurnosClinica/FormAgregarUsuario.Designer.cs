@@ -162,7 +162,10 @@
             Controls.Add(lblTelefono);
             Controls.Add(lblMail);
             Controls.Add(lblUsuario);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarUsuario";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Registrar Usuario";
             ResumeLayout(false);
             PerformLayout();

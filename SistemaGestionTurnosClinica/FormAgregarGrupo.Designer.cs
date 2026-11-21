@@ -323,7 +323,10 @@
             Controls.Add(txtDescripcion);
             Controls.Add(lblDescripcion);
             Controls.Add(lblNombre);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarGrupo";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "FormAgregarGrupo";
             Load += FormAgregarGrupo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).EndInit();

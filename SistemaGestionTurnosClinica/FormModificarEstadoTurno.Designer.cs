@@ -102,7 +102,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnGuardar);
             Controls.Add(dgvEstados);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarEstadoTurno";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Estado de Turno";
             Load += FormModificarEstadoTurno_Load;
             ((System.ComponentModel.ISupportInitialize)dgvEstados).EndInit();

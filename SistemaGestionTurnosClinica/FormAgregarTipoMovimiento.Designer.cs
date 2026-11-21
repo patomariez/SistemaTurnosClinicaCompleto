@@ -80,7 +80,10 @@
             Controls.Add(txtNombre);
             Controls.Add(lblNombre);
             Controls.Add(btnAgregar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarTipoMovimiento";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Tipo de Movimiento";
             ResumeLayout(false);
             PerformLayout();

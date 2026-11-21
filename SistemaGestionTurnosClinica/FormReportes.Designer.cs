@@ -47,6 +47,8 @@
             dateTimePicker3 = new DateTimePicker();
             label6 = new Label();
             label5 = new Label();
+            lblEspecialidad = new Label();
+            comboBox2 = new ComboBox();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -64,6 +66,8 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(comboBox2);
+            tabPage1.Controls.Add(lblEspecialidad);
             tabPage1.Controls.Add(label4);
             tabPage1.Controls.Add(listBox1);
             tabPage1.Controls.Add(label1);
@@ -102,7 +106,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(32, 42);
+            label1.Location = new Point(40, 66);
             label1.Name = "label1";
             label1.Size = new Size(62, 20);
             label1.TabIndex = 1;
@@ -111,7 +115,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(40, 97);
+            label2.Location = new Point(48, 109);
             label2.Name = "label2";
             label2.Size = new Size(54, 20);
             label2.TabIndex = 2;
@@ -120,7 +124,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(40, 152);
+            label3.Location = new Point(52, 157);
             label3.Name = "label3";
             label3.Size = new Size(50, 20);
             label3.TabIndex = 3;
@@ -129,14 +133,14 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(113, 42);
+            comboBox1.Location = new Point(113, 58);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(177, 28);
             comboBox1.TabIndex = 4;
             // 
             // dateTimePicker1
             // 
-            dateTimePicker1.Location = new Point(113, 97);
+            dateTimePicker1.Location = new Point(113, 104);
             dateTimePicker1.Name = "dateTimePicker1";
             dateTimePicker1.Size = new Size(274, 27);
             dateTimePicker1.TabIndex = 5;
@@ -233,6 +237,23 @@
             label5.TabIndex = 0;
             label5.Text = "Desde:";
             // 
+            // lblEspecialidad
+            // 
+            lblEspecialidad.AutoSize = true;
+            lblEspecialidad.Location = new Point(6, 27);
+            lblEspecialidad.Name = "lblEspecialidad";
+            lblEspecialidad.Size = new Size(96, 20);
+            lblEspecialidad.TabIndex = 10;
+            lblEspecialidad.Text = "Especialidad:";
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Location = new Point(113, 19);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(177, 28);
+            comboBox2.TabIndex = 11;
+            // 
             // FormReportes
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -271,5 +292,7 @@
         private Label label5;
         private ListBox listBox2;
         private Label label7;
+        private ComboBox comboBox2;
+        private Label lblEspecialidad;
     }
 }

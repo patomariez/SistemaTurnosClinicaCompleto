@@ -155,7 +155,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnGuardar);
             Controls.Add(dgvEspecialidades);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarEspecialidad";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Especialidad";
             Load += FormModificarEspecialidad_Load;
             ((System.ComponentModel.ISupportInitialize)dgvEspecialidades).EndInit();

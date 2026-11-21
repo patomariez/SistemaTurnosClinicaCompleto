@@ -100,7 +100,10 @@
             Controls.Add(lblModulo);
             Controls.Add(btnVolver);
             Controls.Add(btnAgregar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarFormulario";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Formulario";
             Load += FormAgregarFormulario_Load;
             ResumeLayout(false);

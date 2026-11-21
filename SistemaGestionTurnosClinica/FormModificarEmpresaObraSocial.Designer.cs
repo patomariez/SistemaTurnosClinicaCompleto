@@ -29,15 +29,15 @@
         private void InitializeComponent()
         {
             dgvEmpresas = new DataGridView();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            EmpresaId = new DataGridViewTextBoxColumn();
             btnGuardar = new Button();
             txtNombre = new TextBox();
             lblNombre = new Label();
             btnVolver = new Button();
             lblEstado = new Label();
             cmbEstado = new ComboBox();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
-            EmpresaId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvEmpresas).BeginInit();
             SuspendLayout();
             // 
@@ -52,6 +52,28 @@
             dgvEmpresas.Size = new Size(490, 188);
             dgvEmpresas.TabIndex = 33;
             dgvEmpresas.CellClick += dgvEmpresas_CellClick;
+            // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Nombre";
+            Column4.HeaderText = "Nombre";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "Estado";
+            Column1.HeaderText = "Estado";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
+            // EmpresaId
+            // 
+            EmpresaId.DataPropertyName = "EmpresaId";
+            EmpresaId.HeaderText = "EmpresaId";
+            EmpresaId.MinimumWidth = 6;
+            EmpresaId.Name = "EmpresaId";
+            EmpresaId.Visible = false;
             // 
             // btnGuardar
             // 
@@ -111,28 +133,6 @@
             cmbEstado.Size = new Size(169, 28);
             cmbEstado.TabIndex = 35;
             // 
-            // Column4
-            // 
-            Column4.DataPropertyName = "Nombre";
-            Column4.HeaderText = "Nombre";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            // 
-            // Column1
-            // 
-            Column1.DataPropertyName = "Estado";
-            Column1.HeaderText = "Estado";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            // 
-            // EmpresaId
-            // 
-            EmpresaId.DataPropertyName = "EmpresaId";
-            EmpresaId.HeaderText = "EmpresaId";
-            EmpresaId.MinimumWidth = 6;
-            EmpresaId.Name = "EmpresaId";
-            EmpresaId.Visible = false;
-            // 
             // FormModificarEmpresaObraSocial
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
@@ -147,7 +147,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnVolver);
             Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarEmpresaObraSocial";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Empresa de ObraSocial";
             Load += FormModificarEmpresaObraSocial_Load;
             ((System.ComponentModel.ISupportInitialize)dgvEmpresas).EndInit();

@@ -102,7 +102,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnEliminar);
             Controls.Add(dgvTiposMovimiento);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarTipoMovimiento";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Tipo de Movimiento";
             Load += FormEliminarTipoMovimiento_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTiposMovimiento).EndInit();

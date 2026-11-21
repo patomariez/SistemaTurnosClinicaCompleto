@@ -16,7 +16,7 @@ namespace Entidades.Seguridad
 
         public override bool TieneAcceso(string nombreFormulario)
         {
-            return this.Formulario.Nombre == nombreFormulario;
+            return string.Equals(this.Formulario.Nombre.Trim(), nombreFormulario.Trim(), StringComparison.OrdinalIgnoreCase);
         }
     }
 }

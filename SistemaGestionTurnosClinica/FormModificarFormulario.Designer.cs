@@ -155,7 +155,10 @@
             Controls.Add(btnFiltrar);
             Controls.Add(btnTodos);
             Controls.Add(dgvFormularios);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarFormulario";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Formulario";
             Load += FormModificarFormulario_Load;
             ((System.ComponentModel.ISupportInitialize)dgvFormularios).EndInit();

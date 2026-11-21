@@ -165,7 +165,10 @@
             Controls.Add(dtpHoraFin);
             Controls.Add(cmbDia);
             Controls.Add(btnEliminar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarHorarioAtencion";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Horario de Atencion";
             Load += FormEliminarHorarioAtencion_Load;
             ((System.ComponentModel.ISupportInitialize)dgvHorariosAtencion).EndInit();

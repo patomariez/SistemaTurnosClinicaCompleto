@@ -29,13 +29,13 @@
         private void InitializeComponent()
         {
             dgvEmpresas = new DataGridView();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
+            EmpresaId = new DataGridViewTextBoxColumn();
             btnEliminar = new Button();
             txtNombre = new TextBox();
             lblNombre = new Label();
             btnVolver = new Button();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
-            EmpresaId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvEmpresas).BeginInit();
             SuspendLayout();
             // 
@@ -50,6 +50,28 @@
             dgvEmpresas.Size = new Size(433, 188);
             dgvEmpresas.TabIndex = 38;
             dgvEmpresas.CellClick += dgvEmpresas_CellClick;
+            // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Nombre";
+            Column4.HeaderText = "Nombre";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "Estado";
+            Column1.HeaderText = "Estado";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
+            // EmpresaId
+            // 
+            EmpresaId.DataPropertyName = "EmpresaId";
+            EmpresaId.HeaderText = "EmpresaId";
+            EmpresaId.MinimumWidth = 6;
+            EmpresaId.Name = "EmpresaId";
+            EmpresaId.Visible = false;
             // 
             // btnEliminar
             // 
@@ -88,28 +110,6 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
-            // Column4
-            // 
-            Column4.DataPropertyName = "Nombre";
-            Column4.HeaderText = "Nombre";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            // 
-            // Column1
-            // 
-            Column1.DataPropertyName = "Estado";
-            Column1.HeaderText = "Estado";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            // 
-            // EmpresaId
-            // 
-            EmpresaId.DataPropertyName = "EmpresaId";
-            EmpresaId.HeaderText = "EmpresaId";
-            EmpresaId.MinimumWidth = 6;
-            EmpresaId.Name = "EmpresaId";
-            EmpresaId.Visible = false;
-            // 
             // FormEliminarEmpresaObraSocial
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -121,7 +121,10 @@
             Controls.Add(txtNombre);
             Controls.Add(lblNombre);
             Controls.Add(btnVolver);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormEliminarEmpresaObraSocial";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Empresa de ObraSocial";
             Load += FormEliminarEmpresaObraSocial_Load;
             ((System.ComponentModel.ISupportInitialize)dgvEmpresas).EndInit();

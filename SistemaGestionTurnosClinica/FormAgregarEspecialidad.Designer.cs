@@ -81,7 +81,10 @@
             Controls.Add(txtNombre);
             Controls.Add(lblNombre);
             Controls.Add(btnAgregar);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormAgregarEspecialidad";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Agregar Especialidad";
             ResumeLayout(false);
             PerformLayout();

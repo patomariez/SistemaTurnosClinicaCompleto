@@ -102,7 +102,10 @@
             Controls.Add(lblNombre);
             Controls.Add(btnGuardar);
             Controls.Add(dgvTiposMovimiento);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
             Name = "FormModificarTipoMovimiento";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Tipo de Movimiento";
             Load += FormModificarTipoMovimiento_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTiposMovimiento).EndInit();

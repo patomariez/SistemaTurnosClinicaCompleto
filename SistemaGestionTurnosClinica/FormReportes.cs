@@ -1,5 +1,6 @@
 ﻿using Controladora;
 using Entidades.Core;
+using Entidades.Parámetros;
 using Entidades.Seguridad;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -35,35 +36,36 @@ namespace SistemaGestionTurnosClinica
 
         private void FormReportes_Load(object sender, EventArgs e)
         {
-            dtpFechaDesde.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
-            dtpFechaHasta.Value = DateTime.Today;
+            dtpFechaDesdeMed.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            dtpFechaHastaMed.Value = DateTime.Today;
 
             CargarCombobox();
-            RefrescarGrilla(new List<ReporteMedicoDTO>());
+            RefrescarGrillaRepMedico(new List<ReporteMedicoDTO>());
+            //RefrescarGrillaRepDiario(new List<ReporteDiarioDTO>());
         }
 
         public void CargarCombobox()
         {
-            cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
-            cmbEspecialidad.DisplayMember = "Nombre";
-            cmbEspecialidad.ValueMember = "EspecialidadId";
-            cmbEspecialidad.SelectedIndex = -1;
+            cmbEspecialidadMed.DataSource = null;
+            cmbEspecialidadMed.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
+            cmbEspecialidadMed.DisplayMember = "Nombre";
+            cmbEspecialidadMed.ValueMember = "EspecialidadId";
+            cmbEspecialidadMed.SelectedIndex = -1;
 
             var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
 
-            cmbMedico.DataSource = null;
-            cmbMedico.DataSource = listaMedicos.Select(m => new
+            cmbMedicoMed.DataSource = null;
+            cmbMedicoMed.DataSource = listaMedicos.Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario.NombreCompleto
             }).ToList();
-            cmbMedico.DisplayMember = "NombreCompleto";
-            cmbMedico.ValueMember = "MedicoId";
-            cmbMedico.SelectedIndex = -1;
+            cmbMedicoMed.DisplayMember = "NombreCompleto";
+            cmbMedicoMed.ValueMember = "MedicoId";
+            cmbMedicoMed.SelectedIndex = -1;
         }
 
-        public void RefrescarGrilla(List<ReporteMedicoDTO> resultados)
+        public void RefrescarGrillaRepMedico(List<ReporteMedicoDTO> resultados)
         {
             dgvReporteMedicos.AutoGenerateColumns = false;
             dgvReporteMedicos.Columns.Clear();
@@ -133,21 +135,21 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
-                DateOnly desde = DateOnly.FromDateTime(dtpFechaDesde.Value);
-                DateOnly hasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
+                DateOnly desde = DateOnly.FromDateTime(dtpFechaDesdeMed.Value);
+                DateOnly hasta = DateOnly.FromDateTime(dtpFechaHastaMed.Value);
 
                 int? idEspecialidad = null;
 
-                if (cmbEspecialidad.SelectedIndex >= 0)
+                if (cmbEspecialidadMed.SelectedIndex >= 0)
                 {
-                    idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
+                    idEspecialidad = Convert.ToInt32(cmbEspecialidadMed.SelectedValue);
                 }
 
                 int? idMedico = null;
 
-                if (cmbMedico.SelectedIndex >= 0)
+                if (cmbMedicoMed.SelectedIndex >= 0)
                 {
-                    idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
+                    idMedico = Convert.ToInt32(cmbMedicoMed.SelectedValue);
                 }
 
                 List<ReporteMedicoDTO> resultados = ControladoraReportes.Instancia.GenerarReportePorMedico(desde, hasta, idEspecialidad, idMedico);
@@ -155,14 +157,14 @@ namespace SistemaGestionTurnosClinica
                 ultimoReporteMedicos = resultados;
                 filtroDesdeAplicado = desde;
                 filtroHastaAplicado = hasta;
-                filtroEspecialidadAplicado = cmbEspecialidad.SelectedIndex >= 0 ? cmbEspecialidad.Text : "Todas";
-                filtroMedicoAplicado = cmbMedico.SelectedIndex >= 0 ? cmbMedico.Text : "Todos";
+                filtroEspecialidadAplicado = cmbEspecialidadMed.SelectedIndex >= 0 ? cmbEspecialidadMed.Text : "Todas";
+                filtroMedicoAplicado = cmbMedicoMed.SelectedIndex >= 0 ? cmbMedicoMed.Text : "Todos";
 
-                RefrescarGrilla(resultados);
+                RefrescarGrillaRepMedico(resultados);
                 ActualizarKpis(resultados);
                 ActualizarGrafico(resultados);
 
-                btnExportarPDF.Enabled = resultados.Any();
+                btnExportarPDFMed.Enabled = resultados.Any();
 
                 if (!resultados.Any())
                 {
@@ -363,26 +365,36 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbEspecialidad_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbEspecialidad.SelectedIndex >= 0)
+            if (cmbEspecialidadMed.SelectedItem is Especialidad especialidadSeleccionada)
             {
-                int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
+                int idEspecialidad = especialidadSeleccionada.EspecialidadId;
                 var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad);
 
-                cmbMedico.DataSource = null;
-                cmbMedico.DataSource = listaMedicos.Select(m => new
+                cmbMedicoMed.DataSource = null;
+                cmbMedicoMed.DataSource = listaMedicos.Select(m => new
                 {
                     MedicoId = m.PersonaId,
                     NombreCompleto = m.Usuario.NombreCompleto
                 }).ToList();
-                cmbMedico.DisplayMember = "NombreCompleto";
-                cmbMedico.ValueMember = "MedicoId";
-                cmbMedico.SelectedIndex = -1;
+                cmbMedicoMed.DisplayMember = "NombreCompleto";
+                cmbMedicoMed.ValueMember = "MedicoId";
+                cmbMedicoMed.SelectedIndex = -1;
             }
         }
 
         private void btnVolver_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnConsultarDia_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnExportarPDFDia_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

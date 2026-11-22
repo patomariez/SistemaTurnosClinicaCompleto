@@ -400,6 +400,62 @@ namespace Controladora
             }
         }
 
+        public async Task<int> CancelarTurnosNoConfirmadosAsync()
+        {
+            int cantidadCancelados = 0;
+
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                var pendientes = repositorioTurnos.ObtenerTurnosPendientesProximos();
+                DateTime ahora = DateTime.Now;
+
+                foreach (var turno in pendientes)
+                {
+                    DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
+
+                    // Si faltan menos de 24 horas (o el turno ya pasó) y sigue Pendiente
+                    if ((fechaHoraTurno - ahora).TotalHours < 24)
+                    {
+                        turno.RestaurarEstadoDesdeBD();
+                        turno.Cancelar(); // Pasa a EstadoTurnoId = 5 (Cancelado)
+                        repositorioTurnos.Modificar(turno);
+
+                        var auditoria = new AuditoriaTurno
+                        {
+                            TurnoId = turno.TurnoId,
+                            PacienteId = turno.PacienteId,
+                            MedicoId = turno.MedicoId,
+                            EspecialidadId = turno.EspecialidadId,
+                            Fecha = turno.Fecha,
+                            Hora = turno.Hora,
+                            EstadoTurnoId = turno.EstadoTurnoId,
+                            UsuarioAuditoriaId = null, // Null indica que lo ejecutó el sistema automáticamente
+                            FechaMovimientoAuditoria = DateTime.Now,
+                            TipoMovimientoId = 2 // 2 = BAJA (si aún usás la clase estática, poné TipoMovimiento.Baja)
+                        };
+
+                        repositorioAuditorias.Agregar(auditoria);
+
+                        try
+                        {
+                            await servicioEmail.NotificarTurnoCanceladoAsync(turno);
+                        }
+                        catch
+                        {
+                            // Si falla el envío de mail, no interrumpe la cancelación de los demás turnos
+                        }
+
+                        cantidadCancelados++;
+                    }
+                }
+            }
+
+            return cantidadCancelados;
+        }
+
         /*public async Task ProcesarMensajeEntranteAsync(string numeroPaciente, string textoRecibido)
         {
             string textoNormalizado = textoRecibido.ToLower().Trim();

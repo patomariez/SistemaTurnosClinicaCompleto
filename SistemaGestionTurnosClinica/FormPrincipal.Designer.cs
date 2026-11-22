@@ -106,7 +106,7 @@
             panel1 = new Panel();
             panel2 = new Panel();
             pictureBox1 = new PictureBox();
-            timerSincronizacion = new System.Windows.Forms.Timer(components);
+            timerVencimiento = new System.Windows.Forms.Timer(components);
             menuStrip1.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -151,7 +151,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { seguridadToolStripMenuItem, parámetrosToolStripMenuItem, pacientesToolStripMenuItem, médicosToolStripMenuItem, turnosToolStripMenuItem, agendaMédicaToolStripMenuItem, reportesToolStripMenuItem });
             menuStrip1.Location = new Point(23, 9);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(889, 31);
+            menuStrip1.Size = new Size(739, 31);
             menuStrip1.TabIndex = 4;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -797,7 +797,7 @@
         private Panel panel1;
         private Panel panel2;
         private PictureBox pictureBox1;
-        private System.Windows.Forms.Timer timerSincronizacion;
+        private System.Windows.Forms.Timer timerVencimiento;
         private ToolStripMenuItem seguridadToolStripMenuItem;
         private ToolStripMenuItem módulosToolStripMenuItem;
         private ToolStripMenuItem agregarToolStripMenuItem7;

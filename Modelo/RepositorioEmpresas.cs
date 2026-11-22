@@ -49,7 +49,7 @@ namespace Modelo
 
         public bool EmpresaRepetida(Empresa empresa)
         {
-            return context.Empresas.Any(e => e.Nombre == empresa.Nombre && e.EmpresaId != empresa.EmpresaId);
+            return context.Empresas.Any(e => e.Nombre.Trim().ToLower() == empresa.Nombre.Trim().ToLower() && e.EmpresaId != empresa.EmpresaId);
         }
 
     }

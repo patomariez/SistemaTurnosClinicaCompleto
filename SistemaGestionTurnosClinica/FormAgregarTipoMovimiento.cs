@@ -32,7 +32,7 @@ namespace Vista
                     return;
                 }
 
-                string nombre = txtNombre.Text;
+                string nombre = txtNombre.Text.ToUpper();
 
                 ControladoraTiposMovimiento.Instancia.AgregarTipoMovimiento(nombre);
                 MessageBox.Show("Tipo de Movimiento agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);

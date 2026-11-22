@@ -59,12 +59,12 @@ namespace Modelo
 
         public bool NombreUsuarioRepetido(Usuario usuarioAValidar)
         {
-            return context.Usuarios.Any(u => u.NombreUsuario == usuarioAValidar.NombreUsuario && u.UsuarioId != usuarioAValidar.UsuarioId);
+            return context.Usuarios.Any(u => u.NombreUsuario.Trim().ToLower() == usuarioAValidar.NombreUsuario.Trim().ToLower() && u.UsuarioId != usuarioAValidar.UsuarioId);
         }
 
         public bool MailRepetido(Usuario usuarioAValidar)
         {
-            return context.Usuarios.Any(u => u.Mail == usuarioAValidar.Mail && u.UsuarioId != usuarioAValidar.UsuarioId);
+            return context.Usuarios.Any(u => u.Mail.Trim().ToLower() == usuarioAValidar.Mail.Trim().ToLower() && u.UsuarioId != usuarioAValidar.UsuarioId);
         }
 
         public bool GrupoTieneUsuarios(int idGrupo)
@@ -86,7 +86,7 @@ namespace Modelo
                 .Include(u => u.Grupos)
                     .ThenInclude(g => g.Acciones)
                         .ThenInclude(a => a.Formulario)
-                .FirstOrDefault(u => u.NombreUsuario == nombreUsuario);
+                .FirstOrDefault(u => u.NombreUsuario.Trim().ToLower() == nombreUsuario.Trim().ToLower());
         }
     }
 }

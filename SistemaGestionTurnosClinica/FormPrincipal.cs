@@ -33,14 +33,14 @@ namespace SistemaGestionTurnosClinica
 
             // 3. Meter Horarios de Atención adentro de Médicos (al final)
             médicosToolStripMenuItem.DropDownItems.Add(horariosDeAtenciónToolStripMenuItem);
-
+             
             // 4. Ubicar Seguridad y Parámetros al principio de la barra superior
             menuStrip1.Items.Insert(0, parámetrosToolStripMenuItem);
             menuStrip1.Items.Insert(0, seguridadToolStripMenuItem);
             GestorDeEstilo.AplicarEstiloMenuPrincipal(this);
         }
 
-        private void FormPrincipal_Load(object sender, EventArgs e)
+        private async void FormPrincipal_Load(object sender, EventArgs e)
         {
             AplicarSeguridad();
             var usuario = Sesion.Instancia.UsuarioLogueado;
@@ -73,6 +73,11 @@ namespace SistemaGestionTurnosClinica
             {
                 médicosToolStripMenuItem.Visible = true;
             }
+
+            await ControladoraTurnos.Instancia.CancelarTurnosNoConfirmadosAsync();
+
+            timerVencimiento.Interval = 300000; // 5 Minutos
+            timerVencimiento.Start();
         }
 
         private void AplicarSeguridad()

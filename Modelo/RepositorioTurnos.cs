@@ -170,5 +170,19 @@ namespace Modelo
             return query.ToList();
         }
 
+        public List<Turno> ObtenerTurnosPendientesProximos()
+        {
+            DateOnly ayer = DateOnly.FromDateTime(DateTime.Today.AddDays(-1));
+
+            return context.Turnos
+                .Include(t => t.Paciente)
+                    .ThenInclude(p => p.Usuario)
+                .Include(t => t.Medico)
+                    .ThenInclude(m => m.Usuario)
+                .Include(t => t.Especialidad)
+                .Where(t => t.EstadoTurnoId == 1 && t.Fecha >= ayer)
+                .ToList();
+        }
+
     }
 }

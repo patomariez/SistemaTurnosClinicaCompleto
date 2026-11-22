@@ -35,6 +35,13 @@
             System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series7 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series8 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title2 = new System.Windows.Forms.DataVisualization.Charting.Title();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             chartMedicos = new System.Windows.Forms.DataVisualization.Charting.Chart();
@@ -45,25 +52,30 @@
             lblKpiEfectividadMedicos = new Label();
             panel1 = new Panel();
             lblKpiTotalMedicos = new Label();
-            btnExportarPDF = new Button();
-            cmbEspecialidad = new ComboBox();
-            lblEspecialidad = new Label();
-            lblMedico = new Label();
-            lblDesde = new Label();
-            lblHasta = new Label();
-            cmbMedico = new ComboBox();
-            dtpFechaDesde = new DateTimePicker();
-            dtpFechaHasta = new DateTimePicker();
-            btnConsultar = new Button();
+            btnExportarPDFMed = new Button();
+            cmbEspecialidadMed = new ComboBox();
+            lblEspecialidadMed = new Label();
+            lblMedicoMed = new Label();
+            lblDesdeMed = new Label();
+            lblHastaMed = new Label();
+            cmbMedicoMed = new ComboBox();
+            dtpFechaDesdeMed = new DateTimePicker();
+            dtpFechaHastaMed = new DateTimePicker();
+            btnConsultarMed = new Button();
             tabPage2 = new TabPage();
-            listBox2 = new ListBox();
-            label7 = new Label();
-            button2 = new Button();
-            dateTimePicker4 = new DateTimePicker();
-            dateTimePicker3 = new DateTimePicker();
-            label6 = new Label();
-            label5 = new Label();
+            chartDiario = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            dgvReporteDiario = new DataGridView();
+            panel4 = new Panel();
+            lblKpiAusentismoDiario = new Label();
+            panel5 = new Panel();
+            lblKpiPromedioDiario = new Label();
+            panel6 = new Panel();
+            lblKpiTotalDia = new Label();
+            btnExportarPDFDia = new Button();
+            btnConsultarDia = new Button();
             btnVolver = new Button();
+            dtpDiaReporte = new DateTimePicker();
+            lblFechaReporte = new Label();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartMedicos).BeginInit();
@@ -72,6 +84,11 @@
             panel2.SuspendLayout();
             panel1.SuspendLayout();
             tabPage2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chartDiario).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvReporteDiario).BeginInit();
+            panel4.SuspendLayout();
+            panel5.SuspendLayout();
+            panel6.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
@@ -91,16 +108,16 @@
             tabPage1.Controls.Add(panel3);
             tabPage1.Controls.Add(panel2);
             tabPage1.Controls.Add(panel1);
-            tabPage1.Controls.Add(btnExportarPDF);
-            tabPage1.Controls.Add(cmbEspecialidad);
-            tabPage1.Controls.Add(lblEspecialidad);
-            tabPage1.Controls.Add(lblMedico);
-            tabPage1.Controls.Add(lblDesde);
-            tabPage1.Controls.Add(lblHasta);
-            tabPage1.Controls.Add(cmbMedico);
-            tabPage1.Controls.Add(dtpFechaDesde);
-            tabPage1.Controls.Add(dtpFechaHasta);
-            tabPage1.Controls.Add(btnConsultar);
+            tabPage1.Controls.Add(btnExportarPDFMed);
+            tabPage1.Controls.Add(cmbEspecialidadMed);
+            tabPage1.Controls.Add(lblEspecialidadMed);
+            tabPage1.Controls.Add(lblMedicoMed);
+            tabPage1.Controls.Add(lblDesdeMed);
+            tabPage1.Controls.Add(lblHastaMed);
+            tabPage1.Controls.Add(cmbMedicoMed);
+            tabPage1.Controls.Add(dtpFechaDesdeMed);
+            tabPage1.Controls.Add(dtpFechaHastaMed);
+            tabPage1.Controls.Add(btnConsultarMed);
             tabPage1.Location = new Point(4, 29);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
@@ -224,103 +241,105 @@
             lblKpiTotalMedicos.TabIndex = 1;
             lblKpiTotalMedicos.Text = "lblKpiTotalMedicos";
             // 
-            // btnExportarPDF
+            // btnExportarPDFMed
             // 
-            btnExportarPDF.Enabled = false;
-            btnExportarPDF.Location = new Point(416, 213);
-            btnExportarPDF.Name = "btnExportarPDF";
-            btnExportarPDF.Size = new Size(149, 35);
-            btnExportarPDF.TabIndex = 12;
-            btnExportarPDF.Text = "Exportar PDF";
-            btnExportarPDF.UseVisualStyleBackColor = true;
-            btnExportarPDF.Click += btnExportarPDF_Click;
+            btnExportarPDFMed.Enabled = false;
+            btnExportarPDFMed.Location = new Point(416, 213);
+            btnExportarPDFMed.Name = "btnExportarPDFMed";
+            btnExportarPDFMed.Size = new Size(149, 35);
+            btnExportarPDFMed.TabIndex = 12;
+            btnExportarPDFMed.Text = "Exportar PDF";
+            btnExportarPDFMed.UseVisualStyleBackColor = true;
+            btnExportarPDFMed.Click += btnExportarPDF_Click;
             // 
-            // cmbEspecialidad
+            // cmbEspecialidadMed
             // 
-            cmbEspecialidad.FormattingEnabled = true;
-            cmbEspecialidad.Location = new Point(319, 29);
-            cmbEspecialidad.Name = "cmbEspecialidad";
-            cmbEspecialidad.Size = new Size(177, 28);
-            cmbEspecialidad.TabIndex = 11;
-            cmbEspecialidad.SelectedIndexChanged += cmbEspecialidad_SelectedIndexChanged;
+            cmbEspecialidadMed.FormattingEnabled = true;
+            cmbEspecialidadMed.Location = new Point(319, 29);
+            cmbEspecialidadMed.Name = "cmbEspecialidadMed";
+            cmbEspecialidadMed.Size = new Size(177, 28);
+            cmbEspecialidadMed.TabIndex = 11;
+            cmbEspecialidadMed.SelectedIndexChanged += cmbEspecialidad_SelectedIndexChanged;
             // 
-            // lblEspecialidad
+            // lblEspecialidadMed
             // 
-            lblEspecialidad.AutoSize = true;
-            lblEspecialidad.Location = new Point(212, 37);
-            lblEspecialidad.Name = "lblEspecialidad";
-            lblEspecialidad.Size = new Size(96, 20);
-            lblEspecialidad.TabIndex = 10;
-            lblEspecialidad.Text = "Especialidad:";
+            lblEspecialidadMed.AutoSize = true;
+            lblEspecialidadMed.Location = new Point(212, 37);
+            lblEspecialidadMed.Name = "lblEspecialidadMed";
+            lblEspecialidadMed.Size = new Size(96, 20);
+            lblEspecialidadMed.TabIndex = 10;
+            lblEspecialidadMed.Text = "Especialidad:";
             // 
-            // lblMedico
+            // lblMedicoMed
             // 
-            lblMedico.AutoSize = true;
-            lblMedico.Location = new Point(246, 76);
-            lblMedico.Name = "lblMedico";
-            lblMedico.Size = new Size(62, 20);
-            lblMedico.TabIndex = 1;
-            lblMedico.Text = "Médico:";
+            lblMedicoMed.AutoSize = true;
+            lblMedicoMed.Location = new Point(246, 76);
+            lblMedicoMed.Name = "lblMedicoMed";
+            lblMedicoMed.Size = new Size(62, 20);
+            lblMedicoMed.TabIndex = 1;
+            lblMedicoMed.Text = "Médico:";
             // 
-            // lblDesde
+            // lblDesdeMed
             // 
-            lblDesde.AutoSize = true;
-            lblDesde.Location = new Point(254, 119);
-            lblDesde.Name = "lblDesde";
-            lblDesde.Size = new Size(54, 20);
-            lblDesde.TabIndex = 2;
-            lblDesde.Text = "Desde:";
+            lblDesdeMed.AutoSize = true;
+            lblDesdeMed.Location = new Point(254, 119);
+            lblDesdeMed.Name = "lblDesdeMed";
+            lblDesdeMed.Size = new Size(54, 20);
+            lblDesdeMed.TabIndex = 2;
+            lblDesdeMed.Text = "Desde:";
             // 
-            // lblHasta
+            // lblHastaMed
             // 
-            lblHasta.AutoSize = true;
-            lblHasta.Location = new Point(258, 167);
-            lblHasta.Name = "lblHasta";
-            lblHasta.Size = new Size(50, 20);
-            lblHasta.TabIndex = 3;
-            lblHasta.Text = "Hasta:";
+            lblHastaMed.AutoSize = true;
+            lblHastaMed.Location = new Point(258, 167);
+            lblHastaMed.Name = "lblHastaMed";
+            lblHastaMed.Size = new Size(50, 20);
+            lblHastaMed.TabIndex = 3;
+            lblHastaMed.Text = "Hasta:";
             // 
-            // cmbMedico
+            // cmbMedicoMed
             // 
-            cmbMedico.FormattingEnabled = true;
-            cmbMedico.Location = new Point(319, 68);
-            cmbMedico.Name = "cmbMedico";
-            cmbMedico.Size = new Size(177, 28);
-            cmbMedico.TabIndex = 4;
+            cmbMedicoMed.FormattingEnabled = true;
+            cmbMedicoMed.Location = new Point(319, 68);
+            cmbMedicoMed.Name = "cmbMedicoMed";
+            cmbMedicoMed.Size = new Size(177, 28);
+            cmbMedicoMed.TabIndex = 4;
             // 
-            // dtpFechaDesde
+            // dtpFechaDesdeMed
             // 
-            dtpFechaDesde.Location = new Point(319, 114);
-            dtpFechaDesde.Name = "dtpFechaDesde";
-            dtpFechaDesde.Size = new Size(274, 27);
-            dtpFechaDesde.TabIndex = 5;
+            dtpFechaDesdeMed.Location = new Point(319, 114);
+            dtpFechaDesdeMed.Name = "dtpFechaDesdeMed";
+            dtpFechaDesdeMed.Size = new Size(274, 27);
+            dtpFechaDesdeMed.TabIndex = 5;
             // 
-            // dtpFechaHasta
+            // dtpFechaHastaMed
             // 
-            dtpFechaHasta.Location = new Point(319, 162);
-            dtpFechaHasta.Name = "dtpFechaHasta";
-            dtpFechaHasta.Size = new Size(274, 27);
-            dtpFechaHasta.TabIndex = 6;
+            dtpFechaHastaMed.Location = new Point(319, 162);
+            dtpFechaHastaMed.Name = "dtpFechaHastaMed";
+            dtpFechaHastaMed.Size = new Size(274, 27);
+            dtpFechaHastaMed.TabIndex = 6;
             // 
-            // btnConsultar
+            // btnConsultarMed
             // 
-            btnConsultar.Location = new Point(238, 213);
-            btnConsultar.Name = "btnConsultar";
-            btnConsultar.Size = new Size(149, 35);
-            btnConsultar.TabIndex = 7;
-            btnConsultar.Text = "Consultar";
-            btnConsultar.UseVisualStyleBackColor = true;
-            btnConsultar.Click += btnConsultar_Click;
+            btnConsultarMed.Location = new Point(238, 213);
+            btnConsultarMed.Name = "btnConsultarMed";
+            btnConsultarMed.Size = new Size(149, 35);
+            btnConsultarMed.TabIndex = 7;
+            btnConsultarMed.Text = "Consultar";
+            btnConsultarMed.UseVisualStyleBackColor = true;
+            btnConsultarMed.Click += btnConsultar_Click;
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(listBox2);
-            tabPage2.Controls.Add(label7);
-            tabPage2.Controls.Add(button2);
-            tabPage2.Controls.Add(dateTimePicker4);
-            tabPage2.Controls.Add(dateTimePicker3);
-            tabPage2.Controls.Add(label6);
-            tabPage2.Controls.Add(label5);
+            tabPage2.Controls.Add(lblFechaReporte);
+            tabPage2.Controls.Add(dtpDiaReporte);
+            tabPage2.Controls.Add(chartDiario);
+            tabPage2.Controls.Add(dgvReporteDiario);
+            tabPage2.Controls.Add(panel4);
+            tabPage2.Controls.Add(panel5);
+            tabPage2.Controls.Add(panel6);
+            tabPage2.Controls.Add(btnExportarPDFDia);
+            tabPage2.Controls.Add(btnConsultarDia);
             tabPage2.Location = new Point(4, 29);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
@@ -329,64 +348,141 @@
             tabPage2.Text = "Reporte por Día";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // listBox2
+            // chartDiario
             // 
-            listBox2.FormattingEnabled = true;
-            listBox2.Items.AddRange(new object[] { "REPORTE DE TURNOS POR DÍA", "---------------------------------------", "", "Período: 01/04/2026 - 05/04/2026", "", "Fecha        Registrados     Atendidos", "---------------------------------------", "01/04/2026        25              20", "02/04/2026        18              16", "03/04/2026        30              28", "04/04/2026        22              19", "05/04/2026        27              24", "", "---------------------------------------", "Generado: 10/04/2026 14:35", "Usuario: faustomariez", "" });
-            listBox2.Location = new Point(20, 240);
-            listBox2.Name = "listBox2";
-            listBox2.Size = new Size(366, 344);
-            listBox2.TabIndex = 6;
+            chartArea2.AxisX.Interval = 1D;
+            chartArea2.AxisX.IsLabelAutoFit = false;
+            chartArea2.AxisX.LabelStyle.Angle = -25;
+            chartArea2.AxisX.MajorGrid.Enabled = false;
+            chartArea2.AxisY.MajorGrid.LineColor = Color.FromArgb(230, 230, 230);
+            chartArea2.Name = "ChartArea1";
+            chartDiario.ChartAreas.Add(chartArea2);
+            legend2.Alignment = StringAlignment.Center;
+            legend2.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Top;
+            legend2.Name = "Legend1";
+            chartDiario.Legends.Add(legend2);
+            chartDiario.Location = new Point(396, 309);
+            chartDiario.Name = "chartDiario";
+            series5.ChartArea = "ChartArea1";
+            series5.Color = Color.FromArgb(0, 123, 255);
+            series5.IsValueShownAsLabel = true;
+            series5.Legend = "Legend1";
+            series5.Name = "Atendidos";
+            series6.ChartArea = "ChartArea1";
+            series6.Color = Color.FromArgb(220, 53, 69);
+            series6.IsValueShownAsLabel = true;
+            series6.Legend = "Legend1";
+            series6.Name = "Ausentes";
+            series7.ChartArea = "ChartArea1";
+            series7.Color = Color.FromArgb(108, 117, 125);
+            series7.IsValueShownAsLabel = true;
+            series7.Legend = "Legend1";
+            series7.Name = "Cancelados";
+            series8.ChartArea = "ChartArea1";
+            series8.Color = Color.FromArgb(255, 193, 7);
+            series8.IsValueShownAsLabel = true;
+            series8.Legend = "Legend1";
+            series8.Name = "Pendientes";
+            chartDiario.Series.Add(series5);
+            chartDiario.Series.Add(series6);
+            chartDiario.Series.Add(series7);
+            chartDiario.Series.Add(series8);
+            chartDiario.Size = new Size(345, 279);
+            chartDiario.TabIndex = 16;
+            chartDiario.Text = "chart1";
+            title2.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            title2.ForeColor = Color.FromArgb(0, 48, 73);
+            title2.Name = "Title1";
+            title2.Text = "Distribución de Turnos por Día";
+            chartDiario.Titles.Add(title2);
             // 
-            // label7
+            // dgvReporteDiario
             // 
-            label7.AutoSize = true;
-            label7.Location = new Point(20, 198);
-            label7.Name = "label7";
-            label7.Size = new Size(88, 20);
-            label7.TabIndex = 5;
-            label7.Text = "Vista Previa:";
+            dgvReporteDiario.AllowUserToAddRows = false;
+            dgvReporteDiario.AllowUserToDeleteRows = false;
+            dgvReporteDiario.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvReporteDiario.BackgroundColor = Color.White;
+            dgvReporteDiario.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvReporteDiario.Location = new Point(26, 309);
+            dgvReporteDiario.Name = "dgvReporteDiario";
+            dgvReporteDiario.ReadOnly = true;
+            dgvReporteDiario.RowHeadersVisible = false;
+            dgvReporteDiario.RowHeadersWidth = 51;
+            dgvReporteDiario.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvReporteDiario.Size = new Size(355, 279);
+            dgvReporteDiario.TabIndex = 30;
             // 
-            // button2
+            // panel4
             // 
-            button2.Location = new Point(114, 131);
-            button2.Name = "button2";
-            button2.Size = new Size(130, 42);
-            button2.TabIndex = 4;
-            button2.Text = "Generar Archivo";
-            button2.UseVisualStyleBackColor = true;
+            panel4.Controls.Add(lblKpiAusentismoDiario);
+            panel4.Location = new Point(582, 223);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(161, 39);
+            panel4.TabIndex = 29;
             // 
-            // dateTimePicker4
+            // lblKpiAusentismoDiario
             // 
-            dateTimePicker4.Location = new Point(98, 69);
-            dateTimePicker4.Name = "dateTimePicker4";
-            dateTimePicker4.Size = new Size(277, 27);
-            dateTimePicker4.TabIndex = 3;
+            lblKpiAusentismoDiario.AutoSize = true;
+            lblKpiAusentismoDiario.Location = new Point(41, 10);
+            lblKpiAusentismoDiario.Name = "lblKpiAusentismoDiario";
+            lblKpiAusentismoDiario.Size = new Size(50, 20);
+            lblKpiAusentismoDiario.TabIndex = 16;
+            lblKpiAusentismoDiario.Text = "label3";
             // 
-            // dateTimePicker3
+            // panel5
             // 
-            dateTimePicker3.Location = new Point(98, 20);
-            dateTimePicker3.Name = "dateTimePicker3";
-            dateTimePicker3.Size = new Size(277, 27);
-            dateTimePicker3.TabIndex = 2;
+            panel5.Controls.Add(lblKpiPromedioDiario);
+            panel5.Location = new Point(298, 223);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(185, 39);
+            panel5.TabIndex = 28;
             // 
-            // label6
+            // lblKpiPromedioDiario
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(24, 74);
-            label6.Name = "label6";
-            label6.Size = new Size(50, 20);
-            label6.TabIndex = 1;
-            label6.Text = "Hasta:";
+            lblKpiPromedioDiario.AutoSize = true;
+            lblKpiPromedioDiario.Location = new Point(3, 10);
+            lblKpiPromedioDiario.Name = "lblKpiPromedioDiario";
+            lblKpiPromedioDiario.Size = new Size(50, 20);
+            lblKpiPromedioDiario.TabIndex = 16;
+            lblKpiPromedioDiario.Text = "label2";
             // 
-            // label5
+            // panel6
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(20, 27);
-            label5.Name = "label5";
-            label5.Size = new Size(54, 20);
-            label5.TabIndex = 0;
-            label5.Text = "Desde:";
+            panel6.Controls.Add(lblKpiTotalDia);
+            panel6.Location = new Point(28, 223);
+            panel6.Name = "panel6";
+            panel6.Size = new Size(161, 39);
+            panel6.TabIndex = 17;
+            // 
+            // lblKpiTotalDia
+            // 
+            lblKpiTotalDia.AutoSize = true;
+            lblKpiTotalDia.Location = new Point(12, 10);
+            lblKpiTotalDia.Name = "lblKpiTotalDia";
+            lblKpiTotalDia.Size = new Size(50, 20);
+            lblKpiTotalDia.TabIndex = 1;
+            lblKpiTotalDia.Text = "label3";
+            // 
+            // btnExportarPDFDia
+            // 
+            btnExportarPDFDia.Enabled = false;
+            btnExportarPDFDia.Location = new Point(410, 141);
+            btnExportarPDFDia.Name = "btnExportarPDFDia";
+            btnExportarPDFDia.Size = new Size(149, 35);
+            btnExportarPDFDia.TabIndex = 27;
+            btnExportarPDFDia.Text = "Exportar PDF";
+            btnExportarPDFDia.UseVisualStyleBackColor = true;
+            btnExportarPDFDia.Click += btnExportarPDFDia_Click;
+            // 
+            // btnConsultarDia
+            // 
+            btnConsultarDia.Location = new Point(232, 141);
+            btnConsultarDia.Name = "btnConsultarDia";
+            btnConsultarDia.Size = new Size(149, 35);
+            btnConsultarDia.TabIndex = 24;
+            btnConsultarDia.Text = "Consultar";
+            btnConsultarDia.UseVisualStyleBackColor = true;
+            btnConsultarDia.Click += btnConsultarDia_Click;
             // 
             // btnVolver
             // 
@@ -397,6 +493,22 @@
             btnVolver.Text = "Volver";
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
+            // 
+            // dtpDiaReporte
+            // 
+            dtpDiaReporte.Location = new Point(285, 67);
+            dtpDiaReporte.Name = "dtpDiaReporte";
+            dtpDiaReporte.Size = new Size(274, 27);
+            dtpDiaReporte.TabIndex = 17;
+            // 
+            // lblFechaReporte
+            // 
+            lblFechaReporte.AutoSize = true;
+            lblFechaReporte.Location = new Point(235, 72);
+            lblFechaReporte.Name = "lblFechaReporte";
+            lblFechaReporte.Size = new Size(35, 20);
+            lblFechaReporte.TabIndex = 31;
+            lblFechaReporte.Text = "Día:";
             // 
             // FormReportes
             // 
@@ -423,6 +535,14 @@
             panel1.PerformLayout();
             tabPage2.ResumeLayout(false);
             tabPage2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)chartDiario).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvReporteDiario).EndInit();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
+            panel5.ResumeLayout(false);
+            panel5.PerformLayout();
+            panel6.ResumeLayout(false);
+            panel6.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -430,24 +550,20 @@
 
         private TabControl tabControl1;
         private TabPage tabPage1;
-        private DateTimePicker dtpFechaHasta;
-        private Button btnConsultar;
+        private DateTimePicker dtpFechaHastaMed;
+        private Button btnConsultarMed;
         private TabPage tabPage2;
-        private Label lblMedico;
-        private Label lblDesde;
-        private Label lblHasta;
-        private ComboBox cmbMedico;
-        private DateTimePicker dtpFechaDesde;
-        private Button button2;
+        private Label lblMedicoMed;
+        private Label lblDesdeMed;
+        private Label lblHastaMed;
+        private ComboBox cmbMedicoMed;
+        private DateTimePicker dtpFechaDesdeMed;
         private DateTimePicker dateTimePicker4;
         private DateTimePicker dateTimePicker3;
-        private Label label6;
-        private Label label5;
         private ListBox listBox2;
-        private Label label7;
-        private ComboBox cmbEspecialidad;
-        private Label lblEspecialidad;
-        private Button btnExportarPDF;
+        private ComboBox cmbEspecialidadMed;
+        private Label lblEspecialidadMed;
+        private Button btnExportarPDFMed;
         private Panel panel1;
         private DataGridView dgvReporteMedicos;
         private Panel panel3;
@@ -457,5 +573,17 @@
         private Label lblKpiAusentismoMedicos;
         private Label lblKpiEfectividadMedicos;
         private Button btnVolver;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartDiario;
+        private DataGridView dgvReporteDiario;
+        private Panel panel4;
+        private Label lblKpiAusentismoDiario;
+        private Panel panel5;
+        private Label lblKpiPromedioDiario;
+        private Panel panel6;
+        private Label lblKpiTotalDia;
+        private Button btnExportarPDFDia;
+        private Button btnConsultarDia;
+        private Label lblFechaReporte;
+        private DateTimePicker dtpDiaReporte;
     }
 }

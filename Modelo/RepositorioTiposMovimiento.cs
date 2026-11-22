@@ -46,7 +46,7 @@ namespace Modelo
 
         public bool TipoMovimientoRepetido(TipoMovimiento tipoMovimiento)
         {
-            return context.Tipos_Movimiento.Any(t => t.Nombre.ToUpper() == tipoMovimiento.Nombre.ToUpper() && t.TipoMovimientoId != tipoMovimiento.TipoMovimientoId);
+            return context.Tipos_Movimiento.Any(t => t.Nombre.Trim() == tipoMovimiento.Nombre.Trim() && t.TipoMovimientoId != tipoMovimiento.TipoMovimientoId);
         }
     }
 }

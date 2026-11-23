@@ -329,7 +329,7 @@ namespace Controladora
 
                 if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
                 {
-                    throw new InvalidOperationException("Lo sentimos, su turno fue cancelado ya que transcurrió el plazo de 24 horas previas");
+                    throw new Exception("Lo sentimos, su turno fue cancelado ya que transcurrió el plazo de 24 horas previas");
                 }
 
                 turno.RestaurarEstadoDesdeBD();

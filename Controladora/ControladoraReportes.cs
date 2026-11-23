@@ -29,24 +29,13 @@ namespace Controladora
         {
             using (var context = new Context())
             {
-                if (desde > hasta)
-                {
-                    throw new Exception("La fecha 'Desde' no puede ser mayor que la fecha 'Hasta'");
-                }
-
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioHorariosAtencion = new RepositorioHorariosAtencion(context);
 
-                // 1. Traemos los turnos filtrados del período
                 var turnos = repositorioTurnos.ObtenerTurnosPorRango(desde, hasta, idEspecialidad, idMedico);
-
-                // 2. Traemos todos los horarios de atención configurados para calcular la ocupación real de agenda
                 var horarios = repositorioHorariosAtencion.Listar();
 
-                // 3. Agrupamos los turnos por médico
-                var gruposPorMedico = turnos
-                    .GroupBy(t => new { t.MedicoId, Nombre = t.Medico.Usuario.NombreCompleto })
-                    .ToList();
+                var gruposPorMedico = turnos.GroupBy(t => new { t.MedicoId, Nombre = t.Medico.Usuario.NombreCompleto }).ToList();
 
                 var resultado = new List<ReporteMedicoDTO>();
 
@@ -60,13 +49,13 @@ namespace Controladora
 
                     int turnosNoCancelados = total - cancelados;
 
-                    // Indicador 1: % de turnos efectivamente atendidos sobre los no cancelados
+                    // % de turnos efectivamente atendidos sobre los no cancelados
                     double efectividad = turnosNoCancelados > 0 ? Math.Round((double)atendidos / turnosNoCancelados * 100, 1) : 0;
 
-                    // Indicador 2: % de ausentismo sobre el total agendado
+                    // % de ausentismo sobre el total agendado
                     double ausentismo = total > 0 ? Math.Round((double)ausentes / total * 100, 1) : 0;
 
-                    // Indicador 3: % de ocupación de su agenda disponible en el período
+                    // % de ocupación de su agenda disponible en el período
                     int capacidadTurnos = CalcularCapacidadAgenda(grupo.Key.MedicoId, desde, hasta, horarios);
                     double ocupacion = capacidadTurnos > 0 ? Math.Round((double)turnosNoCancelados / capacidadTurnos * 100, 1) : 0;
 
@@ -89,10 +78,108 @@ namespace Controladora
             }
         }
 
+        public List<ReporteFranjaHorariaDTO> GenerarReportePorFranjaHoraria(DateOnly desde, DateOnly hasta, int? idEspecialidad)
+        {
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+
+                var turnos = repositorioTurnos.ObtenerTurnosPorRango(desde, hasta, idEspecialidad, null);
+
+                if (!turnos.Any())
+                {
+                    return new List<ReporteFranjaHorariaDTO>();
+                }
+
+                int totalGeneral = turnos.Count;
+
+                // Defino las franjas horarias
+                var franjasBase = new List<(int Orden, string Nombre)>
+                {
+                    (1, "08:00 - 10:00"),
+                    (2, "10:00 - 12:00"),
+                    (3, "12:00 - 14:00"),
+                    (4, "14:00 - 16:00"),
+                    (5, "16:00 - 18:00"),
+                    (6, "18:00 - 20:00")
+                };
+
+                var resultado = new List<ReporteFranjaHorariaDTO>();
+
+                foreach (var franja in franjasBase)
+                {
+                    var turnosFranja = turnos.Where(t => ObtenerOrdenFranja(t.Hora) == franja.Orden).ToList();
+
+                    int total = turnosFranja.Count;
+                    int atendidos = turnosFranja.Count(t => t.EstadoTurnoId == 3);
+                    int ausentes = turnosFranja.Count(t => t.EstadoTurnoId == 4);
+                    int cancelados = turnosFranja.Count(t => t.EstadoTurnoId == 5);
+                    int activos = turnosFranja.Count(t => t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2); // Pendiente o confirmado
+
+                    int turnosNoCancelados = total - cancelados;
+
+                    // Qué porcentaje del total de turnos de la clínica cae en esta franja
+                    double participacionDemanda = totalGeneral > 0 ? Math.Round((double)total / totalGeneral * 100, 1) : 0;
+
+                    double efectividad = turnosNoCancelados > 0 ? Math.Round((double)atendidos / turnosNoCancelados * 100, 1) : 0;
+
+                    double ausentismo = total > 0 ? Math.Round((double)ausentes / total * 100, 1) : 0;
+
+                    resultado.Add(new ReporteFranjaHorariaDTO
+                    {
+                        Orden = franja.Orden,
+                        FranjaHoraria = franja.Nombre,
+                        TotalTurnos = total,
+                        Atendidos = atendidos,
+                        Ausentes = ausentes,
+                        Cancelados = cancelados,
+                        PendientesOConfirmados = activos,
+                        PorcentajeDemanda = participacionDemanda,
+                        PorcentajeEfectividad = efectividad,
+                        PorcentajeAusentismo = ausentismo
+                    });
+                }
+
+                return resultado.OrderBy(r => r.Orden).ToList();
+            }
+        }
+
+        private int ObtenerOrdenFranja(TimeOnly hora)
+        {
+            if (hora.Hour < 10)
+            {
+                return 1;      // 08:00 - 10:00
+            }
+            else if (hora.Hour < 12)
+            {
+                return 2;      // 10:00 - 12:00
+            }
+            else if (hora.Hour < 14)
+            {
+                return 3;      // 12:00 - 14:00
+            }
+            else if (hora.Hour < 16)
+            {
+                return 4;      // 14:00 - 16:00
+            }
+            else if (hora.Hour < 18)
+            {
+                return 5;      // 16:00 - 18:00
+            }
+            else
+            {
+                return 6;      // 18:00 - 20:00
+            }
+        }
+
         private int CalcularCapacidadAgenda(int idMedico, DateOnly desde, DateOnly hasta, IReadOnlyCollection<HorarioAtencion> horarios)
         {
             var horariosMedico = horarios.Where(h => h.MedicoId == idMedico).ToList();
-            if (!horariosMedico.Any()) return 0;
+
+            if (!horariosMedico.Any())
+            {
+                return 0;
+            }
 
             int capacidadTotal = 0;
 

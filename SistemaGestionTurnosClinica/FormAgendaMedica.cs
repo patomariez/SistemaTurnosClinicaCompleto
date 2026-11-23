@@ -163,20 +163,20 @@ namespace SistemaGestionTurnosClinica
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private async void btnConfirmarTurno_Click(object sender, EventArgs e)
         {
             if (turnoSeleccionado == null)
             {
-                MessageBox.Show("Recuerde seleccionar un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Recuerde seleccionar un turno de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             try
             {
                 // 1. Cambiamos el estado en la base de datos
-                ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
+                await ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
 
-                MessageBox.Show("Turno confirmado correctamente para pruebas.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Turno confirmado correctamente para pruebas", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 // 2. Actualizamos la grilla para reflejar el estado "Confirmado"
                 DateTime fechaElegida = dtpFecha.Value;

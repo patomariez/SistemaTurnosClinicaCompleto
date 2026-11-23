@@ -71,7 +71,7 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Especialidad"
             });
 
-            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual).ToList();
+            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && t.EstadoTurnoId == 1).ToList();
 
             dgvTurnos.DataSource = null;
 
@@ -92,7 +92,7 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaDesde = DateOnly.FromDateTime(dtpFechaDesde.Value);
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
-                var resultados = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta)
+                var resultados = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && t.EstadoTurnoId == 1)
                 .ToList();
 
                 dgvTurnos.DataSource = null;

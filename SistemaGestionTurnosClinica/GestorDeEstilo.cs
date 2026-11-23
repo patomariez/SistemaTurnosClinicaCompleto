@@ -33,20 +33,44 @@ namespace SistemaGestionTurnosClinica
                 else if (control is ComboBox cmb)
                 {
                     cmb.FlatStyle = FlatStyle.Flat;
+                    cmb.DropDownStyle = ComboBoxStyle.DropDownList;
                 }
                 // DATAGRIDVIEW
                 else if (control is DataGridView dgv)
                 {
                     dgv.BackgroundColor = Color.White;
-                    dgv.BorderStyle = BorderStyle.None;
-                    dgv.EnableHeadersVisualStyles = false; // Clave para poder pintar los títulos
+                    dgv.BorderStyle = BorderStyle.FixedSingle; // Define el contorno sobre el fondo gris
+                    dgv.EnableHeadersVisualStyles = false;
                     dgv.ColumnHeadersDefaultCellStyle.BackColor = ColorTranslator.FromHtml("#003049");
                     dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
                     dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-                    dgv.RowHeadersVisible = false; // Saca la columna gris inútil de la izquierda
+                    dgv.AlternatingRowsDefaultCellStyle.BackColor = ColorTranslator.FromHtml("#F8FAFC"); // Cebra suave
+                    dgv.RowHeadersVisible = false;
                     dgv.GridColor = SystemColors.ControlLight;
-                    dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect; // Para que al hacer clic se seleccione toda la fila
+                    dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                     dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                }
+                // PESTAÑA
+                else if (control is TabPage tab)
+                {
+                    tab.UseVisualStyleBackColor = false;
+                    tab.BackColor = Color.LightBlue;
+                }
+                // PANEL
+                else if (control is Panel pnl)
+                {
+                    if (pnl.BackColor == SystemColors.Control || pnl.BackColor == Color.White)
+                    {
+                        pnl.BackColor = ColorTranslator.FromHtml("#E2E8F0"); // Gris medio suave
+                    }
+                }
+                // CHART
+                else if (control is System.Windows.Forms.DataVisualization.Charting.Chart chart)
+                {
+                    chart.BackColor = Color.White;
+                    chart.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid;
+                    chart.BorderlineColor = Color.LightGray;
+                    chart.BorderlineWidth = 1;
                 }
 
                 // Si el control tiene más cosas adentro se vuelve a llamar a sí misma

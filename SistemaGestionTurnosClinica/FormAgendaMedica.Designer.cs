@@ -42,7 +42,7 @@
             btnVolver = new Button();
             btnMarcarAtendido = new Button();
             btnMarcarAusente = new Button();
-            button1 = new Button();
+            btnConfirmarTurno = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             SuspendLayout();
             // 
@@ -171,16 +171,16 @@
             btnMarcarAusente.UseVisualStyleBackColor = true;
             btnMarcarAusente.Click += btnMarcarAusente_Click;
             // 
-            // button1
+            // btnConfirmarTurno
             // 
-            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button1.Location = new Point(695, 46);
-            button1.Name = "button1";
-            button1.Size = new Size(158, 43);
-            button1.TabIndex = 9;
-            button1.Text = "CONFIRMAR TURNO";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            btnConfirmarTurno.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnConfirmarTurno.Location = new Point(695, 46);
+            btnConfirmarTurno.Name = "btnConfirmarTurno";
+            btnConfirmarTurno.Size = new Size(158, 43);
+            btnConfirmarTurno.TabIndex = 9;
+            btnConfirmarTurno.Text = "CONFIRMAR TURNO";
+            btnConfirmarTurno.UseVisualStyleBackColor = true;
+            btnConfirmarTurno.Click += btnConfirmarTurno_Click;
             // 
             // FormAgendaMedica
             // 
@@ -188,7 +188,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(865, 380);
-            Controls.Add(button1);
+            Controls.Add(btnConfirmarTurno);
             Controls.Add(btnMarcarAusente);
             Controls.Add(btnMarcarAtendido);
             Controls.Add(btnVolver);
@@ -221,6 +221,6 @@
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
-        private Button button1;
+        private Button btnConfirmarTurno;
     }
 }

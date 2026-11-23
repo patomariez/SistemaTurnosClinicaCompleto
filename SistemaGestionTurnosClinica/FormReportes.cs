@@ -22,11 +22,15 @@ namespace SistemaGestionTurnosClinica
     public partial class FormReportes : Form
     {
         private List<ReporteMedicoDTO> ultimoReporteMedicos = new List<ReporteMedicoDTO>();
+        private List<ReporteFranjaHorariaDTO> ultimoReporteFranja = new List<ReporteFranjaHorariaDTO>();
+        private string filtroEspecialidadFranjaAplicado = "Todas";
         private string filtroEspecialidadAplicado = "Todas";
         private string filtroMedicoAplicado = "Todos"; // Estos string son para la cabecera del PDF
         private DateOnly filtroDesdeAplicado;
         private DateOnly filtroHastaAplicado;
-
+        private DateOnly filtroDesdeFranjaAplicado;
+        private DateOnly filtroHastaFranjaAplicado;
+        
         public FormReportes()
         {
             InitializeComponent();
@@ -41,28 +45,37 @@ namespace SistemaGestionTurnosClinica
 
             CargarCombobox();
             RefrescarGrillaRepMedico(new List<ReporteMedicoDTO>());
-            //RefrescarGrillaRepDiario(new List<ReporteDiarioDTO>());
+
+            dtpFechaDesdeFranja.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            dtpFechaHastaFranja.Value = DateTime.Today;
+            RefrescarGrillaRepFranja(new List<ReporteFranjaHorariaDTO>());
         }
 
         public void CargarCombobox()
         {
+            var listaEspecialidades = ControladoraEspecialidades.Instancia.ListarEspecialidades().ToList();
+
             cmbEspecialidadMed.DataSource = null;
-            cmbEspecialidadMed.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
+            var especialidades = listaEspecialidades.Select(e => new { EspecialidadId = e.EspecialidadId, Nombre = e.Nombre }).ToList();
+            especialidades.Insert(0, new { EspecialidadId = 0, Nombre = "Todas" });
             cmbEspecialidadMed.DisplayMember = "Nombre";
             cmbEspecialidadMed.ValueMember = "EspecialidadId";
+            cmbEspecialidadMed.DataSource = especialidades;
             cmbEspecialidadMed.SelectedIndex = -1;
 
             var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
 
             cmbMedicoMed.DataSource = null;
-            cmbMedicoMed.DataSource = listaMedicos.Select(m => new
-            {
-                MedicoId = m.PersonaId,
-                NombreCompleto = m.Usuario.NombreCompleto
-            }).ToList();
+            cmbMedicoMed.DataSource = listaMedicos.Select(m => new {MedicoId = m.PersonaId,NombreCompleto = m.Usuario.NombreCompleto}).ToList();
             cmbMedicoMed.DisplayMember = "NombreCompleto";
             cmbMedicoMed.ValueMember = "MedicoId";
             cmbMedicoMed.SelectedIndex = -1;
+
+            cmbEspecialidadFranja.DataSource = null;
+            cmbEspecialidadFranja.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades().ToList();
+            cmbEspecialidadFranja.DisplayMember = "Nombre";
+            cmbEspecialidadFranja.ValueMember = "EspecialidadId";
+            cmbEspecialidadFranja.SelectedIndex = -1;
         }
 
         public void RefrescarGrillaRepMedico(List<ReporteMedicoDTO> resultados)
@@ -131,6 +144,72 @@ namespace SistemaGestionTurnosClinica
             dgvReporteMedicos.DataSource = resultados;
         }
 
+        public void RefrescarGrillaRepFranja(List<ReporteFranjaHorariaDTO> resultados)
+        {
+            dgvReporteFranja.AutoGenerateColumns = false;
+            dgvReporteFranja.Columns.Clear();
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "FranjaHoraria",
+                HeaderText = "Franja Horaria"
+            });
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "TotalTurnos",
+                HeaderText = "Total"
+            });
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Atendidos",
+                HeaderText = "Atendidos"
+            });
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Ausentes",
+                HeaderText = "Ausentes"
+            });
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Cancelados",
+                HeaderText = "Cancelados"
+            });
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "PendientesOConfirmados",
+                HeaderText = "Pend./Conf."
+            });
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "PorcentajeDemanda",
+                HeaderText = "% Demanda",
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "0.0'%'" }
+            });
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "PorcentajeEfectividad",
+                HeaderText = "Efectiv. %",
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "0.0'%'" }
+            });
+
+            dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "PorcentajeAusentismo",
+                HeaderText = "Ausent. %",
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "0.0'%'" }
+            });
+
+            dgvReporteFranja.DataSource = null;
+            dgvReporteFranja.DataSource = resultados;
+        }
+
         private void btnConsultar_Click(object sender, EventArgs e)
         {
             try
@@ -138,18 +217,24 @@ namespace SistemaGestionTurnosClinica
                 DateOnly desde = DateOnly.FromDateTime(dtpFechaDesdeMed.Value);
                 DateOnly hasta = DateOnly.FromDateTime(dtpFechaHastaMed.Value);
 
+                if (desde > hasta)
+                {
+                    MessageBox.Show("La fecha 'Desde' no puede ser mayor que la fecha 'Hasta'", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 int? idEspecialidad = null;
 
-                if (cmbEspecialidadMed.SelectedIndex >= 0)
+                if (cmbEspecialidadMed.SelectedValue is int idEsp && idEsp > 0)
                 {
-                    idEspecialidad = Convert.ToInt32(cmbEspecialidadMed.SelectedValue);
+                    idEspecialidad = idEsp;
                 }
 
                 int? idMedico = null;
 
-                if (cmbMedicoMed.SelectedIndex >= 0)
+                if (cmbMedicoMed.SelectedValue is int idMed && idMed > 0)
                 {
-                    idMedico = Convert.ToInt32(cmbMedicoMed.SelectedValue);
+                    idMedico = idMed;
                 }
 
                 List<ReporteMedicoDTO> resultados = ControladoraReportes.Instancia.GenerarReportePorMedico(desde, hasta, idEspecialidad, idMedico);
@@ -157,8 +242,8 @@ namespace SistemaGestionTurnosClinica
                 ultimoReporteMedicos = resultados;
                 filtroDesdeAplicado = desde;
                 filtroHastaAplicado = hasta;
-                filtroEspecialidadAplicado = cmbEspecialidadMed.SelectedIndex >= 0 ? cmbEspecialidadMed.Text : "Todas";
-                filtroMedicoAplicado = cmbMedicoMed.SelectedIndex >= 0 ? cmbMedicoMed.Text : "Todos";
+                filtroEspecialidadAplicado = cmbEspecialidadMed.Text;
+                filtroMedicoAplicado = cmbMedicoMed.Text;
 
                 RefrescarGrillaRepMedico(resultados);
                 ActualizarKpis(resultados);
@@ -371,11 +456,7 @@ namespace SistemaGestionTurnosClinica
                 var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad);
 
                 cmbMedicoMed.DataSource = null;
-                cmbMedicoMed.DataSource = listaMedicos.Select(m => new
-                {
-                    MedicoId = m.PersonaId,
-                    NombreCompleto = m.Usuario.NombreCompleto
-                }).ToList();
+                cmbMedicoMed.DataSource = listaMedicos.Select(m => new {MedicoId = m.PersonaId, NombreCompleto = m.Usuario.NombreCompleto}).ToList();
                 cmbMedicoMed.DisplayMember = "NombreCompleto";
                 cmbMedicoMed.ValueMember = "MedicoId";
                 cmbMedicoMed.SelectedIndex = -1;
@@ -389,12 +470,231 @@ namespace SistemaGestionTurnosClinica
 
         private void btnConsultarDia_Click(object sender, EventArgs e)
         {
+            try
+            {
+                DateOnly desde = DateOnly.FromDateTime(dtpFechaDesdeFranja.Value);
+                DateOnly hasta = DateOnly.FromDateTime(dtpFechaHastaFranja.Value);
 
+                if (desde > hasta)
+                {
+                    MessageBox.Show("La fecha 'Desde' no puede ser mayor que la fecha 'Hasta'", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int? idEspecialidad = null;
+
+                if (cmbEspecialidadFranja.SelectedIndex >= 0)
+                {
+                    idEspecialidad = Convert.ToInt32(cmbEspecialidadFranja.SelectedValue);
+                }
+
+                List<ReporteFranjaHorariaDTO> resultados = ControladoraReportes.Instancia
+                    .GenerarReportePorFranjaHoraria(desde, hasta, idEspecialidad);
+
+                ultimoReporteFranja = resultados;
+                filtroDesdeFranjaAplicado = desde;
+                filtroHastaFranjaAplicado = hasta;
+                filtroEspecialidadFranjaAplicado = cmbEspecialidadFranja.SelectedIndex >= 0 ? cmbEspecialidadFranja.Text : "Todas";
+
+                RefrescarGrillaRepFranja(resultados);
+                ActualizarKpisFranja(resultados);
+                ActualizarGraficoFranja(resultados);
+
+                btnExportarPDFFranja.Enabled = resultados.Any();
+
+                if (!resultados.Any())
+                {
+                    MessageBox.Show("No se encontraron turnos para los filtros seleccionados", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ActualizarKpisFranja(List<ReporteFranjaHorariaDTO> datos)
+        {
+            if (!datos.Any())
+            {
+                lblKpiTotalFranja.Text = "Total Turnos: 0";
+                lblKpiEfectividadFranja.Text = "Efectividad: 0,0%";
+                lblKpiAusentismoFranja.Text = "Ausentismo: 0,0%";
+                return;
+            }
+
+            int totalGeneral = datos.Sum(d => d.TotalTurnos);
+            int atendidosGeneral = datos.Sum(d => d.Atendidos);
+            int ausentesGeneral = datos.Sum(d => d.Ausentes);
+            int noCancelados = totalGeneral - datos.Sum(d => d.Cancelados);
+
+            double efectividadGlobal = noCancelados > 0 ? Math.Round((double)atendidosGeneral / noCancelados * 100, 1) : 0;
+            double ausentismoGlobal = totalGeneral > 0 ? Math.Round((double)ausentesGeneral / totalGeneral * 100, 1) : 0;
+
+            lblKpiTotalFranja.Text = $"Total Turnos: {totalGeneral}";
+            lblKpiEfectividadFranja.Text = $"Efectividad: {efectividadGlobal:0.0}%";
+            lblKpiAusentismoFranja.Text = $"Ausentismo: {ausentismoGlobal:0.0}%";
+        }
+
+        private void ActualizarGraficoFranja(List<ReporteFranjaHorariaDTO> datos)
+        {
+            chartFranja.Series["Atendidos"].Points.Clear();
+            chartFranja.Series["Ausentes"].Points.Clear();
+            chartFranja.Series["Cancelados"].Points.Clear();
+            chartFranja.Series["Pendientes"].Points.Clear();
+
+            foreach (var item in datos)
+            {
+                chartFranja.Series["Atendidos"].Points.AddXY(item.FranjaHoraria, item.Atendidos);
+                chartFranja.Series["Ausentes"].Points.AddXY(item.FranjaHoraria, item.Ausentes);
+                chartFranja.Series["Cancelados"].Points.AddXY(item.FranjaHoraria, item.Cancelados);
+                chartFranja.Series["Pendientes"].Points.AddXY(item.FranjaHoraria, item.PendientesOConfirmados);
+            }
         }
 
         private void btnExportarPDFDia_Click(object sender, EventArgs e)
         {
+            try
+            {
+                if (!ultimoReporteFranja.Any())
+                {
+                    MessageBox.Show("Recuerde consultar un reporte antes de exportar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
+                using (SaveFileDialog sfd = new SaveFileDialog())
+                {
+                    sfd.Filter = "Archivo PDF (*.pdf)|*.pdf";
+                    sfd.FileName = $"Reporte_FranjaHoraria_{DateTime.Now:yyyyMMdd_HHmm}.pdf";
+
+                    if (sfd.ShowDialog() == DialogResult.OK)
+                    {
+                        GenerarPDFReporteFranja(sfd.FileName);
+                        MessageBox.Show("Reporte exportado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        Process.Start(new ProcessStartInfo(sfd.FileName) { UseShellExecute = true });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void GenerarPDFReporteFranja(string rutaArchivo)
+        {
+            byte[] imagenGrafico;
+            using (var ms = new MemoryStream())
+            {
+                chartFranja.SaveImage(ms, ChartImageFormat.Png);
+                imagenGrafico = ms.ToArray();
+            }
+
+            string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null
+                ? Sesion.Instancia.UsuarioLogueado.NombreUsuario
+                : "Sistema";
+
+            Document.Create(container =>
+            {
+                container.Page(page =>
+                {
+                    page.Size(PageSizes.A4.Landscape());
+                    page.Margin(1.5f, Unit.Centimetre);
+                    page.PageColor(Colors.White);
+                    page.DefaultTextStyle(x => x.FontSize(10).FontFamily(Fonts.Lato));
+
+                    // CABECERA CON LOS FILTROS UTILIZADOS
+                    page.Header().Column(col =>
+                    {
+                        col.Item().Row(row =>
+                        {
+                            row.RelativeItem().Text("CLÍNICA DOCTURNO - REPORTE DE DEMANDA Y AUSENTISMO POR FRANJA HORARIA")
+                                .SemiBold().FontSize(13).FontColor(Colors.Blue.Darken3);
+
+                            row.ConstantItem(200).AlignRight().Text($"Emitido: {DateTime.Now:dd/MM/yyyy HH:mm}\nUsuario: {usuarioGenerador}")
+                                .FontSize(9).FontColor(Colors.Grey.Darken1);
+                        });
+
+                        col.Item().PaddingTop(6).Background(Colors.Grey.Lighten4).Padding(8).Row(row =>
+                        {
+                            row.RelativeItem().Text(t =>
+                            {
+                                t.Span("Filtros Aplicados  |  ").SemiBold();
+                                t.Span("Período: ").SemiBold();
+                                t.Span($"{filtroDesdeFranjaAplicado:dd/MM/yyyy} al {filtroHastaFranjaAplicado:dd/MM/yyyy}    ");
+                                t.Span("Especialidad: ").SemiBold();
+                                t.Span($"{filtroEspecialidadFranjaAplicado}");
+                            });
+                        });
+
+                        col.Item().PaddingTop(6).LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
+                    });
+
+                    // CUERPO: KPIs + Tabla + Gráfico
+                    page.Content().PaddingVertical(10).Column(col =>
+                    {
+                        col.Spacing(12);
+
+                        col.Item().Row(row =>
+                        {
+                            row.Spacing(10);
+                            row.RelativeItem().Border(1).BorderColor(Colors.Grey.Lighten2).Padding(6).Text(lblKpiTotalFranja.Text).SemiBold();
+                            row.RelativeItem().Border(1).BorderColor(Colors.Grey.Lighten2).Padding(6).Text(lblKpiEfectividadFranja.Text).SemiBold();
+                            row.RelativeItem().Border(1).BorderColor(Colors.Grey.Lighten2).Padding(6).Text(lblKpiAusentismoFranja.Text).SemiBold();
+                        });
+
+                        col.Item().Table(table =>
+                        {
+                            table.ColumnsDefinition(columns =>
+                            {
+                                columns.RelativeColumn(2.4f); // Franja Horaria
+                                columns.RelativeColumn(1);    // Total
+                                columns.RelativeColumn(1);    // Atendidos
+                                columns.RelativeColumn(1);    // Ausentes
+                                columns.RelativeColumn(1);    // Cancelados
+                                columns.RelativeColumn(1.1f); // Pend./Conf.
+                                columns.RelativeColumn(1.2f); // % Demanda
+                                columns.RelativeColumn(1.3f); // % Efectividad
+                                columns.RelativeColumn(1.3f); // % Ausentismo
+                            });
+
+                            table.Header(header =>
+                            {
+                                string[] titulos = { "Franja Horaria", "Total", "Atendidos", "Ausentes", "Cancelados", "Pend./Conf.", "% Demanda", "% Efectividad", "% Ausentismo" };
+                                foreach (var titulo in titulos)
+                                {
+                                    header.Cell().Background(Colors.Blue.Darken3).Padding(5)
+                                        .Text(titulo).FontColor(Colors.White).SemiBold().FontSize(9);
+                                }
+                            });
+
+                            foreach (var item in ultimoReporteFranja)
+                            {
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.FranjaHoraria);
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.TotalTurnos.ToString());
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.Atendidos.ToString());
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.Ausentes.ToString());
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.Cancelados.ToString());
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.PendientesOConfirmados.ToString());
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text($"{item.PorcentajeDemanda:0.0}%");
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text($"{item.PorcentajeEfectividad:0.0}%");
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text($"{item.PorcentajeAusentismo:0.0}%");
+                            }
+                        });
+
+                        col.Item().PaddingTop(5).AlignCenter().Height(210).Image(imagenGrafico).FitArea();
+                    });
+
+                    page.Footer().AlignCenter().Text(x =>
+                    {
+                        x.Span("Sistema de Gestión de Turnos DocTurno - Página ");
+                        x.CurrentPageNumber();
+                        x.Span(" de ");
+                        x.TotalPages();
+                    });
+                });
+            })
+            .GeneratePdf(rutaArchivo);
         }
     }
 }

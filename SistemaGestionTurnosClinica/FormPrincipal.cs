@@ -21,22 +21,24 @@ namespace SistemaGestionTurnosClinica
         public FormPrincipal()
         {
             InitializeComponent();
-            // 1. Meter Usuarios, Grupos y Acciones adentro de Seguridad (al principio)
+
+            // Agrupo usuarios, grupos y acciones en seguridad
             seguridadToolStripMenuItem.DropDownItems.Insert(0, accionesToolStripMenuItem);
             seguridadToolStripMenuItem.DropDownItems.Insert(0, gruposToolStripMenuItem);
             seguridadToolStripMenuItem.DropDownItems.Insert(0, usuariosToolStripMenuItem);
 
-            // 2. Meter Especialidades, Obras Sociales y Tipo Sanguíneo adentro de Parámetros (al principio)
+            // Agrupo especialidades, obras sociales y tipo sanguíneo en parámetros
             parámetrosToolStripMenuItem.DropDownItems.Insert(0, tipoSanguíneoToolStripMenuItem);
             parámetrosToolStripMenuItem.DropDownItems.Insert(0, obrasSocialesToolStripMenuItem);
             parámetrosToolStripMenuItem.DropDownItems.Insert(0, especialidadesToolStripMenuItem);
 
-            // 3. Meter Horarios de Atención adentro de Médicos (al final)
+            // Agrego horarios de atención a médicos
             médicosToolStripMenuItem.DropDownItems.Add(horariosDeAtenciónToolStripMenuItem);
              
-            // 4. Ubicar Seguridad y Parámetros al principio de la barra superior
+            // Muevo seguridad y parámetros al principio
             menuStrip1.Items.Insert(0, parámetrosToolStripMenuItem);
             menuStrip1.Items.Insert(0, seguridadToolStripMenuItem);
+
             GestorDeEstilo.AplicarEstiloMenuPrincipal(this);
         }
 
@@ -74,6 +76,7 @@ namespace SistemaGestionTurnosClinica
                 médicosToolStripMenuItem.Visible = true;
             }
 
+            // Llamada para cancelar turnos cuando falte menos de 24 horas
             await ControladoraTurnos.Instancia.CancelarTurnosNoConfirmadosAsync();
 
             timerVencimiento.Interval = 300000; // 5 Minutos
@@ -85,7 +88,6 @@ namespace SistemaGestionTurnosClinica
             var usuario = Sesion.Instancia.UsuarioLogueado;
             if (usuario == null) return;
 
-            // Recorremos la barra principal (Nivel 1) y dejamos que la recursividad haga el resto
             foreach (ToolStripItem item in menuStrip1.Items)
             {
                 if (item is ToolStripMenuItem menuPrincipal)
@@ -95,20 +97,17 @@ namespace SistemaGestionTurnosClinica
             }
         }
 
-        // Este es el método que viaja por las ramas del menú
         private bool EvaluarPermisosRecursivo(ToolStripMenuItem menuItem, Usuario usuario)
         {
             bool esVisible = false;
             bool tieneTag = menuItem.Tag != null && !string.IsNullOrWhiteSpace(menuItem.Tag.ToString());
 
-            // 1. Si TIENE Tag, su visibilidad depende estrictamente del permiso (Igual a tu código)
             if (tieneTag)
             {
                 string nombrePermiso = menuItem.Tag.ToString().Trim();
                 esVisible = usuario.TieneAcceso(nombrePermiso);
             }
 
-            // 2. Evaluamos si tiene hijos hacia adentro (Nivel 2, 3, 4...)
             bool tieneHijosVisibles = false;
 
             if (menuItem.HasDropDownItems)
@@ -119,7 +118,6 @@ namespace SistemaGestionTurnosClinica
 
                     if (subOpcion is ToolStripMenuItem hijoMenu)
                     {
-                        // Llamada recursiva: evaluamos al hijo y vemos si sobrevivió
                         if (EvaluarPermisosRecursivo(hijoMenu, usuario))
                         {
                             tieneHijosVisibles = true;
@@ -127,19 +125,18 @@ namespace SistemaGestionTurnosClinica
                     }
                 }
 
-                // 3. LA REGLA DEL CONTENEDOR: Si este ítem NO tenía Tag (ej: menú "Obras Sociales"),
-                // solo se muestra si al menos uno de sus hijos quedó habilitado.
+                // El módulo se muestra si tiene al menos una acción hija
                 if (!tieneTag)
                 {
                     esVisible = tieneHijosVisibles;
                 }
             }
 
-            // Aplicamos el resultado al ítem
             menuItem.Visible = esVisible;
 
-            return esVisible; // Le avisamos al menú de arriba si quedamos visibles
+            return esVisible;
         }
+
         /*private void AplicarSeguridad()
         {
             var usuario = Sesion.Instancia.UsuarioLogueado;

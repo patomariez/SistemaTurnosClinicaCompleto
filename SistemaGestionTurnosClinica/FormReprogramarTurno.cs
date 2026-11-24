@@ -85,8 +85,7 @@ namespace SistemaGestionTurnosClinica
 
                 await ControladoraTurnos.Instancia.ReprogramarTurno(turnoAReprogramar.TurnoId, fechaSeleccionada.Value, horaSeleccionada.Value);
 
-                MessageBox.Show($"Turno reprogramado exitosamente para el {fechaSeleccionada:dd/MM/yyyy} a las {horaSeleccionada:HH:mm}.",
-                                "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"Turno reprogramado exitosamente para el {fechaSeleccionada:dd/MM/yyyy} a las {horaSeleccionada:HH:mm}.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
             }

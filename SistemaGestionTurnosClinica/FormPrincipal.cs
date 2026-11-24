@@ -34,7 +34,7 @@ namespace SistemaGestionTurnosClinica
 
             // Agrego horarios de atención a médicos
             médicosToolStripMenuItem.DropDownItems.Add(horariosDeAtenciónToolStripMenuItem);
-             
+
             // Muevo seguridad y parámetros al principio
             menuStrip1.Items.Insert(0, parámetrosToolStripMenuItem);
             menuStrip1.Items.Insert(0, seguridadToolStripMenuItem);
@@ -721,6 +721,22 @@ namespace SistemaGestionTurnosClinica
         {
             var formularioReportes = new FormReportes();
             formularioReportes.ShowDialog();
+        }
+
+        private void FormPrincipal_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            DialogResult respuesta = MessageBox.Show(
+                "Si cierra el programa su sesión se cerrará también\n\n" +
+                "¿Desea cerrar el programa de todas formas?\n", "Cierre de sesión", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (respuesta == DialogResult.Yes)
+            {
+                ControladoraUsuarios.Instancia.CerrarSesion();
+            }
+            else if (respuesta == DialogResult.No)
+            {
+                e.Cancel = true;
+            }
         }
     }
 }

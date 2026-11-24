@@ -1,6 +1,7 @@
 ﻿using Controladora;
 using Entidades.Core;
 using Entidades.Parámetros;
+using Entidades.Personas;
 using Entidades.Seguridad;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -23,14 +24,19 @@ namespace SistemaGestionTurnosClinica
     {
         private List<ReporteMedicoDTO> ultimoReporteMedicos = new List<ReporteMedicoDTO>();
         private List<ReporteFranjaHorariaDTO> ultimoReporteFranja = new List<ReporteFranjaHorariaDTO>();
+        private List<ReporteAuditoriaDTO> ultimoReporteAuditoria = new List<ReporteAuditoriaDTO>();
         private string filtroEspecialidadFranjaAplicado = "Todas";
         private string filtroEspecialidadAplicado = "Todas";
-        private string filtroMedicoAplicado = "Todos"; // Estos string son para la cabecera del PDF
+        private string filtroMedicoAplicado = "Todos";
+        private string filtroUsuarioAuditoriaAplicado = "Todos";
+        private string filtroTipoMovimientoAuditoriaAplicado = "Todos"; // Estos string son para la cabecera del PDF
         private DateOnly filtroDesdeAplicado;
         private DateOnly filtroHastaAplicado;
         private DateOnly filtroDesdeFranjaAplicado;
         private DateOnly filtroHastaFranjaAplicado;
-        
+        private DateOnly filtroDesdeAuditoriaAplicado;
+        private DateOnly filtroHastaAuditoriaAplicado;
+
         public FormReportes()
         {
             InitializeComponent();
@@ -49,33 +55,48 @@ namespace SistemaGestionTurnosClinica
             dtpFechaDesdeFranja.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
             dtpFechaHastaFranja.Value = DateTime.Today;
             RefrescarGrillaRepFranja(new List<ReporteFranjaHorariaDTO>());
+
+            dtpFechaDesdeAuditoria.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            dtpFechaHastaAuditoria.Value = DateTime.Today;
+            RefrescarGrillaRepAuditoria(new List<ReporteAuditoriaDTO>());
         }
 
         public void CargarCombobox()
         {
             var listaEspecialidades = ControladoraEspecialidades.Instancia.ListarEspecialidades().ToList();
-
-            cmbEspecialidadMed.DataSource = null;
             var especialidades = listaEspecialidades.Select(e => new { EspecialidadId = e.EspecialidadId, Nombre = e.Nombre }).ToList();
             especialidades.Insert(0, new { EspecialidadId = 0, Nombre = "Todas" });
+
+            cmbEspecialidadMed.DataSource = null;
             cmbEspecialidadMed.DisplayMember = "Nombre";
             cmbEspecialidadMed.ValueMember = "EspecialidadId";
             cmbEspecialidadMed.DataSource = especialidades;
             cmbEspecialidadMed.SelectedIndex = -1;
 
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
-
-            cmbMedicoMed.DataSource = null;
-            cmbMedicoMed.DataSource = listaMedicos.Select(m => new {MedicoId = m.PersonaId,NombreCompleto = m.Usuario.NombreCompleto}).ToList();
-            cmbMedicoMed.DisplayMember = "NombreCompleto";
-            cmbMedicoMed.ValueMember = "MedicoId";
-            cmbMedicoMed.SelectedIndex = -1;
-
             cmbEspecialidadFranja.DataSource = null;
-            cmbEspecialidadFranja.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades().ToList();
             cmbEspecialidadFranja.DisplayMember = "Nombre";
             cmbEspecialidadFranja.ValueMember = "EspecialidadId";
+            cmbEspecialidadFranja.DataSource = especialidades;
             cmbEspecialidadFranja.SelectedIndex = -1;
+
+            var listaUsuariosAud = ControladoraUsuarios.Instancia.ListarUsuarios().Select(u => new { UsuarioId = u.UsuarioId, NombreUsuario = u.NombreUsuario }).ToList();
+            listaUsuariosAud.Insert(0, new { UsuarioId = -1, NombreUsuario = "SISTEMA" });
+            listaUsuariosAud.Insert(0, new { UsuarioId = 0, NombreUsuario = "Todos" });
+
+            cmbUsuario.DataSource = null;
+            cmbUsuario.DisplayMember = "NombreUsuario";
+            cmbUsuario.ValueMember = "UsuarioId";
+            cmbUsuario.DataSource = listaUsuariosAud;
+            cmbUsuario.SelectedIndex = 0;
+
+            var listaTiposMovimiento = ControladoraTiposMovimiento.Instancia.ListarTiposMovimiento().Select(t => new { TipoMovimientoId = t.TipoMovimientoId, Nombre = t.Nombre }).ToList();
+            listaTiposMovimiento.Insert(0, new { TipoMovimientoId = 0, Nombre = "Todos" });
+
+            cmbTipoMovimiento.DataSource = null;
+            cmbTipoMovimiento.DisplayMember = "Nombre";
+            cmbTipoMovimiento.ValueMember = "TipoMovimientoId";
+            cmbTipoMovimiento.DataSource = listaTiposMovimiento;
+            cmbTipoMovimiento.SelectedIndex = 0;
         }
 
         public void RefrescarGrillaRepMedico(List<ReporteMedicoDTO> resultados)
@@ -208,6 +229,51 @@ namespace SistemaGestionTurnosClinica
 
             dgvReporteFranja.DataSource = null;
             dgvReporteFranja.DataSource = resultados;
+        }
+
+        public void RefrescarGrillaRepAuditoria(List<ReporteAuditoriaDTO> resultados)
+        {
+            dgvReporteAuditoria.AutoGenerateColumns = false;
+            dgvReporteAuditoria.Columns.Clear();
+
+            dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "FechaHoraMovimiento",
+                HeaderText = "Fecha y Hora",
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm:ss" },
+                FillWeight = 16
+            });
+
+            dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Modulo",
+                HeaderText = "Módulo",
+                FillWeight = 11
+            });
+
+            dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "TipoMovimiento",
+                HeaderText = "Movimiento",
+                FillWeight = 14
+            });
+
+            dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Usuario",
+                HeaderText = "Usuario",
+                FillWeight = 15
+            });
+
+            dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Detalle",
+                HeaderText = "Detalle de la Operación",
+                FillWeight = 44
+            });
+
+            dgvReporteAuditoria.DataSource = null;
+            dgvReporteAuditoria.DataSource = resultados;
         }
 
         private void btnConsultar_Click(object sender, EventArgs e)
@@ -450,15 +516,26 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbEspecialidad_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbEspecialidadMed.SelectedItem is Especialidad especialidadSeleccionada)
+            if (cmbEspecialidadMed.SelectedValue is int idEspecialidad)
             {
-                int idEspecialidad = especialidadSeleccionada.EspecialidadId;
-                var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad);
+                var listaMedicos = new List<Medico>();
+
+                if (idEspecialidad == 0)
+                {
+                    listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario().ToList();
+                }
+                else
+                {
+                    listaMedicos = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).ToList();
+                }
+
 
                 cmbMedicoMed.DataSource = null;
-                cmbMedicoMed.DataSource = listaMedicos.Select(m => new {MedicoId = m.PersonaId, NombreCompleto = m.Usuario.NombreCompleto}).ToList();
+                var medicos = listaMedicos.Select(m => new { MedicoId = m.PersonaId, NombreCompleto = m.Usuario.NombreCompleto }).ToList();
+                medicos.Insert(0, new { MedicoId = 0, NombreCompleto = "Todos" });
                 cmbMedicoMed.DisplayMember = "NombreCompleto";
                 cmbMedicoMed.ValueMember = "MedicoId";
+                cmbMedicoMed.DataSource = medicos;
                 cmbMedicoMed.SelectedIndex = -1;
             }
         }
@@ -483,18 +560,17 @@ namespace SistemaGestionTurnosClinica
 
                 int? idEspecialidad = null;
 
-                if (cmbEspecialidadFranja.SelectedIndex >= 0)
+                if (cmbEspecialidadFranja.SelectedValue is int idEsp && idEsp > 0)
                 {
-                    idEspecialidad = Convert.ToInt32(cmbEspecialidadFranja.SelectedValue);
+                    idEspecialidad = idEsp;
                 }
 
-                List<ReporteFranjaHorariaDTO> resultados = ControladoraReportes.Instancia
-                    .GenerarReportePorFranjaHoraria(desde, hasta, idEspecialidad);
+                List<ReporteFranjaHorariaDTO> resultados = ControladoraReportes.Instancia.GenerarReportePorFranjaHoraria(desde, hasta, idEspecialidad);
 
                 ultimoReporteFranja = resultados;
                 filtroDesdeFranjaAplicado = desde;
                 filtroHastaFranjaAplicado = hasta;
-                filtroEspecialidadFranjaAplicado = cmbEspecialidadFranja.SelectedIndex >= 0 ? cmbEspecialidadFranja.Text : "Todas";
+                filtroEspecialidadFranjaAplicado = cmbEspecialidadFranja.Text;
 
                 RefrescarGrillaRepFranja(resultados);
                 ActualizarKpisFranja(resultados);
@@ -538,10 +614,14 @@ namespace SistemaGestionTurnosClinica
 
         private void ActualizarGraficoFranja(List<ReporteFranjaHorariaDTO> datos)
         {
-            chartFranja.Series["Atendidos"].Points.Clear();
-            chartFranja.Series["Ausentes"].Points.Clear();
-            chartFranja.Series["Cancelados"].Points.Clear();
-            chartFranja.Series["Pendientes"].Points.Clear();
+            foreach (var serie in chartFranja.Series)
+            {
+                serie.Points.Clear();
+                serie.IsXValueIndexed = true; // Separa las 6 franjas a lo largo del eje X
+            }
+
+            chartFranja.ChartAreas[0].AxisX.Interval = 1;
+            chartFranja.ChartAreas[0].AxisX.LabelStyle.Angle = 0;
 
             foreach (var item in datos)
             {
@@ -583,11 +663,35 @@ namespace SistemaGestionTurnosClinica
 
         private void GenerarPDFReporteFranja(string rutaArchivo)
         {
-            byte[] imagenGrafico;
+            /*byte[] imagenGrafico;
             using (var ms = new MemoryStream())
             {
                 chartFranja.SaveImage(ms, ChartImageFormat.Png);
                 imagenGrafico = ms.ToArray();
+            }*/
+            byte[] imagenGrafico;
+            DockStyle dockOriginal = chartFranja.Dock;
+            System.Drawing.Size tamanoOriginal = chartFranja.Size;
+            Point ubicacionOriginal = chartFranja.Location;
+
+            try
+            {
+                // Expandimos temporalmente el gráfico a formato panorámico para el PDF
+                chartFranja.Dock = DockStyle.None;
+                chartFranja.Size = new System.Drawing.Size(1050, 320);
+
+                using (var ms = new MemoryStream())
+                {
+                    chartFranja.SaveImage(ms, ChartImageFormat.Png);
+                    imagenGrafico = ms.ToArray();
+                }
+            }
+            finally
+            {
+                // Restauramos su tamaño y posición original en el formulario
+                chartFranja.Size = tamanoOriginal;
+                chartFranja.Location = ubicacionOriginal;
+                chartFranja.Dock = dockOriginal;
             }
 
             string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null
@@ -683,6 +787,204 @@ namespace SistemaGestionTurnosClinica
                         });
 
                         col.Item().PaddingTop(5).AlignCenter().Height(210).Image(imagenGrafico).FitArea();
+                    });
+
+                    page.Footer().AlignCenter().Text(x =>
+                    {
+                        x.Span("Sistema de Gestión de Turnos DocTurno - Página ");
+                        x.CurrentPageNumber();
+                        x.Span(" de ");
+                        x.TotalPages();
+                    });
+                });
+            })
+            .GeneratePdf(rutaArchivo);
+        }
+
+        private void btnConsultarAuditoria_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DateOnly desde = DateOnly.FromDateTime(dtpFechaDesdeAuditoria.Value);
+                DateOnly hasta = DateOnly.FromDateTime(dtpFechaHastaAuditoria.Value);
+
+                if (desde > hasta)
+                {
+                    MessageBox.Show("La fecha 'Desde' no puede ser mayor que la fecha 'Hasta'", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                int? idUsuario = null;
+
+                if (cmbUsuario.SelectedValue is int idUsu && idUsu != 0)
+                {
+                    idUsuario = idUsu;
+                }
+
+                int? idTipoMovimiento = null;
+
+                if (cmbTipoMovimiento.SelectedValue is int idTipo && idTipo > 0)
+                {
+                    idTipoMovimiento = idTipo;
+                }
+
+                List<ReporteAuditoriaDTO> resultados = ControladoraReportes.Instancia.GenerarReporteAuditoria(desde, hasta, idUsuario, idTipoMovimiento);
+
+                ultimoReporteAuditoria = resultados;
+                filtroDesdeAuditoriaAplicado = desde;
+                filtroHastaAuditoriaAplicado = hasta;
+                filtroUsuarioAuditoriaAplicado = cmbUsuario.Text;
+                filtroTipoMovimientoAuditoriaAplicado = cmbTipoMovimiento.Text;
+
+                RefrescarGrillaRepAuditoria(resultados);
+                ActualizarKpisAuditoria(resultados);
+
+                btnExportarPDFAuditoria.Enabled = resultados.Any();
+
+                if (!resultados.Any())
+                {
+                    MessageBox.Show("No se encontraron registros de auditoría para los filtros seleccionados", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ActualizarKpisAuditoria(List<ReporteAuditoriaDTO> datos)
+        {
+            if (!datos.Any())
+            {
+                lblKpiTotalAuditoria.Text = "Total Eventos: 0";
+                lblKpiTurnosAuditoria.Text = "Mov. Turnos: 0";
+                lblKpiSesionesAuditoria.Text = "Accesos (Login/Logout): 0";
+                return;
+            }
+
+            int totalEventos = datos.Count;
+            int movTurnos = datos.Count(d => d.Modulo == "Turnos");
+            int movSesiones = datos.Count(d => d.Modulo == "Sesiones");
+
+            lblKpiTotalAuditoria.Text = $"Total Eventos: {totalEventos}";
+            lblKpiTurnosAuditoria.Text = $"Mov. Turnos: {movTurnos}";
+            lblKpiSesionesAuditoria.Text = $"Accesos (Login/Logout): {movSesiones}";
+        }
+
+        private void btnExportarPDFAuditoria_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (!ultimoReporteAuditoria.Any())
+                {
+                    MessageBox.Show("Recuerde consultar un reporte antes de exportar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                using (SaveFileDialog sfd = new SaveFileDialog())
+                {
+                    sfd.Filter = "Archivo PDF (*.pdf)|*.pdf";
+                    sfd.FileName = $"Reporte_Auditoria_{DateTime.Now:yyyyMMdd_HHmm}.pdf";
+
+                    if (sfd.ShowDialog() == DialogResult.OK)
+                    {
+                        GenerarPDFReporteAuditoria(sfd.FileName);
+                        MessageBox.Show("Reporte exportado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        Process.Start(new ProcessStartInfo(sfd.FileName) { UseShellExecute = true });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void GenerarPDFReporteAuditoria(string rutaArchivo)
+        {
+            string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.NombreUsuario : "Sistema";
+
+            Document.Create(container =>
+            {
+                container.Page(page =>
+                {
+                    page.Size(PageSizes.A4.Landscape());
+                    page.Margin(1.5f, Unit.Centimetre);
+                    page.PageColor(Colors.White);
+                    page.DefaultTextStyle(x => x.FontSize(9.5f).FontFamily(Fonts.Lato));
+
+                    // CABECERA CON FILTROS APLICADOS
+                    page.Header().Column(col =>
+                    {
+                        col.Item().Row(row =>
+                        {
+                            row.RelativeItem().Text("CLÍNICA DOCTURNO - REPORTE DE AUDITORÍA Y TRAZABILIDAD")
+                                .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
+
+                            row.ConstantItem(200).AlignRight().Text($"Emitido: {DateTime.Now:dd/MM/yyyy HH:mm}\nUsuario: {usuarioGenerador}")
+                                .FontSize(9).FontColor(Colors.Grey.Darken1);
+                        });
+
+                        col.Item().PaddingTop(6).Background(Colors.Grey.Lighten4).Padding(8).Row(row =>
+                        {
+                            row.RelativeItem().Text(t =>
+                            {
+                                t.Span("Filtros Aplicados  |  ").SemiBold();
+                                t.Span("Período: ").SemiBold();
+                                t.Span($"{filtroDesdeAuditoriaAplicado:dd/MM/yyyy} al {filtroHastaAuditoriaAplicado:dd/MM/yyyy}    ");
+                                t.Span("Usuario: ").SemiBold();
+                                t.Span($"{filtroUsuarioAuditoriaAplicado}    ");
+                                t.Span("Movimiento: ").SemiBold();
+                                t.Span($"{filtroTipoMovimientoAuditoriaAplicado}");
+                            });
+                        });
+
+                        col.Item().PaddingTop(6).LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
+                    });
+
+                    // CUERPO: KPIs + Tabla de Auditoría
+                    page.Content().PaddingVertical(10).Column(col =>
+                    {
+                        col.Spacing(12);
+
+                        col.Item().Row(row =>
+                        {
+                            row.Spacing(10);
+                            row.RelativeItem().Border(1).BorderColor(Colors.Grey.Lighten2).Padding(6).Text(lblKpiTotalAuditoria.Text).SemiBold();
+                            row.RelativeItem().Border(1).BorderColor(Colors.Grey.Lighten2).Padding(6).Text(lblKpiTurnosAuditoria.Text).SemiBold();
+                            row.RelativeItem().Border(1).BorderColor(Colors.Grey.Lighten2).Padding(6).Text(lblKpiSesionesAuditoria.Text).SemiBold();
+                        });
+
+                        col.Item().Table(table =>
+                        {
+                            table.ColumnsDefinition(columns =>
+                            {
+                                columns.RelativeColumn(1.4f); // Fecha y Hora
+                                columns.RelativeColumn(0.9f); // Módulo
+                                columns.RelativeColumn(1.2f); // Movimiento
+                                columns.RelativeColumn(1.3f); // Usuario
+                                columns.RelativeColumn(4.2f); // Detalle
+                            });
+
+                            table.Header(header =>
+                            {
+                                string[] titulos = { "Fecha y Hora", "Módulo", "Movimiento", "Usuario", "Detalle de la Operación" };
+                                foreach (var titulo in titulos)
+                                {
+                                    header.Cell().Background(Colors.Blue.Darken3).Padding(5)
+                                        .Text(titulo).FontColor(Colors.White).SemiBold().FontSize(9);
+                                }
+                            });
+
+                            foreach (var item in ultimoReporteAuditoria)
+                            {
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.FechaHoraMovimiento.ToString("dd/MM/yyyy HH:mm:ss"));
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.Modulo);
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.TipoMovimiento).SemiBold();
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.Usuario);
+                                table.Cell().BorderBottom(1).BorderColor(Colors.Grey.Lighten3).Padding(4).Text(item.Detalle);
+                            }
+                        });
                     });
 
                     page.Footer().AlignCenter().Text(x =>

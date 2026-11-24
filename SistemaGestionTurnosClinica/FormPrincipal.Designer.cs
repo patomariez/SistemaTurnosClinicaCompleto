@@ -729,6 +729,7 @@
             Name = "FormPrincipal";
             Text = "Menú Principal";
             WindowState = FormWindowState.Maximized;
+            FormClosing += FormPrincipal_FormClosing;
             Load += FormPrincipal_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

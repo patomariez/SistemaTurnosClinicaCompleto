@@ -1,4 +1,5 @@
 ﻿using Entidades.Seguridad;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +31,40 @@ namespace Modelo
         public bool EstadoTurnoEnUso(int idEstadoTurno)
         {
             return context.Auditorias_Turnos.Any(a => a.EstadoTurnoId == idEstadoTurno);
+        }
+
+        public List<AuditoriaTurno> ObtenerAuditoriasPorRango(DateTime fechaInicio, DateTime fechaFin, int? idUsuario, int? idTipoMovimiento)
+        {
+            var query = context.Auditorias_Turnos
+                .Include(a => a.Paciente)
+                    .ThenInclude(p => p.Usuario)
+                .Include(a => a.Medico)
+                    .ThenInclude(m => m.Usuario)
+                .Include(a => a.EstadoTurno)
+                .Include(a => a.UsuarioAuditoria)
+                .Include(a => a.TipoMovimiento)
+                .Where(a => a.FechaMovimientoAuditoria >= fechaInicio && a.FechaMovimientoAuditoria <= fechaFin)
+                .AsQueryable();
+
+            if (idUsuario.HasValue)
+            {
+                if (idUsuario.Value == -1)
+                {
+                    // Filtra las acciones automáticas ejecutadas por el bot IMAP (UsuarioAuditoriaId == null)
+                    query = query.Where(a => a.UsuarioAuditoriaId == null);
+                }
+                else if (idUsuario.Value > 0)
+                {
+                    query = query.Where(a => a.UsuarioAuditoriaId == idUsuario.Value);
+                }
+            }
+
+            if (idTipoMovimiento.HasValue && idTipoMovimiento.Value > 0)
+            {
+                query = query.Where(a => a.TipoMovimientoId == idTipoMovimiento.Value);
+            }
+
+            return query.ToList();
         }
 
     }

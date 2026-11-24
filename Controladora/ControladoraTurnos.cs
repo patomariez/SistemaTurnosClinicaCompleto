@@ -327,7 +327,7 @@ namespace Controladora
 
                 DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
 
-                if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
+                if (turno.EstadoTurnoId == 1 && (fechaHoraTurno - DateTime.Now).TotalHours < 24)
                 {
                     throw new Exception("Lo sentimos, su turno fue cancelado ya que transcurrió el plazo de 24 horas previas");
                 }

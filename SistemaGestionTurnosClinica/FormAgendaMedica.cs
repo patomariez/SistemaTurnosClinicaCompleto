@@ -115,7 +115,7 @@ namespace SistemaGestionTurnosClinica
                 MessageBox.Show("Recuerde seleccionar un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            else if (turnoSeleccionado.EstadoTurno.Nombre != "Confirmado")
+            else if (turnoSeleccionado.EstadoTurnoId == 1)
             {
                 MessageBox.Show("Solo se puede atender un turno si fue confirmado previamente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;

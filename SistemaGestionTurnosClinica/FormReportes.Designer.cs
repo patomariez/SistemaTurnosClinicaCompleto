@@ -65,22 +65,43 @@
             panel1 = new Panel();
             lblKpiTotalMedicos = new Label();
             tabPage2 = new TabPage();
-            lblEspecialidad = new Label();
-            cmbEspecialidadFranja = new ComboBox();
-            lblDesdeFranja = new Label();
-            dtpFechaDesdeFranja = new DateTimePicker();
-            lblHastaFranja = new Label();
-            dtpFechaHastaFranja = new DateTimePicker();
+            tableLayoutPanel2 = new TableLayoutPanel();
             chartFranja = new System.Windows.Forms.DataVisualization.Charting.Chart();
             dgvReporteFranja = new DataGridView();
-            panel4 = new Panel();
-            lblKpiAusentismoFranja = new Label();
-            panel5 = new Panel();
-            lblKpiEfectividadFranja = new Label();
-            panel6 = new Panel();
+            panel11 = new Panel();
             lblKpiTotalFranja = new Label();
+            panel9 = new Panel();
+            lblKpiAusentismoFranja = new Label();
+            panel10 = new Panel();
+            lblKpiEfectividadFranja = new Label();
+            panel8 = new Panel();
             btnExportarPDFFranja = new Button();
+            lblEspecialidad = new Label();
             btnConsultarFranja = new Button();
+            cmbEspecialidadFranja = new ComboBox();
+            dtpFechaHastaFranja = new DateTimePicker();
+            lblDesdeFranja = new Label();
+            lblHastaFranja = new Label();
+            dtpFechaDesdeFranja = new DateTimePicker();
+            tabPage3 = new TabPage();
+            dgvReporteAuditoria = new DataGridView();
+            panel5 = new Panel();
+            lblKpiTotalAuditoria = new Label();
+            panel6 = new Panel();
+            lblKpiSesionesAuditoria = new Label();
+            panel12 = new Panel();
+            lblKpiTurnosAuditoria = new Label();
+            panel4 = new Panel();
+            cmbTipoMovimiento = new ComboBox();
+            lblTipoMovimiento = new Label();
+            lblUsuario = new Label();
+            cmbUsuario = new ComboBox();
+            btnExportarPDFAuditoria = new Button();
+            lblDesdeAuditoria = new Label();
+            btnConsultarAuditoria = new Button();
+            lblHastaAuditoria = new Label();
+            dtpFechaDesdeAuditoria = new DateTimePicker();
+            dtpFechaHastaAuditoria = new DateTimePicker();
             btnVolver = new Button();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
@@ -92,11 +113,19 @@
             panel2.SuspendLayout();
             panel1.SuspendLayout();
             tabPage2.SuspendLayout();
+            tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartFranja).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvReporteFranja).BeginInit();
-            panel4.SuspendLayout();
+            panel11.SuspendLayout();
+            panel9.SuspendLayout();
+            panel10.SuspendLayout();
+            panel8.SuspendLayout();
+            tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvReporteAuditoria).BeginInit();
             panel5.SuspendLayout();
             panel6.SuspendLayout();
+            panel12.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
@@ -104,6 +133,7 @@
             tabControl1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPage3);
             tabControl1.Location = new Point(12, 12);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
@@ -258,11 +288,11 @@
             // lblKpiAusentismoMedicos
             // 
             lblKpiAusentismoMedicos.AutoSize = true;
-            lblKpiAusentismoMedicos.Location = new Point(41, 10);
+            lblKpiAusentismoMedicos.Location = new Point(22, 10);
             lblKpiAusentismoMedicos.Name = "lblKpiAusentismoMedicos";
-            lblKpiAusentismoMedicos.Size = new Size(50, 20);
+            lblKpiAusentismoMedicos.Size = new Size(146, 20);
             lblKpiAusentismoMedicos.TabIndex = 16;
-            lblKpiAusentismoMedicos.Text = "label3";
+            lblKpiAusentismoMedicos.Text = "Ausentismo Médicos";
             lblKpiAusentismoMedicos.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // tableLayoutPanel1
@@ -360,11 +390,11 @@
             // lblKpiEfectividadMedicos
             // 
             lblKpiEfectividadMedicos.AutoSize = true;
-            lblKpiEfectividadMedicos.Location = new Point(3, 10);
+            lblKpiEfectividadMedicos.Location = new Point(14, 10);
             lblKpiEfectividadMedicos.Name = "lblKpiEfectividadMedicos";
-            lblKpiEfectividadMedicos.Size = new Size(178, 20);
+            lblKpiEfectividadMedicos.Size = new Size(143, 20);
             lblKpiEfectividadMedicos.TabIndex = 16;
-            lblKpiEfectividadMedicos.Text = "lblKpiEfectividadMedicos";
+            lblKpiEfectividadMedicos.Text = "Efectividad Médicos";
             lblKpiEfectividadMedicos.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel1
@@ -381,28 +411,20 @@
             // lblKpiTotalMedicos
             // 
             lblKpiTotalMedicos.AutoSize = true;
-            lblKpiTotalMedicos.Location = new Point(12, 10);
+            lblKpiTotalMedicos.Location = new Point(29, 10);
             lblKpiTotalMedicos.Name = "lblKpiTotalMedicos";
-            lblKpiTotalMedicos.Size = new Size(137, 20);
+            lblKpiTotalMedicos.Size = new Size(102, 20);
             lblKpiTotalMedicos.TabIndex = 1;
-            lblKpiTotalMedicos.Text = "lblKpiTotalMedicos";
+            lblKpiTotalMedicos.Text = "Total Médicos";
             lblKpiTotalMedicos.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(lblEspecialidad);
-            tabPage2.Controls.Add(cmbEspecialidadFranja);
-            tabPage2.Controls.Add(lblDesdeFranja);
-            tabPage2.Controls.Add(dtpFechaDesdeFranja);
-            tabPage2.Controls.Add(lblHastaFranja);
-            tabPage2.Controls.Add(dtpFechaHastaFranja);
-            tabPage2.Controls.Add(chartFranja);
-            tabPage2.Controls.Add(dgvReporteFranja);
-            tabPage2.Controls.Add(panel4);
-            tabPage2.Controls.Add(panel5);
-            tabPage2.Controls.Add(panel6);
-            tabPage2.Controls.Add(btnExportarPDFFranja);
-            tabPage2.Controls.Add(btnConsultarFranja);
+            tabPage2.Controls.Add(tableLayoutPanel2);
+            tabPage2.Controls.Add(panel11);
+            tabPage2.Controls.Add(panel9);
+            tabPage2.Controls.Add(panel10);
+            tabPage2.Controls.Add(panel8);
             tabPage2.Location = new Point(4, 29);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
@@ -411,55 +433,20 @@
             tabPage2.Text = "Reporte por Franja Horaria";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // lblEspecialidad
+            // tableLayoutPanel2
             // 
-            lblEspecialidad.AutoSize = true;
-            lblEspecialidad.Location = new Point(793, 71);
-            lblEspecialidad.Name = "lblEspecialidad";
-            lblEspecialidad.Size = new Size(96, 20);
-            lblEspecialidad.TabIndex = 33;
-            lblEspecialidad.Text = "Especialidad:";
-            // 
-            // cmbEspecialidadFranja
-            // 
-            cmbEspecialidadFranja.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbEspecialidadFranja.FormattingEnabled = true;
-            cmbEspecialidadFranja.Location = new Point(895, 71);
-            cmbEspecialidadFranja.Name = "cmbEspecialidadFranja";
-            cmbEspecialidadFranja.Size = new Size(155, 28);
-            cmbEspecialidadFranja.TabIndex = 17;
-            // 
-            // lblDesdeFranja
-            // 
-            lblDesdeFranja.AutoSize = true;
-            lblDesdeFranja.Location = new Point(331, 59);
-            lblDesdeFranja.Name = "lblDesdeFranja";
-            lblDesdeFranja.Size = new Size(54, 20);
-            lblDesdeFranja.TabIndex = 32;
-            lblDesdeFranja.Text = "Desde:";
-            // 
-            // dtpFechaDesdeFranja
-            // 
-            dtpFechaDesdeFranja.Location = new Point(387, 54);
-            dtpFechaDesdeFranja.Name = "dtpFechaDesdeFranja";
-            dtpFechaDesdeFranja.Size = new Size(274, 27);
-            dtpFechaDesdeFranja.TabIndex = 17;
-            // 
-            // lblHastaFranja
-            // 
-            lblHastaFranja.AutoSize = true;
-            lblHastaFranja.Location = new Point(331, 101);
-            lblHastaFranja.Name = "lblHastaFranja";
-            lblHastaFranja.Size = new Size(50, 20);
-            lblHastaFranja.TabIndex = 31;
-            lblHastaFranja.Text = "Hasta:";
-            // 
-            // dtpFechaHastaFranja
-            // 
-            dtpFechaHastaFranja.Location = new Point(387, 96);
-            dtpFechaHastaFranja.Name = "dtpFechaHastaFranja";
-            dtpFechaHastaFranja.Size = new Size(274, 27);
-            dtpFechaHastaFranja.TabIndex = 17;
+            tableLayoutPanel2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            tableLayoutPanel2.ColumnCount = 2;
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55F));
+            tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45F));
+            tableLayoutPanel2.Controls.Add(chartFranja, 1, 0);
+            tableLayoutPanel2.Controls.Add(dgvReporteFranja, 0, 0);
+            tableLayoutPanel2.Location = new Point(6, 306);
+            tableLayoutPanel2.Name = "tableLayoutPanel2";
+            tableLayoutPanel2.RowCount = 1;
+            tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel2.Size = new Size(1433, 316);
+            tableLayoutPanel2.TabIndex = 38;
             // 
             // chartFranja
             // 
@@ -470,11 +457,12 @@
             chartArea2.AxisY.MajorGrid.LineColor = Color.FromArgb(230, 230, 230);
             chartArea2.Name = "ChartArea1";
             chartFranja.ChartAreas.Add(chartArea2);
+            chartFranja.Dock = DockStyle.Fill;
             legend2.Alignment = StringAlignment.Center;
             legend2.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Top;
             legend2.Name = "Legend1";
             chartFranja.Legends.Add(legend2);
-            chartFranja.Location = new Point(895, 309);
+            chartFranja.Location = new Point(791, 3);
             chartFranja.Name = "chartFranja";
             series5.ChartArea = "ChartArea1";
             series5.Color = Color.FromArgb(0, 123, 255);
@@ -500,7 +488,7 @@
             chartFranja.Series.Add(series6);
             chartFranja.Series.Add(series7);
             chartFranja.Series.Add(series8);
-            chartFranja.Size = new Size(517, 279);
+            chartFranja.Size = new Size(639, 310);
             chartFranja.TabIndex = 16;
             chartFranja.Text = "chart1";
             title2.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -516,70 +504,100 @@
             dgvReporteFranja.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvReporteFranja.BackgroundColor = Color.White;
             dgvReporteFranja.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvReporteFranja.Location = new Point(26, 309);
+            dgvReporteFranja.Dock = DockStyle.Fill;
+            dgvReporteFranja.Location = new Point(3, 3);
             dgvReporteFranja.Name = "dgvReporteFranja";
             dgvReporteFranja.ReadOnly = true;
             dgvReporteFranja.RowHeadersVisible = false;
             dgvReporteFranja.RowHeadersWidth = 51;
             dgvReporteFranja.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvReporteFranja.Size = new Size(863, 279);
+            dgvReporteFranja.Size = new Size(782, 310);
             dgvReporteFranja.TabIndex = 30;
             // 
-            // panel4
+            // panel11
             // 
-            panel4.Controls.Add(lblKpiAusentismoFranja);
-            panel4.Location = new Point(1213, 223);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(161, 39);
-            panel4.TabIndex = 29;
-            // 
-            // lblKpiAusentismoFranja
-            // 
-            lblKpiAusentismoFranja.AutoSize = true;
-            lblKpiAusentismoFranja.Location = new Point(3, 10);
-            lblKpiAusentismoFranja.Name = "lblKpiAusentismoFranja";
-            lblKpiAusentismoFranja.Size = new Size(50, 20);
-            lblKpiAusentismoFranja.TabIndex = 16;
-            lblKpiAusentismoFranja.Text = "label3";
-            // 
-            // panel5
-            // 
-            panel5.Controls.Add(lblKpiEfectividadFranja);
-            panel5.Location = new Point(629, 223);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(185, 39);
-            panel5.TabIndex = 28;
-            // 
-            // lblKpiEfectividadFranja
-            // 
-            lblKpiEfectividadFranja.AutoSize = true;
-            lblKpiEfectividadFranja.Location = new Point(3, 10);
-            lblKpiEfectividadFranja.Name = "lblKpiEfectividadFranja";
-            lblKpiEfectividadFranja.Size = new Size(50, 20);
-            lblKpiEfectividadFranja.TabIndex = 16;
-            lblKpiEfectividadFranja.Text = "label2";
-            // 
-            // panel6
-            // 
-            panel6.Controls.Add(lblKpiTotalFranja);
-            panel6.Location = new Point(28, 223);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(161, 39);
-            panel6.TabIndex = 17;
+            panel11.BackColor = Color.White;
+            panel11.BorderStyle = BorderStyle.FixedSingle;
+            panel11.Controls.Add(lblKpiTotalFranja);
+            panel11.ForeColor = Color.FromArgb(0, 48, 73);
+            panel11.Location = new Point(41, 244);
+            panel11.Name = "panel11";
+            panel11.Size = new Size(161, 39);
+            panel11.TabIndex = 35;
             // 
             // lblKpiTotalFranja
             // 
             lblKpiTotalFranja.AutoSize = true;
-            lblKpiTotalFranja.Location = new Point(12, 10);
+            lblKpiTotalFranja.Location = new Point(42, 13);
             lblKpiTotalFranja.Name = "lblKpiTotalFranja";
             lblKpiTotalFranja.Size = new Size(50, 20);
             lblKpiTotalFranja.TabIndex = 1;
             lblKpiTotalFranja.Text = "label3";
+            lblKpiTotalFranja.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel9
+            // 
+            panel9.BackColor = Color.White;
+            panel9.BorderStyle = BorderStyle.FixedSingle;
+            panel9.Controls.Add(lblKpiAusentismoFranja);
+            panel9.ForeColor = Color.FromArgb(0, 48, 73);
+            panel9.Location = new Point(1196, 244);
+            panel9.Name = "panel9";
+            panel9.Size = new Size(185, 39);
+            panel9.TabIndex = 37;
+            // 
+            // lblKpiAusentismoFranja
+            // 
+            lblKpiAusentismoFranja.AutoSize = true;
+            lblKpiAusentismoFranja.Location = new Point(56, 13);
+            lblKpiAusentismoFranja.Name = "lblKpiAusentismoFranja";
+            lblKpiAusentismoFranja.Size = new Size(50, 20);
+            lblKpiAusentismoFranja.TabIndex = 16;
+            lblKpiAusentismoFranja.Text = "label3";
+            lblKpiAusentismoFranja.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel10
+            // 
+            panel10.BackColor = Color.White;
+            panel10.BorderStyle = BorderStyle.FixedSingle;
+            panel10.Controls.Add(lblKpiEfectividadFranja);
+            panel10.ForeColor = Color.FromArgb(0, 48, 73);
+            panel10.Location = new Point(631, 244);
+            panel10.Name = "panel10";
+            panel10.Size = new Size(185, 39);
+            panel10.TabIndex = 36;
+            // 
+            // lblKpiEfectividadFranja
+            // 
+            lblKpiEfectividadFranja.AutoSize = true;
+            lblKpiEfectividadFranja.Location = new Point(53, 13);
+            lblKpiEfectividadFranja.Name = "lblKpiEfectividadFranja";
+            lblKpiEfectividadFranja.Size = new Size(50, 20);
+            lblKpiEfectividadFranja.TabIndex = 16;
+            lblKpiEfectividadFranja.Text = "label2";
+            lblKpiEfectividadFranja.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel8
+            // 
+            panel8.BackColor = Color.White;
+            panel8.BorderStyle = BorderStyle.FixedSingle;
+            panel8.Controls.Add(btnExportarPDFFranja);
+            panel8.Controls.Add(lblEspecialidad);
+            panel8.Controls.Add(btnConsultarFranja);
+            panel8.Controls.Add(cmbEspecialidadFranja);
+            panel8.Controls.Add(dtpFechaHastaFranja);
+            panel8.Controls.Add(lblDesdeFranja);
+            panel8.Controls.Add(lblHastaFranja);
+            panel8.Controls.Add(dtpFechaDesdeFranja);
+            panel8.Location = new Point(341, 16);
+            panel8.Name = "panel8";
+            panel8.Size = new Size(739, 201);
+            panel8.TabIndex = 34;
             // 
             // btnExportarPDFFranja
             // 
             btnExportarPDFFranja.Enabled = false;
-            btnExportarPDFFranja.Location = new Point(756, 155);
+            btnExportarPDFFranja.Location = new Point(431, 131);
             btnExportarPDFFranja.Name = "btnExportarPDFFranja";
             btnExportarPDFFranja.Size = new Size(149, 35);
             btnExportarPDFFranja.TabIndex = 27;
@@ -587,15 +605,278 @@
             btnExportarPDFFranja.UseVisualStyleBackColor = true;
             btnExportarPDFFranja.Click += btnExportarPDFDia_Click;
             // 
+            // lblEspecialidad
+            // 
+            lblEspecialidad.AutoSize = true;
+            lblEspecialidad.Location = new Point(468, 47);
+            lblEspecialidad.Name = "lblEspecialidad";
+            lblEspecialidad.Size = new Size(96, 20);
+            lblEspecialidad.TabIndex = 33;
+            lblEspecialidad.Text = "Especialidad:";
+            // 
             // btnConsultarFranja
             // 
-            btnConsultarFranja.Location = new Point(578, 155);
+            btnConsultarFranja.Location = new Point(253, 131);
             btnConsultarFranja.Name = "btnConsultarFranja";
             btnConsultarFranja.Size = new Size(149, 35);
             btnConsultarFranja.TabIndex = 24;
             btnConsultarFranja.Text = "Consultar";
             btnConsultarFranja.UseVisualStyleBackColor = true;
             btnConsultarFranja.Click += btnConsultarDia_Click;
+            // 
+            // cmbEspecialidadFranja
+            // 
+            cmbEspecialidadFranja.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbEspecialidadFranja.FormattingEnabled = true;
+            cmbEspecialidadFranja.Location = new Point(570, 47);
+            cmbEspecialidadFranja.Name = "cmbEspecialidadFranja";
+            cmbEspecialidadFranja.Size = new Size(155, 28);
+            cmbEspecialidadFranja.TabIndex = 17;
+            // 
+            // dtpFechaHastaFranja
+            // 
+            dtpFechaHastaFranja.Location = new Point(62, 72);
+            dtpFechaHastaFranja.Name = "dtpFechaHastaFranja";
+            dtpFechaHastaFranja.Size = new Size(274, 27);
+            dtpFechaHastaFranja.TabIndex = 17;
+            // 
+            // lblDesdeFranja
+            // 
+            lblDesdeFranja.AutoSize = true;
+            lblDesdeFranja.Location = new Point(6, 35);
+            lblDesdeFranja.Name = "lblDesdeFranja";
+            lblDesdeFranja.Size = new Size(54, 20);
+            lblDesdeFranja.TabIndex = 32;
+            lblDesdeFranja.Text = "Desde:";
+            // 
+            // lblHastaFranja
+            // 
+            lblHastaFranja.AutoSize = true;
+            lblHastaFranja.Location = new Point(6, 77);
+            lblHastaFranja.Name = "lblHastaFranja";
+            lblHastaFranja.Size = new Size(50, 20);
+            lblHastaFranja.TabIndex = 31;
+            lblHastaFranja.Text = "Hasta:";
+            // 
+            // dtpFechaDesdeFranja
+            // 
+            dtpFechaDesdeFranja.Location = new Point(62, 30);
+            dtpFechaDesdeFranja.Name = "dtpFechaDesdeFranja";
+            dtpFechaDesdeFranja.Size = new Size(274, 27);
+            dtpFechaDesdeFranja.TabIndex = 17;
+            // 
+            // tabPage3
+            // 
+            tabPage3.Controls.Add(dgvReporteAuditoria);
+            tabPage3.Controls.Add(panel5);
+            tabPage3.Controls.Add(panel6);
+            tabPage3.Controls.Add(panel12);
+            tabPage3.Controls.Add(panel4);
+            tabPage3.Location = new Point(4, 29);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3);
+            tabPage3.Size = new Size(1445, 628);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = "Reporte de Auditoría";
+            tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // dgvReporteAuditoria
+            // 
+            dgvReporteAuditoria.AllowUserToAddRows = false;
+            dgvReporteAuditoria.AllowUserToDeleteRows = false;
+            dgvReporteAuditoria.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvReporteAuditoria.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvReporteAuditoria.BackgroundColor = Color.White;
+            dgvReporteAuditoria.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvReporteAuditoria.Location = new Point(6, 331);
+            dgvReporteAuditoria.Name = "dgvReporteAuditoria";
+            dgvReporteAuditoria.ReadOnly = true;
+            dgvReporteAuditoria.RowHeadersVisible = false;
+            dgvReporteAuditoria.RowHeadersWidth = 51;
+            dgvReporteAuditoria.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvReporteAuditoria.Size = new Size(1433, 275);
+            dgvReporteAuditoria.TabIndex = 41;
+            // 
+            // panel5
+            // 
+            panel5.BackColor = Color.White;
+            panel5.BorderStyle = BorderStyle.FixedSingle;
+            panel5.Controls.Add(lblKpiTotalAuditoria);
+            panel5.ForeColor = Color.FromArgb(0, 48, 73);
+            panel5.Location = new Point(46, 258);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(161, 39);
+            panel5.TabIndex = 38;
+            // 
+            // lblKpiTotalAuditoria
+            // 
+            lblKpiTotalAuditoria.AutoSize = true;
+            lblKpiTotalAuditoria.Location = new Point(42, 13);
+            lblKpiTotalAuditoria.Name = "lblKpiTotalAuditoria";
+            lblKpiTotalAuditoria.Size = new Size(50, 20);
+            lblKpiTotalAuditoria.TabIndex = 1;
+            lblKpiTotalAuditoria.Text = "label3";
+            lblKpiTotalAuditoria.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel6
+            // 
+            panel6.BackColor = Color.White;
+            panel6.BorderStyle = BorderStyle.FixedSingle;
+            panel6.Controls.Add(lblKpiSesionesAuditoria);
+            panel6.ForeColor = Color.FromArgb(0, 48, 73);
+            panel6.Location = new Point(1121, 258);
+            panel6.Name = "panel6";
+            panel6.Size = new Size(265, 39);
+            panel6.TabIndex = 40;
+            // 
+            // lblKpiSesionesAuditoria
+            // 
+            lblKpiSesionesAuditoria.AutoSize = true;
+            lblKpiSesionesAuditoria.Location = new Point(56, 13);
+            lblKpiSesionesAuditoria.Name = "lblKpiSesionesAuditoria";
+            lblKpiSesionesAuditoria.Size = new Size(50, 20);
+            lblKpiSesionesAuditoria.TabIndex = 16;
+            lblKpiSesionesAuditoria.Text = "label3";
+            lblKpiSesionesAuditoria.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel12
+            // 
+            panel12.BackColor = Color.White;
+            panel12.BorderStyle = BorderStyle.FixedSingle;
+            panel12.Controls.Add(lblKpiTurnosAuditoria);
+            panel12.ForeColor = Color.FromArgb(0, 48, 73);
+            panel12.Location = new Point(636, 258);
+            panel12.Name = "panel12";
+            panel12.Size = new Size(185, 39);
+            panel12.TabIndex = 39;
+            // 
+            // lblKpiTurnosAuditoria
+            // 
+            lblKpiTurnosAuditoria.AutoSize = true;
+            lblKpiTurnosAuditoria.Location = new Point(53, 13);
+            lblKpiTurnosAuditoria.Name = "lblKpiTurnosAuditoria";
+            lblKpiTurnosAuditoria.Size = new Size(50, 20);
+            lblKpiTurnosAuditoria.TabIndex = 16;
+            lblKpiTurnosAuditoria.Text = "label2";
+            lblKpiTurnosAuditoria.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel4
+            // 
+            panel4.BackColor = Color.White;
+            panel4.BorderStyle = BorderStyle.FixedSingle;
+            panel4.Controls.Add(cmbTipoMovimiento);
+            panel4.Controls.Add(lblTipoMovimiento);
+            panel4.Controls.Add(lblUsuario);
+            panel4.Controls.Add(cmbUsuario);
+            panel4.Controls.Add(btnExportarPDFAuditoria);
+            panel4.Controls.Add(lblDesdeAuditoria);
+            panel4.Controls.Add(btnConsultarAuditoria);
+            panel4.Controls.Add(lblHastaAuditoria);
+            panel4.Controls.Add(dtpFechaDesdeAuditoria);
+            panel4.Controls.Add(dtpFechaHastaAuditoria);
+            panel4.Location = new Point(391, 26);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(731, 201);
+            panel4.TabIndex = 3;
+            // 
+            // cmbTipoMovimiento
+            // 
+            cmbTipoMovimiento.Anchor = AnchorStyles.Top;
+            cmbTipoMovimiento.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTipoMovimiento.FormattingEnabled = true;
+            cmbTipoMovimiento.Location = new Point(155, 60);
+            cmbTipoMovimiento.Name = "cmbTipoMovimiento";
+            cmbTipoMovimiento.Size = new Size(177, 28);
+            cmbTipoMovimiento.TabIndex = 4;
+            // 
+            // lblTipoMovimiento
+            // 
+            lblTipoMovimiento.Anchor = AnchorStyles.Top;
+            lblTipoMovimiento.AutoSize = true;
+            lblTipoMovimiento.Location = new Point(3, 63);
+            lblTipoMovimiento.Name = "lblTipoMovimiento";
+            lblTipoMovimiento.Size = new Size(147, 20);
+            lblTipoMovimiento.TabIndex = 1;
+            lblTipoMovimiento.Text = "Tipo de Movimiento:";
+            // 
+            // lblUsuario
+            // 
+            lblUsuario.Anchor = AnchorStyles.Top;
+            lblUsuario.AutoSize = true;
+            lblUsuario.Location = new Point(82, 24);
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(62, 20);
+            lblUsuario.TabIndex = 10;
+            lblUsuario.Text = "Usuario:";
+            // 
+            // cmbUsuario
+            // 
+            cmbUsuario.Anchor = AnchorStyles.Top;
+            cmbUsuario.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbUsuario.FormattingEnabled = true;
+            cmbUsuario.Location = new Point(155, 21);
+            cmbUsuario.Name = "cmbUsuario";
+            cmbUsuario.Size = new Size(177, 28);
+            cmbUsuario.TabIndex = 11;
+            // 
+            // btnExportarPDFAuditoria
+            // 
+            btnExportarPDFAuditoria.Anchor = AnchorStyles.Top;
+            btnExportarPDFAuditoria.Enabled = false;
+            btnExportarPDFAuditoria.Location = new Point(387, 144);
+            btnExportarPDFAuditoria.Name = "btnExportarPDFAuditoria";
+            btnExportarPDFAuditoria.Size = new Size(149, 35);
+            btnExportarPDFAuditoria.TabIndex = 12;
+            btnExportarPDFAuditoria.Text = "Exportar PDF";
+            btnExportarPDFAuditoria.UseVisualStyleBackColor = true;
+            btnExportarPDFAuditoria.Click += btnExportarPDFAuditoria_Click;
+            // 
+            // lblDesdeAuditoria
+            // 
+            lblDesdeAuditoria.Anchor = AnchorStyles.Top;
+            lblDesdeAuditoria.AutoSize = true;
+            lblDesdeAuditoria.Location = new Point(375, 29);
+            lblDesdeAuditoria.Name = "lblDesdeAuditoria";
+            lblDesdeAuditoria.Size = new Size(54, 20);
+            lblDesdeAuditoria.TabIndex = 2;
+            lblDesdeAuditoria.Text = "Desde:";
+            // 
+            // btnConsultarAuditoria
+            // 
+            btnConsultarAuditoria.Anchor = AnchorStyles.Top;
+            btnConsultarAuditoria.Location = new Point(209, 144);
+            btnConsultarAuditoria.Name = "btnConsultarAuditoria";
+            btnConsultarAuditoria.Size = new Size(149, 35);
+            btnConsultarAuditoria.TabIndex = 7;
+            btnConsultarAuditoria.Text = "Consultar";
+            btnConsultarAuditoria.UseVisualStyleBackColor = true;
+            btnConsultarAuditoria.Click += btnConsultarAuditoria_Click;
+            // 
+            // lblHastaAuditoria
+            // 
+            lblHastaAuditoria.Anchor = AnchorStyles.Top;
+            lblHastaAuditoria.AutoSize = true;
+            lblHastaAuditoria.Location = new Point(379, 77);
+            lblHastaAuditoria.Name = "lblHastaAuditoria";
+            lblHastaAuditoria.Size = new Size(50, 20);
+            lblHastaAuditoria.TabIndex = 3;
+            lblHastaAuditoria.Text = "Hasta:";
+            // 
+            // dtpFechaDesdeAuditoria
+            // 
+            dtpFechaDesdeAuditoria.Anchor = AnchorStyles.Top;
+            dtpFechaDesdeAuditoria.Location = new Point(440, 24);
+            dtpFechaDesdeAuditoria.Name = "dtpFechaDesdeAuditoria";
+            dtpFechaDesdeAuditoria.Size = new Size(274, 27);
+            dtpFechaDesdeAuditoria.TabIndex = 5;
+            // 
+            // dtpFechaHastaAuditoria
+            // 
+            dtpFechaHastaAuditoria.Anchor = AnchorStyles.Top;
+            dtpFechaHastaAuditoria.Location = new Point(440, 72);
+            dtpFechaHastaAuditoria.Name = "dtpFechaHastaAuditoria";
+            dtpFechaHastaAuditoria.Size = new Size(274, 27);
+            dtpFechaHastaAuditoria.TabIndex = 6;
             // 
             // btnVolver
             // 
@@ -634,15 +915,27 @@
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             tabPage2.ResumeLayout(false);
-            tabPage2.PerformLayout();
+            tableLayoutPanel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)chartFranja).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvReporteFranja).EndInit();
-            panel4.ResumeLayout(false);
-            panel4.PerformLayout();
+            panel11.ResumeLayout(false);
+            panel11.PerformLayout();
+            panel9.ResumeLayout(false);
+            panel9.PerformLayout();
+            panel10.ResumeLayout(false);
+            panel10.PerformLayout();
+            panel8.ResumeLayout(false);
+            panel8.PerformLayout();
+            tabPage3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvReporteAuditoria).EndInit();
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
             panel6.ResumeLayout(false);
             panel6.PerformLayout();
+            panel12.ResumeLayout(false);
+            panel12.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -683,13 +976,34 @@
         private DateTimePicker dtpFechaHastaFranja;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartFranja;
         private DataGridView dgvReporteFranja;
-        private Panel panel4;
         private Label lblKpiAusentismoFranja;
-        private Panel panel5;
         private Label lblKpiEfectividadFranja;
-        private Panel panel6;
-        private Label lblKpiTotalFranja;
         private Button btnExportarPDFFranja;
         private Button btnConsultarFranja;
+        private Panel panel11;
+        private Label lblKpiTotalFranja;
+        private Panel panel9;
+        private Panel panel10;
+        private Panel panel8;
+        private TableLayoutPanel tableLayoutPanel2;
+        private TabPage tabPage3;
+        private Panel panel4;
+        private ComboBox cmbTipoMovimiento;
+        private Label lblTipoMovimiento;
+        private Label lblUsuario;
+        private ComboBox cmbUsuario;
+        private Button btnExportarPDFAuditoria;
+        private Label lblDesdeAuditoria;
+        private Button btnConsultarAuditoria;
+        private Label lblHastaAuditoria;
+        private DateTimePicker dtpFechaDesdeAuditoria;
+        private DateTimePicker dtpFechaHastaAuditoria;
+        private DataGridView dgvReporteAuditoria;
+        private Panel panel5;
+        private Label lblKpiTotalAuditoria;
+        private Panel panel6;
+        private Label lblKpiSesionesAuditoria;
+        private Panel panel12;
+        private Label lblKpiTurnosAuditoria;
     }
 }

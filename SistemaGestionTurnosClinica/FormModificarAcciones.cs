@@ -172,10 +172,10 @@ namespace Vista
 
         private void cmbModulo_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbModulo.SelectedItem is Modulo moduloSeleccionado)
+            if (cmbModulo.SelectedValue is int idModulo)
             {
                 cmbFormulario.DataSource = null;
-                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
                 cmbFormulario.DisplayMember = "Nombre";
                 cmbFormulario.ValueMember = "FormularioId";
             }

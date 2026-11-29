@@ -53,7 +53,7 @@ namespace Controladora
                     double efectividad = turnosNoCancelados > 0 ? Math.Round((double)atendidos / turnosNoCancelados * 100, 1) : 0;
 
                     // % de ausentismo sobre el total agendado
-                    double ausentismo = total > 0 ? Math.Round((double)ausentes / total * 100, 1) : 0;
+                    double ausentismo = total > 0 ? Math.Round((double)ausentes / turnosNoCancelados * 100, 1) : 0;
 
                     // % de ocupación de su agenda disponible en el período
                     int capacidadTurnos = CalcularCapacidadAgenda(grupo.Key.MedicoId, desde, hasta, horarios);

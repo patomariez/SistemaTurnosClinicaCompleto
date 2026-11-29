@@ -149,7 +149,7 @@ namespace SistemaGestionTurnosClinica
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show($"Error al marcar ausente: {ex.Message}", "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
         }
 

@@ -193,24 +193,15 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbEmpresa_SelectedIndexChanged(object sender, EventArgs e)
         {
-            int idEmpresa = Convert.ToInt32(cmbEmpresa.SelectedValue);
 
-            if (idEmpresa == 0)
+            if (cmbEmpresa.SelectedValue is int idEmpresa)
             {
                 cmbPlan.DataSource = null;
+                cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanesPorEmpresa(idEmpresa);
+                cmbPlan.DisplayMember = "Nombre";
+                cmbPlan.ValueMember = "PlanId";
+                cmbPlan.SelectedIndex = -1;
             }
-            else
-            {
-                if (cmbEmpresa.SelectedItem is Empresa empresaSeleccionada)
-                {
-                    cmbPlan.DataSource = null;
-                    cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanesPorEmpresa(empresaSeleccionada.EmpresaId);
-                    cmbPlan.DisplayMember = "Nombre";
-                    cmbPlan.ValueMember = "PlanId";
-                    cmbPlan.SelectedIndex = -1;
-                }
-            }
-
         }
     }
 }

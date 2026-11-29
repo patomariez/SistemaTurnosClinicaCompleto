@@ -18,6 +18,8 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormPrincipal : Form
     {
+        private bool cerrandoDesdeBoton = false;
+
         public FormPrincipal()
         {
             InitializeComponent();
@@ -641,6 +643,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnCerrarSesion_Click(object sender, EventArgs e)
         {
+            cerrandoDesdeBoton = true;
             ControladoraUsuarios.Instancia.CerrarSesion();
             this.Close();
         }
@@ -725,6 +728,11 @@ namespace SistemaGestionTurnosClinica
 
         private void FormPrincipal_FormClosing(object sender, FormClosingEventArgs e)
         {
+            if (cerrandoDesdeBoton)
+            {
+                return;
+            }
+
             DialogResult respuesta = MessageBox.Show(
                 "Si cierra el programa su sesión se cerrará también\n\n" +
                 "¿Desea cerrar el programa de todas formas?\n", "Cierre de sesión", MessageBoxButtons.YesNo, MessageBoxIcon.Question);

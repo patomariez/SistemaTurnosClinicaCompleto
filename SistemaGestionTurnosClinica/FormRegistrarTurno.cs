@@ -48,7 +48,7 @@ namespace SistemaGestionTurnosClinica
             cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             cmbEspecialidad.SelectedIndex = -1;
 
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
 
             cmbMedico.DataSource = null;
             cmbMedico.DataSource = listaMedicos.Select(m => new
@@ -110,7 +110,7 @@ namespace SistemaGestionTurnosClinica
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
 
-                var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad);
+                var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosActivosPorEspecialidad(idEspecialidad);
 
                 cmbMedico.DataSource = null;
                 cmbMedico.DataSource = listaMedicos.Select(m => new
@@ -162,7 +162,7 @@ namespace SistemaGestionTurnosClinica
             else if (cmbEspecialidad.SelectedIndex >= 0)
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
-                var medicosDeLaEspecialidad = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad);
+                var medicosDeLaEspecialidad = ControladoraMedicos.Instancia.ListarMedicosActivosPorEspecialidad(idEspecialidad);
 
                 foreach (var medico in medicosDeLaEspecialidad)
                 {

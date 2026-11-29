@@ -28,8 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            cmbEstado = new ComboBox();
-            lblEstado = new Label();
             btnTodos = new Button();
             btnFiltrar = new Button();
             txtTelefono = new TextBox();
@@ -45,12 +43,6 @@
             lblUsuarioPaciente = new Label();
             lblPacienteSeleccionado = new Label();
             dgvPacientes = new DataGridView();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
-            Column5 = new DataGridViewTextBoxColumn();
-            Column6 = new DataGridViewTextBoxColumn();
             lblOpcional = new Label();
             lblHistorial = new Label();
             txtHistorial = new TextBox();
@@ -69,26 +61,14 @@
             lblTipoSanguineo = new Label();
             btnGuardar = new Button();
             btnVolver = new Button();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            Column5 = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvPacientes).BeginInit();
             grbObraSocial.SuspendLayout();
             SuspendLayout();
-            // 
-            // cmbEstado
-            // 
-            cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(146, 112);
-            cmbEstado.Name = "cmbEstado";
-            cmbEstado.Size = new Size(151, 28);
-            cmbEstado.TabIndex = 88;
-            // 
-            // lblEstado
-            // 
-            lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(64, 115);
-            lblEstado.Name = "lblEstado";
-            lblEstado.Size = new Size(57, 20);
-            lblEstado.TabIndex = 87;
-            lblEstado.Text = "Estado:";
             // 
             // btnTodos
             // 
@@ -211,55 +191,13 @@
             // dgvPacientes
             // 
             dgvPacientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPacientes.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5, Column6 });
+            dgvPacientes.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5 });
             dgvPacientes.Location = new Point(12, 172);
             dgvPacientes.Name = "dgvPacientes";
             dgvPacientes.RowHeadersWidth = 51;
             dgvPacientes.Size = new Size(925, 188);
             dgvPacientes.TabIndex = 72;
             dgvPacientes.CellClick += dgvPacientes_CellClick;
-            // 
-            // Column1
-            // 
-            Column1.HeaderText = "Usuario";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.Width = 125;
-            // 
-            // Column2
-            // 
-            Column2.HeaderText = "Nombre";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.Width = 125;
-            // 
-            // Column3
-            // 
-            Column3.HeaderText = "Apellido";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.Width = 125;
-            // 
-            // Column4
-            // 
-            Column4.HeaderText = "Telefono";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.Width = 125;
-            // 
-            // Column5
-            // 
-            Column5.HeaderText = "Email";
-            Column5.MinimumWidth = 6;
-            Column5.Name = "Column5";
-            Column5.Width = 125;
-            // 
-            // Column6
-            // 
-            Column6.HeaderText = "Estado";
-            Column6.MinimumWidth = 6;
-            Column6.Name = "Column6";
-            Column6.Width = 125;
             // 
             // lblOpcional
             // 
@@ -301,6 +239,7 @@
             // 
             // cmbPlan
             // 
+            cmbPlan.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPlan.FormattingEnabled = true;
             cmbPlan.Location = new Point(123, 116);
             cmbPlan.Name = "cmbPlan";
@@ -318,6 +257,7 @@
             // 
             // cmbEmpresa
             // 
+            cmbEmpresa.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEmpresa.FormattingEnabled = true;
             cmbEmpresa.Location = new Point(123, 68);
             cmbEmpresa.Name = "cmbEmpresa";
@@ -336,6 +276,7 @@
             // 
             // cmbTipoSanguineo
             // 
+            cmbTipoSanguineo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTipoSanguineo.FormattingEnabled = true;
             cmbTipoSanguineo.Location = new Point(251, 614);
             cmbTipoSanguineo.Name = "cmbTipoSanguineo";
@@ -419,14 +360,47 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
+            // Column1
+            // 
+            Column1.HeaderText = "Usuario";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.Width = 125;
+            // 
+            // Column2
+            // 
+            Column2.HeaderText = "Nombre";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.Width = 125;
+            // 
+            // Column3
+            // 
+            Column3.HeaderText = "Apellido";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            Column3.Width = 125;
+            // 
+            // Column4
+            // 
+            Column4.HeaderText = "Telefono";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            Column4.Width = 125;
+            // 
+            // Column5
+            // 
+            Column5.HeaderText = "Email";
+            Column5.MinimumWidth = 6;
+            Column5.Name = "Column5";
+            Column5.Width = 125;
+            // 
             // FormGestionarDatosPacienteVISTASUPERIOR
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(949, 816);
-            Controls.Add(cmbEstado);
-            Controls.Add(lblEstado);
             Controls.Add(btnTodos);
             Controls.Add(btnFiltrar);
             Controls.Add(txtTelefono);
@@ -467,9 +441,6 @@
         }
 
         #endregion
-
-        private ComboBox cmbEstado;
-        private Label lblEstado;
         private Button btnTodos;
         private Button btnFiltrar;
         private TextBox txtTelefono;
@@ -485,12 +456,6 @@
         private Label lblUsuarioPaciente;
         private Label lblPacienteSeleccionado;
         private DataGridView dgvPacientes;
-        private DataGridViewTextBoxColumn Column1;
-        private DataGridViewTextBoxColumn Column2;
-        private DataGridViewTextBoxColumn Column3;
-        private DataGridViewTextBoxColumn Column4;
-        private DataGridViewTextBoxColumn Column5;
-        private DataGridViewTextBoxColumn Column6;
         private Label lblOpcional;
         private Label lblHistorial;
         private TextBox txtHistorial;
@@ -509,5 +474,10 @@
         private Button btnGuardar;
         private Button btnVolver;
         private ComboBox cmbPlan;
+        private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Column3;
+        private DataGridViewTextBoxColumn Column4;
+        private DataGridViewTextBoxColumn Column5;
     }
 }

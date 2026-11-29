@@ -74,12 +74,7 @@ namespace SistemaGestionTurnosClinica
             });
 
             dgvUsuarios.DataSource = null;
-            dgvUsuarios.DataSource = ControladoraUsuarios.Instancia.ListarUsuarios();
-
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoUsuarioId";
+            dgvUsuarios.DataSource = ControladoraUsuarios.Instancia.ListarUsuariosActivos();
 
             lstAccionesAsignadas.DisplayMember = "Nombre";
             lstAccionesAsignadas.ValueMember = "AccionId";
@@ -105,7 +100,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Usuario> resultados = ControladoraUsuarios.Instancia.ListarUsuarios();
+            IEnumerable<Usuario> resultados = ControladoraUsuarios.Instancia.ListarUsuariosActivos();
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
@@ -175,7 +170,6 @@ namespace SistemaGestionTurnosClinica
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
-                cmbEstado.SelectedValue = usuarioSeleccionado.EstadoUsuarioId;
 
                 listaAccionesUsuario.Clear();
 
@@ -250,10 +244,10 @@ namespace SistemaGestionTurnosClinica
         private void cmbModulo_SelectedIndexChanged(object sender, EventArgs e)
         {
 
-            if (cmbModulo.SelectedItem is Modulo moduloSeleccionado)
+            if (cmbModulo.SelectedValue is int idModulo)
             {
                 cmbFormulario.DataSource = null;
-                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(moduloSeleccionado.ModuloId);
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
                 cmbFormulario.DisplayMember = "Nombre";
             }
         }
@@ -261,10 +255,10 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbFormulario_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbFormulario.SelectedItem is Formulario formularioSeleccionado)
+            if (cmbFormulario.SelectedValue is int idFormulario)
             {
                 dgvAcciones.DataSource = null;
-                dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(formularioSeleccionado.FormularioId);
+                dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(idFormulario);
 
                 MarcarAccionesEnGrilla();
             }

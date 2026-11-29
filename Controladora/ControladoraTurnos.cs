@@ -249,7 +249,7 @@ namespace Controladora
                 {
                     bool esHorarioPasadoHoy = (fechaElegida == DateOnly.FromDateTime(DateTime.Now) && horaActual <= TimeOnly.FromDateTime(DateTime.Now));
 
-                    if (!horasOcupadas.Contains(horaActual))
+                    if (!horasOcupadas.Contains(horaActual) && !esHorarioPasadoHoy)
                     {
                         horariosDisponibles.Add(horaActual);
                     }
@@ -259,7 +259,6 @@ namespace Controladora
 
                 return horariosDisponibles;
             }
-
         }
 
         public string TraducirDiaSemana(DayOfWeek diaIngles)

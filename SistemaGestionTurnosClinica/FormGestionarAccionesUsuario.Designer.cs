@@ -41,8 +41,6 @@
             txtNombre = new TextBox();
             txtApellido = new TextBox();
             txtUsuario = new TextBox();
-            lblEstado = new Label();
-            cmbEstado = new ComboBox();
             lblUsuario = new Label();
             lblApellido = new Label();
             lblNombre = new Label();
@@ -163,32 +161,15 @@
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new Point(431, 12);
+            txtUsuario.Location = new Point(432, 37);
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(199, 27);
             txtUsuario.TabIndex = 28;
             // 
-            // lblEstado
-            // 
-            lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(353, 57);
-            lblEstado.Name = "lblEstado";
-            lblEstado.Size = new Size(57, 20);
-            lblEstado.TabIndex = 27;
-            lblEstado.Text = "Estado:";
-            // 
-            // cmbEstado
-            // 
-            cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(431, 57);
-            cmbEstado.Name = "cmbEstado";
-            cmbEstado.Size = new Size(138, 28);
-            cmbEstado.TabIndex = 26;
-            // 
             // lblUsuario
             // 
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(348, 15);
+            lblUsuario.Location = new Point(349, 40);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 25;
@@ -232,6 +213,7 @@
             // 
             // cmbFormulario
             // 
+            cmbFormulario.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFormulario.FormattingEnabled = true;
             cmbFormulario.Location = new Point(504, 383);
             cmbFormulario.Name = "cmbFormulario";
@@ -241,6 +223,7 @@
             // 
             // cmbModulo
             // 
+            cmbModulo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbModulo.FormattingEnabled = true;
             cmbModulo.Location = new Point(203, 383);
             cmbModulo.Name = "cmbModulo";
@@ -358,8 +341,6 @@
             Controls.Add(txtNombre);
             Controls.Add(txtApellido);
             Controls.Add(txtUsuario);
-            Controls.Add(lblEstado);
-            Controls.Add(cmbEstado);
             Controls.Add(lblUsuario);
             Controls.Add(lblApellido);
             Controls.Add(lblNombre);
@@ -389,8 +370,6 @@
         private TextBox txtNombre;
         private TextBox txtApellido;
         private TextBox txtUsuario;
-        private Label lblEstado;
-        private ComboBox cmbEstado;
         private Label lblUsuario;
         private Label lblApellido;
         private Label lblNombre;

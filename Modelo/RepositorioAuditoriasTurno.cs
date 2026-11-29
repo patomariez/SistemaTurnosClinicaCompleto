@@ -33,6 +33,11 @@ namespace Modelo
             return context.Auditorias_Turnos.Any(a => a.EstadoTurnoId == idEstadoTurno);
         }
 
+        public bool UsuarioTieneAuditorias(int usuarioId)
+        {
+            return context.Auditorias_Turnos.Any(a => a.UsuarioAuditoriaId == usuarioId);
+        }
+
         public List<AuditoriaTurno> ObtenerAuditoriasPorRango(DateTime fechaInicio, DateTime fechaFin, int? idUsuario, int? idTipoMovimiento)
         {
             var query = context.Auditorias_Turnos

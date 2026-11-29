@@ -256,6 +256,7 @@
             // cmbEstado
             // 
             cmbEstado.AccessibleRole = AccessibleRole.None;
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.FormattingEnabled = true;
             cmbEstado.Location = new Point(805, 60);
             cmbEstado.Name = "cmbEstado";

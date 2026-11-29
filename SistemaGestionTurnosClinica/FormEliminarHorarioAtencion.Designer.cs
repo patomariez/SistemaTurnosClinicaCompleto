@@ -133,6 +133,7 @@
             // 
             // cmbDia
             // 
+            cmbDia.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbDia.FormattingEnabled = true;
             cmbDia.Items.AddRange(new object[] { "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo" });
             cmbDia.Location = new Point(85, 222);

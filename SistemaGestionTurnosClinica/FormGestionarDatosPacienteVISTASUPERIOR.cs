@@ -32,29 +32,56 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var listaPacientes = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
+            var listaPacientes = ControladoraPacientes.Instancia.ListarPacientesActivos();
 
             dgvPacientes.AutoGenerateColumns = false;
             dgvPacientes.Columns.Clear();
 
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Usuario",
+                HeaderText = "Usuario",
+                DataPropertyName = "Usuario"
+            });
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Nombre",
+                HeaderText = "Nombre",
+                DataPropertyName = "Nombre"
+            });
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Apellido",
+                HeaderText = "Apellido",
+                DataPropertyName = "Apellido"
+            });
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Telefono",
+                HeaderText = "Teléfono",
+                DataPropertyName = "Telefono"
+            });
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Email",
+                HeaderText = "Email",
+                DataPropertyName = "Email"
+            });
+
+            dgvPacientes.DataSource = null;
             dgvPacientes.DataSource = listaPacientes.Select(p => new
             {
                 PacienteId = p.PersonaId,
-
                 Usuario = p.Usuario != null ? p.Usuario.NombreUsuario : "",
                 Nombre = p.Usuario != null ? p.Usuario.Nombre : "",
                 Apellido = p.Usuario != null ? p.Usuario.Apellido : "",
                 Telefono = p.Usuario != null ? p.Usuario.Telefono : 0,
                 Email = p.Usuario != null ? p.Usuario.Mail : "",
-
-                Estado = (p.Usuario != null && p.Usuario.EstadoUsuario != null) ? p.Usuario.EstadoUsuario.Nombre : "Sin Estado"
-
             }).ToList();
-
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
         }
 
         public void CargarCombobox()
@@ -63,22 +90,25 @@ namespace SistemaGestionTurnosClinica
             cmbEmpresa.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
+            cmbEmpresa.SelectedIndex = -1;
 
             cmbPlan.DataSource = null;
             cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanes();
             cmbPlan.DisplayMember = "Nombre";
             cmbPlan.ValueMember = "PlanId";
+            cmbPlan.SelectedIndex = -1;
 
             cmbTipoSanguineo.DataSource = null;
             cmbTipoSanguineo.DataSource = ControladoraTiposSangre.Instancia.ListarTiposSanguineos();
             cmbTipoSanguineo.DisplayMember = "Nombre";
             cmbTipoSanguineo.ValueMember = "TipoSangreId";
+            cmbTipoSanguineo.SelectedIndex = -1;
         }
 
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
+            IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesActivos();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -110,12 +140,6 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Telefono.ToString().Contains(filtroTelefono));
             }
 
-            if (cmbEstado.SelectedIndex >= 0)
-            {
-                int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.EstadoUsuarioId == filtroEstado);
-            }
-
             var listaAplanada = resultados.Select(p => new
             {
                 PacienteId = p.PersonaId,
@@ -124,7 +148,6 @@ namespace SistemaGestionTurnosClinica
                 Apellido = p.Usuario != null ? p.Usuario.Apellido : "",
                 Telefono = p.Usuario != null ? p.Usuario.Telefono : 0,
                 Email = p.Usuario != null ? p.Usuario.Mail : "",
-                Estado = (p.Usuario != null && p.Usuario.EstadoUsuario != null) ? p.Usuario.EstadoUsuario.Nombre : "Sin Estado"
             }).ToList();
 
             dgvPacientes.DataSource = null;
@@ -246,7 +269,6 @@ namespace SistemaGestionTurnosClinica
                 txtUsuario.Text = pacienteSeleccionado.Usuario.NombreUsuario;
                 txtMail.Text = pacienteSeleccionado.Usuario.Mail;
                 txtTelefono.Text = pacienteSeleccionado.Usuario.Telefono.ToString();
-                cmbEstado.SelectedValue = pacienteSeleccionado.Usuario.EstadoUsuarioId;
 
                 lblUsuarioPaciente.Text = pacienteSeleccionado.Usuario.NombreUsuario;
 
@@ -273,10 +295,10 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbEmpresa_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbEmpresa.SelectedItem is Empresa empresaSeleccionada)
+            if (cmbEmpresa.SelectedValue is int idEmpresa)
             {
                 cmbPlan.DataSource = null;
-                cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanesPorEmpresa(empresaSeleccionada.EmpresaId);
+                cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanesPorEmpresa(idEmpresa);
                 cmbPlan.DisplayMember = "Nombre";
                 cmbPlan.ValueMember = "PlanId";
             }

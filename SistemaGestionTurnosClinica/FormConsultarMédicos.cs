@@ -28,7 +28,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvMedicos.AutoGenerateColumns = false;
 
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicos();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
 
             if (!string.IsNullOrWhiteSpace(textoBuscado))
             {

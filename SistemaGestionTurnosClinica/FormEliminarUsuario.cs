@@ -156,6 +156,11 @@ namespace SistemaGestionTurnosClinica
         private void btnTodos_Click(object sender, EventArgs e)
         {
             RefrescarGrilla();
+            txtUsuario.Clear();
+            txtNombre.Clear();
+            txtApellido.Clear();
+            txtMail.Clear();
+            txtTelefono.Clear();
         }
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)

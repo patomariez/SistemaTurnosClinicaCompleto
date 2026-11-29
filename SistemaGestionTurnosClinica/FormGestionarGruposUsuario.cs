@@ -24,18 +24,12 @@ namespace SistemaGestionTurnosClinica
 
         private void FormGestionarGruposUsuario_Load(object sender, EventArgs e)
         {
-            CargarComboboxyCheckedListBox();
+            CargarCheckedListBox();
             RefrescarGrilla();
         }
 
-        public void CargarComboboxyCheckedListBox()
+        public void CargarCheckedListBox()
         {
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoUsuarioId";
-            cmbEstado.SelectedIndex = -1;
-
             clbGrupos.DataSource = null;
             clbGrupos.DataSource = ControladoraGrupos.Instancia.ListarGrupos();
             clbGrupos.DisplayMember = "Nombre";
@@ -69,7 +63,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvUsuarios.AutoGenerateColumns = false;
             dgvUsuarios.DataSource = null;
-            var listaUsuarios = ControladoraUsuarios.Instancia.ListarUsuarios();
+            var listaUsuarios = ControladoraUsuarios.Instancia.ListarUsuariosActivos();
 
             dgvUsuarios.DataSource = listaUsuarios.Select(u => new
             {
@@ -119,7 +113,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Usuario> resultados = ControladoraUsuarios.Instancia.ListarUsuarios();
+            IEnumerable<Usuario> resultados = ControladoraUsuarios.Instancia.ListarUsuariosActivos();
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
@@ -139,12 +133,6 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(u => u.Apellido.ToLower().Contains(filtroApellido));
             }
 
-            if (cmbEstado.SelectedIndex >= 0)
-            {
-                int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(u => u.EstadoUsuarioId == filtroEstado);
-            }
-
             var resultadosAplanados = resultados.Select(u => new
             {
                 UsuarioId = u.UsuarioId,
@@ -152,10 +140,8 @@ namespace SistemaGestionTurnosClinica
                 Usuario = u.NombreUsuario,
                 Nombre = u.Nombre,
                 Apellido = u.Apellido,
-                Telefono = u.Telefono,
-                Mail = u.Mail,
-
                 Estado = u.EstadoUsuario.Nombre
+
             }).ToList();
 
             dgvUsuarios.DataSource = null;
@@ -166,6 +152,9 @@ namespace SistemaGestionTurnosClinica
         private void btnTodos_Click(object sender, EventArgs e)
         {
             RefrescarGrilla();
+            txtNombre.Clear();
+            txtApellido.Clear();
+            txtUsuario.Clear();
         }
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -179,7 +168,6 @@ namespace SistemaGestionTurnosClinica
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
-                cmbEstado.SelectedValue = usuarioSeleccionado.EstadoUsuarioId;
 
                 MarcarGruposDelUsuario();
             }

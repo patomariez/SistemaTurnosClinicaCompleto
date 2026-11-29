@@ -38,7 +38,7 @@ namespace SistemaGestionTurnosClinica
 
             dgvPacientes.AutoGenerateColumns = false;
 
-            var listaPacientes = ControladoraPacientes.Instancia.ListarPacientes();
+            var listaPacientes = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
 
             if (!string.IsNullOrWhiteSpace(textoBuscado))
             {

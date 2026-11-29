@@ -28,6 +28,17 @@ namespace Modelo
                 .AsReadOnly();
         }
 
+        public IReadOnlyCollection<Usuario> ListarActivos()
+        {
+            return context.Usuarios
+                .Include(u => u.Grupos)
+                .Include(u => u.Acciones)
+                .Include(u => u.EstadoUsuario)
+                .Where (u => u.EstadoUsuarioId == 1)
+                .ToList()
+                .AsReadOnly();
+        }
+
         public void Agregar(Usuario usuario)
         {
             context.Usuarios.Add(usuario);
@@ -86,6 +97,7 @@ namespace Modelo
                 .Include(u => u.Grupos)
                     .ThenInclude(g => g.Acciones)
                         .ThenInclude(a => a.Formulario)
+                            .ThenInclude(f => f.Modulo)
                 .FirstOrDefault(u => u.NombreUsuario.Trim().ToLower() == nombreUsuario.Trim().ToLower());
         }
     }

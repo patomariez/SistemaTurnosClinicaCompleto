@@ -29,6 +29,11 @@ namespace Modelo
             return context.Bitacoras_Sesiones.Any(b => b.TipoMovimientoId == idTipoMovimiento);
         }
 
+        public bool UsuarioTieneSesiones(int usuarioId)
+        {
+            return context.Bitacoras_Sesiones.Any(b => b.UsuarioId == usuarioId);
+        }
+
         public List<BitacoraSesion> ObtenerBitacorasPorRango(DateTime fechaInicio, DateTime fechaFin, int? idUsuario, int? idTipoMovimiento)
         {
             // El bot SISTEMA_IMAP (idUsuario == -1) no inicia ni cierra sesión

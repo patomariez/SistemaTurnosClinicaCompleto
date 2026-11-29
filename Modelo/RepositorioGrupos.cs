@@ -31,7 +31,7 @@ namespace Modelo
 
         public void Modificar(Grupo grupo)
         {
-            context.Entry(grupo).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+            context.Entry(grupo).State = Microsoft.EntityFrameworkCore.EntityState.Modified; //Uso Entry en lugar de Update para evitar conflictos de jerarquía circular
             context.SaveChanges();
         }
 
@@ -60,7 +60,8 @@ namespace Modelo
             return context.Grupos
                           .Include(p => p.Subgrupos)
                           .Include(p => p.Acciones)
-                            .ThenInclude(a => a.Formulario) //Traigo las acciones tambien asi puedo reutilizar el metodo para armar ramas composite
+                            .ThenInclude(a => a.Formulario)
+                                .ThenInclude(f => f.Modulo)
                           .Where(p => p.Subgrupos.Any(s => s.GrupoId == idGrupo))
                           .ToList();
         }

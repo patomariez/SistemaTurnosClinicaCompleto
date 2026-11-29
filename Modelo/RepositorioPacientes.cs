@@ -19,16 +19,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public IReadOnlyCollection<Paciente> Listar()
-        {
-            return context.Pacientes
-                  .Include(p => p.Usuario)
-                  .Include(p => p.TipoSangre)
-                  .Include(p => p.PlanObraSocial)
-                  .ThenInclude(plan => plan.Empresa) 
-                  .ToList();
-        }
-
         public void Agregar(Paciente paciente)
         {
             context.Pacientes.Add(paciente);
@@ -73,6 +63,17 @@ namespace Modelo
                           .Include(p => p.Usuario)
                           .Include(p => p.Usuario.EstadoUsuario)
                           .ToList();
+        }
+
+        public IReadOnlyCollection<Paciente> ListarActivosConUsuario()
+        {
+            return context.Pacientes
+                  .Include(p => p.Usuario)
+                  .Include(p => p.TipoSangre)
+                  .Include(p => p.PlanObraSocial)
+                  .ThenInclude(plan => plan.Empresa)
+                  .Where(p => p.Usuario.EstadoUsuarioId == 1)
+                  .ToList();
         }
 
         public bool DniEnUso(Paciente paciente)

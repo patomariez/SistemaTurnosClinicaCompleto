@@ -49,10 +49,7 @@
             lblTelefono = new Label();
             txtTelefono = new TextBox();
             tabPage2 = new TabPage();
-            cbAdministrador = new CheckBox();
-            cbRecepcionista = new CheckBox();
-            cbMedico = new CheckBox();
-            cbPaciente = new CheckBox();
+            clbGrupos = new CheckedListBox();
             tabPage3 = new TabPage();
             treeViewAcciones = new TreeView();
             tabControl1.SuspendLayout();
@@ -98,6 +95,7 @@
             // 
             // txtUsuario
             // 
+            txtUsuario.Enabled = false;
             txtUsuario.Location = new Point(126, 40);
             txtUsuario.Name = "txtUsuario";
             txtUsuario.ReadOnly = true;
@@ -136,7 +134,6 @@
             // 
             txtEmail.Location = new Point(491, 95);
             txtEmail.Name = "txtEmail";
-            txtEmail.ReadOnly = true;
             txtEmail.Size = new Size(237, 27);
             txtEmail.TabIndex = 8;
             // 
@@ -158,6 +155,8 @@
             // 
             // cmbEstado
             // 
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbEstado.Enabled = false;
             cmbEstado.FormattingEnabled = true;
             cmbEstado.Location = new Point(417, 159);
             cmbEstado.Name = "cmbEstado";
@@ -216,10 +215,7 @@
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(cbAdministrador);
-            tabPage2.Controls.Add(cbRecepcionista);
-            tabPage2.Controls.Add(cbMedico);
-            tabPage2.Controls.Add(cbPaciente);
+            tabPage2.Controls.Add(clbGrupos);
             tabPage2.Location = new Point(4, 29);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
@@ -228,45 +224,14 @@
             tabPage2.Text = "Grupos";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // cbAdministrador
+            // clbGrupos
             // 
-            cbAdministrador.AutoSize = true;
-            cbAdministrador.Location = new Point(54, 168);
-            cbAdministrador.Name = "cbAdministrador";
-            cbAdministrador.Size = new Size(126, 24);
-            cbAdministrador.TabIndex = 7;
-            cbAdministrador.Text = "Administrador";
-            cbAdministrador.UseVisualStyleBackColor = true;
-            // 
-            // cbRecepcionista
-            // 
-            cbRecepcionista.AutoSize = true;
-            cbRecepcionista.Location = new Point(57, 124);
-            cbRecepcionista.Name = "cbRecepcionista";
-            cbRecepcionista.Size = new Size(123, 24);
-            cbRecepcionista.TabIndex = 6;
-            cbRecepcionista.Text = "Recepcionista";
-            cbRecepcionista.UseVisualStyleBackColor = true;
-            // 
-            // cbMedico
-            // 
-            cbMedico.AutoSize = true;
-            cbMedico.Location = new Point(57, 83);
-            cbMedico.Name = "cbMedico";
-            cbMedico.Size = new Size(81, 24);
-            cbMedico.TabIndex = 5;
-            cbMedico.Text = "Médico";
-            cbMedico.UseVisualStyleBackColor = true;
-            // 
-            // cbPaciente
-            // 
-            cbPaciente.AutoSize = true;
-            cbPaciente.Location = new Point(57, 38);
-            cbPaciente.Name = "cbPaciente";
-            cbPaciente.Size = new Size(86, 24);
-            cbPaciente.TabIndex = 4;
-            cbPaciente.Text = "Paciente";
-            cbPaciente.UseVisualStyleBackColor = true;
+            clbGrupos.Enabled = false;
+            clbGrupos.FormattingEnabled = true;
+            clbGrupos.Location = new Point(6, 6);
+            clbGrupos.Name = "clbGrupos";
+            clbGrupos.Size = new Size(757, 202);
+            clbGrupos.TabIndex = 13;
             // 
             // tabPage3
             // 
@@ -292,7 +257,7 @@
             treeNode4.Name = "Nodo0";
             treeNode4.Text = "Turnos";
             treeViewAcciones.Nodes.AddRange(new TreeNode[] { treeNode4 });
-            treeViewAcciones.Size = new Size(342, 197);
+            treeViewAcciones.Size = new Size(431, 197);
             treeViewAcciones.TabIndex = 0;
             // 
             // FormMiPerfil
@@ -310,7 +275,6 @@
             tabPage1.ResumeLayout(false);
             tabPage1.PerformLayout();
             tabPage2.ResumeLayout(false);
-            tabPage2.PerformLayout();
             tabPage3.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -336,9 +300,6 @@
         private TreeView treeViewAcciones;
         private Label lblTelefono;
         private TextBox txtTelefono;
-        private CheckBox cbAdministrador;
-        private CheckBox cbRecepcionista;
-        private CheckBox cbMedico;
-        private CheckBox cbPaciente;
+        private CheckedListBox clbGrupos;
     }
 }

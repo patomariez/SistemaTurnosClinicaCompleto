@@ -149,6 +149,7 @@
             // 
             // cmbMedico
             // 
+            cmbMedico.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMedico.FormattingEnabled = true;
             cmbMedico.Location = new Point(430, 22);
             cmbMedico.Name = "cmbMedico";
@@ -157,6 +158,7 @@
             // 
             // cmbPaciente
             // 
+            cmbPaciente.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPaciente.FormattingEnabled = true;
             cmbPaciente.Location = new Point(127, 83);
             cmbPaciente.Name = "cmbPaciente";
@@ -184,6 +186,7 @@
             // 
             // cmbEspecialidad
             // 
+            cmbEspecialidad.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEspecialidad.FormattingEnabled = true;
             cmbEspecialidad.Location = new Point(127, 22);
             cmbEspecialidad.Name = "cmbEspecialidad";
@@ -203,6 +206,7 @@
             // 
             // cmbEstado
             // 
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.FormattingEnabled = true;
             cmbEstado.Location = new Point(430, 75);
             cmbEstado.Name = "cmbEstado";

@@ -19,14 +19,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public IReadOnlyCollection<Medico> Listar()
-        {
-            return context.Medicos
-                .Include(m => m.Usuario)
-                .ToList()
-                .AsReadOnly();
-        }
-
         public Medico ObtenerMedicoPorUsuarioId(int idUsuario)
         {
             return context.Medicos.Include(m => m.Especialidades).FirstOrDefault(m => m.UsuarioId == idUsuario);
@@ -58,6 +50,15 @@ namespace Modelo
                           .ToList();
         }
 
+        public IReadOnlyCollection<Medico> ListarMedicosActivosConUsuarios()
+        {
+            return context.Medicos
+                          .Include(m => m.Usuario)
+                          .Include(m => m.Usuario.EstadoUsuario)
+                          .Where(m => m.Usuario.EstadoUsuarioId == 1)
+                          .ToList();
+        }
+
         public IReadOnlyCollection<Medico> ListarMedicosPorEspecialidad(int idEspecialidad)
         {
             return context.Medicos
@@ -67,12 +68,29 @@ namespace Modelo
                           .ToList();
         }
 
+        public IReadOnlyCollection<Medico> ListarMedicosActivosPorEspecialidad(int idEspecialidad)
+        {
+            return context.Medicos
+                          .Include(m => m.Usuario)
+                          .Include(m => m.Especialidades)
+                          .Where(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad) && m.Usuario.EstadoUsuarioId == 1)
+                          .ToList();
+        }
+
         public Medico BuscarMedicoPorId(int id)
         {
             return context.Medicos
                           .Include(m => m.Usuario)
                           .Include(m => m.Especialidades)
                           .FirstOrDefault(m => m.PersonaId == id);
+        }
+
+        public Medico BuscarMedicoPorIdUsuario(int idUsuario)
+        {
+            return context.Medicos
+                          .Include(m => m.Usuario)
+                          .Include(m => m.Especialidades)
+                          .FirstOrDefault(m => m.UsuarioId == idUsuario);
         }
 
         public bool MatriculaRepetida(Medico medico)

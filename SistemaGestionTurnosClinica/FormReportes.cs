@@ -344,7 +344,7 @@ namespace SistemaGestionTurnosClinica
             int noCancelados = totalGeneral - datos.Sum(d => d.Cancelados);
 
             double efectividadGlobal = noCancelados > 0 ? Math.Round((double)atendidosGeneral / noCancelados * 100, 1) : 0;
-            double ausentismoGlobal = totalGeneral > 0 ? Math.Round((double)ausentesGeneral / totalGeneral * 100, 1) : 0;
+            double ausentismoGlobal = totalGeneral > 0 ? Math.Round((double)ausentesGeneral / noCancelados * 100, 1) : 0;
 
             lblKpiTotalMedicos.Text = $"Total Turnos: {totalGeneral}";
             lblKpiEfectividadMedicos.Text = $"Efectividad: {efectividadGlobal:0.0}%";

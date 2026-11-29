@@ -144,6 +144,7 @@
             // 
             // cmbMedico
             // 
+            cmbMedico.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMedico.FormattingEnabled = true;
             cmbMedico.Location = new Point(248, 428);
             cmbMedico.Name = "cmbMedico";
@@ -152,6 +153,7 @@
             // 
             // cmbEspecialidad
             // 
+            cmbEspecialidad.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEspecialidad.FormattingEnabled = true;
             cmbEspecialidad.Location = new Point(248, 382);
             cmbEspecialidad.Name = "cmbEspecialidad";

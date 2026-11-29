@@ -103,6 +103,7 @@
             // 
             // cmbEmpresa
             // 
+            cmbEmpresa.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEmpresa.FormattingEnabled = true;
             cmbEmpresa.Location = new Point(111, 34);
             cmbEmpresa.Name = "cmbEmpresa";

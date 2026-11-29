@@ -107,9 +107,8 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbEspecialidad_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbEspecialidad.SelectedItem is Especialidad especialidadSeleccionada)
+            if (cmbEspecialidad.SelectedValue is int idEspecialidad)
             {
-                int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
                 cmbMedico.DataSource = null;
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
                 {

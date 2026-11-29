@@ -109,8 +109,8 @@ namespace Modelo
             return context.Turnos
                 .Include(t => t.Paciente)
                     .ThenInclude(p => p.Usuario)
-                .Include(t => t.Especialidad) 
-                .Include(t => t.EstadoTurno)  
+                .Include(t => t.Especialidad)
+                .Include(t => t.EstadoTurno)
                 .Include(t => t.Evolucion)
                 .Where(t => t.MedicoId == idMedico && t.Fecha == DateOnly.FromDateTime(fechaSeleccionada))
                 .OrderBy(t => t.Hora)
@@ -182,6 +182,21 @@ namespace Modelo
                 .Include(t => t.Especialidad)
                 .Where(t => t.EstadoTurnoId == 1 && t.Fecha >= ayer)
                 .ToList();
+        }
+
+        public bool PacienteTieneTurnosActivos(int idPaciente)
+        {
+            return context.Turnos.Any(t => t.PacienteId == idPaciente && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2));
+        }
+
+        public bool MedicoTieneTurnosActivos(int idMedico)
+        {
+            return context.Turnos.Any(t => t.MedicoId == idMedico && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2));
+        }
+
+        public bool PersonaTieneAlgunTurno(int personaId)
+        {
+            return context.Turnos.Any(t => t.PacienteId == personaId || t.MedicoId == personaId);
         }
 
     }

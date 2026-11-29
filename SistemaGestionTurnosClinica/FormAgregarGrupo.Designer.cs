@@ -180,6 +180,7 @@
             // 
             // cmbFormulario
             // 
+            cmbFormulario.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFormulario.FormattingEnabled = true;
             cmbFormulario.Location = new Point(501, 124);
             cmbFormulario.Name = "cmbFormulario";
@@ -188,6 +189,7 @@
             // 
             // cmbModulo
             // 
+            cmbModulo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbModulo.FormattingEnabled = true;
             cmbModulo.Location = new Point(200, 124);
             cmbModulo.Name = "cmbModulo";

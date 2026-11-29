@@ -35,17 +35,18 @@
             lblMedico = new Label();
             lblFecha = new Label();
             dgvHoras = new DataGridView();
-            btnConfirmarTurno = new Button();
-            btnVolver = new Button();
-            btnBuscar = new Button();
             Column2 = new DataGridViewTextBoxColumn();
             Especialidad = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
+            btnConfirmarTurno = new Button();
+            btnVolver = new Button();
+            btnBuscar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvHoras).BeginInit();
             SuspendLayout();
             // 
             // cmbEspecialidad
             // 
+            cmbEspecialidad.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEspecialidad.FormattingEnabled = true;
             cmbEspecialidad.Location = new Point(170, 32);
             cmbEspecialidad.Name = "cmbEspecialidad";
@@ -55,6 +56,7 @@
             // 
             // cmbMedico
             // 
+            cmbMedico.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMedico.FormattingEnabled = true;
             cmbMedico.Location = new Point(170, 75);
             cmbMedico.Name = "cmbMedico";
@@ -108,6 +110,27 @@
             dgvHoras.TabIndex = 6;
             dgvHoras.CellClick += dgvHoras_CellClick;
             // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "MedicoNombre";
+            Column2.HeaderText = "Médico";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            // 
+            // Especialidad
+            // 
+            Especialidad.DataPropertyName = "Especialidad";
+            Especialidad.HeaderText = "Especialidad";
+            Especialidad.MinimumWidth = 6;
+            Especialidad.Name = "Especialidad";
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "Hora";
+            Column1.HeaderText = "Hora";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            // 
             // btnConfirmarTurno
             // 
             btnConfirmarTurno.Location = new Point(170, 232);
@@ -137,27 +160,6 @@
             btnBuscar.Text = "Buscar";
             btnBuscar.UseVisualStyleBackColor = true;
             btnBuscar.Click += btnBuscar_Click;
-            // 
-            // Column2
-            // 
-            Column2.DataPropertyName = "MedicoNombre";
-            Column2.HeaderText = "Médico";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            // 
-            // Especialidad
-            // 
-            Especialidad.DataPropertyName = "Especialidad";
-            Especialidad.HeaderText = "Especialidad";
-            Especialidad.MinimumWidth = 6;
-            Especialidad.Name = "Especialidad";
-            // 
-            // Column1
-            // 
-            Column1.DataPropertyName = "Hora";
-            Column1.HeaderText = "Hora";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
             // 
             // FormRegistrarTurno
             // 

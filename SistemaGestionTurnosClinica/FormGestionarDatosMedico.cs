@@ -35,7 +35,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvMedicos.AutoGenerateColumns = false;
 
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
 
             dgvMedicos.DataSource = listaMedicos.Select(m => new
             {
@@ -49,11 +49,6 @@ namespace SistemaGestionTurnosClinica
                 Estado = m.Usuario.EstadoUsuario.Nombre
 
             }).ToList();
-
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
         }
 
         public void CargarCheckedListBox()
@@ -66,7 +61,7 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Medico> resultados = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
+            IEnumerable<Medico> resultados = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -98,12 +93,6 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(m => m.Usuario != null && m.Usuario.Telefono.ToString().Contains(filtroTelefono));
             }
 
-            if (cmbEstado.SelectedIndex >= 0)
-            {
-                int filtroEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                resultados = resultados.Where(m => m.Usuario != null && m.Usuario.EstadoUsuarioId == filtroEstado);
-            }
-
             var listaAplanada = resultados.Select(m => new
             {
                 MedicoId = m.PersonaId,
@@ -112,7 +101,6 @@ namespace SistemaGestionTurnosClinica
                 Apellido = m.Usuario != null ? m.Usuario.Apellido : "",
                 Telefono = m.Usuario != null ? m.Usuario.Telefono : 0,
                 Email = m.Usuario != null ? m.Usuario.Mail : "",
-                Estado = (m.Usuario != null && m.Usuario.EstadoUsuario != null) ? m.Usuario.EstadoUsuario.Nombre : "Sin Estado"
             }).ToList();
 
             dgvMedicos.DataSource = null;
@@ -192,7 +180,6 @@ namespace SistemaGestionTurnosClinica
                 txtUsuario.Text = medicoSeleccionado.Usuario.NombreUsuario;
                 txtMail.Text = medicoSeleccionado.Usuario.Mail;
                 txtTelefono.Text = medicoSeleccionado.Usuario.Telefono.ToString();
-                cmbEstado.SelectedValue = medicoSeleccionado.Usuario.EstadoUsuarioId;
                 lblUsuarioMedicoSeleccionado.Text = medicoSeleccionado.Usuario.NombreUsuario;
 
                 if (medicoSeleccionado.Matricula != 0)

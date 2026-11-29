@@ -123,6 +123,7 @@
             // 
             // cmbDia
             // 
+            cmbDia.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbDia.FormattingEnabled = true;
             cmbDia.Items.AddRange(new object[] { "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo" });
             cmbDia.Location = new Point(95, 63);
@@ -132,6 +133,7 @@
             // 
             // cmbMedico
             // 
+            cmbMedico.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMedico.FormattingEnabled = true;
             cmbMedico.Location = new Point(95, 12);
             cmbMedico.Name = "cmbMedico";

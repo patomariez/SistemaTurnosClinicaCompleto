@@ -55,6 +55,11 @@ namespace Modelo
             return context.Horarios_Atencion.FirstOrDefault(h => h.MedicoId == idMedico && h.Dia == dia);
         }
 
+        public bool MedicoTieneHorarios(int medicoId)
+        {
+            return context.Horarios_Atencion.Any(h => h.MedicoId == medicoId);
+        }
+
         public bool HorarioSolapado(HorarioAtencion horario)
         {
             return context.Horarios_Atencion.Any(h => h.MedicoId == horario.MedicoId && h.Dia == horario.Dia 

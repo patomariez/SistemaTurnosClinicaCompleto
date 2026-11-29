@@ -1,5 +1,6 @@
 ﻿using Controladora;
 using Entidades.Seguridad;
+using Entidades.Seguridad;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -7,9 +8,9 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Entidades.Seguridad;
 
 namespace SistemaGestionTurnosClinica
 {
@@ -34,7 +35,7 @@ namespace SistemaGestionTurnosClinica
             cmbEstado.DataSource = null;
             cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
+            cmbEstado.ValueMember = "EstadoUsuarioId";
             cmbEstado.SelectedIndex = -1;
         }
 
@@ -70,10 +71,59 @@ namespace SistemaGestionTurnosClinica
                 }
                 else
                 {
-                    if (string.IsNullOrEmpty(txtNombre.Text) || string.IsNullOrEmpty(txtApellido.Text) || string.IsNullOrEmpty(txtMail.Text) || string.IsNullOrEmpty(txtTelefono.Text) || string.IsNullOrEmpty(txtUsuario.Text))
+                    if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
                     {
-                        MessageBox.Show("Recuerde completar todos los campos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("El nombre es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtNombre.Focus();
                         return;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(txtApellido.Text) || !Regex.IsMatch(txtApellido.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
+                    {
+                        MessageBox.Show("El apellido es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtApellido.Focus();
+                        return;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(txtUsuario.Text) || !Regex.IsMatch(txtUsuario.Text.Trim(), @"^[a-zA-Z0-9._]{4,20}$"))
+                    {
+                        MessageBox.Show("El nombre de usuario debe tener entre 4 y 20 caracteres y contener solo letras, números, puntos o guiones bajos", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtUsuario.Focus();
+                        return;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(txtTelefono.Text) || !Regex.IsMatch(txtTelefono.Text.Trim(), @"^\d{8,13}$"))
+                    {
+                        MessageBox.Show("Ingrese un número de teléfono válido (solo números, entre 8 y 13 dígitos, sin guiones ni símbolos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtTelefono.Focus();
+                        return;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(txtMail.Text) || !Regex.IsMatch(txtMail.Text.Trim(), @"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"))
+                    {
+                        MessageBox.Show("Ingrese un correo electrónico válido (usuario@dominio.ext) y sin símbolos extraños", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtMail.Focus();
+                        return;
+                    }
+
+                    int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
+
+                    bool esAutoInactivacion = (Sesion.Instancia.UsuarioLogueado != null && usuarioSeleccionado.UsuarioId == Sesion.Instancia.UsuarioLogueado.UsuarioId && idEstado == 2);
+
+                    if (esAutoInactivacion)
+                    {
+                        DialogResult respuesta = MessageBox.Show(
+                            "Está a punto de cambiar su propio usuario a estado Inválido\n\n" +
+                            "Si continúa, su sesión se cerrará inmediatamente y no podrá volver a ingresar hasta que otro administrador lo reactive\n\n" +
+                            "¿Desea continuar de todas formas?",
+                            "Advertencia de Auto-inactivación",
+                            MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Warning);
+
+                        if (respuesta == DialogResult.No)
+                        {
+                            return;
+                        }
                     }
 
                     string usuario = txtUsuario.Text;
@@ -81,10 +131,16 @@ namespace SistemaGestionTurnosClinica
                     string apellido = txtApellido.Text;
                     string mail = txtMail.Text;
                     long telefono = long.Parse(txtTelefono.Text);
-                    int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
                     ControladoraUsuarios.Instancia.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, nombre, apellido, mail, telefono, idEstado);
                     MessageBox.Show("Usuario modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    if (esAutoInactivacion)
+                    {
+                        ControladoraUsuarios.Instancia.CerrarSesion();
+                        Application.Restart();
+                        return;
+                    }
 
                     txtUsuario.Clear();
                     txtTelefono.Clear();
@@ -128,6 +184,11 @@ namespace SistemaGestionTurnosClinica
         private void btnTodos_Click(object sender, EventArgs e)
         {
             RefrescarGrilla();
+            txtNombre.Clear();
+            txtApellido.Clear();
+            txtMail.Clear();
+            txtTelefono.Clear();
+            txtUsuario.Clear();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)

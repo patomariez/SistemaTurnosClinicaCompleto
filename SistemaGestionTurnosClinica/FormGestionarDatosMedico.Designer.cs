@@ -28,8 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            cmbEstado = new ComboBox();
-            lblEstado = new Label();
             btnTodos = new Button();
             btnFiltrar = new Button();
             txtTelefono = new TextBox();
@@ -60,23 +58,6 @@
             ((System.ComponentModel.ISupportInitialize)dgvMedicos).BeginInit();
             SuspendLayout();
             // 
-            // cmbEstado
-            // 
-            cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(146, 97);
-            cmbEstado.Name = "cmbEstado";
-            cmbEstado.Size = new Size(151, 28);
-            cmbEstado.TabIndex = 88;
-            // 
-            // lblEstado
-            // 
-            lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(64, 100);
-            lblEstado.Name = "lblEstado";
-            lblEstado.Size = new Size(57, 20);
-            lblEstado.TabIndex = 87;
-            lblEstado.Text = "Estado:";
-            // 
             // btnTodos
             // 
             btnTodos.Location = new Point(753, 78);
@@ -99,7 +80,7 @@
             // 
             // txtTelefono
             // 
-            txtTelefono.Location = new Point(375, 58);
+            txtTelefono.Location = new Point(373, 74);
             txtTelefono.MaxLength = 13;
             txtTelefono.Name = "txtTelefono";
             txtTelefono.Size = new Size(125, 27);
@@ -107,28 +88,28 @@
             // 
             // txtApellido
             // 
-            txtApellido.Location = new Point(146, 55);
+            txtApellido.Location = new Point(144, 71);
             txtApellido.Name = "txtApellido";
             txtApellido.Size = new Size(125, 27);
             txtApellido.TabIndex = 83;
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(146, 14);
+            txtNombre.Location = new Point(144, 30);
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(125, 27);
             txtNombre.TabIndex = 82;
             // 
             // txtMail
             // 
-            txtMail.Location = new Point(375, 17);
+            txtMail.Location = new Point(373, 33);
             txtMail.Name = "txtMail";
             txtMail.Size = new Size(237, 27);
             txtMail.TabIndex = 81;
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new Point(614, 62);
+            txtUsuario.Location = new Point(612, 78);
             txtUsuario.MaxLength = 20;
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(125, 27);
@@ -137,7 +118,7 @@
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(47, 17);
+            lblNombre.Location = new Point(45, 33);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 79;
@@ -146,7 +127,7 @@
             // lblApellido
             // 
             lblApellido.AutoSize = true;
-            lblApellido.Location = new Point(45, 58);
+            lblApellido.Location = new Point(43, 74);
             lblApellido.Name = "lblApellido";
             lblApellido.Size = new Size(69, 20);
             lblApellido.TabIndex = 78;
@@ -155,7 +136,7 @@
             // lblTelefono
             // 
             lblTelefono.AutoSize = true;
-            lblTelefono.Location = new Point(294, 62);
+            lblTelefono.Location = new Point(292, 78);
             lblTelefono.Name = "lblTelefono";
             lblTelefono.Size = new Size(70, 20);
             lblTelefono.TabIndex = 77;
@@ -164,7 +145,7 @@
             // lblMail
             // 
             lblMail.AutoSize = true;
-            lblMail.Location = new Point(328, 17);
+            lblMail.Location = new Point(326, 33);
             lblMail.Name = "lblMail";
             lblMail.Size = new Size(41, 20);
             lblMail.TabIndex = 76;
@@ -173,7 +154,7 @@
             // lblUsuario
             // 
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(546, 65);
+            lblUsuario.Location = new Point(544, 81);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 75;
@@ -313,8 +294,6 @@
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(952, 625);
             Controls.Add(clbEspecialidades);
-            Controls.Add(cmbEstado);
-            Controls.Add(lblEstado);
             Controls.Add(btnTodos);
             Controls.Add(btnFiltrar);
             Controls.Add(txtTelefono);
@@ -344,9 +323,6 @@
         }
 
         #endregion
-
-        private ComboBox cmbEstado;
-        private Label lblEstado;
         private Button btnTodos;
         private Button btnFiltrar;
         private TextBox txtTelefono;

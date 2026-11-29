@@ -2,6 +2,7 @@
 using Entidades.Servicios;
 using Modelo;
 using System.Net;
+using System.Net.WebSockets;
 
 namespace Controladora
 {
@@ -74,6 +75,27 @@ namespace Controladora
                     throw new Exception("No se encontró el usuario seleccionado");
                 }
 
+                if (idEstado == 2)
+                {
+                    var repositorioMedicos = new RepositorioMedicos(context);
+                    var repositorioPacientes = new RepositorioPacientes(context);
+                    var repositorioTurnos = new RepositorioTurnos(context);
+
+                    var medico = repositorioMedicos.BuscarMedicoPorIdUsuario(usuarioId);
+
+                    if (medico != null && repositorioTurnos.MedicoTieneTurnosActivos(medico.PersonaId))
+                    {
+                        throw new Exception("No se puede pasar el usuario a Inactivo porque el médico tiene turnos pendientes o confirmados en su agenda");
+                    }
+
+                    var paciente = repositorioPacientes.BuscarPacientePorIdUsuario(usuarioId);
+
+                    if (paciente != null && repositorioTurnos.PacienteTieneTurnosActivos(paciente.PersonaId))
+                    {
+                        throw new Exception("No se puede pasar el usuario a Inactivo porque el paciente tiene turnos pendientes o confirmados");
+                    }
+                }
+
                 usuarioExistente.Nombre = nombre;
                 usuarioExistente.Apellido = apellido;
                 usuarioExistente.NombreUsuario = usuario;
@@ -82,6 +104,7 @@ namespace Controladora
                 usuarioExistente.EstadoUsuarioId = idEstado;
 
                 bool usuarioRepetido = repositorioUsuarios.NombreUsuarioRepetido(usuarioExistente);
+
                 if (usuarioRepetido)
                 {
                     throw new Exception("Ya existe un usuario registrado con ese nombre de usuario");
@@ -102,12 +125,57 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioHorarios = new RepositorioHorariosAtencion(context);
+                var repositorioBitacoras = new RepositorioBitacoras(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+                var repositorioPacientes = new RepositorioPacientes(context);
+                var repositorioMedicos = new RepositorioMedicos(context);
 
                 var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
 
                 if (usuario == null)
                 {
                     throw new Exception("No se encontró el usuario seleccionado");
+                }
+
+                if (Sesion.Instancia.UsuarioLogueado != null && Sesion.Instancia.UsuarioLogueado.UsuarioId == idUsuario)
+                {
+                    throw new Exception("No puede eliminar su propio usuario mientras tiene la sesión activa");
+                }
+
+                var medico = repositorioMedicos.BuscarMedicoPorIdUsuario(idUsuario);
+                if (medico != null)
+                {
+                    if (repositorioTurnos.PersonaTieneAlgunTurno(medico.PersonaId))
+                    {
+                        throw new Exception("No se puede eliminar físicamente el usuario porque el médico tiene turnos registrados en el sistema. Cambie su estado a Inactivo");
+                    }
+
+                    if (repositorioHorarios.MedicoTieneHorarios(medico.PersonaId))
+                    {
+                        throw new Exception("No se puede eliminar el usuario porque el médico tiene horarios de atención configurados. Elimine los horarios primero o pase el usuario a Inactivo");
+                    }
+                }
+
+                var paciente = repositorioPacientes.BuscarPacientePorIdUsuario(idUsuario);
+                if (paciente != null && repositorioTurnos.PersonaTieneAlgunTurno(paciente.PersonaId))
+                {
+                    throw new Exception("No se puede eliminar físicamente el usuario porque el paciente tiene turnos o historial médico registrado. Cambie su estado a Inactivo");
+                }
+
+                if (repositorioBitacoras.UsuarioTieneSesiones(idUsuario) || repositorioAuditorias.UsuarioTieneAuditorias(idUsuario))
+                {
+                    throw new Exception("No se puede eliminar el usuario porque posee registros históricos en la bitácora de sesiones o auditoría de turnos. Cambie su estado a Inactivo");
+                }
+
+                if (medico != null)
+                {
+                    repositorioMedicos.Eliminar(medico);
+                }
+                else if (paciente != null)
+                {
+                    repositorioPacientes.Eliminar(paciente);
                 }
 
                 repositorioUsuarios.Eliminar(usuario);
@@ -120,6 +188,15 @@ namespace Controladora
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
                 return repositorioUsuarios.Listar();
+            }
+        }
+
+        public IReadOnlyCollection<Usuario> ListarUsuariosActivos()
+        {
+            using (var context = new Context())
+            {
+                var repositorioUsuarios = new RepositorioUsuarios(context);
+                return repositorioUsuarios.ListarActivos();
             }
         }
 
@@ -190,33 +267,6 @@ namespace Controladora
 
         }
 
-        public bool ValidarGrupoEnUso(int idGrupo)
-        {
-            using (var context = new Context())
-            {
-                var repositorioUsuarios = new RepositorioUsuarios(context);
-                return repositorioUsuarios.GrupoTieneUsuarios(idGrupo);
-            }
-        }
-
-        public bool ValidarAccionEnUso(int idAccion)
-        {
-            using (var context = new Context())
-            {
-                var repositorioUsuarios = new RepositorioUsuarios(context);
-                return repositorioUsuarios.AccionTieneUsuarios(idAccion);
-            }
-        }
-
-        /*public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)
-        {
-            using (var context = new Context())
-            {
-                var repositorioUsuarios = new RepositorioUsuarios(context);
-                return repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
-            }
-        }*/
-
         public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)
         {
             using (var context = new Context())
@@ -226,16 +276,13 @@ namespace Controladora
 
                 if (usuario != null)
                 {
-                    // 1. Limpiamos permisos viejos de la memoria
                     usuario.Permisos.Clear();
 
-                    // 2. Agregamos las Hojas aisladas (Acciones directas de Fausto)
                     foreach (var accion in usuario.Acciones)
                     {
                         usuario.Permisos.Add(accion);
                     }
 
-                    // 3. Agregamos las Ramas (Grupos) y disparamos la recursividad
                     foreach (var grupo in usuario.Grupos)
                     {
                         ArmarRamasComposite(grupo);
@@ -255,22 +302,16 @@ namespace Controladora
 
                 grupo.Hijos.Clear();
 
-                // 1. Agregar las acciones propias del grupo (Las Hojas)
                 foreach (var accion in grupo.Acciones)
                 {
                     grupo.AgregarHijo(accion);
                 }
 
-                // 2. Buscar a los Padres de este grupo en la BD (De quién hereda)
                 var gruposPadres = repositorioGrupos.ObtenerPadresDeGrupo(grupo.GrupoId);
 
-                // 3. Recursividad pura para armar el árbol hacia arriba
                 foreach (var padre in gruposPadres)
                 {
-                    // Armamos el árbol del padre (por si tiene abuelos)
                     ArmarRamasComposite(padre);
-
-                    // Agregamos el Grupo Padre como un "Hijo" del componente actual
                     grupo.AgregarHijo(padre);
                 }
             }
@@ -283,9 +324,13 @@ namespace Controladora
                 var repositorioUsuarios = new RepositorioUsuarios(context);
                 Usuario usuarioLogueado = BuscarUsuarioConPerfilYAcciones(nombreUsuario);
 
+                if (usuarioLogueado.EstadoUsuarioId != 1)
+                {
+                    throw new Exception("El usuario se encuentra inactivo. Comuníquese con el administrador");
+                }
+
                 if (usuarioLogueado != null && BCrypt.Net.BCrypt.Verify(claveIngresada, usuarioLogueado.Contraseña))
                 {
-                    // usuarioLogueado.ConstruirComposite();
                     Sesion.Instancia.IniciarSesion(usuarioLogueado);
 
                     var login = new BitacoraSesion

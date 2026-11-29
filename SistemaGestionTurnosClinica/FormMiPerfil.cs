@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Text.RegularExpressions;
 
 namespace SistemaGestionTurnosClinica
 {
@@ -44,40 +45,89 @@ namespace SistemaGestionTurnosClinica
 
         private void CargarGrupos()
         {
-            cbAdministrador.Enabled = false;
-            cbMedico.Enabled = false;
-            cbPaciente.Enabled = false;
-            cbRecepcionista.Enabled = false;
+            clbGrupos.Items.Clear();
 
-            cbPaciente.Checked = usuario.Grupos.Any(g => g.Nombre == "Paciente");
-            cbMedico.Checked = usuario.Grupos.Any(g => g.Nombre == "Medico");
-            cbRecepcionista.Checked = usuario.Grupos.Any(g => g.Nombre == "Recepcionista");
-            cbAdministrador.Checked = usuario.Grupos.Any(g => g.Nombre == "Administrador");
+            var grupos = ControladoraGrupos.Instancia.ListarGrupos();
+
+            foreach (var grupo in grupos)
+            {
+                bool pertenece = usuario.Grupos != null && usuario.Grupos.Any(g => g.GrupoId == grupo.GrupoId);
+                clbGrupos.Items.Add(grupo.Nombre, pertenece);
+            }
         }
 
         private void CargarAcciones()
         {
             treeViewAcciones.Nodes.Clear();
 
-            TreeNode nodoRaiz = new TreeNode("Mis Permisos Asignados");
+            List<Accion> accionesEfectivas = new List<Accion>();
+            RecolectarAccionesRecursivo(usuario.Permisos, accionesEfectivas);
 
-            var acciones = usuario.Permisos
-                .OfType<Accion>()
-                .Union(
-                    usuario.Permisos.OfType<Grupo>()
-                    .SelectMany(g => g.Hijos.OfType<Accion>())
-                )
-                .Select(a => a.Nombre)
-                .Distinct()
-                .ToList();
+            var accionesPorModulo = accionesEfectivas
+                .Where(a => a.Formulario != null && a.Formulario.Modulo != null)
+                .GroupBy(a => a.Formulario.Modulo.Nombre)
+                .OrderBy(m => m.Key);
 
-            foreach (string accion in acciones)
+            foreach (var grupoModulo in accionesPorModulo)
             {
-                nodoRaiz.Nodes.Add(new TreeNode(accion));
+                TreeNode nodoModulo = new TreeNode(grupoModulo.Key);
+
+                var accionesPorFormulario = grupoModulo
+                    .GroupBy(a => a.Formulario.Nombre)
+                    .OrderBy(f => f.Key);
+
+                foreach (var grupoForm in accionesPorFormulario)
+                {
+                    TreeNode nodoFormulario = new TreeNode(grupoForm.Key);
+
+                    foreach (var accion in grupoForm.OrderBy(a => a.Nombre))
+                    {
+                        nodoFormulario.Nodes.Add(new TreeNode(accion.Nombre));
+                    }
+
+                    nodoModulo.Nodes.Add(nodoFormulario);
+                }
+
+                treeViewAcciones.Nodes.Add(nodoModulo);
             }
 
-            treeViewAcciones.Nodes.Add(nodoRaiz);
+            // Por si llegara a haber alguna acción sin Módulo cargado
+            var accionesSinModulo = accionesEfectivas
+                .Where(a => a.Formulario == null || a.Formulario.Modulo == null)
+                .OrderBy(a => a.Nombre)
+                .ToList();
+
+            if (accionesSinModulo.Any())
+            {
+                TreeNode nodoOtros = new TreeNode("Otros Permisos");
+                foreach (var accion in accionesSinModulo)
+                {
+                    nodoOtros.Nodes.Add(new TreeNode(accion.Nombre));
+                }
+                treeViewAcciones.Nodes.Add(nodoOtros);
+            }
+
             treeViewAcciones.ExpandAll();
+        }
+
+        private void RecolectarAccionesRecursivo(IEnumerable<Componente> componentes, List<Accion> destino)
+        {
+            if (componentes == null) return;
+
+            foreach (var comp in componentes)
+            {
+                if (comp is Accion accion)
+                {
+                    if (!destino.Any(a => a.AccionId == accion.AccionId))
+                    {
+                        destino.Add(accion);
+                    }
+                }
+                else if (comp is Grupo grupo)
+                {
+                    RecolectarAccionesRecursivo(grupo.Hijos, destino);
+                }
+            }
         }
 
         private void btnVolver_Click(object sender, EventArgs e)
@@ -87,30 +137,52 @@ namespace SistemaGestionTurnosClinica
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtNombre.Text) || string.IsNullOrWhiteSpace(txtApellido.Text) || string.IsNullOrWhiteSpace(txtEmail.Text))
-            {
-                MessageBox.Show("Recuerde completar todos los campos obligatorios.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             try
             {
-                string usuarioUsuario = txtUsuario.Text;
-                string nombreUsuario = txtNombre.Text;
-                string apellidoUsuario = txtApellido.Text;
-                string emailUsuario = txtEmail.Text;
-                int telefono = Convert.ToInt32(txtTelefono.Text);
-                int estadoId = (int)cmbEstado.SelectedValue;
+                string nombreUsuario = txtNombre.Text.Trim();
+                string apellidoUsuario = txtApellido.Text.Trim();
+                string emailUsuario = txtEmail.Text.Trim();
+                string telefonoTexto = txtTelefono.Text.Trim();
 
-                ControladoraUsuarios.Instancia.ModificarUsuario(usuario.UsuarioId, usuarioUsuario, nombreUsuario, apellidoUsuario, emailUsuario, telefono, estadoId);
+                if (string.IsNullOrWhiteSpace(nombreUsuario) || !Regex.IsMatch(nombreUsuario, @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
+                {
+                    MessageBox.Show("El nombre es obligatorio y no puede contener números ni símbolos", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtNombre.Focus();
+                    return;
+                }
 
-                usuario.NombreUsuario = txtUsuario.Text;
-                usuario.Nombre = txtNombre.Text;
-                usuario.Apellido = txtApellido.Text;
-                usuario.Mail = txtEmail.Text;
-                usuario.Telefono = Convert.ToInt32(txtTelefono.Text);
+                if (string.IsNullOrWhiteSpace(apellidoUsuario) || !Regex.IsMatch(apellidoUsuario, @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
+                {
+                    MessageBox.Show("El apellido es obligatorio y no puede contener números ni símbolos", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtApellido.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(telefonoTexto) || !Regex.IsMatch(telefonoTexto, @"^\d{8,13}$"))
+                {
+                    MessageBox.Show("Ingrese un número de teléfono válido (solo números, entre 8 y 13 dígitos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtTelefono.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(emailUsuario) || !Regex.IsMatch(emailUsuario, @"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"))
+                {
+                    MessageBox.Show("Ingrese un correo electrónico válido", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtEmail.Focus();
+                    return;
+                }
+
+                long telefono = long.Parse(telefonoTexto);
+
+                ControladoraUsuarios.Instancia.ModificarUsuario(usuario.UsuarioId, usuario.NombreUsuario, nombreUsuario, apellidoUsuario, emailUsuario, telefono, usuario.EstadoUsuarioId);
+
+                usuario.Nombre = nombreUsuario;
+                usuario.Apellido = apellidoUsuario;
+                usuario.Mail = emailUsuario;
+                usuario.Telefono = telefono;
 
                 MessageBox.Show("Tus datos personales fueron actualizados con éxito", "Perfil Actualizado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
             }
             catch (Exception ex)
             {

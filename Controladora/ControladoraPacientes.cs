@@ -75,12 +75,12 @@ namespace Controladora
             }
         }
 
-        public IReadOnlyCollection<Paciente> ListarPacientes()
+        public IReadOnlyCollection<Paciente> ListarPacientesActivos()
         {
             using (var context = new Context())
             {
                 var repositorioPacientes = new RepositorioPacientes(context);
-                return repositorioPacientes.Listar();
+                return repositorioPacientes.ListarActivosConUsuario();
             }
         }
 

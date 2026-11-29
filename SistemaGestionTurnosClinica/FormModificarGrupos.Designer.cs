@@ -160,6 +160,7 @@
             // 
             // cmbEstado
             // 
+            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.FormattingEnabled = true;
             cmbEstado.Location = new Point(999, 159);
             cmbEstado.Name = "cmbEstado";
@@ -233,6 +234,7 @@
             // 
             // cmbFormulario
             // 
+            cmbFormulario.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFormulario.FormattingEnabled = true;
             cmbFormulario.Location = new Point(504, 313);
             cmbFormulario.Name = "cmbFormulario";
@@ -241,6 +243,7 @@
             // 
             // cmbModulo
             // 
+            cmbModulo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbModulo.FormattingEnabled = true;
             cmbModulo.Location = new Point(203, 313);
             cmbModulo.Name = "cmbModulo";

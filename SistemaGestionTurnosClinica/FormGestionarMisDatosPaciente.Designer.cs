@@ -89,6 +89,7 @@
             // 
             // cmbPlan
             // 
+            cmbPlan.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPlan.FormattingEnabled = true;
             cmbPlan.Location = new Point(123, 123);
             cmbPlan.Name = "cmbPlan";
@@ -106,6 +107,7 @@
             // 
             // cmbEmpresa
             // 
+            cmbEmpresa.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEmpresa.FormattingEnabled = true;
             cmbEmpresa.Location = new Point(123, 68);
             cmbEmpresa.Name = "cmbEmpresa";
@@ -124,6 +126,7 @@
             // 
             // cmbTipoSanguineo
             // 
+            cmbTipoSanguineo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTipoSanguineo.FormattingEnabled = true;
             cmbTipoSanguineo.Location = new Point(251, 200);
             cmbTipoSanguineo.Name = "cmbTipoSanguineo";

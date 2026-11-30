@@ -18,9 +18,14 @@ namespace SistemaGestionTurnosClinica
         public Grupo grupoSeleccionado;
 
         public BindingList<Accion> listaAccionesGrupo = new BindingList<Accion>();
-
         private BindingList<Grupo> listaPadresSeleccionados = new BindingList<Grupo>();
+
+        private bool ignorarEventosGrilla = false;
         private bool ignorarEventosGrillaPadres = false;
+
+        private List<Accion> accionesActuales = new List<Accion>();
+        private int paginaActual = 1;
+        private const int tamañoPagina = 8;
 
         public FormModificarGrupos()
         {
@@ -32,15 +37,20 @@ namespace SistemaGestionTurnosClinica
         {
             RefrescarGrilla();
             CargarCombobox();
+
+            accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         public void CargarCombobox()
         {
             cmbModulo.DataSource = null;
-            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
+            cmbModulo.ValueMember = "ModuloId";
+            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
+            cmbModulo.SelectedIndex = -1;
         }
-
         public void RefrescarGrilla()
         {
             dgvGrupos.AutoGenerateColumns = false;
@@ -60,39 +70,59 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Descripción"
             });
 
-            dgvGrupos.Columns.Add(new DataGridViewCheckBoxColumn
+            dgvGrupos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Estado",
                 DataPropertyName = "Estado",
                 HeaderText = "Estado"
             });
 
+            var listaGrupos = ControladoraGrupos.Instancia.ListarGrupos();
+
             dgvGrupos.DataSource = null;
-            dgvGrupos.DataSource = ControladoraGrupos.Instancia.ListarGrupos();
+            dgvGrupos.DataSource = listaGrupos.Select(g => new
+            {
+                GrupoId = g.GrupoId,
+                Nombre = g.Nombre,
+                Descripcion = g.Descripcion,
+                Estado = g.EstadoGrupo.Nombre
+            }).ToList();
 
             dgvAcciones.AutoGenerateColumns = false;
-            dgvAcciones.Columns.Clear(); // Limpiamos si había algo antes
+            dgvAcciones.Columns.Clear();
 
-            // Columna para mostrar el nombre de la acción (Lectura)
             dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
             {
-                Name = "NombreAccion", // Su DNI interno
-                DataPropertyName = "Nombre", // Propiedad de tu clase Accion
-                HeaderText = "Acción Permiso" // Lo que lee el usuario
+                Name = "Modulo",
+                HeaderText = "Módulo",
+                ReadOnly = true
             });
 
-            // Columna CheckBox para tildar/destildar (La que usa el foreach)
+            dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Formulario",
+                HeaderText = "Formulario",
+                ReadOnly = true
+            });
+
+            dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "NombreAccion",
+                DataPropertyName = "Nombre",
+                HeaderText = "Acción Permiso",
+                ReadOnly = true
+            });
+
             dgvAcciones.Columns.Add(new DataGridViewCheckBoxColumn
             {
-                Name = "Estado", // ¡EL DNI CLAVE PARA QUE NO EXPLOTE EL FOREACH!
+                Name = "Estado",
                 HeaderText = "Asignado"
             });
 
-            lstGruposPadre.DisplayMember = "Nombre";
-            lstGruposPadre.ValueMember = "GrupoId";
-            lstGruposPadre.DataSource = listaPadresSeleccionados;
+            lstAccionesGrupo.DataSource = listaAccionesGrupo;
+            lstAccionesGrupo.DisplayMember = "Nombre";
+            lstAccionesGrupo.ValueMember = "AccionId";
 
-            // 2. Configuramos la grilla de selección de padres
             dgvGruposPadre.AutoGenerateColumns = false;
             dgvGruposPadre.Columns.Clear();
 
@@ -101,53 +131,77 @@ namespace SistemaGestionTurnosClinica
                 Name = "NombreGrupo",
                 DataPropertyName = "Nombre",
                 HeaderText = "Grupo Padre",
+                ReadOnly = true
             });
 
             dgvGruposPadre.Columns.Add(new DataGridViewCheckBoxColumn
             {
-                Name = "Asignar",
-                HeaderText = "Asignar"
+                Name = "EstadoPadre",
+                HeaderText = "Asignar como Padre"
             });
+
+            lstGruposPadre.DisplayMember = "Nombre";
+            lstGruposPadre.ValueMember = "GrupoId";
+            lstGruposPadre.DataSource = listaPadresSeleccionados;
 
             cmbEstado.DataSource = null;
             cmbEstado.DataSource = ControladoraEstadosGrupo.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoGrupoId";
-
-            lstAccionesGrupo.DataSource = listaAccionesGrupo;
-            lstAccionesGrupo.DisplayMember = "Nombre";
-            lstAccionesGrupo.ValueMember = "AccionId";
-
+            cmbEstado.SelectedIndex = -1;
         }
 
-        private void btnFiltrar_Click(object sender, EventArgs e)
+        private void MostrarPagina()
         {
-            IEnumerable<Accion> resultados = ControladoraAcciones.Instancia.ListarAcciones();
+            int totalRegistros = accionesActuales.Count;
+            int totalPaginas = (int)Math.Ceiling((double)totalRegistros / tamañoPagina);
+            if (totalPaginas == 0) totalPaginas = 1;
 
-            if (cmbModulo.SelectedIndex >= 0)
-            {
-                Modulo filtroModulo = (Modulo)cmbModulo.SelectedItem;
+            if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+            if (paginaActual < 1) paginaActual = 1;
 
-                var formulariosModulo = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(filtroModulo.ModuloId);
-                List<int> idsFormulariosPermitidos = formulariosModulo.Select(f => f.FormularioId).ToList();
-                resultados = resultados.Where(a => idsFormulariosPermitidos.Contains(a.FormularioId));
-            }
-
-            if (cmbFormulario.SelectedIndex >= 0)
-            {
-                Formulario filtroFormulario = (Formulario)cmbFormulario.SelectedItem;
-                resultados = resultados.Where(a => a.FormularioId == filtroFormulario.FormularioId);
-            }
+            var pagina = accionesActuales
+                .Skip((paginaActual - 1) * tamañoPagina)
+                .Take(tamañoPagina)
+                .ToList();
 
             dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = resultados.ToList();
+            dgvAcciones.DataSource = pagina;
 
-            MarcarAccionesDelGrupoEnGrilla();
+            MarcarAccionesSeleccionadasEnGrilla();
+
+            lblPaginacion.Text = $"Página {paginaActual} / {totalPaginas}";
+            btnAnterior.Enabled = paginaActual > 1;
+            btnSiguiente.Enabled = paginaActual < totalPaginas;
+        }
+
+        private void MarcarAccionesSeleccionadasEnGrilla()
+        {
+            ignorarEventosGrilla = true;
+
+            foreach (DataGridViewRow fila in dgvAcciones.Rows)
+            {
+                if (fila.IsNewRow) continue;
+
+                Accion accionGrilla = (Accion)fila.DataBoundItem;
+                if (accionGrilla != null)
+                {
+                    bool yaEstaSeleccionada = listaAccionesGrupo.Any(a => a.AccionId == accionGrilla.AccionId);
+                    fila.Cells["Estado"].Value = yaEstaSeleccionada;
+                }
+            }
+
+            ignorarEventosGrilla = false;
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
-            RefrescarGrilla();
+            cmbFormulario.DataSource = null;
+            cmbModulo.SelectedIndex = -1;
+
+            accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -201,30 +255,13 @@ namespace SistemaGestionTurnosClinica
                 grupoSeleccionado = null;
 
                 RefrescarGrilla();
+                accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+                paginaActual = 1;
+                MostrarPagina();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void MarcarAccionesDelGrupoEnGrilla()
-        {
-            if (grupoSeleccionado == null || grupoSeleccionado.Acciones == null) return;
-
-            foreach (DataGridViewRow fila in dgvAcciones.Rows)
-            {
-                // Si es la fila en blanco del final, pasamos a la siguiente iteración
-                if (fila.IsNewRow) continue;
-
-                Accion accionGrilla = (Accion)fila.DataBoundItem;
-
-                // Por las dudas, doble validación
-                if (accionGrilla != null)
-                {
-                    bool yaLaTiene = grupoSeleccionado.Acciones.Any(a => a.AccionId == accionGrilla.AccionId);
-                    fila.Cells["Estado"].Value = yaLaTiene;
-                }
             }
         }
 
@@ -240,7 +277,7 @@ namespace SistemaGestionTurnosClinica
                 if (grupoEnGrilla != null)
                 {
                     bool yaEsPadre = listaPadresSeleccionados.Any(p => p.GrupoId == grupoEnGrilla.GrupoId);
-                    fila.Cells["Asignar"].Value = yaEsPadre;
+                    fila.Cells["EstadoPadre"].Value = yaEsPadre;
                 }
             }
 
@@ -257,8 +294,14 @@ namespace SistemaGestionTurnosClinica
             if (cmbModulo.SelectedValue is int idModulo)
             {
                 cmbFormulario.DataSource = null;
-                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
                 cmbFormulario.DisplayMember = "Nombre";
+                cmbFormulario.ValueMember = "FormularioId";
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
+                cmbFormulario.SelectedIndex = -1;
+
+                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorModulo(idModulo).ToList();
+                paginaActual = 1;
+                MostrarPagina();
             }
         }
 
@@ -266,43 +309,46 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0)
             {
-                grupoSeleccionado = (Grupo)dgvGrupos.Rows[e.RowIndex].DataBoundItem;
+                dynamic filaOculta = dgvGrupos.Rows[e.RowIndex].DataBoundItem;
+                int idGrupo = filaOculta.GrupoId;
 
-                txtNombre.Text = grupoSeleccionado.Nombre;
-                txtDescripcion.Text = grupoSeleccionado.Descripcion;
-                cmbEstado.SelectedValue = grupoSeleccionado.EstadoGrupoId;
+                grupoSeleccionado = ControladoraGrupos.Instancia.BuscarGrupoPorId(idGrupo);
 
-                listaAccionesGrupo.Clear();
-
-                if (grupoSeleccionado != null && grupoSeleccionado.Acciones != null)
+                if (grupoSeleccionado != null)
                 {
-                    foreach (var accion in grupoSeleccionado.Acciones)
+                    txtNombre.Text = grupoSeleccionado.Nombre;
+                    txtDescripcion.Text = grupoSeleccionado.Descripcion;
+                    cmbEstado.SelectedValue = grupoSeleccionado.EstadoGrupoId;
+
+                    listaAccionesGrupo.Clear();
+                    if (grupoSeleccionado.Acciones != null)
                     {
-                        listaAccionesGrupo.Add(accion);
+                        foreach (var accion in grupoSeleccionado.Acciones)
+                        {
+                            listaAccionesGrupo.Add(accion);
+                        }
                     }
+                    listaAccionesGrupo.ResetBindings();
+
+                    var todosLosGrupos = ControladoraGrupos.Instancia.ListarGrupos();
+                    List<int> idsProhibidos = ControladoraGrupos.Instancia.ObtenerIdHijosDeGrupo(grupoSeleccionado.GrupoId);
+                    idsProhibidos.Add(grupoSeleccionado.GrupoId);
+                    var posiblesPadres = todosLosGrupos.Where(g => !idsProhibidos.Contains(g.GrupoId)).ToList();
+
+                    dgvGruposPadre.DataSource = null;
+                    dgvGruposPadre.DataSource = posiblesPadres;
+
+                    listaPadresSeleccionados.Clear();
+                    var padresActuales = ControladoraGrupos.Instancia.ObtenerPadresDeGrupo(grupoSeleccionado.GrupoId);
+                    foreach (var padre in padresActuales)
+                    {
+                        listaPadresSeleccionados.Add(padre);
+                    }
+                    listaPadresSeleccionados.ResetBindings();
+
+                    MarcarPadresEnGrilla();
+                    MarcarAccionesSeleccionadasEnGrilla();
                 }
-
-                var todosLosGrupos = ControladoraGrupos.Instancia.ListarGrupos();
-
-                List<int> idsProhibidos = ControladoraGrupos.Instancia.ObtenerIdHijosDeGrupo(grupoSeleccionado.GrupoId);
-                idsProhibidos.Add(grupoSeleccionado.GrupoId);
-                var posiblesPadres = todosLosGrupos.Where(g =>!idsProhibidos.Contains(g.GrupoId)).ToList();
-
-                dgvGruposPadre.DataSource = null;
-                dgvGruposPadre.DataSource = posiblesPadres;
-
-                listaPadresSeleccionados.Clear();
-                var padresActuales = ControladoraGrupos.Instancia.ObtenerPadresDeGrupo(grupoSeleccionado.GrupoId);
-
-                foreach (var padre in padresActuales)
-                {
-                    listaPadresSeleccionados.Add(padre);
-                }
-                listaPadresSeleccionados.ResetBindings();
-
-                MarcarPadresEnGrilla();
-
-                MarcarAccionesDelGrupoEnGrilla();
             }
         }
 
@@ -316,6 +362,8 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvAcciones_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
+            if (ignorarEventosGrilla) return;
+
             if (e.RowIndex >= 0 && dgvAcciones.Columns[e.ColumnIndex].Name == "Estado")
             {
                 bool estaTildado = Convert.ToBoolean(dgvAcciones.Rows[e.RowIndex].Cells["Estado"].Value);
@@ -351,9 +399,9 @@ namespace SistemaGestionTurnosClinica
         {
             if (ignorarEventosGrillaPadres) return;
 
-            if (e.RowIndex >= 0 && dgvGruposPadre.Columns[e.ColumnIndex].Name == "Asignar")
+            if (e.RowIndex >= 0 && dgvGruposPadre.Columns[e.ColumnIndex].Name == "EstadoPadre")
             {
-                bool estaTildado = Convert.ToBoolean(dgvGruposPadre.Rows[e.RowIndex].Cells["Asignar"].Value);
+                bool estaTildado = Convert.ToBoolean(dgvGruposPadre.Rows[e.RowIndex].Cells["EstadoPadre"].Value);
                 Grupo grupoModificado = (Grupo)dgvGruposPadre.Rows[e.RowIndex].DataBoundItem;
 
                 if (estaTildado)
@@ -370,6 +418,54 @@ namespace SistemaGestionTurnosClinica
                     {
                         listaPadresSeleccionados.Remove(padreAEliminar);
                     }
+                }
+            }
+        }
+
+        private void btnSiguiente_Click(object sender, EventArgs e)
+        {
+            int totalPaginas = (int)Math.Ceiling((double)accionesActuales.Count / tamañoPagina);
+            if (paginaActual < totalPaginas)
+            {
+                paginaActual++;
+                MostrarPagina();
+            }
+        }
+
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+            if (paginaActual > 1)
+            {
+                paginaActual--;
+                MostrarPagina();
+            }
+        }
+
+        private void cmbFormulario_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbFormulario.SelectedValue is int idFormulario)
+            {
+                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(idFormulario).ToList();
+                paginaActual = 1;
+                MostrarPagina();
+            }
+        }
+
+        private void dgvAcciones_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvAcciones.Rows[e.RowIndex].DataBoundItem is Accion accion)
+            {
+                if (dgvAcciones.Columns[e.ColumnIndex].Name == "Modulo")
+                {
+                    e.Value = accion.Formulario?.Modulo?.Nombre;
+                    e.FormattingApplied = true;
+                }
+                else if (dgvAcciones.Columns[e.ColumnIndex].Name == "Formulario")
+                {
+                    e.Value = accion.Formulario?.Nombre;
+                    e.FormattingApplied = true;
                 }
             }
         }

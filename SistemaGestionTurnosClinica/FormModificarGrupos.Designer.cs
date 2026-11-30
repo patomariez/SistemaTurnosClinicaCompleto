@@ -52,12 +52,14 @@
             cmbModulo = new ComboBox();
             lblFormulario = new Label();
             lblModulo = new Label();
-            btnFiltrar = new Button();
             btnTodos = new Button();
             lstAccionesGrupo = new ListBox();
             lblDependeDe = new Label();
             lstGruposPadre = new ListBox();
             dgvGruposPadre = new DataGridView();
+            lblPaginacion = new Label();
+            btnAnterior = new Button();
+            btnSiguiente = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvGrupos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvGruposPadre).BeginInit();
@@ -176,6 +178,7 @@
             dgvAcciones.RowHeadersWidth = 51;
             dgvAcciones.Size = new Size(803, 268);
             dgvAcciones.TabIndex = 40;
+            dgvAcciones.CellFormatting += dgvAcciones_CellFormatting;
             dgvAcciones.CellValueChanged += dgvAcciones_CellValueChanged;
             dgvAcciones.CurrentCellDirtyStateChanged += dgvAcciones_CurrentCellDirtyStateChanged;
             // 
@@ -240,6 +243,7 @@
             cmbFormulario.Name = "cmbFormulario";
             cmbFormulario.Size = new Size(175, 28);
             cmbFormulario.TabIndex = 61;
+            cmbFormulario.SelectedIndexChanged += cmbFormulario_SelectedIndexChanged;
             // 
             // cmbModulo
             // 
@@ -269,16 +273,6 @@
             lblModulo.TabIndex = 58;
             lblModulo.Text = "Módulo:";
             // 
-            // btnFiltrar
-            // 
-            btnFiltrar.Location = new Point(721, 283);
-            btnFiltrar.Name = "btnFiltrar";
-            btnFiltrar.Size = new Size(94, 29);
-            btnFiltrar.TabIndex = 62;
-            btnFiltrar.Text = "Filtrar";
-            btnFiltrar.UseVisualStyleBackColor = true;
-            btnFiltrar.Click += btnFiltrar_Click;
-            // 
             // btnTodos
             // 
             btnTodos.Location = new Point(721, 316);
@@ -300,7 +294,7 @@
             // lblDependeDe
             // 
             lblDependeDe.AutoSize = true;
-            lblDependeDe.Location = new Point(39, 625);
+            lblDependeDe.Location = new Point(29, 665);
             lblDependeDe.Name = "lblDependeDe";
             lblDependeDe.Size = new Size(94, 20);
             lblDependeDe.TabIndex = 72;
@@ -309,7 +303,7 @@
             // lstGruposPadre
             // 
             lstGruposPadre.FormattingEnabled = true;
-            lstGruposPadre.Location = new Point(866, 648);
+            lstGruposPadre.Location = new Point(871, 688);
             lstGruposPadre.Name = "lstGruposPadre";
             lstGruposPadre.Size = new Size(339, 184);
             lstGruposPadre.TabIndex = 71;
@@ -317,13 +311,42 @@
             // dgvGruposPadre
             // 
             dgvGruposPadre.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvGruposPadre.Location = new Point(12, 648);
+            dgvGruposPadre.Location = new Point(12, 688);
             dgvGruposPadre.Name = "dgvGruposPadre";
             dgvGruposPadre.RowHeadersWidth = 51;
             dgvGruposPadre.Size = new Size(803, 188);
             dgvGruposPadre.TabIndex = 70;
             dgvGruposPadre.CellValueChanged += dgvGruposPadre_CellValueChanged;
             dgvGruposPadre.CurrentCellDirtyStateChanged += dgvGruposPadre_CurrentCellDirtyStateChanged;
+            // 
+            // lblPaginacion
+            // 
+            lblPaginacion.AutoSize = true;
+            lblPaginacion.Location = new Point(356, 625);
+            lblPaginacion.Name = "lblPaginacion";
+            lblPaginacion.Size = new Size(87, 20);
+            lblPaginacion.TabIndex = 82;
+            lblPaginacion.Text = "Página 1 / 1";
+            // 
+            // btnAnterior
+            // 
+            btnAnterior.Location = new Point(43, 621);
+            btnAnterior.Name = "btnAnterior";
+            btnAnterior.Size = new Size(139, 29);
+            btnAnterior.TabIndex = 81;
+            btnAnterior.Text = "< Anterior";
+            btnAnterior.UseVisualStyleBackColor = true;
+            btnAnterior.Click += btnAnterior_Click;
+            // 
+            // btnSiguiente
+            // 
+            btnSiguiente.Location = new Point(649, 621);
+            btnSiguiente.Name = "btnSiguiente";
+            btnSiguiente.Size = new Size(139, 29);
+            btnSiguiente.TabIndex = 80;
+            btnSiguiente.Text = "Siguiente >";
+            btnSiguiente.UseVisualStyleBackColor = true;
+            btnSiguiente.Click += btnSiguiente_Click;
             // 
             // FormModificarGrupos
             // 
@@ -333,12 +356,14 @@
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(1222, 901);
+            Controls.Add(lblPaginacion);
+            Controls.Add(btnAnterior);
+            Controls.Add(btnSiguiente);
             Controls.Add(lblDependeDe);
             Controls.Add(lstGruposPadre);
             Controls.Add(dgvGruposPadre);
             Controls.Add(lstAccionesGrupo);
             Controls.Add(btnTodos);
-            Controls.Add(btnFiltrar);
             Controls.Add(cmbFormulario);
             Controls.Add(cmbModulo);
             Controls.Add(lblFormulario);
@@ -394,11 +419,13 @@
         private ComboBox cmbModulo;
         private Label lblFormulario;
         private Label lblModulo;
-        private Button btnFiltrar;
         private Button btnTodos;
         private ListBox lstAccionesGrupo;
         private Label lblDependeDe;
         private ListBox lstGruposPadre;
         private DataGridView dgvGruposPadre;
+        private Label lblPaginacion;
+        private Button btnAnterior;
+        private Button btnSiguiente;
     }
 }

@@ -161,6 +161,8 @@ namespace SistemaGestionTurnosClinica
             txtApellido.Clear();
             txtMail.Clear();
             txtTelefono.Clear();
+
+            usuarioSeleccionado = null;
         }
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)

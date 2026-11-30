@@ -36,7 +36,7 @@
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
             Column5 = new DataGridViewTextBoxColumn();
-            btnTodos = new Button();
+            btnLimpiar = new Button();
             btnFiltrar = new Button();
             txtNombre = new TextBox();
             txtApellido = new TextBox();
@@ -44,8 +44,7 @@
             lblUsuario = new Label();
             lblApellido = new Label();
             lblNombre = new Label();
-            button1 = new Button();
-            button2 = new Button();
+            btnTodosAcciones = new Button();
             cmbFormulario = new ComboBox();
             cmbModulo = new ComboBox();
             lblFormulario = new Label();
@@ -59,6 +58,9 @@
             Column8 = new DataGridViewCheckBoxColumn();
             lstAccionesAsignadas = new ListBox();
             lblAccionesDelUsuario = new Label();
+            btnSiguiente = new Button();
+            btnAnterior = new Button();
+            lblPaginacion = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
             SuspendLayout();
@@ -125,15 +127,15 @@
             Column5.MinimumWidth = 6;
             Column5.Name = "Column5";
             // 
-            // btnTodos
+            // btnLimpiar
             // 
-            btnTodos.Location = new Point(692, 57);
-            btnTodos.Name = "btnTodos";
-            btnTodos.Size = new Size(94, 29);
-            btnTodos.TabIndex = 32;
-            btnTodos.Text = "Todos";
-            btnTodos.UseVisualStyleBackColor = true;
-            btnTodos.Click += btnTodos_Click;
+            btnLimpiar.Location = new Point(692, 57);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(94, 29);
+            btnLimpiar.TabIndex = 32;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnTodos_Click;
             // 
             // btnFiltrar
             // 
@@ -193,29 +195,21 @@
             lblNombre.TabIndex = 23;
             lblNombre.Text = "Nombre:";
             // 
-            // button1
+            // btnTodosAcciones
             // 
-            button1.Location = new Point(692, 379);
-            button1.Name = "button1";
-            button1.Size = new Size(94, 29);
-            button1.TabIndex = 71;
-            button1.Text = "Todos";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(692, 346);
-            button2.Name = "button2";
-            button2.Size = new Size(94, 29);
-            button2.TabIndex = 70;
-            button2.Text = "Filtrar";
-            button2.UseVisualStyleBackColor = true;
+            btnTodosAcciones.Location = new Point(692, 358);
+            btnTodosAcciones.Name = "btnTodosAcciones";
+            btnTodosAcciones.Size = new Size(94, 29);
+            btnTodosAcciones.TabIndex = 71;
+            btnTodosAcciones.Text = "Todos";
+            btnTodosAcciones.UseVisualStyleBackColor = true;
+            btnTodosAcciones.Click += btnTodosAcciones_Click;
             // 
             // cmbFormulario
             // 
             cmbFormulario.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFormulario.FormattingEnabled = true;
-            cmbFormulario.Location = new Point(504, 383);
+            cmbFormulario.Location = new Point(500, 358);
             cmbFormulario.Name = "cmbFormulario";
             cmbFormulario.Size = new Size(175, 28);
             cmbFormulario.TabIndex = 69;
@@ -225,7 +219,7 @@
             // 
             cmbModulo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbModulo.FormattingEnabled = true;
-            cmbModulo.Location = new Point(203, 383);
+            cmbModulo.Location = new Point(210, 358);
             cmbModulo.Name = "cmbModulo";
             cmbModulo.Size = new Size(175, 28);
             cmbModulo.TabIndex = 68;
@@ -234,7 +228,7 @@
             // lblFormulario
             // 
             lblFormulario.AutoSize = true;
-            lblFormulario.Location = new Point(405, 386);
+            lblFormulario.Location = new Point(401, 361);
             lblFormulario.Name = "lblFormulario";
             lblFormulario.Size = new Size(84, 20);
             lblFormulario.TabIndex = 67;
@@ -243,7 +237,7 @@
             // lblModulo
             // 
             lblModulo.AutoSize = true;
-            lblModulo.Location = new Point(124, 386);
+            lblModulo.Location = new Point(131, 361);
             lblModulo.Name = "lblModulo";
             lblModulo.Size = new Size(64, 20);
             lblModulo.TabIndex = 66;
@@ -252,7 +246,7 @@
             // lblAcciones
             // 
             lblAcciones.AutoSize = true;
-            lblAcciones.Location = new Point(29, 386);
+            lblAcciones.Location = new Point(27, 361);
             lblAcciones.Name = "lblAcciones";
             lblAcciones.Size = new Size(71, 20);
             lblAcciones.TabIndex = 65;
@@ -263,11 +257,12 @@
             dgvAcciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAcciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAcciones.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, Column6, Column7, Column8 });
-            dgvAcciones.Location = new Point(12, 417);
+            dgvAcciones.Location = new Point(12, 407);
             dgvAcciones.Name = "dgvAcciones";
             dgvAcciones.RowHeadersWidth = 51;
             dgvAcciones.Size = new Size(774, 268);
             dgvAcciones.TabIndex = 64;
+            dgvAcciones.CellFormatting += dgvAcciones_CellFormatting;
             dgvAcciones.CellValueChanged += dgvAcciones_CellValueChanged;
             dgvAcciones.CurrentCellDirtyStateChanged += dgvAcciones_CurrentCellDirtyStateChanged;
             // 
@@ -318,6 +313,35 @@
             lblAccionesDelUsuario.TabIndex = 73;
             lblAccionesDelUsuario.Text = "Acciones del usuario:";
             // 
+            // btnSiguiente
+            // 
+            btnSiguiente.Location = new Point(633, 681);
+            btnSiguiente.Name = "btnSiguiente";
+            btnSiguiente.Size = new Size(139, 29);
+            btnSiguiente.TabIndex = 74;
+            btnSiguiente.Text = "Siguiente >";
+            btnSiguiente.UseVisualStyleBackColor = true;
+            btnSiguiente.Click += btnSiguiente_Click;
+            // 
+            // btnAnterior
+            // 
+            btnAnterior.Location = new Point(27, 681);
+            btnAnterior.Name = "btnAnterior";
+            btnAnterior.Size = new Size(139, 29);
+            btnAnterior.TabIndex = 75;
+            btnAnterior.Text = "< Anterior";
+            btnAnterior.UseVisualStyleBackColor = true;
+            btnAnterior.Click += btnAnterior_Click;
+            // 
+            // lblPaginacion
+            // 
+            lblPaginacion.AutoSize = true;
+            lblPaginacion.Location = new Point(340, 685);
+            lblPaginacion.Name = "lblPaginacion";
+            lblPaginacion.Size = new Size(87, 20);
+            lblPaginacion.TabIndex = 76;
+            lblPaginacion.Text = "Página 1 / 1";
+            // 
             // FormGestionarAccionesUsuario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -325,18 +349,20 @@
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(1143, 695);
+            ClientSize = new Size(1143, 725);
+            Controls.Add(lblPaginacion);
+            Controls.Add(btnAnterior);
+            Controls.Add(btnSiguiente);
             Controls.Add(lblAccionesDelUsuario);
             Controls.Add(lstAccionesAsignadas);
-            Controls.Add(button1);
-            Controls.Add(button2);
+            Controls.Add(btnTodosAcciones);
             Controls.Add(cmbFormulario);
             Controls.Add(cmbModulo);
             Controls.Add(lblFormulario);
             Controls.Add(lblModulo);
             Controls.Add(lblAcciones);
             Controls.Add(dgvAcciones);
-            Controls.Add(btnTodos);
+            Controls.Add(btnLimpiar);
             Controls.Add(btnFiltrar);
             Controls.Add(txtNombre);
             Controls.Add(txtApellido);
@@ -365,7 +391,7 @@
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column5;
-        private Button btnTodos;
+        private Button btnLimpiar;
         private Button btnFiltrar;
         private TextBox txtNombre;
         private TextBox txtApellido;
@@ -373,8 +399,7 @@
         private Label lblUsuario;
         private Label lblApellido;
         private Label lblNombre;
-        private Button button1;
-        private Button button2;
+        private Button btnTodosAcciones;
         private ComboBox cmbFormulario;
         private ComboBox cmbModulo;
         private Label lblFormulario;
@@ -388,5 +413,8 @@
         private DataGridViewCheckBoxColumn Column8;
         private ListBox lstAccionesAsignadas;
         private Label lblAccionesDelUsuario;
+        private Button btnSiguiente;
+        private Button btnAnterior;
+        private Label lblPaginacion;
     }
 }

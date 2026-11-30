@@ -1,6 +1,5 @@
 ﻿using Controladora;
 using Entidades.Seguridad;
-using Entidades.Seguridad;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -189,6 +188,8 @@ namespace SistemaGestionTurnosClinica
             txtMail.Clear();
             txtTelefono.Clear();
             txtUsuario.Clear();
+
+            usuarioSeleccionado = null;
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)

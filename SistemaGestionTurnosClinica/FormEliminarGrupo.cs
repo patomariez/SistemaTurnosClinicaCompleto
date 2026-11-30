@@ -26,6 +26,16 @@ namespace SistemaGestionTurnosClinica
         private void FormEliminarGrupo_Load(object sender, EventArgs e)
         {
             RefrescarGrilla();
+            CargarCombobox();
+        }
+
+        public void CargarCombobox()
+        {
+            cmbEstado.DataSource = null;
+            cmbEstado.DisplayMember = "Nombre";
+            cmbEstado.ValueMember = "EstadoGrupoId";
+            cmbEstado.DataSource = ControladoraEstadosGrupo.Instancia.ListarEstados();
+            cmbEstado.SelectedIndex = -1;
         }
 
         public void RefrescarGrilla()
@@ -34,29 +44,35 @@ namespace SistemaGestionTurnosClinica
             dgvGrupos.Columns.Clear();
             dgvGrupos.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Nombre",
                 DataPropertyName = "Nombre",
                 HeaderText = "Nombre"
             });
 
             dgvGrupos.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Descripcion",
                 DataPropertyName = "Descripcion",
                 HeaderText = "Descripción"
             });
 
-            dgvGrupos.Columns.Add(new DataGridViewCheckBoxColumn
+            dgvGrupos.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Estado",
                 DataPropertyName = "Estado",
                 HeaderText = "Estado"
             });
 
-            dgvGrupos.DataSource = null;
-            dgvGrupos.DataSource = ControladoraGrupos.Instancia.ListarGrupos();
+            var listaGrupos = ControladoraGrupos.Instancia.ListarGrupos();
 
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
+            dgvGrupos.DataSource = null;
+            dgvGrupos.DataSource = listaGrupos.Select(g => new
+            {
+                GrupoId = g.GrupoId,
+                Nombre = g.Nombre,
+                Descripcion = g.Descripcion,
+                Estado = g.EstadoGrupo.Nombre
+            }).ToList();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -95,6 +111,23 @@ namespace SistemaGestionTurnosClinica
         private void btnVolver_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dgvGrupos_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                dynamic filaOculta = dgvGrupos.Rows[e.RowIndex].DataBoundItem;
+                int idGrupo = filaOculta.GrupoId;
+                grupoSeleccionado = ControladoraGrupos.Instancia.BuscarGrupoPorId(idGrupo);
+
+                if (grupoSeleccionado != null)
+                {
+                    txtNombre.Text = grupoSeleccionado.Nombre;
+                    txtDescripcion.Text = grupoSeleccionado.Descripcion;
+                    cmbEstado.SelectedValue = grupoSeleccionado.EstadoGrupoId;
+                }
+            }
         }
     }
 }

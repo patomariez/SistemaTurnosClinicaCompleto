@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             btnFiltrar = new Button();
-            btnTodos = new Button();
+            btnLimpiar = new Button();
             dgvAcciones = new DataGridView();
             Column2 = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
@@ -45,6 +45,9 @@
             lblModulo = new Label();
             btnVolver = new Button();
             btnGuardar = new Button();
+            lblPaginacion = new Label();
+            btnAnterior = new Button();
+            btnSiguiente = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
             SuspendLayout();
             // 
@@ -58,15 +61,15 @@
             btnFiltrar.UseVisualStyleBackColor = true;
             btnFiltrar.Click += btnFiltrar_Click;
             // 
-            // btnTodos
+            // btnLimpiar
             // 
-            btnTodos.Location = new Point(822, 56);
-            btnTodos.Name = "btnTodos";
-            btnTodos.Size = new Size(115, 37);
-            btnTodos.TabIndex = 29;
-            btnTodos.Text = "Todos";
-            btnTodos.UseVisualStyleBackColor = true;
-            btnTodos.Click += btnTodos_Click;
+            btnLimpiar.Location = new Point(822, 56);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(115, 37);
+            btnLimpiar.TabIndex = 29;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnTodos_Click;
             // 
             // dgvAcciones
             // 
@@ -179,7 +182,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(482, 420);
+            btnVolver.Location = new Point(497, 469);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(116, 34);
             btnVolver.TabIndex = 32;
@@ -189,7 +192,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(307, 420);
+            btnGuardar.Location = new Point(329, 469);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(116, 34);
             btnGuardar.TabIndex = 31;
@@ -197,12 +200,44 @@
             btnGuardar.UseVisualStyleBackColor = true;
             btnGuardar.Click += btnGuardar_Click;
             // 
+            // lblPaginacion
+            // 
+            lblPaginacion.AutoSize = true;
+            lblPaginacion.Location = new Point(417, 409);
+            lblPaginacion.Name = "lblPaginacion";
+            lblPaginacion.Size = new Size(87, 20);
+            lblPaginacion.TabIndex = 79;
+            lblPaginacion.Text = "Página 1 / 1";
+            // 
+            // btnAnterior
+            // 
+            btnAnterior.Location = new Point(104, 405);
+            btnAnterior.Name = "btnAnterior";
+            btnAnterior.Size = new Size(139, 29);
+            btnAnterior.TabIndex = 78;
+            btnAnterior.Text = "< Anterior";
+            btnAnterior.UseVisualStyleBackColor = true;
+            btnAnterior.Click += btnAnterior_Click;
+            // 
+            // btnSiguiente
+            // 
+            btnSiguiente.Location = new Point(710, 405);
+            btnSiguiente.Name = "btnSiguiente";
+            btnSiguiente.Size = new Size(139, 29);
+            btnSiguiente.TabIndex = 77;
+            btnSiguiente.Text = "Siguiente >";
+            btnSiguiente.UseVisualStyleBackColor = true;
+            btnSiguiente.Click += btnSiguiente_Click;
+            // 
             // FormModificarAcciones
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(964, 465);
+            ClientSize = new Size(964, 515);
+            Controls.Add(lblPaginacion);
+            Controls.Add(btnAnterior);
+            Controls.Add(btnSiguiente);
             Controls.Add(cmbModulo);
             Controls.Add(cmbFormulario);
             Controls.Add(txtDescripcion);
@@ -214,13 +249,13 @@
             Controls.Add(btnVolver);
             Controls.Add(btnGuardar);
             Controls.Add(btnFiltrar);
-            Controls.Add(btnTodos);
+            Controls.Add(btnLimpiar);
             Controls.Add(dgvAcciones);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             Name = "FormModificarAcciones";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "FormModificarAcciones";
+            Text = "Modificar Acciones";
             Load += FormModificarAcciones_Load;
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).EndInit();
             ResumeLayout(false);
@@ -230,7 +265,7 @@
         #endregion
 
         private Button btnFiltrar;
-        private Button btnTodos;
+        private Button btnLimpiar;
         private DataGridView dgvAcciones;
         private ComboBox cmbModulo;
         private ComboBox cmbFormulario;
@@ -246,5 +281,8 @@
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
+        private Label lblPaginacion;
+        private Button btnAnterior;
+        private Button btnSiguiente;
     }
 }

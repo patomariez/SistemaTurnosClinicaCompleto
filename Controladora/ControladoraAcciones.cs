@@ -102,6 +102,15 @@ namespace Controladora
 
         }
 
+        public Accion BuscarAccionPorId(int idAccion)
+        {
+            using (var context = new Context())
+            {
+                var repositorioAcciones = new RepositorioAcciones(context);
+                return repositorioAcciones.BuscarAccionPorId(idAccion);
+            }
+        }
+
         public IReadOnlyCollection<Accion> ListarAcciones()
         {
             using (var context = new Context())
@@ -117,6 +126,15 @@ namespace Controladora
             {
                 var repositorioAcciones = new RepositorioAcciones(context);
                 return repositorioAcciones.ListarAccionesPorFormulario(idFormulario);
+            }
+        }
+
+        public IReadOnlyCollection<Accion> ListarAccionesPorModulo(int idModulo)
+        {
+            using (var context = new Context())
+            {
+                var repositorioAcciones = new RepositorioAcciones(context);
+                return repositorioAcciones.ListarAccionesPorModulo(idModulo);
             }
         }
     }

@@ -47,12 +47,30 @@ namespace Modelo
 
         public Accion BuscarAccionPorId(int id)
         {
-            return context.Acciones.Find(id);
+            return context.Acciones
+                .Include(a => a.Formulario)
+                    .ThenInclude(f => f.Modulo)
+                .FirstOrDefault(a => a.AccionId == id);
         }
 
         public IReadOnlyCollection<Accion> ListarAccionesPorFormulario(int idFormulario)
         {
-            return context.Acciones.Where(a => a.FormularioId == idFormulario).ToList();
+            return context.Acciones
+                .Include(a => a.Formulario)
+                    .ThenInclude(f => f.Modulo)
+                .Where(a => a.FormularioId == idFormulario)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public IReadOnlyCollection<Accion> ListarAccionesPorModulo(int idModulo)
+        {
+            return context.Acciones
+                .Include(a => a.Formulario)
+                    .ThenInclude(f => f.Modulo)
+                .Where(a => a.Formulario.ModuloId  == idModulo)
+                .ToList()
+                .AsReadOnly();
         }
 
         public bool AccionRepetida(Accion accion)

@@ -45,6 +45,9 @@
             Column1 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
+            lblPaginacion = new Label();
+            btnAnterior = new Button();
+            btnSiguiente = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
             SuspendLayout();
             // 
@@ -119,7 +122,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(469, 415);
+            btnVolver.Location = new Point(497, 446);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(116, 34);
             btnVolver.TabIndex = 45;
@@ -129,7 +132,7 @@
             // 
             // btnEliminar
             // 
-            btnEliminar.Location = new Point(294, 415);
+            btnEliminar.Location = new Point(322, 446);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(116, 34);
             btnEliminar.TabIndex = 44;
@@ -194,12 +197,44 @@
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
             // 
+            // lblPaginacion
+            // 
+            lblPaginacion.AutoSize = true;
+            lblPaginacion.Location = new Point(415, 396);
+            lblPaginacion.Name = "lblPaginacion";
+            lblPaginacion.Size = new Size(87, 20);
+            lblPaginacion.TabIndex = 82;
+            lblPaginacion.Text = "Página 1 / 1";
+            // 
+            // btnAnterior
+            // 
+            btnAnterior.Location = new Point(102, 392);
+            btnAnterior.Name = "btnAnterior";
+            btnAnterior.Size = new Size(139, 29);
+            btnAnterior.TabIndex = 81;
+            btnAnterior.Text = "< Anterior";
+            btnAnterior.UseVisualStyleBackColor = true;
+            btnAnterior.Click += btnAnterior_Click;
+            // 
+            // btnSiguiente
+            // 
+            btnSiguiente.Location = new Point(708, 392);
+            btnSiguiente.Name = "btnSiguiente";
+            btnSiguiente.Size = new Size(139, 29);
+            btnSiguiente.TabIndex = 80;
+            btnSiguiente.Text = "Siguiente >";
+            btnSiguiente.UseVisualStyleBackColor = true;
+            btnSiguiente.Click += btnSiguiente_Click;
+            // 
             // FormEliminarAcciones
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(943, 474);
+            ClientSize = new Size(943, 501);
+            Controls.Add(lblPaginacion);
+            Controls.Add(btnAnterior);
+            Controls.Add(btnSiguiente);
             Controls.Add(cmbModulo);
             Controls.Add(cmbFormulario);
             Controls.Add(txtDescripcion);
@@ -217,7 +252,7 @@
             MaximizeBox = false;
             Name = "FormEliminarAcciones";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "FormEliminarAcciones";
+            Text = "Eliminar Acciones";
             Load += FormEliminarAcciones_Load;
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).EndInit();
             ResumeLayout(false);
@@ -243,5 +278,8 @@
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
+        private Label lblPaginacion;
+        private Button btnAnterior;
+        private Button btnSiguiente;
     }
 }

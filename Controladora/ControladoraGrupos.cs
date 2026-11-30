@@ -181,6 +181,8 @@ namespace Controladora
                     throw new Exception($"No se puede eliminar el grupo '{grupo.Nombre}' porque tiene grupos padres o subgrupos asociados. Desvincule su jerarquía primero");
                 }
 
+                grupo.Acciones.Clear();
+
                 repositorioGrupos.Eliminar(grupo);
             }
         }
@@ -191,6 +193,15 @@ namespace Controladora
             {
                 var repositorioGrupos = new RepositorioGrupos(context);
                 return repositorioGrupos.Listar();
+            }
+        }
+
+        public Grupo BuscarGrupoPorId(int idGrupo)
+        {
+            using (var context = new Context())
+            {
+                var repositorioGrupos = new RepositorioGrupos(context);
+                return repositorioGrupos.BuscarGrupoPorId(idGrupo);
             }
         }
 

@@ -36,7 +36,7 @@
             Apellido = new DataGridViewTextBoxColumn();
             Estado = new DataGridViewTextBoxColumn();
             UsuarioId = new DataGridViewTextBoxColumn();
-            btnTodos = new Button();
+            btnLimpiar = new Button();
             btnFiltrar = new Button();
             txtNombre = new TextBox();
             txtApellido = new TextBox();
@@ -117,15 +117,15 @@
             UsuarioId.Name = "UsuarioId";
             UsuarioId.Visible = false;
             // 
-            // btnTodos
+            // btnLimpiar
             // 
-            btnTodos.Location = new Point(686, 57);
-            btnTodos.Name = "btnTodos";
-            btnTodos.Size = new Size(94, 29);
-            btnTodos.TabIndex = 22;
-            btnTodos.Text = "Todos";
-            btnTodos.UseVisualStyleBackColor = true;
-            btnTodos.Click += btnTodos_Click;
+            btnLimpiar.Location = new Point(686, 57);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(94, 29);
+            btnLimpiar.TabIndex = 22;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnTodos_Click;
             // 
             // btnFiltrar
             // 
@@ -213,7 +213,7 @@
             ClientSize = new Size(1229, 388);
             Controls.Add(lblGrupos);
             Controls.Add(clbGrupos);
-            Controls.Add(btnTodos);
+            Controls.Add(btnLimpiar);
             Controls.Add(btnFiltrar);
             Controls.Add(txtNombre);
             Controls.Add(txtApellido);
@@ -237,7 +237,7 @@
         private Button btnGuardar;
         private Button btnVolver;
         private DataGridView dgvUsuarios;
-        private Button btnTodos;
+        private Button btnLimpiar;
         private Button btnFiltrar;
         private TextBox txtNombre;
         private TextBox txtApellido;

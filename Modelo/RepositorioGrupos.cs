@@ -20,7 +20,13 @@ namespace Modelo
 
         public IReadOnlyCollection<Grupo> Listar()
         {
-            return context.Grupos.Include(g => g.Acciones).ToList().AsReadOnly();
+            return context.Grupos
+                .Include(g => g.Acciones)
+                .Include(g => g.Subgrupos)
+                    .ThenInclude(s => s.Acciones)
+                .Include(g => g.EstadoGrupo)
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Grupo grupo)
@@ -47,6 +53,7 @@ namespace Modelo
                           .Include(g => g.Acciones)
                           .Include(g => g.Subgrupos)
                             .ThenInclude(s => s.Acciones)
+                          .Include(g => g.EstadoGrupo)
                           .FirstOrDefault(g => g.GrupoId == id);
         }
 

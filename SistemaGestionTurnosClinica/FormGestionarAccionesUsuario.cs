@@ -15,10 +15,11 @@ namespace SistemaGestionTurnosClinica
     public partial class FormGestionarAccionesUsuario : Form
     {
         public Usuario usuarioSeleccionado;
-
         public BindingList<Accion> listaAccionesUsuario = new BindingList<Accion>();
-
         private bool ignorarEventosGrilla = false;
+        private List<Accion> accionesActuales = new List<Accion>();
+        private int paginaActual = 1;
+        private const int tamañoPagina = 8;
 
         public FormGestionarAccionesUsuario()
         {
@@ -30,6 +31,10 @@ namespace SistemaGestionTurnosClinica
         {
             RefrescarGrilla();
             CargarComboBox();
+
+            accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         public void CargarComboBox()
@@ -37,6 +42,8 @@ namespace SistemaGestionTurnosClinica
             cmbModulo.DataSource = null;
             cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
+            cmbModulo.ValueMember = "ModuloId";
+            cmbModulo.SelectedIndex = -1;
         }
 
         public void RefrescarGrilla()
@@ -67,12 +74,6 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Estado"
             });
 
-            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Grupos",
-                HeaderText = "Grupos"
-            });
-
             dgvUsuarios.DataSource = null;
             dgvUsuarios.DataSource = ControladoraUsuarios.Instancia.ListarUsuariosActivos();
 
@@ -82,6 +83,20 @@ namespace SistemaGestionTurnosClinica
 
             dgvAcciones.AutoGenerateColumns = false;
             dgvAcciones.Columns.Clear();
+
+            dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Modulo",
+                HeaderText = "Módulo",
+                ReadOnly = true
+            });
+
+            dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Formulario",
+                HeaderText = "Formulario",
+                ReadOnly = true
+            });
 
             dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
             {
@@ -127,6 +142,12 @@ namespace SistemaGestionTurnosClinica
         private void btnTodos_Click(object sender, EventArgs e)
         {
             RefrescarGrilla();
+            txtUsuario.Clear();
+            txtNombre.Clear();
+            txtApellido.Clear();
+
+            usuarioSeleccionado = null;
+            MarcarAccionesEnGrilla();
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -139,15 +160,10 @@ namespace SistemaGestionTurnosClinica
 
             try
             {
-                // Extraemos los IDs directamente desde el ListBox mágico
                 List<int> idsAccionesFinales = listaAccionesUsuario.Select(a => a.AccionId).ToList();
-
-                // Le mandamos todo a la controladora
                 ControladoraUsuarios.Instancia.GuardarAccionesUsuario(usuarioSeleccionado.UsuarioId, idsAccionesFinales);
 
                 MessageBox.Show("Acciones actualizadas correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                // Refrescamos la grilla principal por si queremos ver los cambios
                 RefrescarGrilla();
             }
             catch (Exception ex)
@@ -182,6 +198,10 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 MarcarAccionesEnGrilla();
+
+                accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+                paginaActual = 1;
+                MostrarPagina();
                 listaAccionesUsuario.ResetBindings();
             }
         }
@@ -243,24 +263,118 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbModulo_SelectedIndexChanged(object sender, EventArgs e)
         {
-
             if (cmbModulo.SelectedValue is int idModulo)
             {
                 cmbFormulario.DataSource = null;
                 cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
                 cmbFormulario.DisplayMember = "Nombre";
+                cmbFormulario.ValueMember = "FormularioId";
+                cmbFormulario.SelectedIndex = -1;
+
+                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorModulo(idModulo).ToList();
+                paginaActual = 1;
+                MostrarPagina();
             }
         }
-            
+
 
         private void cmbFormulario_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbFormulario.SelectedValue is int idFormulario)
             {
-                dgvAcciones.DataSource = null;
-                dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(idFormulario);
+                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(idFormulario).ToList();
+                paginaActual = 1;
+                MostrarPagina();
+            }
+        }
 
-                MarcarAccionesEnGrilla();
+        private void MostrarPagina()
+        {
+            int totalRegistros = accionesActuales.Count;
+            int totalPaginas = (int)Math.Ceiling((double)totalRegistros / tamañoPagina);
+            if (totalPaginas == 0) totalPaginas = 1;
+
+            if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+            if (paginaActual < 1) paginaActual = 1;
+
+            var pagina = accionesActuales
+                .Skip((paginaActual - 1) * tamañoPagina)
+                .Take(tamañoPagina)
+                .ToList();
+
+            dgvAcciones.DataSource = null;
+            dgvAcciones.DataSource = pagina;
+
+            MarcarAccionesEnGrilla();
+
+            lblPaginacion.Text = $"Página {paginaActual} / {totalPaginas}";
+            btnAnterior.Enabled = paginaActual > 1;
+            btnSiguiente.Enabled = paginaActual < totalPaginas;
+        }
+
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+            if (paginaActual > 1)
+            {
+                paginaActual--;
+                MostrarPagina();
+            }
+        }
+
+        private void btnSiguiente_Click(object sender, EventArgs e)
+        {
+            int totalPaginas = (int)Math.Ceiling((double)accionesActuales.Count / tamañoPagina);
+            if (paginaActual < totalPaginas)
+            {
+                paginaActual++;
+                MostrarPagina();
+            }
+        }
+
+        private void btnTodosAcciones_Click(object sender, EventArgs e)
+        {
+            cmbFormulario.DataSource = null;
+            cmbModulo.SelectedIndex = -1;
+            accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            paginaActual = 1;
+            MostrarPagina();
+        }
+
+        private void btnFiltrarAcciones_Click(object sender, EventArgs e)
+        {
+            if (cmbFormulario.SelectedIndex >= 0 && cmbFormulario.SelectedValue is int idFormulario)
+            {
+                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(idFormulario).ToList();
+            }
+            else if (cmbModulo.SelectedIndex >= 0 && cmbModulo.SelectedValue is int idModulo)
+            {
+                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorModulo(idModulo).ToList();
+            }
+            else
+            {
+                accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            }
+
+            paginaActual = 1;
+            MostrarPagina();
+        }
+
+        private void dgvAcciones_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvAcciones.Rows[e.RowIndex].DataBoundItem is Accion accion)
+            {
+                if (dgvAcciones.Columns[e.ColumnIndex].Name == "Modulo")
+                {
+                    e.Value = accion.Formulario?.Modulo?.Nombre;
+                    e.FormattingApplied = true;
+                }
+                else if (dgvAcciones.Columns[e.ColumnIndex].Name == "Formulario")
+                {
+                    e.Value = accion.Formulario?.Nombre;
+                    e.FormattingApplied = true;
+                }
             }
         }
     }

@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnTodos = new Button();
+            btnLimpiar = new Button();
             btnFiltrar = new Button();
             dgvUsuarios = new DataGridView();
             Column6 = new DataGridViewTextBoxColumn();
@@ -55,15 +55,15 @@
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
             SuspendLayout();
             // 
-            // btnTodos
+            // btnLimpiar
             // 
-            btnTodos.Location = new Point(1009, 63);
-            btnTodos.Name = "btnTodos";
-            btnTodos.Size = new Size(125, 47);
-            btnTodos.TabIndex = 41;
-            btnTodos.Text = "Todos";
-            btnTodos.UseVisualStyleBackColor = true;
-            btnTodos.Click += btnTodos_Click;
+            btnLimpiar.Location = new Point(1009, 63);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(125, 47);
+            btnLimpiar.TabIndex = 41;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnTodos_Click;
             // 
             // btnFiltrar
             // 
@@ -273,7 +273,7 @@
             ClientSize = new Size(1229, 352);
             Controls.Add(cmbEstado);
             Controls.Add(lblEstado);
-            Controls.Add(btnTodos);
+            Controls.Add(btnLimpiar);
             Controls.Add(btnFiltrar);
             Controls.Add(dgvUsuarios);
             Controls.Add(btnVolver);
@@ -301,7 +301,7 @@
 
         #endregion
 
-        private Button btnTodos;
+        private Button btnLimpiar;
         private Button btnFiltrar;
         private DataGridView dgvUsuarios;
         private Button btnVolver;

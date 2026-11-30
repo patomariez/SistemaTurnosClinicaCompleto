@@ -18,6 +18,10 @@ namespace Vista
     {
         public Accion accionSeleccionada;
 
+        private List<Accion> accionesActuales = new List<Accion>();
+        private int paginaActual = 1;
+        private const int tamañoPagina = 8;
+
         public FormEliminarAcciones()
         {
             InitializeComponent();
@@ -28,6 +32,10 @@ namespace Vista
         {
             RefrescarGrilla();
             CargarCombobox();
+
+            accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         public void CargarCombobox()
@@ -43,6 +51,7 @@ namespace Vista
         {
             dgvAcciones.AutoGenerateColumns = false;
             dgvAcciones.Columns.Clear();
+
             dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Nombre",
@@ -100,13 +109,22 @@ namespace Vista
                 resultados = resultados.Where(a => a.Formulario.FormularioId == filtroFormulario);
             }
 
-            dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = resultados.ToList();
+            accionesActuales = resultados.ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
-            RefrescarGrilla();
+            txtNombre.Clear();
+            txtDescripcion.Clear();
+            cmbFormulario.DataSource = null;
+            cmbModulo.SelectedIndex = -1;
+            accionSeleccionada = null;
+
+            accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -155,7 +173,10 @@ namespace Vista
                         cmbFormulario.SelectedIndex = -1;
                         cmbModulo.SelectedIndex = -1;
                         accionSeleccionada = null;
-                        RefrescarGrilla();
+
+                        accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+                        paginaActual = 1;
+                        MostrarPagina();
                     }
                 }
             }
@@ -172,14 +193,14 @@ namespace Vista
 
         private void dgvAcciones_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvAcciones.Rows[e.RowIndex].DataBoundItem is Accion accion)
             {
-                accionSeleccionada = (Accion)dgvAcciones.Rows[e.RowIndex].DataBoundItem;
+                accionSeleccionada = accion;
 
                 txtNombre.Text = accionSeleccionada.Nombre;
                 txtDescripcion.Text = accionSeleccionada.Descripcion;
-                cmbModulo.SelectedValue = accionSeleccionada.Formulario.Modulo.ModuloId;
-                cmbFormulario.SelectedValue = accionSeleccionada.Formulario.FormularioId;
+                cmbModulo.SelectedValue = accionSeleccionada.Formulario.ModuloId;
+                cmbFormulario.SelectedValue = accionSeleccionada.FormularioId;
             }
         }
 
@@ -188,9 +209,10 @@ namespace Vista
             if (cmbModulo.SelectedValue is int idModulo)
             {
                 cmbFormulario.DataSource = null;
-                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
                 cmbFormulario.DisplayMember = "Nombre";
                 cmbFormulario.ValueMember = "FormularioId";
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
+                cmbFormulario.SelectedIndex = -1;
             }
         }
 
@@ -208,6 +230,47 @@ namespace Vista
                     e.Value = accion.Formulario?.Modulo?.Nombre;
                     e.FormattingApplied = true;
                 }
+            }
+        }
+
+        private void MostrarPagina()
+        {
+            int totalRegistros = accionesActuales.Count;
+            int totalPaginas = (int)Math.Ceiling((double)totalRegistros / tamañoPagina);
+            if (totalPaginas == 0) totalPaginas = 1;
+
+            if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+            if (paginaActual < 1) paginaActual = 1;
+
+            var pagina = accionesActuales
+                .Skip((paginaActual - 1) * tamañoPagina)
+                .Take(tamañoPagina)
+                .ToList();
+
+            dgvAcciones.DataSource = null;
+            dgvAcciones.DataSource = pagina;
+
+            lblPaginacion.Text = $"Página {paginaActual} / {totalPaginas}";
+            btnAnterior.Enabled = paginaActual > 1;
+            btnSiguiente.Enabled = paginaActual < totalPaginas;
+        }
+
+        private void btnSiguiente_Click(object sender, EventArgs e)
+        {
+            int totalPaginas = (int)Math.Ceiling((double)accionesActuales.Count / tamañoPagina);
+            if (paginaActual < totalPaginas)
+            {
+                paginaActual++;
+                MostrarPagina();
+            }
+        }
+
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+            if (paginaActual > 1)
+            {
+                paginaActual--;
+                MostrarPagina();
             }
         }
     }

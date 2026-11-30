@@ -21,6 +21,10 @@ namespace SistemaGestionTurnosClinica
         private bool ignorarEventosPadres = false;
         private bool ignorarEventosGrilla = false;
 
+        private List<Accion> accionesActuales = new List<Accion>();
+        private int paginaActual = 1;
+        private const int tamañoPagina = 8;
+
         public FormAgregarGrupo()
         {
             InitializeComponent();
@@ -31,6 +35,10 @@ namespace SistemaGestionTurnosClinica
         {
             RefrescarGrilla();
             CargarCombobox();
+
+            accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         public void RefrescarGrilla()
@@ -40,9 +48,24 @@ namespace SistemaGestionTurnosClinica
 
             dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Modulo",
+                HeaderText = "Módulo",
+                ReadOnly = true
+            });
+
+            dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Formulario",
+                HeaderText = "Formulario",
+                ReadOnly = true
+            });
+
+            dgvAcciones.Columns.Add(new DataGridViewTextBoxColumn
+            {
                 Name = "NombreAccion",
                 DataPropertyName = "Nombre",
-                HeaderText = "Acción Permiso"
+                HeaderText = "Acción Permiso",
+                ReadOnly = true
             });
 
             dgvAcciones.Columns.Add(new DataGridViewCheckBoxColumn
@@ -50,9 +73,6 @@ namespace SistemaGestionTurnosClinica
                 Name = "Estado",
                 HeaderText = "Asignado"
             });
-
-            dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAcciones();
 
             lstAccionesGrupo.DataSource = listaAccionesGrupo;
             lstAccionesGrupo.DisplayMember = "Nombre";
@@ -88,38 +108,17 @@ namespace SistemaGestionTurnosClinica
             cmbModulo.ValueMember = "ModuloId";
             cmbModulo.DataSource = null;
             cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
-        }
-
-        private void btnFiltrar_Click(object sender, EventArgs e)
-        {
-            IEnumerable<Accion> resultados = ControladoraAcciones.Instancia.ListarAcciones();
-
-            if (cmbModulo.SelectedIndex >= 0)
-            {
-                int filtroModulo = Convert.ToInt32(cmbModulo.SelectedValue);
-                var formulariosModulo = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(filtroModulo);
-                List<int> idsFormularios = formulariosModulo.Select(f => f.FormularioId).ToList();
-                resultados = resultados.Where(a => idsFormularios.Contains(a.FormularioId));
-            }
-
-            if (cmbFormulario.SelectedIndex >= 0)
-            {
-                int filtroFormulario = Convert.ToInt32(cmbFormulario.SelectedValue);
-                resultados = resultados.Where(a => a.FormularioId == filtroFormulario);
-            }
-
-            dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = resultados.ToList();
-
-            MarcarAccionesSeleccionadasEnGrilla();
+            cmbModulo.SelectedIndex = -1;
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
-            RefrescarGrilla();
-            cmbModulo.SelectedIndex = -1;
             cmbFormulario.DataSource = null;
-            dgvAcciones.DataSource = null;
+            cmbModulo.SelectedIndex = -1;
+
+            accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         private void btnAgregar_Click(object sender, EventArgs e)
@@ -170,7 +169,7 @@ namespace SistemaGestionTurnosClinica
                 if (accionGrilla != null)
                 {
                     bool yaEstaSeleccionada = listaAccionesGrupo.Any(a => a.AccionId == accionGrilla.AccionId);
-                    fila.Cells["Asignado"].Value = yaEstaSeleccionada;
+                    fila.Cells["Estado"].Value = yaEstaSeleccionada;
                 }
             }
 
@@ -184,11 +183,18 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbModulo_SelectedIndexChanged(object sender, EventArgs e)
         {
-            cmbFormulario.DataSource = null;
-            var idModulo = Convert.ToInt32(cmbModulo.SelectedValue);
-            cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
-            cmbFormulario.DisplayMember = "Nombre";
-            cmbFormulario.ValueMember = "FormularioId";
+            if (cmbModulo.SelectedValue is int idModulo)
+            {
+                cmbFormulario.DataSource = null;
+                cmbFormulario.DataSource = ControladoraFormularios.Instancia.ListarFormulariosPorModulo(idModulo);
+                cmbFormulario.DisplayMember = "Nombre";
+                cmbFormulario.ValueMember = "FormularioId";
+                cmbFormulario.SelectedIndex = -1;
+
+                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorModulo(idModulo).ToList();
+                paginaActual = 1;
+                MostrarPagina();
+            }
         }
 
         private void dgvAcciones_CurrentCellDirtyStateChanged(object sender, EventArgs e)
@@ -257,6 +263,78 @@ namespace SistemaGestionTurnosClinica
                     {
                         listaPadresGrupo.Remove(padreAEliminar);
                     }
+                }
+            }
+        }
+
+        private void MostrarPagina()
+        {
+            int totalRegistros = accionesActuales.Count;
+            int totalPaginas = (int)Math.Ceiling((double)totalRegistros / tamañoPagina);
+            if (totalPaginas == 0) totalPaginas = 1;
+
+            if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+            if (paginaActual < 1) paginaActual = 1;
+
+            var pagina = accionesActuales
+                .Skip((paginaActual - 1) * tamañoPagina)
+                .Take(tamañoPagina)
+                .ToList();
+
+            dgvAcciones.DataSource = null;
+            dgvAcciones.DataSource = pagina;
+
+            MarcarAccionesSeleccionadasEnGrilla();
+
+            lblPaginacion.Text = $"Página {paginaActual} / {totalPaginas}";
+            btnAnterior.Enabled = paginaActual > 1;
+            btnSiguiente.Enabled = paginaActual < totalPaginas;
+        }
+
+        private void btnSiguiente_Click(object sender, EventArgs e)
+        {
+            int totalPaginas = (int)Math.Ceiling((double)accionesActuales.Count / tamañoPagina);
+            if (paginaActual < totalPaginas)
+            {
+                paginaActual++;
+                MostrarPagina();
+            }
+        }
+
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+            if (paginaActual > 1)
+            {
+                paginaActual--;
+                MostrarPagina();
+            }
+        }
+
+        private void cmbFormulario_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbFormulario.SelectedValue is int idFormulario)
+            {
+                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(idFormulario).ToList();
+                paginaActual = 1;
+                MostrarPagina();
+            }
+        }
+
+        private void dgvAcciones_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvAcciones.Rows[e.RowIndex].DataBoundItem is Accion accion)
+            {
+                if (dgvAcciones.Columns[e.ColumnIndex].Name == "Modulo")
+                {
+                    e.Value = accion.Formulario?.Modulo?.Nombre;
+                    e.FormattingApplied = true;
+                }
+                else if (dgvAcciones.Columns[e.ColumnIndex].Name == "Formulario")
+                {
+                    e.Value = accion.Formulario?.Nombre;
+                    e.FormattingApplied = true;
                 }
             }
         }

@@ -47,7 +47,6 @@
             lblFormulario = new Label();
             lblModulo = new Label();
             btnTodos = new Button();
-            btnFiltrar = new Button();
             lstAccionesGrupo = new ListBox();
             dgvGruposPadre = new DataGridView();
             Column2 = new DataGridViewTextBoxColumn();
@@ -56,6 +55,9 @@
             GrupoId = new DataGridViewTextBoxColumn();
             lstGruposPadre = new ListBox();
             lblDependeDe = new Label();
+            lblPaginacion = new Label();
+            btnAnterior = new Button();
+            btnSiguiente = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvGruposPadre).BeginInit();
             SuspendLayout();
@@ -74,11 +76,12 @@
             dgvAcciones.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAcciones.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAcciones.Columns.AddRange(new DataGridViewColumn[] { Nombre, Descripcion, Modulo, Formulario, Asignado, AccionId });
-            dgvAcciones.Location = new Point(16, 173);
+            dgvAcciones.Location = new Point(16, 151);
             dgvAcciones.Name = "dgvAcciones";
             dgvAcciones.RowHeadersWidth = 51;
-            dgvAcciones.Size = new Size(831, 242);
+            dgvAcciones.Size = new Size(831, 266);
             dgvAcciones.TabIndex = 52;
+            dgvAcciones.CellFormatting += dgvAcciones_CellFormatting;
             dgvAcciones.CellValueChanged += dgvAcciones_CellValueChanged;
             dgvAcciones.CurrentCellDirtyStateChanged += dgvAcciones_CurrentCellDirtyStateChanged;
             // 
@@ -136,7 +139,7 @@
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(200, 32);
+            txtNombre.Location = new Point(364, 36);
             txtNombre.MaxLength = 50;
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(151, 27);
@@ -154,7 +157,7 @@
             // 
             // txtDescripcion
             // 
-            txtDescripcion.Location = new Point(501, 29);
+            txtDescripcion.Location = new Point(665, 33);
             txtDescripcion.MaxLength = 150;
             txtDescripcion.Name = "txtDescripcion";
             txtDescripcion.Size = new Size(151, 27);
@@ -163,7 +166,7 @@
             // lblDescripcion
             // 
             lblDescripcion.AutoSize = true;
-            lblDescripcion.Location = new Point(405, 32);
+            lblDescripcion.Location = new Point(569, 36);
             lblDescripcion.Name = "lblDescripcion";
             lblDescripcion.Size = new Size(90, 20);
             lblDescripcion.TabIndex = 46;
@@ -172,7 +175,7 @@
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(125, 32);
+            lblNombre.Location = new Point(289, 36);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 45;
@@ -182,16 +185,17 @@
             // 
             cmbFormulario.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFormulario.FormattingEnabled = true;
-            cmbFormulario.Location = new Point(501, 124);
+            cmbFormulario.Location = new Point(512, 113);
             cmbFormulario.Name = "cmbFormulario";
             cmbFormulario.Size = new Size(175, 28);
             cmbFormulario.TabIndex = 57;
+            cmbFormulario.SelectedIndexChanged += cmbFormulario_SelectedIndexChanged;
             // 
             // cmbModulo
             // 
             cmbModulo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbModulo.FormattingEnabled = true;
-            cmbModulo.Location = new Point(200, 124);
+            cmbModulo.Location = new Point(211, 113);
             cmbModulo.Name = "cmbModulo";
             cmbModulo.Size = new Size(175, 28);
             cmbModulo.TabIndex = 56;
@@ -200,7 +204,7 @@
             // lblFormulario
             // 
             lblFormulario.AutoSize = true;
-            lblFormulario.Location = new Point(402, 127);
+            lblFormulario.Location = new Point(413, 116);
             lblFormulario.Name = "lblFormulario";
             lblFormulario.Size = new Size(84, 20);
             lblFormulario.TabIndex = 55;
@@ -209,7 +213,7 @@
             // lblModulo
             // 
             lblModulo.AutoSize = true;
-            lblModulo.Location = new Point(121, 127);
+            lblModulo.Location = new Point(132, 116);
             lblModulo.Name = "lblModulo";
             lblModulo.Size = new Size(64, 20);
             lblModulo.TabIndex = 54;
@@ -217,7 +221,7 @@
             // 
             // btnTodos
             // 
-            btnTodos.Location = new Point(704, 132);
+            btnTodos.Location = new Point(742, 116);
             btnTodos.Name = "btnTodos";
             btnTodos.Size = new Size(94, 29);
             btnTodos.TabIndex = 65;
@@ -225,22 +229,12 @@
             btnTodos.UseVisualStyleBackColor = true;
             btnTodos.Click += btnTodos_Click;
             // 
-            // btnFiltrar
-            // 
-            btnFiltrar.Location = new Point(704, 86);
-            btnFiltrar.Name = "btnFiltrar";
-            btnFiltrar.Size = new Size(94, 29);
-            btnFiltrar.TabIndex = 64;
-            btnFiltrar.Text = "Filtrar";
-            btnFiltrar.UseVisualStyleBackColor = true;
-            btnFiltrar.Click += btnFiltrar_Click;
-            // 
             // lstAccionesGrupo
             // 
             lstAccionesGrupo.FormattingEnabled = true;
-            lstAccionesGrupo.Location = new Point(902, 173);
+            lstAccionesGrupo.Location = new Point(902, 153);
             lstAccionesGrupo.Name = "lstAccionesGrupo";
-            lstAccionesGrupo.Size = new Size(259, 244);
+            lstAccionesGrupo.Size = new Size(259, 264);
             lstAccionesGrupo.TabIndex = 66;
             // 
             // dgvGruposPadre
@@ -301,18 +295,49 @@
             lblDependeDe.TabIndex = 69;
             lblDependeDe.Text = "Depende de:";
             // 
+            // lblPaginacion
+            // 
+            lblPaginacion.AutoSize = true;
+            lblPaginacion.Location = new Point(372, 427);
+            lblPaginacion.Name = "lblPaginacion";
+            lblPaginacion.Size = new Size(87, 20);
+            lblPaginacion.TabIndex = 79;
+            lblPaginacion.Text = "Página 1 / 1";
+            // 
+            // btnAnterior
+            // 
+            btnAnterior.Location = new Point(59, 423);
+            btnAnterior.Name = "btnAnterior";
+            btnAnterior.Size = new Size(139, 29);
+            btnAnterior.TabIndex = 78;
+            btnAnterior.Text = "< Anterior";
+            btnAnterior.UseVisualStyleBackColor = true;
+            btnAnterior.Click += btnAnterior_Click;
+            // 
+            // btnSiguiente
+            // 
+            btnSiguiente.Location = new Point(665, 423);
+            btnSiguiente.Name = "btnSiguiente";
+            btnSiguiente.Size = new Size(139, 29);
+            btnSiguiente.TabIndex = 77;
+            btnSiguiente.Text = "Siguiente >";
+            btnSiguiente.UseVisualStyleBackColor = true;
+            btnSiguiente.Click += btnSiguiente_Click;
+            // 
             // FormAgregarGrupo
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(1192, 758);
+            Controls.Add(lblPaginacion);
+            Controls.Add(btnAnterior);
+            Controls.Add(btnSiguiente);
             Controls.Add(lblDependeDe);
             Controls.Add(lstGruposPadre);
             Controls.Add(dgvGruposPadre);
             Controls.Add(lstAccionesGrupo);
             Controls.Add(btnTodos);
-            Controls.Add(btnFiltrar);
             Controls.Add(cmbFormulario);
             Controls.Add(cmbModulo);
             Controls.Add(lblFormulario);
@@ -329,7 +354,7 @@
             MaximizeBox = false;
             Name = "FormAgregarGrupo";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "FormAgregarGrupo";
+            Text = "Agregar Grupo";
             Load += FormAgregarGrupo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvAcciones).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvGruposPadre).EndInit();
@@ -352,7 +377,6 @@
         private Label lblFormulario;
         private Label lblModulo;
         private Button btnTodos;
-        private Button btnFiltrar;
         private ListBox lstAccionesGrupo;
         private DataGridView dgvGruposPadre;
         private ListBox lstGruposPadre;
@@ -367,5 +391,8 @@
         private DataGridViewTextBoxColumn Column8;
         private DataGridViewCheckBoxColumn Column3;
         private DataGridViewTextBoxColumn GrupoId;
+        private Label lblPaginacion;
+        private Button btnAnterior;
+        private Button btnSiguiente;
     }
 }

@@ -49,6 +49,11 @@ namespace SistemaGestionTurnosClinica
                     dgv.GridColor = SystemColors.ControlLight;
                     dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                     dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                    dgv.AllowUserToResizeColumns = false;
+                    dgv.AllowUserToResizeRows = false;
+                    dgv.AllowUserToAddRows = false;
+                    dgv.AllowUserToDeleteRows = false;
+                    dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
                 }
                 // PESTAÑA
                 else if (control is TabPage tab)

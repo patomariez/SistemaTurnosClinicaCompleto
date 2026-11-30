@@ -155,6 +155,9 @@ namespace SistemaGestionTurnosClinica
             txtNombre.Clear();
             txtApellido.Clear();
             txtUsuario.Clear();
+
+            usuarioSeleccionado = null;
+            MarcarGruposDelUsuario();
         }
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)

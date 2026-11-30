@@ -40,20 +40,34 @@ namespace SistemaGestionTurnosClinica
         private void RefrescarGrilla()
         {
             dgvUsuarios.AutoGenerateColumns = false;
-            dgvUsuarios.DataSource = null;
+            dgvUsuarios.Columns.Clear();
 
-            var listaUsuarios = ControladoraUsuarios.Instancia.ListarUsuarios();
-
-            dgvUsuarios.DataSource = listaUsuarios.Select(u => new
+            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                UsuarioId = u.UsuarioId,
+                DataPropertyName = "NombreUsuario",
+                HeaderText = "Usuario"
+            });
 
-                Usuario = u.NombreUsuario,
-                Nombre = u.Nombre,
-                Apellido = u.Apellido,
-                Telefono = u.Telefono,
-                Mail = u.Mail
-            }).ToList();
+            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Nombre",
+                HeaderText = "Nombre"
+            });
+
+            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Apellido",
+                HeaderText = "Apellido"
+            });
+
+            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "EstadoUsuario",
+                HeaderText = "Estado"
+            });
+
+            dgvUsuarios.DataSource = null;
+            dgvUsuarios.DataSource = ControladoraUsuarios.Instancia.ListarUsuarios();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -80,7 +94,9 @@ namespace SistemaGestionTurnosClinica
                         txtUsuario.Clear();
                         txtTelefono.Clear();
                         txtMail.Clear();
+                        cmbEstado.SelectedIndex = -1;
                         usuarioSeleccionado = null;
+
                         RefrescarGrilla();
                     }
                 }
@@ -136,21 +152,9 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(u => u.EstadoUsuarioId == filtroEstado);
             }
 
-            var resultadosAplanados = resultados.Select(u => new
-            {
-                UsuarioId = u.UsuarioId,
-
-                Usuario = u.NombreUsuario,
-                Nombre = u.Nombre,
-                Apellido = u.Apellido,
-                Telefono = u.Telefono,
-                Mail = u.Mail,
-
-                Estado = u.EstadoUsuario.Nombre
-            }).ToList();
-
+            usuarioSeleccionado = null;
             dgvUsuarios.DataSource = null;
-            dgvUsuarios.DataSource = resultadosAplanados;
+            dgvUsuarios.DataSource = resultados.ToList();
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
@@ -161,17 +165,16 @@ namespace SistemaGestionTurnosClinica
             txtApellido.Clear();
             txtMail.Clear();
             txtTelefono.Clear();
+            cmbEstado.SelectedIndex = -1;
 
             usuarioSeleccionado = null;
         }
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario)
             {
-                dynamic filaOculta = dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
-                int idUsuario = filaOculta.UsuarioId;
-                usuarioSeleccionado = ControladoraUsuarios.Instancia.BuscarUsuarioPorId(idUsuario);
+                usuarioSeleccionado = usuario;
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
@@ -182,6 +185,15 @@ namespace SistemaGestionTurnosClinica
             }
         }
 
+        private void dgvUsuarios_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
 
+            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario && dgvUsuarios.Columns[e.ColumnIndex].Name == "Estado")
+            {
+                e.Value = usuario.EstadoUsuario.Nombre;
+                e.FormattingApplied = true;
+            }
+        }
     }
 }

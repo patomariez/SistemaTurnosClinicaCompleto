@@ -32,16 +32,19 @@ namespace SistemaGestionTurnosClinica
         {
             dgvTiposSanguineo.AutoGenerateColumns = false;
             dgvTiposSanguineo.Columns.Clear();
+
             dgvTiposSanguineo.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Grupo",
-                HeaderText = "Grupo"
+                HeaderText = "Grupo",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTiposSanguineo.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Factor",
-                HeaderText = "Factor"
+                HeaderText = "Factor",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTiposSanguineo.DataSource = null;
@@ -60,6 +63,7 @@ namespace SistemaGestionTurnosClinica
                 else
                 {
                     string grupo = txtGrupo.Text.Trim().ToUpper();
+
                     if (string.IsNullOrWhiteSpace(grupo) || !Regex.IsMatch(grupo, @"^(A|B|AB|O)$"))
                     {
                         MessageBox.Show("Ingrese un grupo sanguíneo válido (A, B, AB, O)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -74,7 +78,7 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    string factor = cmbFactor.SelectedItem.ToString();
+                    string factor = cmbFactor.SelectedItem.ToString().Trim();
 
                     ControladoraTiposSangre.Instancia.ModificarTipo(tipoSanguineoSeleccionado.TipoSangreId, grupo, factor);
                     MessageBox.Show("Tipo sanguíneo modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -100,9 +104,9 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvTiposSanguineo_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvTiposSanguineo.Rows[e.RowIndex].DataBoundItem is TipoSangre tipo)
             {
-                tipoSanguineoSeleccionado = (TipoSangre)dgvTiposSanguineo.Rows[e.RowIndex].DataBoundItem;
+                tipoSanguineoSeleccionado = tipo;
 
                 txtGrupo.Text = tipoSanguineoSeleccionado.Grupo;
                 cmbFactor.SelectedItem = tipoSanguineoSeleccionado.Factor;

@@ -35,9 +35,9 @@ namespace SistemaGestionTurnosClinica
         public void CargarCombobox()
         {
             cmbTipoSanguineo.DataSource = null;
-            cmbTipoSanguineo.DataSource = ControladoraTiposSangre.Instancia.ListarTiposSanguineos();
             cmbTipoSanguineo.DisplayMember = "GrupoYFactor";
             cmbTipoSanguineo.ValueMember = "TipoSangreId";
+            cmbTipoSanguineo.DataSource = ControladoraTiposSangre.Instancia.ListarTiposSanguineos();
             cmbTipoSanguineo.SelectedIndex = -1;
 
             var listaEmpresas = ControladoraEmpresas.Instancia.ListarEmpresas().ToList();
@@ -50,9 +50,9 @@ namespace SistemaGestionTurnosClinica
 
             listaEmpresas.Insert(0, empresaComodin);
 
+            cmbEmpresa.DataSource = null;
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
-            cmbEmpresa.DataSource = null;
             cmbEmpresa.DataSource = listaEmpresas;
             cmbEmpresa.SelectedIndex = -1;
 
@@ -142,7 +142,7 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 int dni = int.Parse(txtDni.Text);
-                string direccion = txtDireccion.Text;
+                string direccion = txtDireccion.Text.Trim();
                 int idTipoSangre = Convert.ToInt32(cmbTipoSanguineo.SelectedValue);
                 int idEmpresaSeleccionada = Convert.ToInt32(cmbEmpresa.SelectedValue);
                 int? idPlanSeleccionado = null;
@@ -172,7 +172,7 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    historial = txtHistorial.Text;
+                    historial = txtHistorial.Text.Trim();
                 }
 
                 ControladoraPacientes.Instancia.RegistrarDatos(idUsuario, dni, fechaNacimiento, direccion, idTipoSangre, idPlanSeleccionado, historial);
@@ -193,14 +193,22 @@ namespace SistemaGestionTurnosClinica
 
         private void cmbEmpresa_SelectedIndexChanged(object sender, EventArgs e)
         {
-
             if (cmbEmpresa.SelectedValue is int idEmpresa)
             {
-                cmbPlan.DataSource = null;
-                cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanesPorEmpresa(idEmpresa);
-                cmbPlan.DisplayMember = "Nombre";
-                cmbPlan.ValueMember = "PlanId";
-                cmbPlan.SelectedIndex = -1;
+                if (idEmpresa == 0)
+                {
+                    cmbPlan.DataSource = null;
+                    cmbPlan.Enabled = false;
+                }
+                else if (idEmpresa > 0)
+                {
+                    cmbPlan.Enabled = true;
+                    cmbPlan.DataSource = null;
+                    cmbPlan.DisplayMember = "Nombre";
+                    cmbPlan.ValueMember = "PlanId";
+                    cmbPlan.DataSource = ControladoraPlanes.Instancia.ListarPlanesPorEmpresa(idEmpresa);
+                    cmbPlan.SelectedIndex = -1;
+                }
             }
         }
     }

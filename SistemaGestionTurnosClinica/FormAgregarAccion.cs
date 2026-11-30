@@ -68,7 +68,10 @@ namespace Vista
                 ControladoraAcciones.Instancia.AgregarAccion(nombre, descripcion, idFormulario);
                 MessageBox.Show("Acción agregada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                this.Close();
+                txtNombre.Clear();
+                txtDescripcion.Clear();
+                cmbFormulario.DataSource = null;
+                cmbModulo.SelectedIndex = -1;
             }
             catch (Exception ex)
             {

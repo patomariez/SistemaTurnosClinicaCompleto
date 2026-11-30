@@ -109,6 +109,7 @@
             dgvEspecialidades.Size = new Size(535, 267);
             dgvEspecialidades.TabIndex = 29;
             dgvEspecialidades.CellClick += dgvEspecialidades_CellClick;
+            dgvEspecialidades.CellFormatting += dgvEspecialidades_CellFormatting;
             // 
             // Column2
             // 

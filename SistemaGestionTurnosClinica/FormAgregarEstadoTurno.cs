@@ -32,10 +32,12 @@ namespace Vista
                     return;
                 }
 
-                string nombre = txtNombre.Text;
+                string nombre = txtNombre.Text.Trim();
 
                 ControladoraEstadosTurno.Instancia.AgregarEstadoTurno(nombre);
                 MessageBox.Show("Estado de turno agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                txtNombre.Clear();
             }
             catch (Exception ex)
             {

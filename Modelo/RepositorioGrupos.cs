@@ -18,17 +18,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public IReadOnlyCollection<Grupo> Listar()
-        {
-            return context.Grupos
-                .Include(g => g.Acciones)
-                .Include(g => g.Subgrupos)
-                    .ThenInclude(s => s.Acciones)
-                .Include(g => g.EstadoGrupo)
-                .ToList()
-                .AsReadOnly();
-        }
-
         public void Agregar(Grupo grupo)
         {
             context.Grupos.Add(grupo);
@@ -45,6 +34,29 @@ namespace Modelo
         {
             context.Grupos.Remove(grupo);
             context.SaveChanges();
+        }
+
+        public IReadOnlyCollection<Grupo> Listar()
+        {
+            return context.Grupos
+                .Include(g => g.Acciones)
+                .Include(g => g.Subgrupos)
+                    .ThenInclude(s => s.Acciones)
+                .Include(g => g.EstadoGrupo)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public IReadOnlyCollection<Grupo> ListarActivos()
+        {
+            return context.Grupos
+                .Include(g => g.Acciones)
+                .Include(g => g.Subgrupos)
+                    .ThenInclude(s => s.Acciones)
+                .Include(g => g.EstadoGrupo)
+                .Where(g => g.EstadoGrupoId == 1)
+                .ToList()
+                .AsReadOnly();
         }
 
         public Grupo BuscarGrupoPorId(int id)

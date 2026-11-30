@@ -48,7 +48,7 @@ namespace Controladora
             }
         }
 
-        public void ModificarPlan(int idPlan, string nombre, decimal descuento, int idEmpresa, int idEstado)
+        public void ModificarPlan(int idPlan, string nombre, decimal descuento, int idEmpresa)
         {
             using (var context = new Context())
             {

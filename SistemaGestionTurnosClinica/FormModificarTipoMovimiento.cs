@@ -16,7 +16,7 @@ namespace Vista
 {
     public partial class FormModificarTipoMovimiento : Form
     {
-        public TipoMovimiento tipoMovimiento;
+        public TipoMovimiento tipoMovimientoSeleccionado;
 
         public FormModificarTipoMovimiento()
         {
@@ -33,7 +33,7 @@ namespace Vista
         {
             try
             {
-                if (tipoMovimiento == null)
+                if (tipoMovimientoSeleccionado == null)
                 {
                     MessageBox.Show("Recuerde seleccionar un tipo de movimiento para modificar", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -49,11 +49,11 @@ namespace Vista
 
                     string nombre = txtNombre.Text;
 
-                    ControladoraTiposMovimiento.Instancia.ModificarTipoMovimiento(tipoMovimiento.TipoMovimientoId, nombre);
+                    ControladoraTiposMovimiento.Instancia.ModificarTipoMovimiento(tipoMovimientoSeleccionado.TipoMovimientoId, nombre);
                     MessageBox.Show("Tipo de movimiento modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtNombre.Clear();
-                    tipoMovimiento = null;
+                    tipoMovimientoSeleccionado = null;
 
                     RefrescarGrilla();
                 }
@@ -79,6 +79,7 @@ namespace Vista
                 Name = "Nombre",
                 DataPropertyName = "Nombre",
                 HeaderText = "Nombre",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTiposMovimiento.DataSource = null;
@@ -87,9 +88,9 @@ namespace Vista
 
         private void dgvTiposMovimiento_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvTiposMovimiento.Rows[e.RowIndex].DataBoundItem is TipoMovimiento tipoMovimiento)
             {
-                tipoMovimiento = (TipoMovimiento)dgvTiposMovimiento.Rows[e.RowIndex].DataBoundItem;
+                tipoMovimientoSeleccionado = tipoMovimiento;
 
                 txtNombre.Text = tipoMovimiento.Nombre;
             }

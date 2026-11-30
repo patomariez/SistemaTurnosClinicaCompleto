@@ -30,14 +30,11 @@
         {
             dgvEmpresas = new DataGridView();
             Column4 = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
             EmpresaId = new DataGridViewTextBoxColumn();
             btnGuardar = new Button();
             txtNombre = new TextBox();
             lblNombre = new Label();
             btnVolver = new Button();
-            lblEstado = new Label();
-            cmbEstado = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgvEmpresas).BeginInit();
             SuspendLayout();
             // 
@@ -45,7 +42,7 @@
             // 
             dgvEmpresas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvEmpresas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvEmpresas.Columns.AddRange(new DataGridViewColumn[] { Column4, Column1, EmpresaId });
+            dgvEmpresas.Columns.AddRange(new DataGridViewColumn[] { Column4, EmpresaId });
             dgvEmpresas.Location = new Point(2, 12);
             dgvEmpresas.Name = "dgvEmpresas";
             dgvEmpresas.RowHeadersWidth = 51;
@@ -59,13 +56,6 @@
             Column4.HeaderText = "Nombre";
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
-            // 
-            // Column1
-            // 
-            Column1.DataPropertyName = "Estado";
-            Column1.HeaderText = "Estado";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
             // 
             // EmpresaId
             // 
@@ -82,7 +72,7 @@
             btnGuardar.FlatAppearance.BorderSize = 0;
             btnGuardar.FlatStyle = FlatStyle.Flat;
             btnGuardar.ForeColor = Color.White;
-            btnGuardar.Location = new Point(385, 268);
+            btnGuardar.Location = new Point(117, 306);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(107, 37);
             btnGuardar.TabIndex = 23;
@@ -92,7 +82,7 @@
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(126, 239);
+            txtNombre.Location = new Point(148, 238);
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(246, 27);
             txtNombre.TabIndex = 22;
@@ -100,7 +90,7 @@
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(42, 242);
+            lblNombre.Location = new Point(64, 241);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(70, 20);
             lblNombre.TabIndex = 21;
@@ -108,31 +98,13 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(385, 311);
+            btnVolver.Location = new Point(255, 306);
             btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(107, 35);
+            btnVolver.Size = new Size(107, 37);
             btnVolver.TabIndex = 19;
             btnVolver.Text = "Volver";
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
-            // 
-            // lblEstado
-            // 
-            lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(55, 297);
-            lblEstado.Name = "lblEstado";
-            lblEstado.Size = new Size(58, 20);
-            lblEstado.TabIndex = 34;
-            lblEstado.Text = "Estado:";
-            // 
-            // cmbEstado
-            // 
-            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(126, 294);
-            cmbEstado.Name = "cmbEstado";
-            cmbEstado.Size = new Size(169, 28);
-            cmbEstado.TabIndex = 35;
             // 
             // FormModificarEmpresaObraSocial
             // 
@@ -140,8 +112,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(502, 367);
-            Controls.Add(cmbEstado);
-            Controls.Add(lblEstado);
             Controls.Add(dgvEmpresas);
             Controls.Add(btnGuardar);
             Controls.Add(txtNombre);
@@ -165,10 +135,7 @@
         private TextBox txtNombre;
         private Label lblNombre;
         private Button btnVolver;
-        private Label lblEstado;
-        private ComboBox cmbEstado;
         private DataGridViewTextBoxColumn Column4;
-        private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn EmpresaId;
     }
 }

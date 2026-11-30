@@ -26,32 +26,24 @@ namespace SistemaGestionTurnosClinica
 
         private void FormModificarEmpresaObraSocial_Load(object sender, EventArgs e)
         {
-            CargarCombobox();
             RefrescarGrilla();
-        }
-
-        public void CargarCombobox()
-        {
-            cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoId";
-            cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
         }
 
         public void RefrescarGrilla()
         {
             dgvEmpresas.AutoGenerateColumns = false;
-            dgvEmpresas.DataSource = null;
+            dgvEmpresas.Columns.Clear();
 
-            var listaEmpresas = ControladoraEmpresas.Instancia.ListarEmpresas();
-
-            dgvEmpresas.DataSource = listaEmpresas.Select(e => new
+            dgvEmpresas.Columns.Add(new DataGridViewTextBoxColumn
             {
-                EmpresaId = e.EmpresaId,
+                Name = "Nombre",
+                DataPropertyName = "Nombre",
+                HeaderText = "Nombre",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
 
-                Nombre = e.Nombre
-
-            }).ToList();
+            dgvEmpresas.DataSource = null;
+            dgvEmpresas.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -72,21 +64,12 @@ namespace SistemaGestionTurnosClinica
                         return;
                     }
 
-                    if (cmbEstado.SelectedIndex < 0)
-                    {
-                        MessageBox.Show("Seleccione un estado para la empresa", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        cmbEstado.Focus();
-                        return;
-                    }
+                    string nombre = txtNombre.Text.Trim();
 
-                    string nombre = txtNombre.Text;
-                    int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-
-                    ControladoraEmpresas.Instancia.ModificarEmpresa(empresaSeleccionada.EmpresaId, nombre, idEstado);
+                    ControladoraEmpresas.Instancia.ModificarEmpresa(empresaSeleccionada.EmpresaId, nombre);
                     MessageBox.Show("Empresa modificada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtNombre.Clear();
-                    cmbEstado.SelectedIndex = -1;
                     empresaSeleccionada = null;
 
                     RefrescarGrilla();
@@ -106,13 +89,9 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvEmpresas_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvEmpresas.Rows[e.RowIndex].DataBoundItem is Empresa empresa)
             {
-
-                dynamic filaOculta = dgvEmpresas.Rows[e.RowIndex].DataBoundItem;
-                int idSeleccionado = filaOculta.EmpresaId;
-                empresaSeleccionada = ControladoraEmpresas.Instancia.BuscarEmpresaPorId(idSeleccionado);
-
+                empresaSeleccionada = empresa;
                 txtNombre.Text = empresaSeleccionada.Nombre;
             }
         }

@@ -31,7 +31,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                string nombre = txtNombre.Text;
+                string nombre = txtNombre.Text.Trim();
 
                 ControladoraEmpresas.Instancia.AgregarEmpresa(nombre);
                 MessageBox.Show("Empresa agregada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);

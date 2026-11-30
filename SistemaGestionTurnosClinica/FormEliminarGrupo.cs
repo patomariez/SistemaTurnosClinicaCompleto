@@ -1,6 +1,5 @@
 ﻿using Controladora;
 using Entidades.Seguridad;
-using Modelo;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -42,6 +41,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvGrupos.AutoGenerateColumns = false;
             dgvGrupos.Columns.Clear();
+
             dgvGrupos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Nombre",
@@ -63,16 +63,8 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Estado"
             });
 
-            var listaGrupos = ControladoraGrupos.Instancia.ListarGrupos();
-
             dgvGrupos.DataSource = null;
-            dgvGrupos.DataSource = listaGrupos.Select(g => new
-            {
-                GrupoId = g.GrupoId,
-                Nombre = g.Nombre,
-                Descripcion = g.Descripcion,
-                Estado = g.EstadoGrupo.Nombre
-            }).ToList();
+            dgvGrupos.DataSource = ControladoraGrupos.Instancia.ListarGrupos();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -97,6 +89,8 @@ namespace SistemaGestionTurnosClinica
                         txtNombre.Clear();
                         txtDescripcion.Clear();
                         grupoSeleccionado = null;
+                        cmbEstado.SelectedIndex = -1;
+
                         RefrescarGrilla();
                     }
                 }
@@ -115,18 +109,23 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvGrupos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvGrupos.Rows[e.RowIndex].DataBoundItem is Grupo grupo)
             {
-                dynamic filaOculta = dgvGrupos.Rows[e.RowIndex].DataBoundItem;
-                int idGrupo = filaOculta.GrupoId;
-                grupoSeleccionado = ControladoraGrupos.Instancia.BuscarGrupoPorId(idGrupo);
+                grupoSeleccionado = grupo;
+                txtNombre.Text = grupoSeleccionado.Nombre;
+                txtDescripcion.Text = grupoSeleccionado.Descripcion;
+                cmbEstado.SelectedValue = grupoSeleccionado.EstadoGrupoId;
+            }
+        }
 
-                if (grupoSeleccionado != null)
-                {
-                    txtNombre.Text = grupoSeleccionado.Nombre;
-                    txtDescripcion.Text = grupoSeleccionado.Descripcion;
-                    cmbEstado.SelectedValue = grupoSeleccionado.EstadoGrupoId;
-                }
+        private void dgvGrupos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvGrupos.Rows[e.RowIndex].DataBoundItem is Grupo grupo && dgvGrupos.Columns[e.ColumnIndex].Name == "Estado")
+            {
+                e.Value = grupo.EstadoGrupo?.Nombre;
+                e.FormattingApplied = true;
             }
         }
     }

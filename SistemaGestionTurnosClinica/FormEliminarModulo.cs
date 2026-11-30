@@ -74,6 +74,7 @@ namespace Vista
                 Name = "Nombre",
                 DataPropertyName = "Nombre",
                 HeaderText = "Nombre",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvModulos.DataSource = null;
@@ -82,9 +83,9 @@ namespace Vista
 
         private void dgvTiposMovimiento_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvModulos.Rows[e.RowIndex].DataBoundItem is Modulo modulo)
             {
-                moduloSeleccionado = (Modulo)dgvModulos.Rows[e.RowIndex].DataBoundItem;
+                moduloSeleccionado = modulo;
 
                 txtNombre.Text = moduloSeleccionado.Nombre;
             }

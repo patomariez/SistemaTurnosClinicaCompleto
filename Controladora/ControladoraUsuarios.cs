@@ -264,7 +264,6 @@ namespace Controladora
                     repositorioUsuarios.Modificar(usuario);
                 }
             }
-
         }
 
         public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)
@@ -283,7 +282,7 @@ namespace Controladora
                         usuario.Permisos.Add(accion);
                     }
 
-                    foreach (var grupo in usuario.Grupos)
+                    foreach (var grupo in usuario.Grupos.Where(g => g.EstadoGrupoId == 1))
                     {
                         ArmarRamasComposite(grupo);
                         usuario.Permisos.Add(grupo);
@@ -291,7 +290,6 @@ namespace Controladora
                 }
                 return usuario;
             }
-
         }
 
         private void ArmarRamasComposite(Grupo grupo)
@@ -309,7 +307,7 @@ namespace Controladora
 
                 var gruposPadres = repositorioGrupos.ObtenerPadresDeGrupo(grupo.GrupoId);
 
-                foreach (var padre in gruposPadres)
+                foreach (var padre in gruposPadres.Where(p => p.EstadoGrupoId == 1))
                 {
                     ArmarRamasComposite(padre);
                     grupo.AgregarHijo(padre);

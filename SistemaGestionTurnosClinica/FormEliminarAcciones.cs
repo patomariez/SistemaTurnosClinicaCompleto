@@ -76,9 +76,6 @@ namespace Vista
                 Name = "Modulo",
                 HeaderText = "Módulo"
             });
-
-            dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAcciones();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -87,8 +84,8 @@ namespace Vista
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                string filtroNombre = txtNombre.Text.Trim();
-                resultados = resultados.Where(a => a.Nombre.Contains(filtroNombre));
+                string filtroNombre = txtNombre.Text.Trim().ToLower();
+                resultados = resultados.Where(a => a.Nombre.ToLower().Contains(filtroNombre));
             }
 
             if (!string.IsNullOrWhiteSpace(txtDescripcion.Text))
@@ -139,27 +136,6 @@ namespace Vista
 
                 else
                 {
-                    if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s]{3,80}$"))
-                    {
-                        MessageBox.Show("Ingrese un nombre válido", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtNombre.Focus();
-                        return;
-                    }
-
-                    if (string.IsNullOrWhiteSpace(txtDescripcion.Text) || !Regex.IsMatch(txtDescripcion.Text.Trim(), @"^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑüÜ\s.,:;]{3,150}$"))
-                    {
-                        MessageBox.Show("Ingrese una descripción válida", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtDescripcion.Focus();
-                        return;
-                    }
-
-                    if (cmbFormulario.SelectedIndex < 0)
-                    {
-                        MessageBox.Show("Recuerde seleccionar un módulo y un formulario", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        cmbFormulario.Focus();
-                        return;
-                    }
-
                     DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar la acción {accionSeleccionada.Nombre} del formulario {accionSeleccionada.Formulario.Nombre}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if (respuesta == DialogResult.Yes)
@@ -170,7 +146,7 @@ namespace Vista
 
                         txtNombre.Clear();
                         txtDescripcion.Clear();
-                        cmbFormulario.SelectedIndex = -1;
+                        cmbFormulario.DataSource = null;
                         cmbModulo.SelectedIndex = -1;
                         accionSeleccionada = null;
 
@@ -218,6 +194,8 @@ namespace Vista
 
         private void dgvAcciones_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
+            if (e.RowIndex < 0) return;
+
             if (dgvAcciones.Rows[e.RowIndex].DataBoundItem is Accion accion)
             {
                 if (dgvAcciones.Columns[e.ColumnIndex].Name == "Formulario")

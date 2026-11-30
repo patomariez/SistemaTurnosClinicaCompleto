@@ -61,7 +61,11 @@ namespace Modelo
         {
             return context.Pacientes
                           .Include(p => p.Usuario)
-                          .Include(p => p.Usuario.EstadoUsuario)
+                          .Include(p => p.TipoSangre)
+                          .Include(p => p.PlanObraSocial)
+                            .ThenInclude(plan => plan.Empresa)
+                          .Include(p => p.Usuario)
+                            .ThenInclude(u => u.EstadoUsuario)
                           .ToList();
         }
 
@@ -71,7 +75,9 @@ namespace Modelo
                   .Include(p => p.Usuario)
                   .Include(p => p.TipoSangre)
                   .Include(p => p.PlanObraSocial)
-                  .ThenInclude(plan => plan.Empresa)
+                    .ThenInclude(plan => plan.Empresa)
+                  .Include(p => p.Usuario)
+                    .ThenInclude(u => u.EstadoUsuario)
                   .Where(p => p.Usuario.EstadoUsuarioId == 1)
                   .ToList();
         }

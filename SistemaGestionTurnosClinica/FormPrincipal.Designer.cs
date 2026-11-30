@@ -151,7 +151,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { seguridadToolStripMenuItem, parámetrosToolStripMenuItem, pacientesToolStripMenuItem, médicosToolStripMenuItem, turnosToolStripMenuItem, agendaMédicaToolStripMenuItem, reportesToolStripMenuItem });
             menuStrip1.Location = new Point(23, 9);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(739, 31);
+            menuStrip1.Size = new Size(889, 31);
             menuStrip1.TabIndex = 4;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -389,7 +389,7 @@
             // agregarToolStripMenuItem4
             // 
             agregarToolStripMenuItem4.Name = "agregarToolStripMenuItem4";
-            agregarToolStripMenuItem4.Size = new Size(172, 28);
+            agregarToolStripMenuItem4.Size = new Size(224, 28);
             agregarToolStripMenuItem4.Tag = "Form Agregar Especialidad";
             agregarToolStripMenuItem4.Text = "Agregar";
             agregarToolStripMenuItem4.Click += agregarToolStripMenuItem4_Click;
@@ -397,7 +397,7 @@
             // modificarToolStripMenuItem4
             // 
             modificarToolStripMenuItem4.Name = "modificarToolStripMenuItem4";
-            modificarToolStripMenuItem4.Size = new Size(172, 28);
+            modificarToolStripMenuItem4.Size = new Size(224, 28);
             modificarToolStripMenuItem4.Tag = "Form Modificar Especialidad";
             modificarToolStripMenuItem4.Text = "Modificar";
             modificarToolStripMenuItem4.Click += modificarToolStripMenuItem4_Click;
@@ -405,7 +405,7 @@
             // eliminarToolStripMenuItem4
             // 
             eliminarToolStripMenuItem4.Name = "eliminarToolStripMenuItem4";
-            eliminarToolStripMenuItem4.Size = new Size(172, 28);
+            eliminarToolStripMenuItem4.Size = new Size(224, 28);
             eliminarToolStripMenuItem4.Tag = "Form Eliminar Especialidad";
             eliminarToolStripMenuItem4.Text = "Eliminar";
             eliminarToolStripMenuItem4.Click += eliminarToolStripMenuItem4_Click;

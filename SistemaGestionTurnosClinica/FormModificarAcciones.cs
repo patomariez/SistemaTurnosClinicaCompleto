@@ -1,5 +1,4 @@
 ﻿using Controladora;
-using Entidades.Parámetros;
 using Entidades.Seguridad;
 using SistemaGestionTurnosClinica;
 using System;
@@ -76,9 +75,6 @@ namespace Vista
                 Name = "Modulo",
                 HeaderText = "Módulo"
             });
-
-            dgvAcciones.DataSource = null;
-            dgvAcciones.DataSource = ControladoraAcciones.Instancia.ListarAcciones();
         }
 
 
@@ -169,11 +165,9 @@ namespace Vista
 
                     txtNombre.Clear();
                     txtDescripcion.Clear();
-                    cmbFormulario.SelectedIndex = -1;
+                    cmbFormulario.DataSource = null;
                     cmbModulo.SelectedIndex = -1;
                     accionSeleccionada = null;
-
-                    RefrescarGrilla();
 
                     accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
                     paginaActual = 1;
@@ -218,6 +212,8 @@ namespace Vista
 
         private void dgvAcciones_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
+            if (e.RowIndex < 0) return;
+
             if (dgvAcciones.Rows[e.RowIndex].DataBoundItem is Accion accion)
             {
                 if (dgvAcciones.Columns[e.ColumnIndex].Name == "Formulario")

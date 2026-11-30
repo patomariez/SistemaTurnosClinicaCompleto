@@ -27,9 +27,9 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
+            cmbEmpresa.DataSource = null;
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
-            cmbEmpresa.DataSource = null;
             cmbEmpresa.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
             cmbEmpresa.SelectedIndex = -1;
         }
@@ -66,7 +66,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                string nombre = txtNombre.Text;
+                string nombre = txtNombre.Text.Trim();
                 int idEmpresa = Convert.ToInt32(cmbEmpresa.SelectedValue);
 
                 ControladoraPlanes.Instancia.AgregarPlan(nombre, descuento, idEmpresa);

@@ -32,7 +32,6 @@
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
             Column1 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
             PlanId = new DataGridViewTextBoxColumn();
             cmbEmpresa = new ComboBox();
             lblEmpresa = new Label();
@@ -44,8 +43,6 @@
             btnTodos = new Button();
             btnFiltrar = new Button();
             btnVolver = new Button();
-            lblEstado = new Label();
-            cmbEstado = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dgvPlanes).BeginInit();
             SuspendLayout();
             // 
@@ -53,13 +50,14 @@
             // 
             dgvPlanes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPlanes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPlanes.Columns.AddRange(new DataGridViewColumn[] { Column2, Column3, Column1, Column4, PlanId });
+            dgvPlanes.Columns.AddRange(new DataGridViewColumn[] { Column2, Column3, Column1, PlanId });
             dgvPlanes.Location = new Point(12, 107);
             dgvPlanes.Name = "dgvPlanes";
             dgvPlanes.RowHeadersWidth = 51;
-            dgvPlanes.Size = new Size(761, 234);
+            dgvPlanes.Size = new Size(877, 234);
             dgvPlanes.TabIndex = 2;
             dgvPlanes.CellClick += dgvPlanes_CellClick;
+            dgvPlanes.CellFormatting += dgvPlanes_CellFormatting;
             // 
             // Column2
             // 
@@ -82,13 +80,6 @@
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
             // 
-            // Column4
-            // 
-            Column4.DataPropertyName = "Estado";
-            Column4.HeaderText = "Estado";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            // 
             // PlanId
             // 
             PlanId.DataPropertyName = "PlanId";
@@ -100,7 +91,7 @@
             // cmbEmpresa
             // 
             cmbEmpresa.FormattingEnabled = true;
-            cmbEmpresa.Location = new Point(111, 21);
+            cmbEmpresa.Location = new Point(107, 39);
             cmbEmpresa.Name = "cmbEmpresa";
             cmbEmpresa.Size = new Size(151, 28);
             cmbEmpresa.TabIndex = 6;
@@ -108,7 +99,7 @@
             // lblEmpresa
             // 
             lblEmpresa.AutoSize = true;
-            lblEmpresa.Location = new Point(20, 24);
+            lblEmpresa.Location = new Point(16, 42);
             lblEmpresa.Name = "lblEmpresa";
             lblEmpresa.Size = new Size(69, 20);
             lblEmpresa.TabIndex = 7;
@@ -117,7 +108,7 @@
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(287, 24);
+            lblNombre.Location = new Point(283, 42);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 8;
@@ -125,7 +116,7 @@
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(360, 21);
+            txtNombre.Location = new Point(356, 39);
             txtNombre.MaxLength = 60;
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(151, 27);
@@ -133,7 +124,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(181, 360);
+            btnGuardar.Location = new Point(263, 360);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(185, 39);
             btnGuardar.TabIndex = 11;
@@ -144,7 +135,7 @@
             // lblDescuento
             // 
             lblDescuento.AutoSize = true;
-            lblDescuento.Location = new Point(530, 24);
+            lblDescuento.Location = new Point(526, 42);
             lblDescuento.Name = "lblDescuento";
             lblDescuento.Size = new Size(82, 20);
             lblDescuento.TabIndex = 13;
@@ -152,7 +143,7 @@
             // 
             // txtDescuento
             // 
-            txtDescuento.Location = new Point(634, 17);
+            txtDescuento.Location = new Point(630, 35);
             txtDescuento.MaxLength = 10;
             txtDescuento.Name = "txtDescuento";
             txtDescuento.Size = new Size(125, 27);
@@ -180,7 +171,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(407, 360);
+            btnVolver.Location = new Point(489, 360);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(185, 39);
             btnVolver.TabIndex = 17;
@@ -188,32 +179,12 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
-            // lblEstado
-            // 
-            lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(32, 73);
-            lblEstado.Name = "lblEstado";
-            lblEstado.Size = new Size(57, 20);
-            lblEstado.TabIndex = 18;
-            lblEstado.Text = "Estado:";
-            // 
-            // cmbEstado
-            // 
-            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(111, 70);
-            cmbEstado.Name = "cmbEstado";
-            cmbEstado.Size = new Size(151, 28);
-            cmbEstado.TabIndex = 19;
-            // 
             // FormModificarPlanObraSocial
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(901, 411);
-            Controls.Add(cmbEstado);
-            Controls.Add(lblEstado);
             Controls.Add(btnVolver);
             Controls.Add(btnFiltrar);
             Controls.Add(btnTodos);
@@ -248,12 +219,9 @@
         private Button btnTodos;
         private Button btnFiltrar;
         private Button btnVolver;
-        private Label lblEstado;
-        private ComboBox cmbEstado;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column1;
-        private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn PlanId;
     }
 }

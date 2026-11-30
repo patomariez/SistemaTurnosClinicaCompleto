@@ -31,7 +31,7 @@ namespace SistemaGestionTurnosClinica
         public void CargarCheckedListBox()
         {
             clbGrupos.DataSource = null;
-            clbGrupos.DataSource = ControladoraGrupos.Instancia.ListarGrupos();
+            clbGrupos.DataSource = ControladoraGrupos.Instancia.ListarGruposActivos();
             clbGrupos.DisplayMember = "Nombre";
             clbGrupos.ValueMember = "GrupoId";
         }
@@ -62,20 +62,34 @@ namespace SistemaGestionTurnosClinica
         private void RefrescarGrilla()
         {
             dgvUsuarios.AutoGenerateColumns = false;
-            dgvUsuarios.DataSource = null;
-            var listaUsuarios = ControladoraUsuarios.Instancia.ListarUsuariosActivos();
+            dgvUsuarios.Columns.Clear();
 
-            dgvUsuarios.DataSource = listaUsuarios.Select(u => new
+            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                UsuarioId = u.UsuarioId,
+                DataPropertyName = "NombreUsuario",
+                HeaderText = "Usuario"
+            });
 
-                Usuario = u.NombreUsuario,
-                Nombre = u.Nombre,
-                Apellido = u.Apellido,
-                Estado = u.EstadoUsuario.Nombre
+            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Nombre",
+                HeaderText = "Nombre"
+            });
 
-            }).ToList();
+            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Apellido",
+                HeaderText = "Apellido"
+            });
 
+            dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "EstadoUsuario",
+                HeaderText = "Estado"
+            });
+
+            dgvUsuarios.DataSource = null;
+            dgvUsuarios.DataSource = ControladoraUsuarios.Instancia.ListarUsuariosActivos();
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -97,8 +111,9 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 ControladoraUsuarios.Instancia.GuardarGruposUsuario(usuarioSeleccionado.UsuarioId, idsGruposSeleccionados);
-
                 MessageBox.Show("Grupos actualizados correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                RefrescarGrilla();
             }
             catch (Exception ex)
             {
@@ -133,20 +148,9 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(u => u.Apellido.ToLower().Contains(filtroApellido));
             }
 
-            var resultadosAplanados = resultados.Select(u => new
-            {
-                UsuarioId = u.UsuarioId,
-
-                Usuario = u.NombreUsuario,
-                Nombre = u.Nombre,
-                Apellido = u.Apellido,
-                Estado = u.EstadoUsuario.Nombre
-
-            }).ToList();
-
+            usuarioSeleccionado = null;
             dgvUsuarios.DataSource = null;
-            dgvUsuarios.DataSource = resultadosAplanados;
-
+            dgvUsuarios.DataSource = resultados.ToList();
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
@@ -162,17 +166,26 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario)
             {
-                dynamic filaOculta = dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
-                int idSeleccionado = filaOculta.UsuarioId;
-                usuarioSeleccionado = ControladoraUsuarios.Instancia.BuscarUsuarioPorId(idSeleccionado);
+                usuarioSeleccionado = usuario;
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
 
                 MarcarGruposDelUsuario();
+            }
+        }
+
+        private void dgvUsuarios_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario && dgvUsuarios.Columns[e.ColumnIndex].Name == "Estado")
+            {
+                e.Value = usuario.EstadoUsuario.Nombre;
+                e.FormattingApplied = true;
             }
         }
     }

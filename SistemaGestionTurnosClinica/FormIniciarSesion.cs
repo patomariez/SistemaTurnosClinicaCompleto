@@ -16,6 +16,9 @@ namespace Vista
         {
             try
             {
+                this.Cursor = Cursors.WaitCursor;
+                btnIniciarSesion.Enabled = false;
+
                 string usuario = txtUsuario.Text;
                 string contraseña = txtContraseña.Text;
 
@@ -37,6 +40,11 @@ namespace Vista
             catch (Exception ex)
             {
                 MessageBox.Show($"Error al iniciar sesión: {ex.Message}", "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnIniciarSesion.Enabled = true;
             }
 
         }

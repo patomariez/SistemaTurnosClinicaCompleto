@@ -96,6 +96,7 @@
             dgvUsuarios.Size = new Size(774, 226);
             dgvUsuarios.TabIndex = 10;
             dgvUsuarios.CellClick += dgvUsuarios_CellClick;
+            dgvUsuarios.CellFormatting += dgvUsuarios_CellFormatting;
             // 
             // Column1
             // 

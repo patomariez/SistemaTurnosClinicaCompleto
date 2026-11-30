@@ -1,6 +1,6 @@
 ﻿using Controladora;
 using Entidades.Core;
-using Entidades.Seguridad;
+using SistemaGestionTurnosClinica;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,6 +21,7 @@ namespace Vista
         public FormModificarEstadoTurno()
         {
             InitializeComponent();
+            GestorDeEstilo.AplicarEstiloMedico(this);
         }
 
         private void FormModificarEstadoTurno_Load(object sender, EventArgs e)
@@ -46,7 +47,7 @@ namespace Vista
                         return;
                     }
 
-                    string nombre = txtNombre.Text;
+                    string nombre = txtNombre.Text.Trim();
 
                     ControladoraEstadosTurno.Instancia.ModificarEstadoTurno(estadoSeleccionado.EstadoTurnoId, nombre);
                     MessageBox.Show("Estado de turno modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -79,6 +80,7 @@ namespace Vista
                 Name = "Nombre",
                 DataPropertyName = "Nombre",
                 HeaderText = "Nombre",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvEstados.DataSource = null;
@@ -88,13 +90,11 @@ namespace Vista
 
         private void dgvModulos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvEstados.Rows[e.RowIndex].DataBoundItem is EstadoTurno estado)
             {
-                estadoSeleccionado = (EstadoTurno)dgvEstados.Rows[e.RowIndex].DataBoundItem;
-
+                estadoSeleccionado = estado;
                 txtNombre.Text = estadoSeleccionado.Nombre;
             }
-
         }
     }
 }

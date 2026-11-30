@@ -97,6 +97,11 @@ namespace Controladora
                     throw new Exception($"No se puede eliminar el estado '{existente.Nombre}' porque tiene registros de auditoría asociados");
                 }
 
+                if (idEstadoTurno >= 1 && idEstadoTurno <= 5)
+                {
+                    throw new Exception($"No se puede eliminar el estado '{existente.Nombre}' porque es un estado base del sistema");
+                }
+
                 repositorioEstadosTurno.Eliminar(existente);
             }
         }

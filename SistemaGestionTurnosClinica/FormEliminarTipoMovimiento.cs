@@ -1,6 +1,6 @@
 ﻿using Controladora;
-using Entidades.Parámetros;
 using Entidades.Seguridad;
+using SistemaGestionTurnosClinica;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,11 +15,12 @@ namespace Vista
 {
     public partial class FormEliminarTipoMovimiento : Form
     {
-        public TipoMovimiento tipoMovimiento;
+        public TipoMovimiento tipoMovimientoSeleccionado;
 
         public FormEliminarTipoMovimiento()
         {
             InitializeComponent();
+            GestorDeEstilo.AplicarEstiloMedico(this);
         }
 
         private void FormEliminarTipoMovimiento_Load(object sender, EventArgs e)
@@ -31,7 +32,7 @@ namespace Vista
         {
             try
             {
-                if (tipoMovimiento == null)
+                if (tipoMovimientoSeleccionado == null)
                 {
                     MessageBox.Show("Recuerde seleccionar un tipo de movimiento para eliminar", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -39,15 +40,15 @@ namespace Vista
 
                 else
                 {
-                    DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar el tipo de movimiento {tipoMovimiento.Nombre}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar el tipo de movimiento {tipoMovimientoSeleccionado.Nombre}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                     if (respuesta == DialogResult.Yes)
                     {
-                        ControladoraTiposMovimiento.Instancia.EliminarTipoMovimiento(tipoMovimiento.TipoMovimientoId);
+                        ControladoraTiposMovimiento.Instancia.EliminarTipoMovimiento(tipoMovimientoSeleccionado.TipoMovimientoId);
                         MessageBox.Show("Tipo de Movimiento eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         txtNombre.Clear();
-                        tipoMovimiento = null;
+                        tipoMovimientoSeleccionado = null;
                         RefrescarGrilla();
                     }
                 }
@@ -73,6 +74,7 @@ namespace Vista
                 Name = "Nombre",
                 DataPropertyName = "Nombre",
                 HeaderText = "Nombre",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTiposMovimiento.DataSource = null;
@@ -81,9 +83,9 @@ namespace Vista
 
         private void dgvTiposMovimiento_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvTiposMovimiento.Rows[e.RowIndex].DataBoundItem is TipoMovimiento tipoMovimiento)
             {
-                tipoMovimiento = (TipoMovimiento)dgvTiposMovimiento.Rows[e.RowIndex].DataBoundItem;
+                tipoMovimientoSeleccionado = tipoMovimiento;
 
                 txtNombre.Text = tipoMovimiento.Nombre;
             }

@@ -32,6 +32,11 @@
             lblBusquedaRapida = new Label();
             txtBusquedaRapida = new TextBox();
             dgvPacientes = new DataGridView();
+            Column1 = new DataGridViewTextBoxColumn();
+            Column2 = new DataGridViewTextBoxColumn();
+            Column3 = new DataGridViewTextBoxColumn();
+            Column4 = new DataGridViewTextBoxColumn();
+            UsuarioId = new DataGridViewTextBoxColumn();
             lblResultadosBusqueda = new Label();
             grbFicha = new GroupBox();
             lblPlanCompletar = new Label();
@@ -52,11 +57,6 @@
             lblTelefono = new Label();
             btnVolver = new Button();
             btnLimpiar = new Button();
-            Column1 = new DataGridViewTextBoxColumn();
-            Column2 = new DataGridViewTextBoxColumn();
-            Column3 = new DataGridViewTextBoxColumn();
-            Column4 = new DataGridViewTextBoxColumn();
-            UsuarioId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvPacientes).BeginInit();
             grbFicha.SuspendLayout();
             SuspendLayout();
@@ -99,6 +99,48 @@
             dgvPacientes.Size = new Size(784, 188);
             dgvPacientes.TabIndex = 3;
             dgvPacientes.CellClick += dgvPacientes_CellClick;
+            dgvPacientes.CellFormatting += dgvPacientes_CellFormatting;
+            // 
+            // Column1
+            // 
+            Column1.DataPropertyName = "DNI";
+            Column1.HeaderText = "DNI";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            // 
+            // Column2
+            // 
+            Column2.DataPropertyName = "Usuario";
+            Column2.HeaderText = "Usuario";
+            Column2.MinimumWidth = 6;
+            Column2.Name = "Column2";
+            Column2.ReadOnly = true;
+            // 
+            // Column3
+            // 
+            Column3.DataPropertyName = "Nombre";
+            Column3.HeaderText = "Nombre";
+            Column3.MinimumWidth = 6;
+            Column3.Name = "Column3";
+            Column3.ReadOnly = true;
+            // 
+            // Column4
+            // 
+            Column4.DataPropertyName = "Apellido";
+            Column4.HeaderText = "Apellido";
+            Column4.MinimumWidth = 6;
+            Column4.Name = "Column4";
+            Column4.ReadOnly = true;
+            // 
+            // UsuarioId
+            // 
+            UsuarioId.DataPropertyName = "UsuarioId";
+            UsuarioId.HeaderText = "UsuarioId";
+            UsuarioId.MinimumWidth = 6;
+            UsuarioId.Name = "UsuarioId";
+            UsuarioId.ReadOnly = true;
+            UsuarioId.Visible = false;
             // 
             // lblResultadosBusqueda
             // 
@@ -298,47 +340,6 @@
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
-            // 
-            // Column1
-            // 
-            Column1.DataPropertyName = "DNI";
-            Column1.HeaderText = "DNI";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            Column1.ReadOnly = true;
-            // 
-            // Column2
-            // 
-            Column2.DataPropertyName = "Usuario";
-            Column2.HeaderText = "Usuario";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            Column2.ReadOnly = true;
-            // 
-            // Column3
-            // 
-            Column3.DataPropertyName = "Nombre";
-            Column3.HeaderText = "Nombre";
-            Column3.MinimumWidth = 6;
-            Column3.Name = "Column3";
-            Column3.ReadOnly = true;
-            // 
-            // Column4
-            // 
-            Column4.DataPropertyName = "Apellido";
-            Column4.HeaderText = "Apellido";
-            Column4.MinimumWidth = 6;
-            Column4.Name = "Column4";
-            Column4.ReadOnly = true;
-            // 
-            // UsuarioId
-            // 
-            UsuarioId.DataPropertyName = "UsuarioId";
-            UsuarioId.HeaderText = "UsuarioId";
-            UsuarioId.MinimumWidth = 6;
-            UsuarioId.Name = "UsuarioId";
-            UsuarioId.ReadOnly = true;
-            UsuarioId.Visible = false;
             // 
             // FormConsultarPacientes
             // 

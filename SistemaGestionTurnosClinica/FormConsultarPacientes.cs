@@ -37,31 +37,50 @@ namespace SistemaGestionTurnosClinica
             lblPlanCompletar.Text = "";
 
             dgvPacientes.AutoGenerateColumns = false;
+            dgvPacientes.Columns.Clear();
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "DNI",
+                DataPropertyName = "DNI",
+                HeaderText = "DNI"
+            });
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Usuario",
+                HeaderText = "Usuario"
+            });
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Nombre",
+                HeaderText = "Nombre"
+            });
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Apellido",
+                HeaderText = "Apellido",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
 
             var listaPacientes = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
 
             if (!string.IsNullOrWhiteSpace(textoBuscado))
             {
-                textoBuscado = textoBuscado.ToLower();
+                string filtro = textoBuscado.Trim().ToLower();
 
                 listaPacientes = listaPacientes.Where(p =>
-                    (p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(textoBuscado)) ||
-                    (p.Usuario != null && p.Usuario.Apellido.ToLower().Contains(textoBuscado)) ||
-                    (p.Usuario != null && p.Usuario.NombreUsuario.ToLower().Contains(textoBuscado)) ||
-                    p.DNI.ToString().Contains(textoBuscado)
+                    (p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(filtro)) ||
+                    (p.Usuario != null && p.Usuario.Apellido.ToLower().Contains(filtro)) ||
+                    (p.Usuario != null && p.Usuario.NombreUsuario.ToLower().Contains(filtro)) ||
+                    p.DNI.ToString().Contains(filtro)
                 ).ToList();
             }
 
-            dgvPacientes.DataSource = listaPacientes.Select(p => new
-            {
-                PacienteId = p.PersonaId,
-
-                DNI = p.DNI,
-                Usuario = p.Usuario.NombreUsuario,
-                Nombre = p.Usuario.Nombre,
-                Apellido = p.Usuario.Apellido
-
-            }).ToList();
+            dgvPacientes.DataSource = null;
+            dgvPacientes.DataSource = listaPacientes;
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
@@ -76,22 +95,27 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvPacientes_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
             {
-                dynamic filaOculta = dgvPacientes.Rows[e.RowIndex].DataBoundItem;
-                int idPaciente = filaOculta.PacienteId;
-                var paciente = ControladoraPacientes.Instancia.BuscarPacientePorId(idPaciente);
+                lblNombreCompletar.Text = paciente.Usuario != null ? $"{paciente.Usuario.Nombre} {paciente.Usuario.Apellido}" : "-";
+                lblTelefonoCompletar.Text = paciente.Usuario != null ? paciente.Usuario.Telefono.ToString() : "-";
+                lblEmailCompletar.Text = paciente.Usuario?.Mail ?? "-";
 
-                if (paciente != null)
+                if (paciente.DNI != 0)
                 {
-                    lblNombreCompletar.Text = paciente.Usuario.Nombre;
                     lblDniCompletar.Text = paciente.DNI.ToString();
-                    lblFechaNacimientoCompletar.Text = paciente.FechaNacimiento.ToString();
-                    lblTipoSangreCompletar.Text = paciente.TipoSangre.GrupoYFactor;
-                    lblTelefonoCompletar.Text = paciente.Usuario.Telefono.ToString();
-                    lblEmailCompletar.Text = paciente.Usuario.Mail;
-                    lblEmpresaCompletar.Text = paciente.PlanObraSocial.Empresa.Nombre;
-                    lblPlanCompletar.Text = paciente.PlanObraSocial.Nombre;
+                    lblFechaNacimientoCompletar.Text = paciente.FechaNacimiento.ToString("dd/MM/yyyy");
+                    lblTipoSangreCompletar.Text = paciente.TipoSangre?.GrupoYFactor ?? "No registrado";
+                    lblEmpresaCompletar.Text = paciente.PlanObraSocial?.Empresa?.Nombre ?? "Particular / Sin Obra Social";
+                    lblPlanCompletar.Text = paciente.PlanObraSocial?.Nombre ?? "-";
+                }
+                else
+                {
+                    lblDniCompletar.Text = "Sin registrar";
+                    lblFechaNacimientoCompletar.Text = "-";
+                    lblTipoSangreCompletar.Text = "-";
+                    lblEmpresaCompletar.Text = "-";
+                    lblPlanCompletar.Text = "-";
                 }
             }
         }
@@ -100,6 +124,34 @@ namespace SistemaGestionTurnosClinica
         {
             txtBusquedaRapida.Text = "";
             RefrescarGrilla();
+        }
+
+        private void dgvPacientes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
+            {
+                switch (dgvPacientes.Columns[e.ColumnIndex].Name)
+                {
+                    case "DNI":
+                        e.Value = paciente.DNI == 0 ? "Sin registrar" : paciente.DNI.ToString();
+                        e.FormattingApplied = true;
+                        break;
+                    case "Usuario":
+                        e.Value = paciente.Usuario?.NombreUsuario;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Nombre":
+                        e.Value = paciente.Usuario?.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Apellido":
+                        e.Value = paciente.Usuario?.Apellido;
+                        e.FormattingApplied = true;
+                        break;
+                }
+            }
         }
     }
 }

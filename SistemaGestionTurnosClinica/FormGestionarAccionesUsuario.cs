@@ -50,6 +50,7 @@ namespace SistemaGestionTurnosClinica
         {
             dgvUsuarios.AutoGenerateColumns = false;
             dgvUsuarios.Columns.Clear();
+
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "NombreUsuario",
@@ -135,6 +136,10 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(u => u.Apellido.ToLower().Contains(filtroApellido));
             }
 
+            usuarioSeleccionado = null;
+            listaAccionesUsuario.Clear();
+            MarcarAccionesEnGrilla();
+
             dgvUsuarios.DataSource = null;
             dgvUsuarios.DataSource = resultados.ToList();
         }
@@ -147,6 +152,7 @@ namespace SistemaGestionTurnosClinica
             txtApellido.Clear();
 
             usuarioSeleccionado = null;
+            listaAccionesUsuario.Clear();
             MarcarAccionesEnGrilla();
         }
 
@@ -179,9 +185,9 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario)
             {
-                usuarioSeleccionado = (Usuario)dgvUsuarios.Rows[e.RowIndex].DataBoundItem;
+                usuarioSeleccionado = usuario;
 
                 txtNombre.Text = usuarioSeleccionado.Nombre;
                 txtApellido.Text = usuarioSeleccionado.Apellido;
@@ -214,13 +220,16 @@ namespace SistemaGestionTurnosClinica
             {
                 if (fila.IsNewRow) continue;
 
-                Accion accionGrilla = (Accion)fila.DataBoundItem;
-                if (accionGrilla != null)
+                if (fila.DataBoundItem is Accion accionGrilla)
                 {
-                    // Si la acción de la grilla existe en nuestra lista mágica, la tildamos
-                    bool yaEstaSeleccionada = listaAccionesUsuario.Any(a => a.AccionId == accionGrilla.AccionId);
-                    fila.Cells["Estado"].Value = yaEstaSeleccionada;
+                    if (accionGrilla != null)
+                    {
+                        // Si la acción de la grilla existe en nuestra lista mágica, la tildamos
+                        bool yaEstaSeleccionada = listaAccionesUsuario.Any(a => a.AccionId == accionGrilla.AccionId);
+                        fila.Cells["Estado"].Value = yaEstaSeleccionada;
+                    }
                 }
+
             }
 
             ignorarEventosGrilla = false; // Prendemos el motorcito de nuevo
@@ -340,25 +349,6 @@ namespace SistemaGestionTurnosClinica
             MostrarPagina();
         }
 
-        private void btnFiltrarAcciones_Click(object sender, EventArgs e)
-        {
-            if (cmbFormulario.SelectedIndex >= 0 && cmbFormulario.SelectedValue is int idFormulario)
-            {
-                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorFormulario(idFormulario).ToList();
-            }
-            else if (cmbModulo.SelectedIndex >= 0 && cmbModulo.SelectedValue is int idModulo)
-            {
-                accionesActuales = ControladoraAcciones.Instancia.ListarAccionesPorModulo(idModulo).ToList();
-            }
-            else
-            {
-                accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
-            }
-
-            paginaActual = 1;
-            MostrarPagina();
-        }
-
         private void dgvAcciones_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -375,6 +365,17 @@ namespace SistemaGestionTurnosClinica
                     e.Value = accion.Formulario?.Nombre;
                     e.FormattingApplied = true;
                 }
+            }
+        }
+
+        private void dgvUsuarios_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario && dgvUsuarios.Columns[e.ColumnIndex].Name == "Estado")
+            {
+                e.Value = usuario.EstadoUsuario.Nombre;
+                e.FormattingApplied = true;
             }
         }
     }

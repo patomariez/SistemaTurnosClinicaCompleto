@@ -31,16 +31,19 @@ namespace SistemaGestionTurnosClinica
         {
             dgvTiposSanguineo.AutoGenerateColumns = false;
             dgvTiposSanguineo.Columns.Clear();
+
             dgvTiposSanguineo.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Grupo",
-                HeaderText = "Grupo"
+                HeaderText = "Grupo",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTiposSanguineo.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Factor",
-                HeaderText = "Factor"
+                HeaderText = "Factor",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTiposSanguineo.DataSource = null;
@@ -88,9 +91,9 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvTiposSanguineo_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvTiposSanguineo.Rows[e.RowIndex].DataBoundItem is TipoSangre tipo)
             {
-                tipoSangreSeleccionado = (TipoSangre)dgvTiposSanguineo.Rows[e.RowIndex].DataBoundItem;
+                tipoSangreSeleccionado = tipo;
 
                 txtGrupo.Text = tipoSangreSeleccionado.Grupo;
                 cmbFactor.SelectedItem = tipoSangreSeleccionado.Factor;

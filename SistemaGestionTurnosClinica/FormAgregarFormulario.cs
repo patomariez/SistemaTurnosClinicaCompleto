@@ -68,9 +68,9 @@ namespace Vista
         public void CargarCombobox()
         {
             cmbModulo.DataSource = null;
-            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.DisplayMember = "Nombre";
             cmbModulo.ValueMember = "ModuloId";
+            cmbModulo.DataSource = ControladoraModulos.Instancia.ListarModulos();
             cmbModulo.SelectedIndex = -1;
         }
     }

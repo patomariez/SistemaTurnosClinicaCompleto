@@ -108,6 +108,7 @@
             dgvGrupos.Size = new Size(851, 255);
             dgvGrupos.TabIndex = 43;
             dgvGrupos.CellClick += dgvGrupos_CellClick;
+            dgvGrupos.CellFormatting += dgvGrupos_CellFormatting;
             // 
             // Column2
             // 

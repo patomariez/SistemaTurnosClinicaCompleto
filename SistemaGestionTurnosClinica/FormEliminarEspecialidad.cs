@@ -26,19 +26,21 @@ namespace SistemaGestionTurnosClinica
         private void FormEliminarEspecialidad_Load(object sender, EventArgs e)
         {
             RefrescarGrilla();
+            CargarCombobox();
         }
 
         public void RefrescarGrilla()
         {
             dgvEspecialidades.AutoGenerateColumns = false;
             dgvEspecialidades.Columns.Clear();
+
             dgvEspecialidades.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Nombre",
                 HeaderText = "Nombre"
             });
 
-            dgvEspecialidades.Columns.Add(new DataGridViewCheckBoxColumn
+            dgvEspecialidades.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Estado",
                 HeaderText = "Estado"
@@ -46,11 +48,15 @@ namespace SistemaGestionTurnosClinica
 
             dgvEspecialidades.DataSource = null;
             dgvEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
+        }
 
+        public void CargarCombobox()
+        {
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosEspecialidad.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoEspecialidadId";
+            cmbEstado.DataSource = ControladoraEstadosEspecialidad.Instancia.ListarEstados();
+            cmbEstado.SelectedIndex = -1;
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -62,13 +68,21 @@ namespace SistemaGestionTurnosClinica
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
                 resultados = resultados.Where(e => e.Nombre.ToLower().Contains(filtroNombre));
             }
+            if (cmbEstado.SelectedIndex >= 0 && cmbEstado.SelectedValue is int filtroEstado)
+            {
+                resultados = resultados.Where(e => e.EstadoEspecialidadId == filtroEstado);
+            }
 
+            especialidadSeleccionada = null;
             dgvEspecialidades.DataSource = null;
             dgvEspecialidades.DataSource = resultados.ToList();
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
+            txtNombre.Clear();
+            cmbEstado.SelectedIndex = -1;
+            especialidadSeleccionada = null;
             RefrescarGrilla();
         }
 
@@ -112,12 +126,23 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvEspecialidades_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvEspecialidades.Rows[e.RowIndex].DataBoundItem is Especialidad especialidad)
             {
-                especialidadSeleccionada = (Especialidad)dgvEspecialidades.Rows[e.RowIndex].DataBoundItem;
+                especialidadSeleccionada = especialidad;
 
                 txtNombre.Text = especialidadSeleccionada.Nombre;
                 cmbEstado.SelectedValue = especialidadSeleccionada.EstadoEspecialidadId;
+            }
+        }
+
+        private void dgvEspecialidades_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvEspecialidades.Rows[e.RowIndex].DataBoundItem is Especialidad especialidad && dgvEspecialidades.Columns[e.ColumnIndex].Name == "Estado")
+            {
+                e.Value = especialidad.Estado.Nombre;
+                e.FormattingApplied = true;
             }
         }
     }

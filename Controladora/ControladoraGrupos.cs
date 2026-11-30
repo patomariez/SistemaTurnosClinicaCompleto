@@ -96,12 +96,7 @@ namespace Controladora
                         throw new Exception("No se puede asignar un subgrupo descendiente como grupo padre, ya que generaría una referencia circular");
                     }
 
-                    if (idEstado == 2 && repositorioUsuarios.GrupoTieneUsuarios(idGrupo))
-                    {
-                        throw new Exception("No se puede inactivar el grupo porque tiene usuarios asignados");
-                    }
-
-                    grupo.Nombre = nombre;
+                    grupo.Nombre = nombre;  
                     grupo.Descripcion = descripcion;
                     grupo.EstadoGrupoId = idEstado;
 
@@ -193,6 +188,15 @@ namespace Controladora
             {
                 var repositorioGrupos = new RepositorioGrupos(context);
                 return repositorioGrupos.Listar();
+            }
+        }
+
+        public IReadOnlyCollection<Grupo> ListarGruposActivos()
+        {
+            using (var context = new Context())
+            {
+                var repositorioGrupos = new RepositorioGrupos(context);
+                return repositorioGrupos.ListarActivos();
             }
         }
 

@@ -42,7 +42,7 @@
             // 
             // btnAgregar
             // 
-            btnAgregar.Location = new Point(46, 233);
+            btnAgregar.Location = new Point(99, 222);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(116, 34);
             btnAgregar.TabIndex = 0;
@@ -52,7 +52,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(221, 233);
+            btnVolver.Location = new Point(274, 222);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(116, 34);
             btnVolver.TabIndex = 1;
@@ -72,7 +72,7 @@
             // lblFormulario
             // 
             lblFormulario.AutoSize = true;
-            lblFormulario.Location = new Point(26, 141);
+            lblFormulario.Location = new Point(26, 155);
             lblFormulario.Name = "lblFormulario";
             lblFormulario.Size = new Size(84, 20);
             lblFormulario.TabIndex = 3;
@@ -114,9 +114,9 @@
             // 
             cmbFormulario.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFormulario.FormattingEnabled = true;
-            cmbFormulario.Location = new Point(129, 141);
+            cmbFormulario.Location = new Point(129, 155);
             cmbFormulario.Name = "cmbFormulario";
-            cmbFormulario.Size = new Size(151, 28);
+            cmbFormulario.Size = new Size(226, 28);
             cmbFormulario.TabIndex = 8;
             // 
             // cmbModulo
@@ -125,7 +125,7 @@
             cmbModulo.FormattingEnabled = true;
             cmbModulo.Location = new Point(129, 107);
             cmbModulo.Name = "cmbModulo";
-            cmbModulo.Size = new Size(151, 28);
+            cmbModulo.Size = new Size(226, 28);
             cmbModulo.TabIndex = 9;
             cmbModulo.SelectedIndexChanged += cmbModulo_SelectedIndexChanged;
             // 
@@ -134,7 +134,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(502, 292);
+            ClientSize = new Size(502, 267);
             Controls.Add(cmbModulo);
             Controls.Add(cmbFormulario);
             Controls.Add(txtDescripcion);

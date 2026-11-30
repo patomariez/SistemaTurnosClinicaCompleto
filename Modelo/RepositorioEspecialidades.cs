@@ -1,5 +1,6 @@
 ﻿using Entidades.Core;
 using Entidades.Parámetros;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +20,10 @@ namespace Modelo
 
         public IReadOnlyCollection<Especialidad> Listar()
         {
-            return context.Especialidades.ToList().AsReadOnly();
+            return context.Especialidades
+                .Include(e => e.Estado)
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Especialidad especialidad)

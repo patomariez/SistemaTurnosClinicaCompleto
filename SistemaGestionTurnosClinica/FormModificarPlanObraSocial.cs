@@ -31,9 +31,9 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
+            cmbEmpresa.DataSource = null;
             cmbEmpresa.DisplayMember = "Nombre";
             cmbEmpresa.ValueMember = "EmpresaId";
-            cmbEmpresa.DataSource = null;
             cmbEmpresa.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
             cmbEmpresa.SelectedIndex = -1;
         }
@@ -41,20 +41,31 @@ namespace SistemaGestionTurnosClinica
         public void RefrescarGrilla()
         {
             dgvPlanes.AutoGenerateColumns = false;
+            dgvPlanes.Columns.Clear();
 
-            var listaPlanes = ControladoraPlanes.Instancia.ListarPlanes();
-            dgvPlanes.DataSource = null;
-
-            dgvPlanes.DataSource = listaPlanes.Select(p => new
+            dgvPlanes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                PlanId = p.PlanId,
+                Name = "Nombre",
+                DataPropertyName = "Nombre",
+                HeaderText = "Plan",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
 
-                Nombre = p.Nombre,
-                Descuento = p.Descuento,
+            dgvPlanes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Descuento",
+                DataPropertyName = "Descuento",
+                HeaderText = "Descuento (%)"
+            });
 
-                NombreEmpresa = p.Empresa.Nombre
+            dgvPlanes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Empresa",
+                HeaderText = "Empresa Obra Social"
+            });
 
-            }).ToList();
+            dgvPlanes.DataSource = null;
+            dgvPlanes.DataSource = ControladoraPlanes.Instancia.ListarPlanes();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -79,22 +90,17 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(e => e.EmpresaId == filtroEmpresa);
             }
 
-            var resultadosAplanados = resultados.Select(p => new
-            {
-                PlanId = p.PlanId,
-
-                Nombre = p.Nombre,
-                Descuento = p.Descuento,
-
-                NombreEmpresa = p.Empresa.Nombre
-            }).ToList();
-
+            planSeleccionado = null;
             dgvPlanes.DataSource = null;
-            dgvPlanes.DataSource = resultadosAplanados;
+            dgvPlanes.DataSource = resultados.ToList();
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
+            txtNombre.Clear();
+            txtDescuento.Clear();
+            cmbEmpresa.SelectedIndex = -1;
+            planSeleccionado = null;
             RefrescarGrilla();
         }
 
@@ -140,15 +146,13 @@ namespace SistemaGestionTurnosClinica
                     int idEmpresaSeleccionada = Convert.ToInt32(cmbEmpresa.SelectedValue);
                     string nombre = txtNombre.Text;
                     int idEmpresa = Convert.ToInt32(cmbEmpresa.SelectedValue);
-                    int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
 
-                    ControladoraPlanes.Instancia.ModificarPlan(planSeleccionado.PlanId, nombre, descuento, idEmpresa, idEstado);
+                    ControladoraPlanes.Instancia.ModificarPlan(planSeleccionado.PlanId, nombre, descuento, idEmpresa);
                     MessageBox.Show("Plan modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtNombre.Clear();
                     txtDescuento.Clear();
                     cmbEmpresa.SelectedIndex = -1;
-                    cmbEstado.SelectedIndex = -1;
                     planSeleccionado = null;
 
                     RefrescarGrilla();
@@ -169,16 +173,32 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvPlanes_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvPlanes.Rows[e.RowIndex].DataBoundItem is Plan plan)
             {
-                dynamic filaOculta = dgvPlanes.Rows[e.RowIndex].DataBoundItem;
+                planSeleccionado = plan;
 
-                int idSeleccionado = filaOculta.PlanId;
-                planSeleccionado = ControladoraPlanes.Instancia.BuscarPlanPorId(idSeleccionado);
-                
                 txtNombre.Text = planSeleccionado.Nombre;
                 txtDescuento.Text = planSeleccionado.Descuento.ToString();
                 cmbEmpresa.SelectedValue = planSeleccionado.EmpresaId;
+            }
+        }
+
+        private void dgvPlanes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvPlanes.Rows[e.RowIndex].DataBoundItem is Plan plan)
+            {
+                if (dgvPlanes.Columns[e.ColumnIndex].Name == "Empresa")
+                {
+                    e.Value = plan.Empresa?.Nombre;
+                    e.FormattingApplied = true;
+                }
+                else if (dgvPlanes.Columns[e.ColumnIndex].Name == "Descuento")
+                {
+                    e.Value = $"{plan.Descuento:0.##}%";
+                    e.FormattingApplied = true;
+                }
             }
         }
     }

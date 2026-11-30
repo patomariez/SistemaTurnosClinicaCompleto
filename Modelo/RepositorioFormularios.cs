@@ -1,4 +1,5 @@
 ﻿using Entidades.Seguridad;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +19,10 @@ namespace Modelo
 
         public IReadOnlyCollection<Formulario> Listar()
         {
-            return context.Formularios.ToList().AsReadOnly();
+            return context.Formularios
+                .Include(f => f.Modulo)
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Formulario formulario)

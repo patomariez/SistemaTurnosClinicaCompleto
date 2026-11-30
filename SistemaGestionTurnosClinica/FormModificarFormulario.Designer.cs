@@ -39,6 +39,9 @@
             dgvFormularios = new DataGridView();
             Column2 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
+            lblPaginacion = new Label();
+            btnAnterior = new Button();
+            btnSiguiente = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvFormularios).BeginInit();
             SuspendLayout();
             // 
@@ -46,14 +49,14 @@
             // 
             cmbModulo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbModulo.FormattingEnabled = true;
-            cmbModulo.Location = new Point(127, 62);
+            cmbModulo.Location = new Point(208, 63);
             cmbModulo.Name = "cmbModulo";
             cmbModulo.Size = new Size(151, 28);
             cmbModulo.TabIndex = 53;
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(127, 20);
+            txtNombre.Location = new Point(208, 21);
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(151, 27);
             txtNombre.TabIndex = 50;
@@ -61,7 +64,7 @@
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(41, 27);
+            lblNombre.Location = new Point(122, 28);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 49;
@@ -70,7 +73,7 @@
             // lblModulo
             // 
             lblModulo.AutoSize = true;
-            lblModulo.Location = new Point(44, 62);
+            lblModulo.Location = new Point(125, 63);
             lblModulo.Name = "lblModulo";
             lblModulo.Size = new Size(64, 20);
             lblModulo.TabIndex = 46;
@@ -78,7 +81,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(255, 391);
+            btnVolver.Location = new Point(334, 447);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(116, 34);
             btnVolver.TabIndex = 45;
@@ -88,7 +91,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(80, 391);
+            btnGuardar.Location = new Point(159, 447);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(116, 34);
             btnGuardar.TabIndex = 44;
@@ -98,7 +101,7 @@
             // 
             // btnFiltrar
             // 
-            btnFiltrar.Location = new Point(333, 10);
+            btnFiltrar.Location = new Point(414, 11);
             btnFiltrar.Name = "btnFiltrar";
             btnFiltrar.Size = new Size(115, 37);
             btnFiltrar.TabIndex = 43;
@@ -108,7 +111,7 @@
             // 
             // btnTodos
             // 
-            btnTodos.Location = new Point(333, 53);
+            btnTodos.Location = new Point(414, 54);
             btnTodos.Name = "btnTodos";
             btnTodos.Size = new Size(115, 37);
             btnTodos.TabIndex = 42;
@@ -123,7 +126,7 @@
             dgvFormularios.Location = new Point(11, 107);
             dgvFormularios.Name = "dgvFormularios";
             dgvFormularios.RowHeadersWidth = 51;
-            dgvFormularios.Size = new Size(437, 267);
+            dgvFormularios.Size = new Size(612, 267);
             dgvFormularios.TabIndex = 41;
             dgvFormularios.CellClick += dgvFormularios_CellClick;
             dgvFormularios.CellFormatting += dgvFormularios_CellFormatting;
@@ -142,11 +145,43 @@
             Column4.Name = "Column4";
             Column4.Width = 125;
             // 
+            // lblPaginacion
+            // 
+            lblPaginacion.AutoSize = true;
+            lblPaginacion.Location = new Point(272, 388);
+            lblPaginacion.Name = "lblPaginacion";
+            lblPaginacion.Size = new Size(87, 20);
+            lblPaginacion.TabIndex = 82;
+            lblPaginacion.Text = "Página 1 / 1";
+            // 
+            // btnAnterior
+            // 
+            btnAnterior.Location = new Point(37, 384);
+            btnAnterior.Name = "btnAnterior";
+            btnAnterior.Size = new Size(139, 29);
+            btnAnterior.TabIndex = 81;
+            btnAnterior.Text = "< Anterior";
+            btnAnterior.UseVisualStyleBackColor = true;
+            btnAnterior.Click += btnAnterior_Click;
+            // 
+            // btnSiguiente
+            // 
+            btnSiguiente.Location = new Point(461, 388);
+            btnSiguiente.Name = "btnSiguiente";
+            btnSiguiente.Size = new Size(139, 29);
+            btnSiguiente.TabIndex = 80;
+            btnSiguiente.Text = "Siguiente >";
+            btnSiguiente.UseVisualStyleBackColor = true;
+            btnSiguiente.Click += btnSiguiente_Click;
+            // 
             // FormModificarFormulario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(467, 437);
+            ClientSize = new Size(635, 493);
+            Controls.Add(lblPaginacion);
+            Controls.Add(btnAnterior);
+            Controls.Add(btnSiguiente);
             Controls.Add(cmbModulo);
             Controls.Add(txtNombre);
             Controls.Add(lblNombre);
@@ -180,5 +215,8 @@
         private DataGridView dgvFormularios;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column4;
+        private Label lblPaginacion;
+        private Button btnAnterior;
+        private Button btnSiguiente;
     }
 }

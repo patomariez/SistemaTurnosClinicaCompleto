@@ -330,10 +330,10 @@ namespace SistemaGestionTurnosClinica
                     }
                     listaAccionesGrupo.ResetBindings();
 
-                    var todosLosGrupos = ControladoraGrupos.Instancia.ListarGrupos();
+                    var todosLosGruposActivos = ControladoraGrupos.Instancia.ListarGruposActivos();
                     List<int> idsProhibidos = ControladoraGrupos.Instancia.ObtenerIdHijosDeGrupo(grupoSeleccionado.GrupoId);
                     idsProhibidos.Add(grupoSeleccionado.GrupoId);
-                    var posiblesPadres = todosLosGrupos.Where(g => !idsProhibidos.Contains(g.GrupoId)).ToList();
+                    var posiblesPadres = todosLosGruposActivos.Where(g => !idsProhibidos.Contains(g.GrupoId)).ToList();
 
                     dgvGruposPadre.DataSource = null;
                     dgvGruposPadre.DataSource = posiblesPadres;
@@ -366,24 +366,27 @@ namespace SistemaGestionTurnosClinica
 
             if (e.RowIndex >= 0 && dgvAcciones.Columns[e.ColumnIndex].Name == "Estado")
             {
-                bool estaTildado = Convert.ToBoolean(dgvAcciones.Rows[e.RowIndex].Cells["Estado"].Value);
-                Accion accionModificada = (Accion)dgvAcciones.Rows[e.RowIndex].DataBoundItem;
+                if (dgvAcciones.Rows[e.RowIndex].DataBoundItem is Accion accionSeleccionada)
+                {
+                    bool estaTildado = Convert.ToBoolean(dgvAcciones.Rows[e.RowIndex].Cells["Estado"].Value);
 
-                if (estaTildado)
-                {
-                    if (!listaAccionesGrupo.Any(a => a.AccionId == accionModificada.AccionId))
+                    if (estaTildado)
                     {
-                        listaAccionesGrupo.Add(accionModificada);
+                        if (!listaAccionesGrupo.Any(a => a.AccionId == accionSeleccionada.AccionId))
+                        {
+                            listaAccionesGrupo.Add(accionSeleccionada);
+                        }
+                    }
+                    else
+                    {
+                        var accionAEliminar = listaAccionesGrupo.FirstOrDefault(a => a.AccionId == accionSeleccionada.AccionId);
+                        if (accionAEliminar != null)
+                        {
+                            listaAccionesGrupo.Remove(accionAEliminar);
+                        }
                     }
                 }
-                else
-                {
-                    var accionAEliminar = listaAccionesGrupo.FirstOrDefault(a => a.AccionId == accionModificada.AccionId);
-                    if (accionAEliminar != null)
-                    {
-                        listaAccionesGrupo.Remove(accionAEliminar);
-                    }
-                }
+
             }
         }
 
@@ -401,24 +404,27 @@ namespace SistemaGestionTurnosClinica
 
             if (e.RowIndex >= 0 && dgvGruposPadre.Columns[e.ColumnIndex].Name == "EstadoPadre")
             {
-                bool estaTildado = Convert.ToBoolean(dgvGruposPadre.Rows[e.RowIndex].Cells["EstadoPadre"].Value);
-                Grupo grupoModificado = (Grupo)dgvGruposPadre.Rows[e.RowIndex].DataBoundItem;
+                if (dgvGruposPadre.Rows[e.RowIndex].DataBoundItem is Grupo grupoSeleccionado)
+                {
+                    bool estaTildado = Convert.ToBoolean(dgvGruposPadre.Rows[e.RowIndex].Cells["EstadoPadre"].Value);
 
-                if (estaTildado)
-                {
-                    if (!listaPadresSeleccionados.Any(p => p.GrupoId == grupoModificado.GrupoId))
+                    if (estaTildado)
                     {
-                        listaPadresSeleccionados.Add(grupoModificado);
+                        if (!listaPadresSeleccionados.Any(p => p.GrupoId == grupoSeleccionado.GrupoId))
+                        {
+                            listaPadresSeleccionados.Add(grupoSeleccionado);
+                        }
+                    }
+                    else
+                    {
+                        var padreAEliminar = listaPadresSeleccionados.FirstOrDefault(p => p.GrupoId == grupoSeleccionado.GrupoId);
+                        if (padreAEliminar != null)
+                        {
+                            listaPadresSeleccionados.Remove(padreAEliminar);
+                        }
                     }
                 }
-                else
-                {
-                    var padreAEliminar = listaPadresSeleccionados.FirstOrDefault(p => p.GrupoId == grupoModificado.GrupoId);
-                    if (padreAEliminar != null)
-                    {
-                        listaPadresSeleccionados.Remove(padreAEliminar);
-                    }
-                }
+
             }
         }
 

@@ -1,5 +1,4 @@
 ﻿using Controladora;
-using Entidades.Seguridad;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

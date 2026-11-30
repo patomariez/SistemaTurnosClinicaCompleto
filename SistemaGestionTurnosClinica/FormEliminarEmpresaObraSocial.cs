@@ -30,16 +30,18 @@ namespace SistemaGestionTurnosClinica
         public void RefrescarGrilla()
         {
             dgvEmpresas.AutoGenerateColumns = false;
+            dgvEmpresas.Columns.Clear();
 
-            var listaEmpresas = ControladoraEmpresas.Instancia.ListarEmpresas();
-            dgvEmpresas.DataSource = null;
-
-            dgvEmpresas.DataSource = listaEmpresas.Select(e => new
+            dgvEmpresas.Columns.Add(new DataGridViewTextBoxColumn
             {
-                EmpresaId = e.EmpresaId,
+                Name = "Nombre",
+                DataPropertyName = "Nombre",
+                HeaderText = "Nombre",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
 
-                Nombre = e.Nombre,
-            }).ToList();
+            dgvEmpresas.DataSource = null;
+            dgvEmpresas.DataSource = ControladoraEmpresas.Instancia.ListarEmpresas();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -77,12 +79,9 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvEmpresas_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvEmpresas.Rows[e.RowIndex].DataBoundItem is Empresa empresa)
             {
-                dynamic filaOculta = dgvEmpresas.Rows[e.RowIndex].DataBoundItem;
-                int idSeleccionado = filaOculta.EmpresaId;
-
-                empresaSeleccionada = ControladoraEmpresas.Instancia.BuscarEmpresaPorId(idSeleccionado);
+                empresaSeleccionada = empresa;
                 txtNombre.Text = empresaSeleccionada.Nombre;
             }
         }

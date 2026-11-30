@@ -10,6 +10,10 @@ namespace SistemaGestionTurnosClinica
     {
         public static void AplicarEstiloMedico(Control controlPrincipal)
         {
+            if (controlPrincipal is Form form)
+            {
+                form.BackColor = Color.FromArgb(217, 226, 236);
+            }
 
             // Recorro todos los controles que tenga el formulario
             foreach (Control control in controlPrincipal.Controls)

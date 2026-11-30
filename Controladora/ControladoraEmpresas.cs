@@ -45,7 +45,7 @@ namespace Controladora
             }
         }
 
-        public void ModificarEmpresa(int empresaId, string nombre, int idEstado)
+        public void ModificarEmpresa(int empresaId, string nombre)
         {
             using (var context = new Context())
             {
@@ -65,11 +65,6 @@ namespace Controladora
                 if (empresaRepetida)
                 {
                     throw new Exception($"Ya existe una empresa registrada con el nombre '{nombre.Trim()}'");
-                }
-
-                if (idEstado == 2 && repositorioPlanes.EmpresaTienePlanesAsignados(empresaId))
-                {
-                    throw new Exception("No se puede inactivar la empresa porque tiene planes de obra social asociados");
                 }
 
                 repositorioEmpresas.Modificar(empresaExistente);

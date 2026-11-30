@@ -17,6 +17,10 @@ namespace Vista
     {
         public Formulario formularioSeleccionado;
 
+        private List<Formulario> formulariosActuales = new List<Formulario>();
+        private int paginaActual = 1;
+        private const int tamañoPagina = 8;
+
         public FormEliminarFormulario()
         {
             InitializeComponent();
@@ -27,6 +31,10 @@ namespace Vista
         {
             RefrescarGrilla();
             CargarCombobox();
+
+            formulariosActuales = ControladoraFormularios.Instancia.ListarFormularios().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -45,8 +53,10 @@ namespace Vista
                 resultados = resultados.Where(f => f.ModuloId == idModulo);
             }
 
-            dgvFormularios.DataSource = null;
-            dgvFormularios.DataSource = resultados.ToList();
+            formularioSeleccionado = null;
+            formulariosActuales = resultados.ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
@@ -54,7 +64,10 @@ namespace Vista
             txtNombre.Clear();
             cmbModulo.SelectedIndex = -1;
             formularioSeleccionado = null;
-            RefrescarGrilla();
+
+            formulariosActuales = ControladoraFormularios.Instancia.ListarFormularios().ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -82,7 +95,8 @@ namespace Vista
                     cmbModulo.SelectedIndex = -1;
                     formularioSeleccionado = null;
 
-                    RefrescarGrilla();
+                    formulariosActuales = ControladoraFormularios.Instancia.ListarFormularios().ToList();
+                    MostrarPagina();
                 }
             }
             catch (Exception ex)
@@ -124,16 +138,13 @@ namespace Vista
                 DataPropertyName = "Modulo",
                 HeaderText = "Módulo"
             });
-
-            dgvFormularios.DataSource = null;
-            dgvFormularios.DataSource = ControladoraFormularios.Instancia.ListarFormularios();
         }
 
         private void dgvFormularios_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvFormularios.Rows[e.RowIndex].DataBoundItem is Formulario formulario)
             {
-                formularioSeleccionado = (Formulario)dgvFormularios.Rows[e.RowIndex].DataBoundItem;
+                formularioSeleccionado = formulario;
 
                 txtNombre.Text = formularioSeleccionado.Nombre;
                 cmbModulo.SelectedValue = formularioSeleccionado.ModuloId;
@@ -149,6 +160,47 @@ namespace Vista
                     e.Value = modulo.Nombre;
                     e.FormattingApplied = true;
                 }
+            }
+        }
+
+        private void MostrarPagina()
+        {
+            int totalRegistros = formulariosActuales.Count;
+            int totalPaginas = (int)Math.Ceiling((double)totalRegistros / tamañoPagina);
+            if (totalPaginas == 0) totalPaginas = 1;
+
+            if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+            if (paginaActual < 1) paginaActual = 1;
+
+            var pagina = formulariosActuales
+                .Skip((paginaActual - 1) * tamañoPagina)
+                .Take(tamañoPagina)
+                .ToList();
+
+            dgvFormularios.DataSource = null;
+            dgvFormularios.DataSource = pagina;
+
+            lblPaginacion.Text = $"Página {paginaActual} / {totalPaginas}";
+            btnAnterior.Enabled = paginaActual > 1;
+            btnSiguiente.Enabled = paginaActual < totalPaginas;
+        }
+
+        private void btnSiguiente_Click(object sender, EventArgs e)
+        {
+            int totalPaginas = (int)Math.Ceiling((double)formulariosActuales.Count / tamañoPagina);
+            if (paginaActual < totalPaginas)
+            {
+                paginaActual++;
+                MostrarPagina();
+            }
+        }
+
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+            if (paginaActual > 1)
+            {
+                paginaActual--;
+                MostrarPagina();
             }
         }
     }

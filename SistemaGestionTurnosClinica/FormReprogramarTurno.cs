@@ -44,6 +44,16 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarHoras(bool mostrarAviso)
         {
+            dgvHoras.AutoGenerateColumns = false;
+            dgvHoras.Columns.Clear();
+
+            dgvHoras.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Hora",
+                HeaderText = "Horario Disponible",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
             List<TimeOnly> horariosDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(turnoAReprogramar.MedicoId, fechaSeleccionada.Value);
 
             if (!horariosDisponibles.Any())
@@ -53,29 +63,29 @@ namespace SistemaGestionTurnosClinica
                     MessageBox.Show("El médico no tiene turnos disponibles ese día", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
 
-                dgvHoras.DataSource = null;
+                dgvHoras.Rows.Clear();
                 return;
             }
 
-            dgvHoras.DataSource = null;
-            dgvHoras.DataSource = horariosDisponibles.Select(h => new
+            dgvHoras.Rows.Clear();
+            foreach (var hora in horariosDisponibles)
             {
-                Hora = h.ToString("HH:mm")
-            }).ToList();
+                int idx = dgvHoras.Rows.Add(hora.ToString("HH:mm"));
+                dgvHoras.Rows[idx].Tag = hora;
+            }
         }
 
         private void dgvHoras_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvHoras.Rows[e.RowIndex].Tag is TimeOnly hora)
             {
-                dynamic filaOculta = dgvHoras.Rows[e.RowIndex].DataBoundItem;
-                horaSeleccionada = TimeOnly.Parse(filaOculta.Hora);
+                horaSeleccionada = hora;
             }
         }
 
         private async void btnConfirmarReprogramacion_Click(object sender, EventArgs e)
         {
-            try
+try
             {
                 if (horaSeleccionada == null)
                 {
@@ -84,7 +94,6 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 await ControladoraTurnos.Instancia.ReprogramarTurno(turnoAReprogramar.TurnoId, fechaSeleccionada.Value, horaSeleccionada.Value);
-
                 MessageBox.Show($"Turno reprogramado exitosamente para el {fechaSeleccionada:dd/MM/yyyy} a las {horaSeleccionada:HH:mm}.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

@@ -46,7 +46,8 @@ namespace Modelo
         {
             return context.Medicos
                           .Include(m => m.Usuario)
-                          .Include(m => m.Usuario.EstadoUsuario)
+                            .ThenInclude(u => u.EstadoUsuario)
+                          .Include(m => m.Especialidades)
                           .ToList();
         }
 
@@ -54,7 +55,8 @@ namespace Modelo
         {
             return context.Medicos
                           .Include(m => m.Usuario)
-                          .Include(m => m.Usuario.EstadoUsuario)
+                            .ThenInclude(u => u.EstadoUsuario)
+                          .Include(m => m.Especialidades)
                           .Where(m => m.Usuario.EstadoUsuarioId == 1)
                           .ToList();
         }

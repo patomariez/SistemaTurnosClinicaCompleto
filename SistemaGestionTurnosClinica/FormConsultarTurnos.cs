@@ -24,37 +24,80 @@ namespace SistemaGestionTurnosClinica
         private void FormConsultarTurnos_Load(object sender, EventArgs e)
         {
             dtpFecha.Enabled = false;
+            ConfigurarGrilla();
             CargarCombobox();
+        }
+
+        private void ConfigurarGrilla()
+        {
+            dgvTurnos.AutoGenerateColumns = false;
+            dgvTurnos.Columns.Clear();
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Fecha",
+                HeaderText = "Fecha"
+            });
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Hora",
+                HeaderText = "Hora"
+            });
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Paciente",
+                HeaderText = "Paciente"
+            });
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Medico",
+                HeaderText = "Médico"
+            });
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Especialidad",
+                HeaderText = "Especialidad"
+            });
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "EstadoTurno",
+                HeaderText = "Estado"
+            });
         }
 
         private void CargarCombobox()
         {
+            cmbEspecialidad.DataSource = null;
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
-            cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
+            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidadesActivas();
             cmbEspecialidad.SelectedIndex = -1;
 
+            cmbPaciente.DataSource = null;
             cmbPaciente.DisplayMember = "NombreCompleto";
             cmbPaciente.ValueMember = "PacienteId";
-            cmbPaciente.DataSource = null;
-            cmbPaciente.DataSource = ControladoraPacientes.Instancia.ListarPacientesConUsuario().Select(p => new
+            cmbPaciente.DataSource = ControladoraPacientes.Instancia.ListarPacientesActivos().Select(p => new
             {
                 PacienteId = p.PersonaId,
                 NombreCompleto = p.Usuario.NombreCompleto
             }).ToList();
             cmbPaciente.SelectedIndex = -1;
 
+            cmbEstado.DataSource = null;
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoTurnoId";
-            cmbEstado.DataSource = null;
             cmbEstado.DataSource = ControladoraEstadosTurno.Instancia.ListarEstadosTurno();
             cmbEstado.SelectedIndex = -1;
 
+            cmbMedico.DataSource = null;
             cmbMedico.DisplayMember = "NombreCompleto";
             cmbMedico.ValueMember = "MedicoId";
-            cmbMedico.DataSource = null;
-            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
+            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario().Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario.NombreCompleto
@@ -110,13 +153,13 @@ namespace SistemaGestionTurnosClinica
             if (cmbEspecialidad.SelectedValue is int idEspecialidad)
             {
                 cmbMedico.DataSource = null;
+                cmbMedico.DisplayMember = "NombreCompleto";
+                cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
                 {
                     MedicoId = m.PersonaId,
-                    NombreCompleto = m.Usuario.NombreCompleto // Creo un objeto temporal con esas dos propiedades para poder mostrarlas
+                    NombreCompleto = m.Usuario.NombreCompleto
                 }).ToList();
-                cmbMedico.DisplayMember = "NombreCompleto";
-                cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.SelectedIndex = -1;
             }
         }
@@ -124,6 +167,42 @@ namespace SistemaGestionTurnosClinica
         private void cbFecha_CheckedChanged(object sender, EventArgs e)
         {
             dtpFecha.Enabled = cbFecha.Checked;
+        }
+
+        private void dgvTurnos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
+            {
+                switch (dgvTurnos.Columns[e.ColumnIndex].Name)
+                {
+                    case "Fecha":
+                        e.Value = turno.Fecha.ToString("dd/MM/yyyy");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Hora":
+                        e.Value = turno.Hora.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Paciente":
+                        e.Value = turno.Paciente?.Usuario?.NombreCompleto;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Medico":
+                        e.Value = turno.Medico?.Usuario?.NombreCompleto;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Especialidad":
+                        e.Value = turno.Especialidad?.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                    case "EstadoTurno":
+                        e.Value = turno.EstadoTurno?.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                }
+            }
         }
     }
 }

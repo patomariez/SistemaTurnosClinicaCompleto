@@ -17,18 +17,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public IReadOnlyCollection<Turno> Listar()
-        {
-            return context.Turnos
-                .Include(t => t.Paciente)
-                    .ThenInclude(p => p.Usuario)
-                .Include(t => t.Medico)
-                    .ThenInclude(m => m.Usuario)
-                .Include(t => t.Especialidad)
-                .ToList()
-                .AsReadOnly();
-        }
-
         public void Agregar(Turno turno)
         {
             context.Turnos.Add(turno);
@@ -46,6 +34,20 @@ namespace Modelo
             context.Turnos.Remove(turno);
             context.SaveChanges();
         }
+
+        public IReadOnlyCollection<Turno> Listar()
+        {
+            return context.Turnos
+                .Include(t => t.Paciente)
+                    .ThenInclude(p => p.Usuario)
+                .Include(t => t.Medico)
+                    .ThenInclude(m => m.Usuario)
+                .Include(t => t.Especialidad)
+                .Include(t => t.EstadoTurno)
+                .ToList()
+                .AsReadOnly();
+        }
+
 
         public Turno BuscarTurnoPorId(int id)
         {

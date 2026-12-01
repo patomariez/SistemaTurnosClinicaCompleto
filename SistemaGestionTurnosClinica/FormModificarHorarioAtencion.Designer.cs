@@ -131,6 +131,7 @@
             dgvHorariosAtencion.Size = new Size(776, 188);
             dgvHorariosAtencion.TabIndex = 29;
             dgvHorariosAtencion.CellClick += dgvHorariosAtencion_CellClick;
+            dgvHorariosAtencion.CellFormatting += dgvHorariosAtencion_CellFormatting;
             // 
             // Column1
             // 

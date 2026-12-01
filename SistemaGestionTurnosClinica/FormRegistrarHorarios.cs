@@ -23,7 +23,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                string dia = cmbDia.Text;
+                string dia = cmbDia.Text.Trim();
                 TimeOnly horaInicio = TimeOnly.FromDateTime(dtpHoraInicio.Value);
                 TimeOnly horaFin = TimeOnly.FromDateTime(dtpHoraFin.Value);
 

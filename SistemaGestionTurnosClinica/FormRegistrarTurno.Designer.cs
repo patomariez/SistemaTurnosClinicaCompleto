@@ -28,177 +28,261 @@
         /// </summary>
         private void InitializeComponent()
         {
-            cmbEspecialidad = new ComboBox();
-            cmbMedico = new ComboBox();
-            dtpFecha = new DateTimePicker();
-            lblEspecialidad = new Label();
-            lblMedico = new Label();
-            lblFecha = new Label();
+            tableLayoutPanel1 = new TableLayoutPanel();
             dgvHoras = new DataGridView();
-            Column2 = new DataGridViewTextBoxColumn();
-            Especialidad = new DataGridViewTextBoxColumn();
-            Column1 = new DataGridViewTextBoxColumn();
-            btnConfirmarTurno = new Button();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            panel2 = new Panel();
+            label1 = new Label();
+            label2 = new Label();
+            btnBuscarHorarios = new Button();
+            button1 = new Button();
+            button2 = new Button();
+            lblFecha = new Label();
+            cmbEspecialidad = new ComboBox();
+            lblMedico = new Label();
+            cmbMedico = new ComboBox();
+            lblEspecialidad = new Label();
+            dtpFecha = new DateTimePicker();
             btnVolver = new Button();
-            btnBuscar = new Button();
+            btnConfirmarTurno = new Button();
+            tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHoras).BeginInit();
+            panel2.SuspendLayout();
             SuspendLayout();
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.Controls.Add(dgvHoras, 1, 0);
+            tableLayoutPanel1.Controls.Add(panel2, 0, 0);
+            tableLayoutPanel1.Location = new Point(12, 12);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 1;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel1.Size = new Size(954, 260);
+            tableLayoutPanel1.TabIndex = 127;
+            // 
+            // dgvHoras
+            // 
+            dgvHoras.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvHoras.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3 });
+            dgvHoras.Dock = DockStyle.Fill;
+            dgvHoras.Location = new Point(480, 3);
+            dgvHoras.Name = "dgvHoras";
+            dgvHoras.RowHeadersWidth = 51;
+            dgvHoras.Size = new Size(471, 254);
+            dgvHoras.TabIndex = 15;
+            dgvHoras.CellClick += dgvHoras_CellClick_1;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.DataPropertyName = "MedicoNombre";
+            dataGridViewTextBoxColumn1.HeaderText = "Médico";
+            dataGridViewTextBoxColumn1.MinimumWidth = 6;
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.HeaderText = "Hora";
+            dataGridViewTextBoxColumn2.MinimumWidth = 6;
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.Width = 125;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.HeaderText = "Especialidad";
+            dataGridViewTextBoxColumn3.MinimumWidth = 6;
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.Width = 125;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.LightSteelBlue;
+            panel2.Controls.Add(label1);
+            panel2.Controls.Add(label2);
+            panel2.Controls.Add(btnBuscarHorarios);
+            panel2.Controls.Add(button1);
+            panel2.Controls.Add(button2);
+            panel2.Controls.Add(lblFecha);
+            panel2.Controls.Add(cmbEspecialidad);
+            panel2.Controls.Add(lblMedico);
+            panel2.Controls.Add(cmbMedico);
+            panel2.Controls.Add(lblEspecialidad);
+            panel2.Controls.Add(dtpFecha);
+            panel2.Location = new Point(3, 3);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(471, 254);
+            panel2.TabIndex = 126;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(406, 335);
+            label1.Name = "label1";
+            label1.Size = new Size(244, 20);
+            label1.TabIndex = 127;
+            label1.Text = "(usuario del paciente seleccionado)";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(251, 335);
+            label2.Name = "label2";
+            label2.Size = new Size(160, 20);
+            label2.TabIndex = 126;
+            label2.Text = "Paciente Seleccionado:";
+            // 
+            // btnBuscarHorarios
+            // 
+            btnBuscarHorarios.Location = new Point(151, 186);
+            btnBuscarHorarios.Name = "btnBuscarHorarios";
+            btnBuscarHorarios.Size = new Size(143, 29);
+            btnBuscarHorarios.TabIndex = 124;
+            btnBuscarHorarios.Text = "Buscar Horarios";
+            btnBuscarHorarios.UseVisualStyleBackColor = true;
+            btnBuscarHorarios.Click += btnBuscarHorarios_Click;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(676, 85);
+            button1.Name = "button1";
+            button1.Size = new Size(125, 47);
+            button1.TabIndex = 123;
+            button1.Text = "Todos";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(676, 15);
+            button2.Name = "button2";
+            button2.Size = new Size(126, 45);
+            button2.TabIndex = 122;
+            button2.Text = "Filtrar";
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // lblFecha
+            // 
+            lblFecha.AutoSize = true;
+            lblFecha.Location = new Point(116, 123);
+            lblFecha.Name = "lblFecha";
+            lblFecha.Size = new Size(50, 20);
+            lblFecha.TabIndex = 14;
+            lblFecha.Text = "Fecha:";
             // 
             // cmbEspecialidad
             // 
             cmbEspecialidad.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEspecialidad.FormattingEnabled = true;
-            cmbEspecialidad.Location = new Point(170, 32);
+            cmbEspecialidad.Location = new Point(171, 24);
             cmbEspecialidad.Name = "cmbEspecialidad";
             cmbEspecialidad.Size = new Size(151, 28);
-            cmbEspecialidad.TabIndex = 0;
-            cmbEspecialidad.SelectedIndexChanged += cmbEspecialidad_SelectedIndexChanged;
+            cmbEspecialidad.TabIndex = 9;
+            cmbEspecialidad.SelectedIndexChanged += cmbEspecialidad_SelectedIndexChanged_1;
+            // 
+            // lblMedico
+            // 
+            lblMedico.AutoSize = true;
+            lblMedico.Location = new Point(104, 73);
+            lblMedico.Name = "lblMedico";
+            lblMedico.Size = new Size(62, 20);
+            lblMedico.TabIndex = 13;
+            lblMedico.Text = "Médico:";
             // 
             // cmbMedico
             // 
             cmbMedico.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMedico.FormattingEnabled = true;
-            cmbMedico.Location = new Point(170, 75);
+            cmbMedico.Location = new Point(171, 70);
             cmbMedico.Name = "cmbMedico";
             cmbMedico.Size = new Size(151, 28);
-            cmbMedico.TabIndex = 1;
-            // 
-            // dtpFecha
-            // 
-            dtpFecha.Location = new Point(170, 118);
-            dtpFecha.Name = "dtpFecha";
-            dtpFecha.Size = new Size(288, 27);
-            dtpFecha.TabIndex = 2;
-            dtpFecha.ValueChanged += dtpFecha_ValueChanged;
+            cmbMedico.TabIndex = 10;
             // 
             // lblEspecialidad
             // 
             lblEspecialidad.AutoSize = true;
-            lblEspecialidad.Location = new Point(42, 32);
+            lblEspecialidad.Location = new Point(69, 27);
             lblEspecialidad.Name = "lblEspecialidad";
             lblEspecialidad.Size = new Size(96, 20);
-            lblEspecialidad.TabIndex = 3;
+            lblEspecialidad.TabIndex = 12;
             lblEspecialidad.Text = "Especialidad:";
             // 
-            // lblMedico
+            // dtpFecha
             // 
-            lblMedico.AutoSize = true;
-            lblMedico.Location = new Point(76, 78);
-            lblMedico.Name = "lblMedico";
-            lblMedico.Size = new Size(62, 20);
-            lblMedico.TabIndex = 4;
-            lblMedico.Text = "Médico:";
-            // 
-            // lblFecha
-            // 
-            lblFecha.AutoSize = true;
-            lblFecha.Location = new Point(88, 123);
-            lblFecha.Name = "lblFecha";
-            lblFecha.Size = new Size(50, 20);
-            lblFecha.TabIndex = 5;
-            lblFecha.Text = "Fecha:";
-            // 
-            // dgvHoras
-            // 
-            dgvHoras.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvHoras.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvHoras.Columns.AddRange(new DataGridViewColumn[] { Column2, Especialidad, Column1 });
-            dgvHoras.Location = new Point(534, 22);
-            dgvHoras.Name = "dgvHoras";
-            dgvHoras.RowHeadersWidth = 51;
-            dgvHoras.Size = new Size(625, 186);
-            dgvHoras.TabIndex = 6;
-            dgvHoras.CellClick += dgvHoras_CellClick;
-            // 
-            // Column2
-            // 
-            Column2.DataPropertyName = "MedicoNombre";
-            Column2.HeaderText = "Médico";
-            Column2.MinimumWidth = 6;
-            Column2.Name = "Column2";
-            // 
-            // Especialidad
-            // 
-            Especialidad.DataPropertyName = "Especialidad";
-            Especialidad.HeaderText = "Especialidad";
-            Especialidad.MinimumWidth = 6;
-            Especialidad.Name = "Especialidad";
-            // 
-            // Column1
-            // 
-            Column1.DataPropertyName = "Hora";
-            Column1.HeaderText = "Hora";
-            Column1.MinimumWidth = 6;
-            Column1.Name = "Column1";
-            // 
-            // btnConfirmarTurno
-            // 
-            btnConfirmarTurno.Location = new Point(170, 232);
-            btnConfirmarTurno.Name = "btnConfirmarTurno";
-            btnConfirmarTurno.Size = new Size(138, 39);
-            btnConfirmarTurno.TabIndex = 7;
-            btnConfirmarTurno.Text = "Confirmar Turno";
-            btnConfirmarTurno.UseVisualStyleBackColor = true;
-            btnConfirmarTurno.Click += btnConfirmarTurno_Click;
+            dtpFecha.Format = DateTimePickerFormat.Short;
+            dtpFecha.Location = new Point(171, 118);
+            dtpFecha.Name = "dtpFecha";
+            dtpFecha.Size = new Size(125, 27);
+            dtpFecha.TabIndex = 11;
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(362, 232);
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnVolver.Location = new Point(536, 295);
             btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(138, 39);
-            btnVolver.TabIndex = 8;
+            btnVolver.Size = new Size(87, 27);
+            btnVolver.TabIndex = 129;
             btnVolver.Text = "Volver";
             btnVolver.UseVisualStyleBackColor = true;
-            btnVolver.Click += btnVolver_Click;
+            btnVolver.Click += btnVolver_Click_1;
             // 
-            // btnBuscar
+            // btnConfirmarTurno
             // 
-            btnBuscar.Location = new Point(288, 165);
-            btnBuscar.Name = "btnBuscar";
-            btnBuscar.Size = new Size(94, 29);
-            btnBuscar.TabIndex = 9;
-            btnBuscar.Text = "Buscar";
-            btnBuscar.UseVisualStyleBackColor = true;
-            btnBuscar.Click += btnBuscar_Click;
+            btnConfirmarTurno.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnConfirmarTurno.Location = new Point(317, 287);
+            btnConfirmarTurno.Name = "btnConfirmarTurno";
+            btnConfirmarTurno.Size = new Size(156, 43);
+            btnConfirmarTurno.TabIndex = 128;
+            btnConfirmarTurno.Text = "Confirmar Turno";
+            btnConfirmarTurno.UseVisualStyleBackColor = true;
+            btnConfirmarTurno.Click += btnConfirmarTurno_Click_1;
             // 
             // FormRegistrarTurno
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(1171, 290);
-            Controls.Add(btnBuscar);
+            ClientSize = new Size(969, 334);
             Controls.Add(btnVolver);
             Controls.Add(btnConfirmarTurno);
-            Controls.Add(dgvHoras);
-            Controls.Add(lblFecha);
-            Controls.Add(lblMedico);
-            Controls.Add(lblEspecialidad);
-            Controls.Add(dtpFecha);
-            Controls.Add(cmbMedico);
-            Controls.Add(cmbEspecialidad);
+            Controls.Add(tableLayoutPanel1);
             Name = "FormRegistrarTurno";
             Text = "Registrar Turno";
             Load += FormRegistrarTurno_Load;
+            tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvHoras).EndInit();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private ComboBox cmbEspecialidad;
-        private ComboBox cmbMedico;
-        private DateTimePicker dtpFecha;
-        private Label lblEspecialidad;
-        private Label lblMedico;
-        private Label lblFecha;
+        private TableLayoutPanel tableLayoutPanel1;
         private DataGridView dgvHoras;
-        private Button btnConfirmarTurno;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private Panel panel2;
+        private Label label1;
+        private Label label2;
+        private Button btnBuscarHorarios;
+        private Button button1;
+        private Button button2;
+        private Label lblFecha;
+        private ComboBox cmbEspecialidad;
+        private Label lblMedico;
+        private ComboBox cmbMedico;
+        private Label lblEspecialidad;
+        private DateTimePicker dtpFecha;
         private Button btnVolver;
-        private Button btnBuscar;
-        private DataGridViewTextBoxColumn Column2;
-        private DataGridViewTextBoxColumn Especialidad;
-        private DataGridViewTextBoxColumn Column1;
+        private Button btnConfirmarTurno;
     }
 }

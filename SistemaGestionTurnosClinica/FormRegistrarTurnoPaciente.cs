@@ -14,7 +14,7 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormRegistrarTurnoPaciente : Form
     {
-        int? idPacienteSeleccionado;
+        Paciente pacienteSeleccionado;
         TimeOnly? horaSeleccionada;
         int? idMedicoSeleccionado;
         int? idEspecialidadSeleccionada;
@@ -29,7 +29,34 @@ namespace SistemaGestionTurnosClinica
         {
             dtpFecha.MinDate = DateTime.Today;
             CargarCombobox();
+            ConfigurarGrillaHoras();
             RefrescarGrilla();
+        }
+
+        private void ConfigurarGrillaHoras()
+        {
+            dgvHoras.AutoGenerateColumns = false;
+            dgvHoras.Columns.Clear();
+
+            dgvHoras.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "MedicoNombre",
+                HeaderText = "Médico",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
+            dgvHoras.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "EspecialidadNombre",
+                HeaderText = "Especialidad",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
+            dgvHoras.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Hora",
+                HeaderText = "Hora"
+            });
         }
 
         private void CargarDataGridPacientes(List<Paciente> lista)
@@ -39,46 +66,37 @@ namespace SistemaGestionTurnosClinica
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Usuario",
+                Name = "Usuario",
                 HeaderText = "Usuario"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Nombre",
+                Name = "Nombre",
                 HeaderText = "Nombre"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Apellido",
+                Name = "Apellido",
                 HeaderText = "Apellido"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Telefono",
+                Name = "Telefono",
                 HeaderText = "Teléfono"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Email",
-                HeaderText = "Email"
+                Name = "Email",
+                HeaderText = "Email",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
-            var listaAplanada = lista.Select(p => new
-            {
-                PacienteId = p. PersonaId,
-                Usuario = p.Usuario != null ? p.Usuario.NombreUsuario : "",
-                Nombre = p.Usuario != null ? p.Usuario.Nombre : "",
-                Apellido = p.Usuario != null ? p.Usuario.Apellido : "",
-                Telefono = p.Usuario != null ? p.Usuario.Telefono.ToString() : "",
-                Email = p.Usuario != null ? p.Usuario.Mail : ""
-            }).ToList();
-
             dgvPacientes.DataSource = null;
-            dgvPacientes.DataSource = listaAplanada;
+            dgvPacientes.DataSource = lista;
         }
 
         public void RefrescarGrilla()
@@ -89,20 +107,19 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
+            cmbEspecialidad.DataSource = null;
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
-            cmbEspecialidad.DataSource = null;
-            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
+            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidadesActivas();
 
             cmbMedico.DataSource = null;
+            cmbMedico.DisplayMember = "NombreCompleto";
+            cmbMedico.ValueMember = "MedicoId";
             cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario().Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario != null ? $"{m.Usuario.Nombre} {m.Usuario.Apellido}" : "Sin Nombre"
             }).ToList();
-
-            cmbMedico.DisplayMember = "NombreCompleto";
-            cmbMedico.ValueMember = "MedicoId";
             cmbMedico.SelectedIndex = -1;
         }
 
@@ -125,11 +142,20 @@ namespace SistemaGestionTurnosClinica
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Telefono.ToString().Contains(txtTelefono.Text.Trim()));
 
+            pacienteSeleccionado = null;
+            lblUsuarioPaciente.Text = "";
             CargarDataGridPacientes(resultados.ToList());
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
+            txtNombre.Clear();
+            txtApellido.Clear();
+            txtUsuario.Clear();
+            txtMail.Clear();
+            txtTelefono.Clear();
+            pacienteSeleccionado = null;
+            lblUsuarioPaciente.Text = "";
             RefrescarGrilla();
         }
 
@@ -140,31 +166,34 @@ namespace SistemaGestionTurnosClinica
             idEspecialidadSeleccionada = null;
 
             DateOnly fechaElegida = DateOnly.FromDateTime(dtpFecha.Value);
-            List<dynamic> listaParaGrilla = new List<dynamic>();
+            var filas = new List<(int MedicoId, int EspecialidadId, string MedicoNombre, string EspecialidadNombre, TimeOnly Hora)>();
 
             if (cmbMedico.SelectedIndex >= 0)
             {
                 int idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
                 Medico medico = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedico);
-                int idEspecialidad = cmbEspecialidad.SelectedIndex >= 0 ? Convert.ToInt32(cmbEspecialidad.SelectedValue) 
-                    : medico.Especialidades.First().EspecialidadId;
+
+                var especialidad = cmbEspecialidad.SelectedIndex >= 0
+                    ? medico.Especialidades.FirstOrDefault(esp => esp.EspecialidadId == Convert.ToInt32(cmbEspecialidad.SelectedValue))
+                    : medico.Especialidades.FirstOrDefault(esp => esp.EstadoEspecialidadId == 1) ?? medico.Especialidades.FirstOrDefault();
+
+                if (especialidad == null)
+                {
+                    MessageBox.Show("El médico seleccionado no posee una especialidad activa asignada", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(idMedico, fechaElegida);
 
                 foreach (var hora in horasDisponibles)
                 {
-                    listaParaGrilla.Add(new
-                    {
-                        MedicoId = idMedico,
-                        EspecialidadId = idEspecialidad,
-                        MedicoNombre = $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}",
-                        Hora = hora.ToString("HH:mm")
-                    });
+                    filas.Add((idMedico, especialidad.EspecialidadId, $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}", especialidad.Nombre, hora));
                 }
             }
             else if (cmbEspecialidad.SelectedIndex >= 0)
             {
                 int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
+                string nombreEspecialidad = cmbEspecialidad.Text;
                 var medicosDeLaEspecialidad = ControladoraMedicos.Instancia.ListarMedicosActivosPorEspecialidad(idEspecialidad);
 
                 foreach (var medico in medicosDeLaEspecialidad)
@@ -172,13 +201,7 @@ namespace SistemaGestionTurnosClinica
                     var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(medico.PersonaId, fechaElegida);
                     foreach (var hora in horasDisponibles)
                     {
-                        listaParaGrilla.Add(new
-                        {
-                            MedicoId = medico.PersonaId,
-                            EspecialidadId = idEspecialidad,
-                            MedicoNombre = $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}",
-                            Hora = hora.ToString("HH:mm")
-                        });
+                        filas.Add((medico.PersonaId, idEspecialidad, $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}", nombreEspecialidad, hora));
                     }
                 }
             }
@@ -188,16 +211,27 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
-            listaParaGrilla = listaParaGrilla.OrderBy(x => x.Hora).ToList();
-            dgvHoras.DataSource = null;
-            dgvHoras.DataSource = listaParaGrilla;
+            dgvHoras.Rows.Clear();
+
+            if (filas.Count == 0)
+            {
+                string criterio = cmbMedico.SelectedIndex >= 0 ? "el médico seleccionado" : "la especialidad seleccionada";
+                MessageBox.Show($"No hay horarios disponibles para {criterio} en la fecha elegida ({fechaElegida:dd/MM/yyyy}).", "Sin disponibilidad", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            foreach (var item in filas.OrderBy(x => x.Hora))
+            {
+                int idx = dgvHoras.Rows.Add(item.MedicoNombre, item.EspecialidadNombre, item.Hora.ToString("HH:mm"));
+                dgvHoras.Rows[idx].Tag = (item.MedicoId, item.EspecialidadId, item.Hora);
+            }
         }
 
         private async void btnConfirmarTurno_Click(object sender, EventArgs e)
         {
             try
             {
-                if (idPacienteSeleccionado == null)
+                if (pacienteSeleccionado == null)
                 {
                     MessageBox.Show("Recuerde seleccionar un paciente de la lista superior haciendo clic sobre él", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -211,10 +245,9 @@ namespace SistemaGestionTurnosClinica
 
                 DateOnly fecha = DateOnly.FromDateTime(dtpFecha.Value);
 
-                await ControladoraTurnos.Instancia.RegistrarTurno(idPacienteSeleccionado.Value, idMedicoSeleccionado.Value, idEspecialidadSeleccionada.Value, fecha, horaSeleccionada.Value);
+                await ControladoraTurnos.Instancia.RegistrarTurno(pacienteSeleccionado.PersonaId, idMedicoSeleccionado.Value, idEspecialidadSeleccionada.Value, fecha, horaSeleccionada.Value);
 
-                MessageBox.Show($"¡Turno reservado con éxito para el paciente!\n\nFecha: {fecha.ToString("dd/MM/yyyy")}\nHora: {horaSeleccionada.Value.ToString("HH:mm")}", 
-                    "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"¡Turno reservado con éxito para el paciente!\n\nFecha: {fecha:dd/MM/yyyy}\nHora: {horaSeleccionada.Value:HH:mm}", "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
             }
@@ -231,38 +264,77 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvHoras_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvHoras.Rows[e.RowIndex].Tag is ValueTuple<int, int, TimeOnly> datos)
             {
-                dynamic filaOculta = dgvHoras.Rows[e.RowIndex].DataBoundItem;
-                horaSeleccionada = TimeOnly.Parse(filaOculta.Hora);
-                idMedicoSeleccionado = filaOculta.MedicoId;
-                idEspecialidadSeleccionada = filaOculta.EspecialidadId;
+                idMedicoSeleccionado = datos.Item1;
+                idEspecialidadSeleccionada = datos.Item2;
+                horaSeleccionada = datos.Item3;
             }
         }
 
         private void cmbEspecialidad_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cmbEspecialidad.SelectedIndex >= 0)
+            if (cmbEspecialidad.SelectedIndex >= 0 && cmbEspecialidad.SelectedValue is int idEspecialidad)
             {
-                int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
                 cmbMedico.DataSource = null;
+                cmbMedico.DisplayMember = "NombreCompleto";
+                cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosPorEspecialidad(idEspecialidad).Select(m => new
                 {
                     MedicoId = m.PersonaId,
                     NombreCompleto = m.Usuario != null ? $"{m.Usuario.Nombre} {m.Usuario.Apellido}" : "Sin Nombre"
                 }).ToList();
-                cmbMedico.DisplayMember = "NombreCompleto";
-                cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.SelectedIndex = -1;
             }
         }
 
         private void dgvPacientes_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
             {
-                dynamic filaOculta = dgvPacientes.Rows[e.RowIndex].DataBoundItem;
-                idPacienteSeleccionado = filaOculta.PacienteId;
+                pacienteSeleccionado = paciente;
+
+                if (paciente.Usuario != null)
+                {
+                    lblUsuarioPaciente.Text = $"{paciente.Usuario.Nombre} {paciente.Usuario.Apellido}";
+                    txtNombre.Text = paciente.Usuario.Nombre;
+                    txtApellido.Text = paciente.Usuario.Apellido;
+                    txtUsuario.Text = paciente.Usuario.NombreUsuario;
+                    txtMail.Text = paciente.Usuario.Mail;
+                    txtTelefono.Text = paciente.Usuario.Telefono.ToString();
+                }
+            }
+        }
+
+        private void dgvPacientes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente && paciente.Usuario != null)
+            {
+                switch (dgvPacientes.Columns[e.ColumnIndex].Name)
+                {
+                    case "Usuario":
+                        e.Value = paciente.Usuario.NombreUsuario;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Nombre":
+                        e.Value = paciente.Usuario.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Apellido":
+                        e.Value = paciente.Usuario.Apellido;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Telefono":
+                        e.Value = paciente.Usuario.Telefono.ToString();
+                        e.FormattingApplied = true;
+                        break;
+                    case "Email":
+                        e.Value = paciente.Usuario.Mail;
+                        e.FormattingApplied = true;
+                        break;
+                }
             }
         }
     }

@@ -26,7 +26,7 @@ namespace SistemaGestionTurnosClinica
 
         private void FormCancelarTurno_Load(object sender, EventArgs e)
         {
-            var paciente = ControladoraPacientes.Instancia.ListarPacientesConUsuario().FirstOrDefault(p => p.UsuarioId == Sesion.Instancia.UsuarioLogueado.UsuarioId);
+            var paciente = ControladoraPacientes.Instancia.BuscarPacientePorIdUsuario(Sesion.Instancia.UsuarioLogueado.UsuarioId);
 
             if (paciente != null)
             {
@@ -41,9 +41,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
-                .ToList();
-
+            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2)).ToList();
             CargarDataGrid(misTurnos);
         }
 
@@ -76,17 +74,8 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Especialidad"
             });
 
-            var listaAplanada = lista.Select(t => new
-            {
-                TurnoId = t.TurnoId,
-                Fecha = t.Fecha.ToString("dd/MM/yyyy"),
-                Hora = t.Hora.ToString("HH:mm"),
-                Medico = t.Medico.Usuario.NombreCompleto,
-                Especialidad = t.Especialidad.Nombre
-            }).ToList();
-
             dgvTurnos.DataSource = null;
-            dgvTurnos.DataSource = listaAplanada;
+            dgvTurnos.DataSource = lista;
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
@@ -103,6 +92,7 @@ namespace SistemaGestionTurnosClinica
                              && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
                     .ToList();
 
+                turnoSeleccionado = null;
                 CargarDataGrid(resultados);
             }
             else
@@ -113,6 +103,9 @@ namespace SistemaGestionTurnosClinica
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
+            dtpFechaDesde.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+            dtpFechaHasta.Value = DateTime.Now.AddMonths(1);
+            turnoSeleccionado = null;
             RefrescarGrilla();
         }
 
@@ -135,7 +128,6 @@ namespace SistemaGestionTurnosClinica
                 if (respuesta == DialogResult.Yes)
                 {
                     await ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
-
                     MessageBox.Show("Turno cancelado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     RefrescarGrilla();
@@ -154,12 +146,37 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvTurnos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
             {
-                dynamic filaOculta = dgvTurnos.Rows[e.RowIndex].DataBoundItem;
-                int idSeleccionado = filaOculta.TurnoId;
+                turnoSeleccionado = turno;
+            }
+        }
 
-                turnoSeleccionado = ControladoraTurnos.Instancia.BuscarTurnoPorId(idSeleccionado);
+        private void dgvTurnos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
+            {
+                switch (dgvTurnos.Columns[e.ColumnIndex].Name)
+                {
+                    case "Fecha":
+                        e.Value = turno.Fecha.ToString("dd/MM/yyyy");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Hora":
+                        e.Value = turno.Hora.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Medico":
+                        e.Value = turno.Medico?.Usuario?.NombreCompleto;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Especialidad":
+                        e.Value = turno.Especialidad?.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                }
             }
         }
     }

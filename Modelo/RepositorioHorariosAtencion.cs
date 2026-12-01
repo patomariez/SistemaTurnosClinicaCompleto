@@ -17,14 +17,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public IReadOnlyCollection<HorarioAtencion> Listar()
-        {
-            return context.Horarios_Atencion
-                  .Include(h => h.Medico)
-                  .ThenInclude(m => m.Usuario)
-                  .ToList();
-        }
-
         public void Agregar(HorarioAtencion horario)
         {
             context.Horarios_Atencion.Add(horario);
@@ -41,6 +33,25 @@ namespace Modelo
         {
             context.Horarios_Atencion.Remove(horario);
             context.SaveChanges();
+        }
+
+        public IReadOnlyCollection<HorarioAtencion> Listar()
+        {
+            return context.Horarios_Atencion
+                  .Include(h => h.Medico)
+                  .ThenInclude(m => m.Usuario)
+                  .ToList()
+                  .AsReadOnly();
+        }
+
+        public IReadOnlyCollection<HorarioAtencion> ListarPorIdUsuarioMedico(int idUsuarioMedico)
+        {
+            return context.Horarios_Atencion
+                .Include(h => h.Medico)
+                    .ThenInclude(m => m.Usuario)
+                .Where(h => h.Medico.UsuarioId == idUsuarioMedico)
+                .ToList()
+                .AsReadOnly();
         }
 
         public HorarioAtencion BuscarHorarioPorId(int id)

@@ -189,6 +189,7 @@
             dgvMedicos.Size = new Size(925, 188);
             dgvMedicos.TabIndex = 72;
             dgvMedicos.CellClick += dgvMedicos_CellClick;
+            dgvMedicos.CellFormatting += dgvMedicos_CellFormatting;
             // 
             // Column1
             // 

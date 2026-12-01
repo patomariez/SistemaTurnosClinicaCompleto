@@ -15,7 +15,7 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormTurnosPacientes : Form
     {
-        public int idPacienteSeleccionado;
+        public Paciente pacienteSeleccionado;
         public Turno turnoSeleccionado;
 
         public FormTurnosPacientes()
@@ -44,46 +44,36 @@ namespace SistemaGestionTurnosClinica
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Usuario",
+                Name = "Usuario",
                 HeaderText = "Usuario"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Nombre",
+                Name = "Nombre",
                 HeaderText = "Nombre"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Apellido",
+                Name = "Apellido",
                 HeaderText = "Apellido"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Telefono",
+                Name = "Telefono",
                 HeaderText = "Teléfono"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Email",
+                Name = "Email",
                 HeaderText = "Email"
             });
 
-            var listaAplanada = lista.Select(p => new
-            {
-                PacienteId = p.PersonaId,
-                Usuario = p.Usuario.NombreUsuario,
-                Nombre = p.Usuario.Nombre,
-                Apellido = p.Usuario.Apellido,
-                Telefono = p.Usuario.Telefono.ToString(),
-                Email = p.Usuario.Mail
-            }).ToList();
-
             dgvPacientes.DataSource = null;
-            dgvPacientes.DataSource = listaAplanada;
+            dgvPacientes.DataSource = lista;
 
             dgvTurnos.DataSource = null;
         }
@@ -107,19 +97,32 @@ namespace SistemaGestionTurnosClinica
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Telefono.ToString().Contains(txtTelefono.Text.Trim()));
 
+            pacienteSeleccionado = null;
+            turnoSeleccionado = null;
             CargarDataGridPacientes(resultados.ToList());
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
+            txtNombre.Clear();
+            txtApellido.Clear();
+            txtUsuario.Clear();
+            txtMail.Clear();
+            txtTelefono.Clear();
+            pacienteSeleccionado = null;
+            turnoSeleccionado = null;
             RefrescarGrillaPacientes();
         }
 
         public void RefrescarGrillaTurnos()
         {
-            if (idPacienteSeleccionado == null) return;
+            if (pacienteSeleccionado == null)
+            {
+                return;
+            }
 
-            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteSeleccionado && t.EstadoTurnoId == 1).ToList();
+            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == pacienteSeleccionado.PersonaId && t.EstadoTurnoId == 1).ToList();
+
             CargarDataGridTurnos(turnosDelPaciente);
         }
 
@@ -130,44 +133,35 @@ namespace SistemaGestionTurnosClinica
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Fecha",
+                Name = "Fecha",
                 HeaderText = "Fecha"
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Hora",
+                Name = "Hora",
                 HeaderText = "Hora"
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Medico",
+                Name = "Medico",
                 HeaderText = "Médico"
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Especialidad",
+                Name = "Especialidad",
                 HeaderText = "Especialidad"
             });
 
-            var listaAplanada = lista.Select(t => new
-            {
-                TurnoId = t.TurnoId,
-                Fecha = t.Fecha.ToString("dd/MM/yyyy"),
-                Hora = t.Hora.ToString("HH:mm"),
-                Medico = t.Medico.Usuario.NombreCompleto,
-                Especialidad = t.Especialidad.Nombre
-            }).ToList();
-
             dgvTurnos.DataSource = null;
-            dgvTurnos.DataSource = listaAplanada;
+            dgvTurnos.DataSource = lista;
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            if (idPacienteSeleccionado == null)
+            if (pacienteSeleccionado == null)
             {
                 MessageBox.Show("Recuerde seleccionar un paciente de la lista superior", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -179,7 +173,10 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
                 var resultados = ControladoraTurnos.Instancia.ListarTurnos()
-                    .Where(t => t.PacienteId == idPacienteSeleccionado && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && t.EstadoTurnoId == 1)
+                    .Where(t => t.PacienteId == pacienteSeleccionado.PersonaId 
+                            && t.Fecha >= fechaDesde 
+                            && t.Fecha <= fechaHasta 
+                            && t.EstadoTurnoId == 1)
                     .ToList();
 
                 CargarDataGridTurnos(resultados);
@@ -192,6 +189,9 @@ namespace SistemaGestionTurnosClinica
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
+            dtpFechaDesde.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+            dtpFechaHasta.Value = DateTime.Now.AddMonths(1);
+            turnoSeleccionado = null;
             RefrescarGrillaTurnos();
         }
 
@@ -202,24 +202,25 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvPacientes_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
             {
-                dynamic filaOculta = dgvPacientes.Rows[e.RowIndex].DataBoundItem;
-                idPacienteSeleccionado = filaOculta.PacienteId;
-                turnoSeleccionado = null;
+                pacienteSeleccionado = paciente;
+                txtNombre.Text = paciente.Usuario.Nombre;
+                txtApellido.Text = paciente.Usuario.Apellido;
+                txtUsuario.Text = paciente.Usuario.NombreUsuario;
+                txtMail.Text = paciente.Usuario.Mail;
+                txtTelefono.Text = paciente.Usuario.Telefono.ToString();
 
+                turnoSeleccionado = null;
                 RefrescarGrillaTurnos();
             }
         }
 
         private void dgvTurnos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
             {
-                dynamic filaOculta = dgvTurnos.Rows[e.RowIndex].DataBoundItem;
-                int idSeleccionado = filaOculta.TurnoId;
-
-                turnoSeleccionado = ControladoraTurnos.Instancia.BuscarTurnoPorId(idSeleccionado);
+                turnoSeleccionado = turno;
             }
         }
 
@@ -234,7 +235,68 @@ namespace SistemaGestionTurnosClinica
             Form formularioReprogramar = new FormReprogramarTurno(turnoSeleccionado);
             formularioReprogramar.ShowDialog();
 
+            turnoSeleccionado = null;
             RefrescarGrillaTurnos();
+        }
+
+        private void dgvPacientes_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente && paciente.Usuario != null)
+            {
+                switch (dgvPacientes.Columns[e.ColumnIndex].Name)
+                {
+                    case "Usuario":
+                        e.Value = paciente.Usuario.NombreUsuario;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Nombre":
+                        e.Value = paciente.Usuario.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Apellido":
+                        e.Value = paciente.Usuario.Apellido;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Telefono":
+                        e.Value = paciente.Usuario.Telefono.ToString();
+                        e.FormattingApplied = true;
+                        break;
+                    case "Email":
+                        e.Value = paciente.Usuario.Mail;
+                        e.FormattingApplied = true;
+                        break;
+                }
+            }
+        }
+
+        private void dgvTurnos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
+            {
+                switch (dgvTurnos.Columns[e.ColumnIndex].Name)
+                {
+                    case "Fecha":
+                        e.Value = turno.Fecha.ToString("dd/MM/yyyy");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Hora":
+                        e.Value = turno.Hora.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Medico":
+                        e.Value = turno.Medico?.Usuario?.NombreCompleto;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Especialidad":
+                        e.Value = turno.Especialidad?.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                }
+            }
         }
     }
 }

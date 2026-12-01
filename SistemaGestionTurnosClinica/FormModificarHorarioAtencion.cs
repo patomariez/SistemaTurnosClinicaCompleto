@@ -31,18 +31,31 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var misHorarios = ControladoraHorariosAtencion.Instancia.ListarHorarios().Where(h => h.MedicoId == idMedico).ToList();
+            dgvHorariosAtencion.AutoGenerateColumns = false;
+            dgvHorariosAtencion.Columns.Clear();
 
-            dgvHorariosAtencion.DataSource = misHorarios.Select(h => new
+            dgvHorariosAtencion.Columns.Add(new DataGridViewTextBoxColumn
             {
-                HorarioId = h.HorarioAtencionId,
-                Dia = h.Dia,
-                Inicio = h.HoraInicio.ToString("HH:mm"),
-                Fin = h.HoraFin.ToString("HH:mm")
-            }).ToList();
+                Name = "Dia",
+                DataPropertyName = "Dia",
+                HeaderText = "Día",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
 
-            if (dgvHorariosAtencion.Columns["HorarioId"] != null)
-                dgvHorariosAtencion.Columns["HorarioId"].Visible = false;
+            dgvHorariosAtencion.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Inicio",
+                HeaderText = "Hora Inicio"
+            });
+
+            dgvHorariosAtencion.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Fin",
+                HeaderText = "Hora Fin"
+            });
+
+            dgvHorariosAtencion.DataSource = null;
+            dgvHorariosAtencion.DataSource = ControladoraHorariosAtencion.Instancia.ListarHorariosPorIdUsuarioMedico(idMedico);
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -61,7 +74,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                string dia = cmbDia.Text;
+                string dia = cmbDia.Text.Trim();
                 TimeOnly horaInicio = TimeOnly.FromDateTime(dtpHoraInicio.Value);
                 TimeOnly horaFin = TimeOnly.FromDateTime(dtpHoraFin.Value);
 
@@ -91,20 +104,32 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvHorariosAtencion_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvHorariosAtencion.Rows[e.RowIndex].DataBoundItem is HorarioAtencion horario)
             {
-                dynamic filaOculta = dgvHorariosAtencion.Rows[e.RowIndex].DataBoundItem;
-                int idSeleccionado = filaOculta.HorarioId;
+                horarioSeleccionado = horario;
 
-                horarioSeleccionado = ControladoraHorariosAtencion.Instancia.BuscarHorarioPorId(idSeleccionado);
+                cmbDia.Text = horarioSeleccionado.Dia;
+                DateTime fechaBase = DateTime.Today;
+                dtpHoraInicio.Value = fechaBase.Add(horarioSeleccionado.HoraInicio.ToTimeSpan());
+                dtpHoraFin.Value = fechaBase.Add(horarioSeleccionado.HoraFin.ToTimeSpan());
+            }
+        }
 
-                if (horarioSeleccionado != null)
+        private void dgvHorariosAtencion_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvHorariosAtencion.Rows[e.RowIndex].DataBoundItem is HorarioAtencion horario)
+            {
+                if (dgvHorariosAtencion.Columns[e.ColumnIndex].Name == "Inicio")
                 {
-                    cmbDia.Text = horarioSeleccionado.Dia;
-
-                    DateTime fechaBase = DateTime.Today;
-                    dtpHoraInicio.Value = fechaBase.Add(horarioSeleccionado.HoraInicio.ToTimeSpan());
-                    dtpHoraFin.Value = fechaBase.Add(horarioSeleccionado.HoraFin.ToTimeSpan());
+                    e.Value = horario.HoraInicio.ToString("HH:mm");
+                    e.FormattingApplied = true;
+                }
+                else if (dgvHorariosAtencion.Columns[e.ColumnIndex].Name == "Fin")
+                {
+                    e.Value = horario.HoraFin.ToString("HH:mm");
+                    e.FormattingApplied = true;
                 }
             }
         }

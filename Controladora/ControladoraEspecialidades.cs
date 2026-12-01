@@ -120,6 +120,15 @@ namespace Controladora
             }
         }
 
+        public IReadOnlyCollection<Especialidad> ListarEspecialidadesActivas()
+        {
+            using (var context = new Context())
+            {
+                var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                return repositorioEspecialidades.ListarActivas();
+            }
+        }
+
         public Especialidad BuscarEspecialidadPorId(int id)
         {
             using (var context = new Context())

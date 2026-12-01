@@ -40,36 +40,31 @@ namespace SistemaGestionTurnosClinica
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Usuario",
-                HeaderText = "Usuario",
-                DataPropertyName = "Usuario"
+                HeaderText = "Usuario"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Nombre",
-                HeaderText = "Nombre",
-                DataPropertyName = "Nombre"
+                HeaderText = "Nombre"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Apellido",
-                HeaderText = "Apellido",
-                DataPropertyName = "Apellido"
+                HeaderText = "Apellido"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Telefono",
-                HeaderText = "Teléfono",
-                DataPropertyName = "Telefono"
+                HeaderText = "Teléfono"
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Email",
                 HeaderText = "Email",
-                DataPropertyName = "Email",
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
@@ -134,7 +129,15 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Telefono.ToString().Contains(filtroTelefono));
             }
 
+            txtDni.Clear();
+            txtDireccion.Clear();
+            cmbTipoSanguineo.SelectedIndex = -1;
+            cmbEmpresa.SelectedIndex = -1;
+            cmbPlan.DataSource = null;
+            txtHistorial.Clear();
+            dtpFechaNacimiento.Value = DateTime.Today;
             pacienteSeleccionado = null;
+            lblPacienteSeleccionado.Text = "";
             dgvPacientes.DataSource = null;
             dgvPacientes.DataSource = resultados.ToList();
         }
@@ -152,7 +155,9 @@ namespace SistemaGestionTurnosClinica
             cmbEmpresa.SelectedIndex = -1;
             cmbPlan.DataSource = null;
             cmbTipoSanguineo.SelectedIndex = -1;
+            dtpFechaNacimiento.Value = DateTime.Today;
             pacienteSeleccionado = null;
+            lblPacienteSeleccionado.Text = "";
             RefrescarGrilla();
         }
 
@@ -351,7 +356,7 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Telefono":
-                        e.Value = paciente.Usuario.Telefono;
+                        e.Value = paciente.Usuario.Telefono.ToString();
                         e.FormattingApplied = true;
                         break;
                     case "Email":

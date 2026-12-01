@@ -18,14 +18,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public IReadOnlyCollection<Especialidad> Listar()
-        {
-            return context.Especialidades
-                .Include(e => e.Estado)
-                .ToList()
-                .AsReadOnly();
-        }
-
         public void Agregar(Especialidad especialidad)
         {
             context.Especialidades.Add(especialidad);
@@ -42,6 +34,23 @@ namespace Modelo
         {
             context.Especialidades.Remove(especialidad);
             context.SaveChanges();
+        }
+
+        public IReadOnlyCollection<Especialidad> Listar()
+        {
+            return context.Especialidades
+                .Include(e => e.Estado)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public IReadOnlyCollection<Especialidad> ListarActivas()
+        {
+            return context.Especialidades
+                .Include(e => e.Estado)
+                .Where(e => e.EstadoEspecialidadId == 1)
+                .ToList()
+                .AsReadOnly();
         }
 
         public bool EspecialidadRepetida(Especialidad especialidad)

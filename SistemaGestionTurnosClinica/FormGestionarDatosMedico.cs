@@ -34,29 +34,49 @@ namespace SistemaGestionTurnosClinica
         public void RefrescarGrilla()
         {
             dgvMedicos.AutoGenerateColumns = false;
+            dgvMedicos.Columns.Clear();
 
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
-
-            dgvMedicos.DataSource = listaMedicos.Select(m => new
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                MedicoId = m.PersonaId,
+                Name = "NombreUsuario",
+                HeaderText = "Usuario"
+            });
 
-                Usuario = m.Usuario.NombreUsuario,
-                Nombre =  m.Usuario.Nombre,
-                Apellido = m.Usuario.Apellido,
-                Telefono = m.Usuario.Telefono,
-                Email = m.Usuario.Mail,
-                Estado = m.Usuario.EstadoUsuario.Nombre
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Nombre",
+                HeaderText = "Nombre"
+            });
 
-            }).ToList();
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Apellido",
+                HeaderText = "Apellido"
+            });
+
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Telefono",
+                HeaderText = "Teléfono"
+            });
+
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Email",
+                HeaderText = "Email",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
+            dgvMedicos.DataSource = null;
+            dgvMedicos.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
         }
 
         public void CargarCheckedListBox()
         {
             clbEspecialidades.DataSource = null;
-            clbEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             clbEspecialidades.DisplayMember = "Nombre";
             clbEspecialidades.ValueMember = "EspecialidadId";
+            clbEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidadesActivas();
         }
 
         private void btnFiltrar_Click(object sender, EventArgs e)
@@ -93,23 +113,28 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(m => m.Usuario != null && m.Usuario.Telefono.ToString().Contains(filtroTelefono));
             }
 
-            var listaAplanada = resultados.Select(m => new
-            {
-                MedicoId = m.PersonaId,
-                Usuario = m.Usuario != null ? m.Usuario.NombreUsuario : "",
-                Nombre = m.Usuario != null ? m.Usuario.Nombre : "",
-                Apellido = m.Usuario != null ? m.Usuario.Apellido : "",
-                Telefono = m.Usuario != null ? m.Usuario.Telefono : 0,
-                Email = m.Usuario != null ? m.Usuario.Mail : "",
-            }).ToList();
-
+            medicoSeleccionado = null;
             dgvMedicos.DataSource = null;
-            dgvMedicos.DataSource = listaAplanada;
+            dgvMedicos.DataSource = resultados.ToList();
 
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
+            txtNombre.Clear();
+            txtApellido.Clear();
+            txtMail.Clear();
+            txtMatricula.Clear();
+            txtTelefono.Clear();
+            txtUsuario.Clear();
+            lblUsuarioMedicoSeleccionado.Text = "";
+
+            for (int i = 0; i < clbEspecialidades.Items.Count; i++)
+            {
+                clbEspecialidades.SetItemChecked(i, false);
+            }
+
+            medicoSeleccionado = null;
             RefrescarGrilla();
         }
 
@@ -138,14 +163,17 @@ namespace SistemaGestionTurnosClinica
 
                 int idMedicoActual = medicoSeleccionado.PersonaId;
 
-                int matricula = int.Parse(txtMatricula.Text);
+                int matricula = int.Parse(txtMatricula.Text.Trim());
 
                 List<int> idsEspecialidades = new List<int>();
 
                 foreach (var item in clbEspecialidades.CheckedItems)
                 {
-                    Especialidad especialidadTildada = (Especialidad)item;
-                    idsEspecialidades.Add(especialidadTildada.EspecialidadId);
+                    if (item is Especialidad especialidadTildada)
+                    {
+                        idsEspecialidades.Add(especialidadTildada.EspecialidadId);
+                    }
+
                 }
 
                 ControladoraMedicos.Instancia.RegistrarDatos(idMedicoActual, matricula, idsEspecialidades);
@@ -166,14 +194,9 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvMedicos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvMedicos.Rows[e.RowIndex].DataBoundItem is Medico medico)
             {
-                dynamic filaOculta = dgvMedicos.Rows[e.RowIndex].DataBoundItem;
-
-                int idSeleccionado = filaOculta.MedicoId;
-                medicoSeleccionado = ControladoraMedicos.Instancia.BuscarMedicoPorId(idSeleccionado);
-
-                if (medicoSeleccionado == null) return;
+                medicoSeleccionado = medico;
 
                 txtNombre.Text = medicoSeleccionado.Usuario.Nombre;
                 txtApellido.Text = medicoSeleccionado.Usuario.Apellido;
@@ -188,20 +211,52 @@ namespace SistemaGestionTurnosClinica
 
                     for (int i = 0; i < clbEspecialidades.Items.Count; i++)
                     {
-                        Especialidad especialidad = (Especialidad)clbEspecialidades.Items[i];
-
-                        bool laTiene = medicoSeleccionado.Especialidades.Any(espMedico => espMedico.EspecialidadId == especialidad.EspecialidadId);
-                        clbEspecialidades.SetItemChecked(i, laTiene);
+                        if (clbEspecialidades.Items[i] is Especialidad especialidad)
+                        {
+                            bool laTiene = medicoSeleccionado.Especialidades.Any(espMedico => espMedico.EspecialidadId == especialidad.EspecialidadId);
+                            clbEspecialidades.SetItemChecked(i, laTiene);
+                        }
                     }
                 }
                 else
                 {
                     txtMatricula.Clear();
-
                     for (int i = 0; i < clbEspecialidades.Items.Count; i++)
                     {
                         clbEspecialidades.SetItemChecked(i, false);
                     }
+                }
+            }
+        }
+
+        private void dgvMedicos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvMedicos.Rows[e.RowIndex].DataBoundItem is Medico medico && medico.Usuario != null)
+            {
+                switch (dgvMedicos.Columns[e.ColumnIndex].Name)
+                {
+                    case "Usuario":
+                        e.Value = medico.Usuario.NombreUsuario;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Nombre":
+                        e.Value = medico.Usuario.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Apellido":
+                        e.Value = medico.Usuario.Apellido;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Telefono":
+                        e.Value = medico.Usuario.Telefono.ToString();
+                        e.FormattingApplied = true;
+                        break;
+                    case "Email":
+                        e.Value = medico.Usuario.Mail;
+                        e.FormattingApplied = true;
+                        break;
                 }
             }
         }

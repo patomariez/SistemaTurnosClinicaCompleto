@@ -75,6 +75,7 @@
             dgvTurnos.Size = new Size(736, 188);
             dgvTurnos.TabIndex = 14;
             dgvTurnos.CellClick += dgvTurnos_CellClick;
+            dgvTurnos.CellFormatting += dgvTurnos_CellFormatting;
             // 
             // Column1
             // 

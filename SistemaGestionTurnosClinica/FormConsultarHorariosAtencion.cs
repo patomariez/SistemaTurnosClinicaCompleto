@@ -30,33 +30,54 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
 
             cmbMedico.DataSource = null;
+            cmbMedico.DisplayMember = "NombreCompleto";
+            cmbMedico.ValueMember = "MedicoId";
             cmbMedico.DataSource = listaMedicos.Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario.NombreCompleto
             }).ToList();
 
-            cmbMedico.DisplayMember = "NombreCompleto";
-            cmbMedico.ValueMember = "MedicoId";
-
+            cmbMedico.SelectedIndex = -1;
             cmbDia.SelectedIndex = -1;
         }
 
         public void RefrescarGrilla()
         {
-            var listaHorarios = ControladoraHorariosAtencion.Instancia.ListarHorarios();
+            dgvHorarios.AutoGenerateColumns = false;
+            dgvHorarios.Columns.Clear();
+
+            dgvHorarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Medico",
+                HeaderText = "Médico",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
+            dgvHorarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Dia",
+                DataPropertyName = "Dia",
+                HeaderText = "Día"
+            });
+
+            dgvHorarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "HoraInicio",
+                HeaderText = "Hora Inicio"
+            });
+
+            dgvHorarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "HoraFin",
+                HeaderText = "Hora Fin"
+            });
 
             dgvHorarios.DataSource = null;
-            dgvHorarios.DataSource = listaHorarios.Select(h => new
-            {
-                Medico = h.Medico.Usuario.NombreCompleto,
-                Dia = h.Dia,
-                HoraInicio = h.HoraInicio.ToString("HH:mm"),
-                HoraFin = h.HoraFin.ToString("HH:mm")
-            }).ToList();
+            dgvHorarios.DataSource = ControladoraHorariosAtencion.Instancia.ListarHorarios();
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
@@ -90,13 +111,7 @@ namespace SistemaGestionTurnosClinica
             }
 
             dgvHorarios.DataSource = null;
-            dgvHorarios.DataSource = resultados.Select(h => new
-            {
-                Medico = h.Medico.Usuario.NombreCompleto,
-                Dia = h.Dia,
-                HoraInicio = h.HoraInicio.ToString("HH:mm"),
-                HoraFin = h.HoraFin.ToString("HH:mm")
-            }).ToList();
+            dgvHorarios.DataSource = resultados.ToList();
         }
 
         private void btnLimpiar_Click(object sender, EventArgs e)
@@ -121,6 +136,30 @@ namespace SistemaGestionTurnosClinica
         {
             dtpHoraInicio.Enabled = cbFiltrarHora.Checked;
             dtpHoraFin.Enabled = cbFiltrarHora.Checked;
+        }
+
+        private void dgvHorarios_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvHorarios.Rows[e.RowIndex].DataBoundItem is HorarioAtencion horario)
+            {
+                switch (dgvHorarios.Columns[e.ColumnIndex].Name)
+                {
+                    case "Medico":
+                        e.Value = horario.Medico?.Usuario?.NombreCompleto;
+                        e.FormattingApplied = true;
+                        break;
+                    case "HoraInicio":
+                        e.Value = horario.HoraInicio.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                    case "HoraFin":
+                        e.Value = horario.HoraFin.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                }
+            }
         }
     }
 }

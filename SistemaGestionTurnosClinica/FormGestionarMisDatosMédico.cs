@@ -34,9 +34,9 @@ namespace SistemaGestionTurnosClinica
         public void CargarCheckedListBox()
         {
             clbEspecialidades.DataSource = null;
-            clbEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             clbEspecialidades.DisplayMember = "Nombre";
             clbEspecialidades.ValueMember = "EspecialidadId";
+            clbEspecialidades.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidadesActivas();
         }
 
         public void CargarDatosRegistrados()
@@ -49,10 +49,11 @@ namespace SistemaGestionTurnosClinica
 
                 for (int i = 0; i < clbEspecialidades.Items.Count; i++)
                 {
-                    Especialidad especialidadLista = (Especialidad)clbEspecialidades.Items[i];
-
-                    bool laTiene = medicoActual.Especialidades.Any(esp => esp.EspecialidadId == especialidadLista.EspecialidadId);
-                    clbEspecialidades.SetItemChecked(i, laTiene);
+                    if (clbEspecialidades.Items[i] is Especialidad especialidadLista)
+                    {
+                        bool laTiene = medicoActual.Especialidades.Any(esp => esp.EspecialidadId == especialidadLista.EspecialidadId);
+                        clbEspecialidades.SetItemChecked(i, laTiene);
+                    }
                 }
             }
             else
@@ -83,13 +84,15 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                int matricula = int.Parse(txtMatricula.Text);
+                int matricula = int.Parse(txtMatricula.Text.Trim());
 
                 List<int> idsEspecialidades = new List<int>();
                 foreach (var item in clbEspecialidades.CheckedItems)
                 {
-                    Especialidad especialidadTildada = (Especialidad)item;
-                    idsEspecialidades.Add(especialidadTildada.EspecialidadId);
+                    if (item is Especialidad especialidadTildada)
+                    {
+                        idsEspecialidades.Add(especialidadTildada.EspecialidadId);
+                    }
                 }
 
                 ControladoraMedicos.Instancia.RegistrarDatos(idMedicoActual, matricula, idsEspecialidades);

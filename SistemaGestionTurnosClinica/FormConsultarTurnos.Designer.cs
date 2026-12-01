@@ -60,6 +60,7 @@
             dgvTurnos.RowHeadersWidth = 51;
             dgvTurnos.Size = new Size(804, 179);
             dgvTurnos.TabIndex = 0;
+            dgvTurnos.CellFormatting += dgvTurnos_CellFormatting;
             // 
             // Column1
             // 

@@ -93,6 +93,7 @@
             dgvTurnos.Size = new Size(736, 188);
             dgvTurnos.TabIndex = 14;
             dgvTurnos.CellClick += dgvTurnos_CellClick;
+            dgvTurnos.CellFormatting += dgvTurnos_CellFormatting;
             // 
             // Column1
             // 
@@ -274,6 +275,7 @@
             dgvPacientes.Size = new Size(823, 188);
             dgvPacientes.TabIndex = 124;
             dgvPacientes.CellClick += dgvPacientes_CellClick;
+            dgvPacientes.CellFormatting += dgvPacientes_CellFormatting;
             // 
             // dataGridViewTextBoxColumn1
             // 

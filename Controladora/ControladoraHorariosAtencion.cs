@@ -122,6 +122,15 @@ namespace Controladora
             }
         }
 
+        public IReadOnlyCollection<HorarioAtencion> ListarHorariosPorIdUsuarioMedico(int idUsuario)
+        {
+            using (var context = new Context())
+            {
+                var repositorioHorarios = new RepositorioHorariosAtencion(context);
+                return repositorioHorarios.ListarPorIdUsuarioMedico(idUsuario);
+            }
+        }
+
         public HorarioAtencion BuscarHorarioPorId(int id)
         {
             using (var context = new Context())

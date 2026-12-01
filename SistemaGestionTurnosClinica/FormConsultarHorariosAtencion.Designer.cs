@@ -69,6 +69,7 @@
             dgvHorarios.RowHeadersWidth = 51;
             dgvHorarios.Size = new Size(676, 188);
             dgvHorarios.TabIndex = 11;
+            dgvHorarios.CellFormatting += dgvHorarios_CellFormatting;
             // 
             // Column1
             // 

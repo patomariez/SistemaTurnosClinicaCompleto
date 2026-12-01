@@ -49,34 +49,43 @@ namespace SistemaGestionTurnosClinica
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Fecha",
+                Name = "Fecha",
                 HeaderText = "Fecha"
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Hora",
+                Name = "Hora",
                 HeaderText = "Hora"
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Medico",
-                HeaderText = "Medico"
+                Name = "Medico",
+                HeaderText = "Medico",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Especialidad",
-                HeaderText = "Especialidad"
+                Name = "Especialidad",
+                HeaderText = "Especialidad",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Estado",
+                HeaderText = "Estado"
+            });
+
             dgvTurnos.DataSource = null;
             dgvTurnos.DataSource = lista;
         }
 
         public void RefrescarGrilla()
         {
-            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && t.EstadoTurnoId == 1).ToList();
+            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2)).ToList();
             CargarDataGrid(misTurnos);
         }
 
@@ -88,15 +97,14 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
                 var resultados = ControladoraTurnos.Instancia.ListarTurnos()
-                    .Where(t => t.PacienteId == idPacienteActual 
-                            && t.Fecha >= fechaDesde 
-                            && t.Fecha <= fechaHasta 
+                    .Where(t => t.PacienteId == idPacienteActual
+                            && t.Fecha >= fechaDesde
+                            && t.Fecha <= fechaHasta
                             && t.EstadoTurnoId == 1)
                     .ToList();
 
                 turnoSeleccionado = null;
-                dgvTurnos.DataSource = null;
-                dgvTurnos.DataSource = resultados.ToList();
+                CargarDataGrid(resultados);
             }
             else
             {
@@ -168,7 +176,49 @@ namespace SistemaGestionTurnosClinica
                         e.Value = turno.Especialidad?.Nombre;
                         e.FormattingApplied = true;
                         break;
+                    case "Estado":
+                        e.Value = turno.EstadoTurno?.Nombre;
+                        e.FormattingApplied = true;
+                        break;
                 }
+            }
+        }
+
+        private async void btnConfirmarTurno_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno de la lista para confirmar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId == 2)
+                {
+                    MessageBox.Show("Su turno ya se encuentra confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult respuesta = MessageBox.Show(
+                    $"¿Desea confirmar su asistencia al turno del {turnoSeleccionado.Fecha:dd/MM/yyyy} a las {turnoSeleccionado.Hora:HH:mm}?",
+                    "Confirmar Asistencia",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (respuesta == DialogResult.Yes)
+                {
+                    await ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
+
+                    MessageBox.Show("¡Turno confirmado exitosamente!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    turnoSeleccionado = null;
+                    RefrescarGrilla();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

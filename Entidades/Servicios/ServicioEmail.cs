@@ -79,8 +79,8 @@ namespace Entidades.Servicios
                 <p>Hola {turno.Paciente.Usuario.Nombre},</p>
                 <p>Se ha reprogramado su turno:</p>
                 <ul>
-                    <li><strong>Fecha:</strong> {turno.Fecha.ToString("f")}</li>
-                    <li><strong>Hora: </strong> {turno.Hora.ToString("t")}</li>
+                    <li><strong>Fecha:</strong> {turno.Fecha:dd/MM/yyyy}</li>
+                    <li><strong>Hora: </strong> {turno.Hora:HH:mm}</li>
                     <li><strong>Médico:</strong> {turno.Medico.Usuario.NombreCompleto}</li>
                     <li><strong>Especialidad:</strong> {turno.Especialidad.Nombre}</li>
                 </ul>

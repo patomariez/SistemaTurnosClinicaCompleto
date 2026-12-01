@@ -108,11 +108,15 @@
             // 
             // dgvHoras
             // 
+            dgvHoras.AllowUserToAddRows = false;
+            dgvHoras.AllowUserToDeleteRows = false;
             dgvHoras.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvHoras.Columns.AddRange(new DataGridViewColumn[] { Column1 });
             dgvHoras.Location = new Point(183, 227);
             dgvHoras.Name = "dgvHoras";
+            dgvHoras.ReadOnly = true;
             dgvHoras.RowHeadersWidth = 51;
+            dgvHoras.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvHoras.Size = new Size(195, 188);
             dgvHoras.TabIndex = 7;
             dgvHoras.CellClick += dgvHoras_CellClick;
@@ -122,6 +126,7 @@
             Column1.HeaderText = "Hora";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
+            Column1.ReadOnly = true;
             Column1.Width = 125;
             // 
             // dtpFecha

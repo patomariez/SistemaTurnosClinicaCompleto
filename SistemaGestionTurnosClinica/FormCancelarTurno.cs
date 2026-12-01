@@ -52,25 +52,25 @@ namespace SistemaGestionTurnosClinica
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Fecha",
+                Name = "Fecha",
                 HeaderText = "Fecha"
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Hora",
+                Name = "Hora",
                 HeaderText = "Hora"
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Medico",
+                Name = "Medico",
                 HeaderText = "Médico"
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Especialidad",
+                Name = "Especialidad",
                 HeaderText = "Especialidad"
             });
 

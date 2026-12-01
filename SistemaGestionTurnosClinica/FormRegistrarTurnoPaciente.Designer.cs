@@ -99,12 +99,16 @@
             // 
             // dgvHoras
             // 
+            dgvHoras.AllowUserToAddRows = false;
+            dgvHoras.AllowUserToDeleteRows = false;
             dgvHoras.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvHoras.Columns.AddRange(new DataGridViewColumn[] { Column7, Column1, Column8 });
             dgvHoras.Dock = DockStyle.Fill;
             dgvHoras.Location = new Point(480, 3);
             dgvHoras.Name = "dgvHoras";
+            dgvHoras.ReadOnly = true;
             dgvHoras.RowHeadersWidth = 51;
+            dgvHoras.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvHoras.Size = new Size(471, 254);
             dgvHoras.TabIndex = 15;
             dgvHoras.CellClick += dgvHoras_CellClick;
@@ -115,6 +119,7 @@
             Column7.HeaderText = "Médico";
             Column7.MinimumWidth = 6;
             Column7.Name = "Column7";
+            Column7.ReadOnly = true;
             Column7.Width = 125;
             // 
             // Column1
@@ -122,6 +127,7 @@
             Column1.HeaderText = "Hora";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
+            Column1.ReadOnly = true;
             Column1.Width = 125;
             // 
             // Column8
@@ -129,6 +135,7 @@
             Column8.HeaderText = "Especialidad";
             Column8.MinimumWidth = 6;
             Column8.Name = "Column8";
+            Column8.ReadOnly = true;
             Column8.Width = 125;
             // 
             // lblFecha

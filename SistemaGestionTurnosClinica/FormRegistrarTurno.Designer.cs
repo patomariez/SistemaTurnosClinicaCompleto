@@ -71,12 +71,16 @@
             // 
             // dgvHoras
             // 
+            dgvHoras.AllowUserToAddRows = false;
+            dgvHoras.AllowUserToDeleteRows = false;
             dgvHoras.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvHoras.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3 });
             dgvHoras.Dock = DockStyle.Fill;
             dgvHoras.Location = new Point(480, 3);
             dgvHoras.Name = "dgvHoras";
+            dgvHoras.ReadOnly = true;
             dgvHoras.RowHeadersWidth = 51;
+            dgvHoras.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvHoras.Size = new Size(471, 254);
             dgvHoras.TabIndex = 15;
             dgvHoras.CellClick += dgvHoras_CellClick_1;
@@ -87,6 +91,7 @@
             dataGridViewTextBoxColumn1.HeaderText = "Médico";
             dataGridViewTextBoxColumn1.MinimumWidth = 6;
             dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.ReadOnly = true;
             dataGridViewTextBoxColumn1.Width = 125;
             // 
             // dataGridViewTextBoxColumn2
@@ -94,6 +99,7 @@
             dataGridViewTextBoxColumn2.HeaderText = "Hora";
             dataGridViewTextBoxColumn2.MinimumWidth = 6;
             dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.ReadOnly = true;
             dataGridViewTextBoxColumn2.Width = 125;
             // 
             // dataGridViewTextBoxColumn3
@@ -101,6 +107,7 @@
             dataGridViewTextBoxColumn3.HeaderText = "Especialidad";
             dataGridViewTextBoxColumn3.MinimumWidth = 6;
             dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.ReadOnly = true;
             dataGridViewTextBoxColumn3.Width = 125;
             // 
             // panel2
@@ -240,7 +247,7 @@
             btnConfirmarTurno.Name = "btnConfirmarTurno";
             btnConfirmarTurno.Size = new Size(156, 43);
             btnConfirmarTurno.TabIndex = 128;
-            btnConfirmarTurno.Text = "Confirmar Turno";
+            btnConfirmarTurno.Text = "Reservar Turno";
             btnConfirmarTurno.UseVisualStyleBackColor = true;
             btnConfirmarTurno.Click += btnConfirmarTurno_Click_1;
             // 

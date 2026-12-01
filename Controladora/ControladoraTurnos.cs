@@ -65,13 +65,16 @@ namespace Controladora
                     throw new InvalidOperationException("El paciente ya posee otro turno registrado en esa misma fecha y horario");
                 }
 
+                DateTime fechaHoraTurno = fecha.ToDateTime(hora);
+                double horasAnticipacion = (fechaHoraTurno - DateTime.Now).TotalHours;
+
                 Turno nuevoTurno = new Turno();
                 nuevoTurno.PacienteId = idPaciente;
                 nuevoTurno.MedicoId = idMedico;
                 nuevoTurno.EspecialidadId = idEspecialidad;
                 nuevoTurno.Fecha = fecha;
                 nuevoTurno.Hora = hora;
-                nuevoTurno.EstadoTurnoId = 1;
+                nuevoTurno.EstadoTurnoId = horasAnticipacion < 24 ? 2 : 1;
 
                 repositorioTurnos.Agregar(nuevoTurno);
 
@@ -95,7 +98,6 @@ namespace Controladora
 
                 await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto);
             }
-
         }
 
         public async Task ReprogramarTurno(int idTurno, DateOnly fecha, TimeOnly hora)
@@ -113,9 +115,9 @@ namespace Controladora
                     throw new Exception("No se encontró el turno seleccionado");
                 }
 
-                if (turnoExistente.EstadoTurnoId != 1 && turnoExistente.EstadoTurnoId != 2)
+                if (turnoExistente.EstadoTurnoId != 1)
                 {
-                    throw new InvalidOperationException("Solo se pueden reprogramar turnos en estado Pendiente o Confirmado");
+                    throw new InvalidOperationException("Solo se pueden reprogramar turnos en estado Pendiente");
                 }
 
                 DateTime fechaHoraTurno = turnoExistente.Fecha.ToDateTime(turnoExistente.Hora);
@@ -152,8 +154,6 @@ namespace Controladora
 
                 repositorioTurnos.Modificar(turnoExistente);
 
-                await servicioEmail.NotificarTurnoModificadoAsync(turnoExistente);
-
                 var auditoria = new AuditoriaTurno
                 {
                     TurnoId = turnoExistente.TurnoId,
@@ -169,6 +169,8 @@ namespace Controladora
                 };
 
                 repositorioAuditorias.Agregar(auditoria);
+
+                await servicioEmail.NotificarTurnoModificadoAsync(turnoExistente);
             }
 
         }

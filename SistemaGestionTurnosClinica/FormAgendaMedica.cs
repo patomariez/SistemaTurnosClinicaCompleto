@@ -28,60 +28,53 @@ namespace SistemaGestionTurnosClinica
         private void FormAgendaMedica_Load(object sender, EventArgs e)
         {
             dtpFecha.Value = DateTime.Now;
+            ConfigurarGrilla();
+            RefrescarGrilla(idMedico, DateTime.Today);
+        }
+
+        private void ConfigurarGrilla()
+        {
             dgvTurnos.AutoGenerateColumns = false;
             dgvTurnos.Columns.Clear();
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                Name = "TurnoId",
-                DataPropertyName = "TurnoId",
-                HeaderText = "TurnoId"
-            });
-            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
-            {
-                DataPropertyName = "Fecha",
+                Name = "Fecha",
                 HeaderText = "Fecha"
             });
+
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Hora",
+                Name = "Hora",
                 HeaderText = "Hora"
             });
+
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Paciente",
-                HeaderText = "Paciente"
+                Name = "Paciente",
+                HeaderText = "Paciente",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
+
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Especialidad",
-                HeaderText = "Especialidad"
+                Name = "Especialidad",
+                HeaderText = "Especialidad",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
+
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Estado",
+                Name = "Estado",
                 HeaderText = "Estado"
             });
-
-            dgvTurnos.Columns["TurnoId"].Visible = false;
-
-            RefrescarGrilla(idMedico, DateTime.Today);
         }
 
         public void RefrescarGrilla(int idMedico, DateTime fechaElegida)
         {
-            var datosParaGrilla = ControladoraTurnos.Instancia.ObtenerAgendaPorFecha(idMedico, fechaElegida).Select(t => new
-            {
-                TurnoId = t.TurnoId,
-                Fecha = t.Fecha.ToString("dd/MM/yyyy"),
-                Hora = t.Hora.ToString("HH:mm"),
-                Paciente = t.Paciente.Usuario.NombreCompleto,
-                Especialidad = t.Especialidad.Nombre,
-                Estado = t.EstadoTurno.Nombre,
-            }).ToList();
-
+            turnoSeleccionado = null;
             dgvTurnos.DataSource = null;
-            dgvTurnos.DataSource = datosParaGrilla;
+            dgvTurnos.DataSource = ControladoraTurnos.Instancia.ObtenerAgendaPorFecha(idMedico, fechaElegida).ToList();
         }
 
         private void btnHoy_Click(object sender, EventArgs e)
@@ -125,6 +118,8 @@ namespace SistemaGestionTurnosClinica
             {
                 var formularioAtencion = new FormHistoriaClinica(turnoSeleccionado.TurnoId);
                 formularioAtencion.ShowDialog();
+
+                RefrescarGrilla(idMedico, dtpFecha.Value);
             }
             catch (Exception ex)
             {
@@ -140,12 +135,17 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
+            if (turnoSeleccionado.EstadoTurnoId != 2)
+            {
+                MessageBox.Show("Solo se puede marcar ausente un turno que se encuentre en estado Confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
                 ControladoraTurnos.Instancia.MarcarAsistencia(turnoSeleccionado.TurnoId, false);
 
-                DateTime fechaElegida = dtpFecha.Value;
-                RefrescarGrilla(idMedico, fechaElegida);
+                RefrescarGrilla(idMedico, dtpFecha.Value);
             }
             catch (Exception ex)
             {
@@ -155,11 +155,9 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvTurnos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
             {
-                int idTurno = Convert.ToInt32(dgvTurnos.Rows[e.RowIndex].Cells["TurnoId"].Value);
-
-                turnoSeleccionado = ControladoraTurnos.Instancia.BuscarTurnoPorId(idTurno);
+                turnoSeleccionado = turno;
             }
         }
 
@@ -171,23 +169,62 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
+            if (turnoSeleccionado.EstadoTurnoId != 1)
+            {
+                MessageBox.Show("Solo se pueden confirmar turnos en estado Pendiente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
-                // 1. Cambiamos el estado en la base de datos
                 await ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
-
                 MessageBox.Show("Turno confirmado correctamente para pruebas", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // 2. Actualizamos la grilla para reflejar el estado "Confirmado"
-                DateTime fechaElegida = dtpFecha.Value;
-                RefrescarGrilla(idMedico, fechaElegida);
-
-                // 3. Reseteamos la selección actual
-                turnoSeleccionado = null;
+                RefrescarGrilla(idMedico, dtpFecha.Value);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al confirmar turno: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvTurnos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
+            {
+                switch (dgvTurnos.Columns[e.ColumnIndex].Name)
+                {
+                    case "Fecha":
+                        e.Value = turno.Fecha.ToString("dd/MM/yyyy");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Hora":
+                        e.Value = turno.Hora.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Paciente":
+                        e.Value = turno.Paciente?.Usuario?.NombreCompleto;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Especialidad":
+                        e.Value = turno.Especialidad?.Nombre;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Estado":
+                        e.Value = turno.EstadoTurno?.Nombre ?? turno.EstadoTurnoId switch
+                        {
+                            1 => "Pendiente",
+                            2 => "Confirmado",
+                            3 => "Atendido",
+                            4 => "Ausente",
+                            5 => "Cancelado",
+                            _ => "Desconocido"
+                        };
+                        e.FormattingApplied = true;
+                        break;
+                }
             }
         }
     }

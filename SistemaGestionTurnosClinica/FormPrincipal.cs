@@ -746,5 +746,18 @@ namespace SistemaGestionTurnosClinica
                 e.Cancel = true;
             }
         }
+
+        private async void timerVencimiento_Tick(object sender, EventArgs e)
+        {
+            timerVencimiento.Stop();
+            try
+            {
+                await ControladoraTurnos.Instancia.CancelarTurnosNoConfirmadosAsync();
+            }
+            finally
+            {
+                timerVencimiento.Start();
+            }
+        }
     }
 }

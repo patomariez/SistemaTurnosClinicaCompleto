@@ -41,6 +41,7 @@
             btnReprogramarTurno = new Button();
             btnVolver = new Button();
             btnLimpiar = new Button();
+            btnConfirmarTurno = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             SuspendLayout();
             // 
@@ -60,7 +61,7 @@
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(489, 50);
+            btnBuscar.Location = new Point(465, 36);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(94, 29);
             btnBuscar.TabIndex = 2;
@@ -128,9 +129,9 @@
             // 
             // btnReprogramarTurno
             // 
-            btnReprogramarTurno.Location = new Point(192, 370);
+            btnReprogramarTurno.Location = new Point(250, 370);
             btnReprogramarTurno.Name = "btnReprogramarTurno";
-            btnReprogramarTurno.Size = new Size(152, 47);
+            btnReprogramarTurno.Size = new Size(184, 47);
             btnReprogramarTurno.TabIndex = 7;
             btnReprogramarTurno.Text = "Reprogramar Turno";
             btnReprogramarTurno.UseVisualStyleBackColor = true;
@@ -138,7 +139,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(446, 370);
+            btnVolver.Location = new Point(594, 370);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(152, 47);
             btnVolver.TabIndex = 8;
@@ -148,7 +149,7 @@
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(489, 90);
+            btnLimpiar.Location = new Point(465, 76);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(94, 29);
             btnLimpiar.TabIndex = 9;
@@ -156,12 +157,23 @@
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
             // 
+            // btnConfirmarTurno
+            // 
+            btnConfirmarTurno.Location = new Point(45, 370);
+            btnConfirmarTurno.Name = "btnConfirmarTurno";
+            btnConfirmarTurno.Size = new Size(182, 47);
+            btnConfirmarTurno.TabIndex = 10;
+            btnConfirmarTurno.Text = "Confirmar Turno";
+            btnConfirmarTurno.UseVisualStyleBackColor = true;
+            btnConfirmarTurno.Click += btnConfirmarTurno_Click;
+            // 
             // FormMisTurnos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(800, 436);
+            ClientSize = new Size(800, 440);
+            Controls.Add(btnConfirmarTurno);
             Controls.Add(btnLimpiar);
             Controls.Add(btnVolver);
             Controls.Add(btnReprogramarTurno);
@@ -194,5 +206,6 @@
         private Button btnReprogramarTurno;
         private Button btnVolver;
         private Button btnLimpiar;
+        private Button btnConfirmarTurno;
     }
 }

@@ -91,6 +91,9 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
+                this.Cursor = Cursors.WaitCursor;
+                btnConfirmarTurno.Enabled = false;
+
                 if (idPacienteActual == null)
                 {
                     MessageBox.Show("No se encontró el perfil clínico del paciente", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -114,6 +117,11 @@ namespace SistemaGestionTurnosClinica
             catch (Exception ex)
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnConfirmarTurno.Enabled = true;
             }
         }
 

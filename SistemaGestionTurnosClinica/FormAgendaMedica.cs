@@ -113,6 +113,11 @@ namespace SistemaGestionTurnosClinica
                 MessageBox.Show("Solo se puede atender un turno si fue confirmado previamente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            else if (turnoSeleccionado.EstadoTurnoId == 3 || turnoSeleccionado.EstadoTurnoId == 4)
+            {
+                MessageBox.Show("El turno seleccionado ya fue atendido o el paciente se ausentó", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             try
             {
@@ -158,33 +163,6 @@ namespace SistemaGestionTurnosClinica
             if (e.RowIndex >= 0 && dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
             {
                 turnoSeleccionado = turno;
-            }
-        }
-
-        private async void btnConfirmarTurno_Click(object sender, EventArgs e)
-        {
-            if (turnoSeleccionado == null)
-            {
-                MessageBox.Show("Recuerde seleccionar un turno de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (turnoSeleccionado.EstadoTurnoId != 1)
-            {
-                MessageBox.Show("Solo se pueden confirmar turnos en estado Pendiente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                await ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
-                MessageBox.Show("Turno confirmado correctamente para pruebas", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                RefrescarGrilla(idMedico, dtpFecha.Value);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al confirmar turno: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

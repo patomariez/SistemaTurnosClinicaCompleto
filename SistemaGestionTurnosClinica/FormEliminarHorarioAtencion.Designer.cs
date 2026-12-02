@@ -173,6 +173,7 @@
             StartPosition = FormStartPosition.CenterParent;
             Text = "Eliminar Horario de Atencion";
             Load += FormEliminarHorarioAtencion_Load;
+            Shown += FormEliminarHorarioAtencion_Shown;
             ((System.ComponentModel.ISupportInitialize)dgvHorariosAtencion).EndInit();
             ResumeLayout(false);
             PerformLayout();

@@ -1,4 +1,5 @@
 ﻿using Entidades.Core;
+using Entidades.Seguridad;
 using Modelo;
 using System;
 using System.Collections.Generic;
@@ -53,7 +54,7 @@ namespace Controladora
                     double efectividad = turnosNoCancelados > 0 ? Math.Round((double)atendidos / turnosNoCancelados * 100, 1) : 0;
 
                     // % de ausentismo sobre el total agendado
-                    double ausentismo = total > 0 ? Math.Round((double)ausentes / turnosNoCancelados * 100, 1) : 0;
+                    double ausentismo = turnosNoCancelados > 0 ? Math.Round((double)ausentes / turnosNoCancelados * 100, 1) : 0;
 
                     // % de ocupación de su agenda disponible en el período
                     int capacidadTurnos = CalcularCapacidadAgenda(grupo.Key.MedicoId, desde, hasta, horarios);
@@ -216,7 +217,7 @@ namespace Controladora
             }
         }
 
-        public List<ReporteAuditoriaDTO> GenerarReporteAuditoria(DateOnly desde, DateOnly hasta, int? idUsuario, int? idTipoMovimiento)
+        public List<ReporteAuditoriaDTO> GenerarReporteAuditoria(DateOnly desde, DateOnly hasta, int? idUsuario, int? idTipoMovimiento, int? idTurno)
         {
             // Cubrimos desde las 00:00:00 del día 'Desde' hasta las 23:59:59 del día 'Hasta'
             DateTime fechaInicio = desde.ToDateTime(TimeOnly.MinValue);
@@ -227,47 +228,110 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
                 var repositorioBitacoras = new RepositorioBitacoras(context);
 
-                var auditoriasTurnos = repositorioAuditorias.ObtenerAuditoriasPorRango(fechaInicio, fechaFin, idUsuario, idTipoMovimiento);
-                var bitacorasSesiones = repositorioBitacoras.ObtenerBitacorasPorRango(fechaInicio, fechaFin, idUsuario, idTipoMovimiento);
+                var todasLasAuditorias = repositorioAuditorias.ObtenerAuditoriasPorRango(DateTime.MinValue, DateTime.MaxValue, null, null).OrderBy(a => a.TurnoId).ThenBy(a => a.FechaMovimientoAuditoria).ThenBy(a => a.AuditoriaTurnoId).ToList(); 
 
                 var resultado = new List<ReporteAuditoriaDTO>();
+                AuditoriaTurno? anteriorMismoTurno = null;
 
-                foreach (var a in auditoriasTurnos)
+                foreach (var a in todasLasAuditorias)
                 {
                     string usuarioResponsable = a.UsuarioAuditoria != null ? a.UsuarioAuditoria.NombreUsuario : "SISTEMA";
 
                     string paciente = a.Paciente?.Usuario?.NombreCompleto ?? "N/A";
                     string medico = a.Medico?.Usuario?.NombreCompleto ?? "N/A";
-                    string estado = a.EstadoTurno?.Nombre ?? "N/A";
+                    string especialidad = a.Especialidad?.Nombre ?? "N/A";
+                    string estadoActual = a.EstadoTurno?.Nombre ?? "N/A";
 
-                    resultado.Add(new ReporteAuditoriaDTO
+                    string detalleTrazabilidad;
+
+                    if (anteriorMismoTurno == null || anteriorMismoTurno.TurnoId != a.TurnoId)
                     {
-                        FechaHoraMovimiento = a.FechaMovimientoAuditoria,
-                        Modulo = "Turnos",
-                        TipoMovimiento = a.TipoMovimiento.Nombre,
-                        Usuario = usuarioResponsable,
-                        Detalle = $"Turno #{a.TurnoId} ({a.Fecha:dd/MM/yyyy} {a.Hora:HH:mm}) - Pac: {paciente} | Méd: {medico} | Estado: {estado}"
-                    });
+                        detalleTrazabilidad = $"[ORIGINAL] Turno #{a.TurnoId} | Pac: {paciente} | Méd: {medico} ({especialidad}) | Fecha: {a.Fecha:dd/MM/yyyy} {a.Hora:HH:mm} | Estado: {estadoActual}";
+                    }
+                    else
+                    {
+                        var cambios = new List<string>();
+
+                        if (anteriorMismoTurno.Fecha != a.Fecha || anteriorMismoTurno.Hora != a.Hora)
+                        {
+                            cambios.Add($"Fecha/Hora: {anteriorMismoTurno.Fecha:dd/MM/yyyy} {anteriorMismoTurno.Hora:HH:mm} -> {a.Fecha:dd/MM/yyyy} {a.Hora:HH:mm}");
+                        }
+
+                        if (anteriorMismoTurno.EstadoTurnoId != a.EstadoTurnoId)
+                        {
+                            string estadoAnterior = anteriorMismoTurno.EstadoTurno?.Nombre ?? "N/A";
+                            cambios.Add($"Estado: {estadoAnterior} -> {estadoActual}");
+                        }
+
+                        if (anteriorMismoTurno.MedicoId != a.MedicoId)
+                        {
+                            string medicoAnterior = anteriorMismoTurno.Medico?.Usuario?.NombreCompleto ?? $"ID {anteriorMismoTurno.MedicoId}";
+                            cambios.Add($"Médico: {medicoAnterior} -> {medico}");
+                        }
+
+                        if (anteriorMismoTurno.EspecialidadId != a.EspecialidadId)
+                        {
+                            string espAnterior = anteriorMismoTurno.Especialidad?.Nombre ?? $"ID {anteriorMismoTurno.EspecialidadId}";
+                            cambios.Add($"Especialidad: {espAnterior} -> {especialidad}");
+                        }
+
+                        if (anteriorMismoTurno.EvolucionId != a.EvolucionId)
+                        {
+                            string evoAnterior = anteriorMismoTurno.EvolucionId.HasValue ? $"#{anteriorMismoTurno.EvolucionId.Value}" : "Sin evolución";
+                            string evoActual = a.EvolucionId.HasValue ? $"#{a.EvolucionId.Value}" : "Sin evolución";
+
+                            cambios.Add($"Evolución clínica: {evoAnterior} -> {evoActual}");
+                        }
+
+                        string resumenCambios = cambios.Any() ? string.Join(" | ", cambios) : $"Fecha: {a.Fecha:dd/MM/yyyy} {a.Hora:HH:mm} | Estado: {estadoActual}";
+
+                        detalleTrazabilidad = $"Turno #{a.TurnoId} (Pac: {paciente}) | {resumenCambios}";
+                    }
+
+                    anteriorMismoTurno = a;
+
+                    bool cumpleFecha = idTurno.HasValue || (a.FechaMovimientoAuditoria >= fechaInicio && a.FechaMovimientoAuditoria <= fechaFin); bool cumpleUsuario = !idUsuario.HasValue || (idUsuario.Value == -1 && a.UsuarioAuditoriaId == null) || (idUsuario.Value > 0 && a.UsuarioAuditoriaId == idUsuario.Value);
+                    bool cumpleTipo = !idTipoMovimiento.HasValue || a.TipoMovimientoId == idTipoMovimiento.Value;
+                    bool cumpleTurno = !idTurno.HasValue || a.TurnoId == idTurno.Value;
+
+                    if (cumpleFecha && cumpleUsuario && cumpleTipo && cumpleTurno)
+                    {
+                        resultado.Add(new ReporteAuditoriaDTO
+                        {
+                            FechaHoraMovimiento = a.FechaMovimientoAuditoria,
+                            Modulo = "Turnos",
+                            TipoMovimiento = a.TipoMovimiento?.Nombre ?? "N/A",
+                            Usuario = usuarioResponsable,
+                            Detalle = detalleTrazabilidad
+                        });
+                    }
                 }
 
-                foreach (var b in bitacorasSesiones)
+                if (!idTurno.HasValue)
                 {
-                    string tipoNombre = b.TipoMovimiento?.Nombre ?? "SESION";
-                    string descripcion = tipoNombre == "LOGIN" ? "Inicio de sesión en el sistema" : tipoNombre == "LOGOUT" ? "Cierre de sesión en el sistema" : $"Movimiento de sesión: {tipoNombre}";
+                    var bitacorasSesiones = repositorioBitacoras.ObtenerBitacorasPorRango(fechaInicio, fechaFin, idUsuario, idTipoMovimiento);
 
-                    resultado.Add(new ReporteAuditoriaDTO
+                    foreach (var b in bitacorasSesiones)
                     {
-                        FechaHoraMovimiento = b.FechaMovimiento,
-                        Modulo = "Sesiones",
-                        TipoMovimiento = tipoNombre,
-                        Usuario = b.Usuario?.NombreUsuario ?? "Desconocido",
-                        Detalle = descripcion
-                    });
+                        string tipoNombre = b.TipoMovimiento?.Nombre ?? "SESION";
+                        string descripcion = tipoNombre == "LOGIN" ? "Inicio de sesión en el sistema" : tipoNombre == "LOGOUT" ? "Cierre de sesión en el sistema" : $"Movimiento de sesión: {tipoNombre}";
+
+                        resultado.Add(new ReporteAuditoriaDTO
+                        {
+                            FechaHoraMovimiento = b.FechaMovimiento,
+                            Modulo = "Sesiones",
+                            TipoMovimiento = tipoNombre,
+                            Usuario = b.Usuario?.NombreUsuario ?? "Desconocido",
+                            Detalle = descripcion
+                        });
+                    }
+                }
+                else
+                {
+                    return resultado.OrderBy(r => r.FechaHoraMovimiento).ToList();
                 }
 
-                return resultado
-                    .OrderByDescending(r => r.FechaHoraMovimiento)
-                    .ToList();
+                return resultado.OrderByDescending(r => r.FechaHoraMovimiento).ToList();
             }
         }
     }

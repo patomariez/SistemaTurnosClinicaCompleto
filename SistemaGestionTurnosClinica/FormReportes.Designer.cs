@@ -92,6 +92,8 @@
             panel12 = new Panel();
             lblKpiTurnosAuditoria = new Label();
             panel4 = new Panel();
+            cmbTurno = new ComboBox();
+            lblTurno = new Label();
             cmbTipoMovimiento = new ComboBox();
             lblTipoMovimiento = new Label();
             lblUsuario = new Label();
@@ -693,9 +695,11 @@
             dgvReporteAuditoria.ReadOnly = true;
             dgvReporteAuditoria.RowHeadersVisible = false;
             dgvReporteAuditoria.RowHeadersWidth = 51;
+            dgvReporteAuditoria.RowTemplate.Height = 35;
             dgvReporteAuditoria.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvReporteAuditoria.Size = new Size(1433, 275);
             dgvReporteAuditoria.TabIndex = 41;
+            dgvReporteAuditoria.CellFormatting += dgvReporteAuditoria_CellFormatting;
             // 
             // panel5
             // 
@@ -711,7 +715,7 @@
             // lblKpiTotalAuditoria
             // 
             lblKpiTotalAuditoria.AutoSize = true;
-            lblKpiTotalAuditoria.Location = new Point(42, 13);
+            lblKpiTotalAuditoria.Location = new Point(22, 13);
             lblKpiTotalAuditoria.Name = "lblKpiTotalAuditoria";
             lblKpiTotalAuditoria.Size = new Size(50, 20);
             lblKpiTotalAuditoria.TabIndex = 1;
@@ -764,6 +768,8 @@
             // 
             panel4.BackColor = Color.White;
             panel4.BorderStyle = BorderStyle.FixedSingle;
+            panel4.Controls.Add(cmbTurno);
+            panel4.Controls.Add(lblTurno);
             panel4.Controls.Add(cmbTipoMovimiento);
             panel4.Controls.Add(lblTipoMovimiento);
             panel4.Controls.Add(lblUsuario);
@@ -776,15 +782,35 @@
             panel4.Controls.Add(dtpFechaHastaAuditoria);
             panel4.Location = new Point(391, 26);
             panel4.Name = "panel4";
-            panel4.Size = new Size(731, 201);
+            panel4.Size = new Size(731, 210);
             panel4.TabIndex = 3;
+            // 
+            // cmbTurno
+            // 
+            cmbTurno.Anchor = AnchorStyles.Top;
+            cmbTurno.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbTurno.FormattingEnabled = true;
+            cmbTurno.Location = new Point(166, 118);
+            cmbTurno.Name = "cmbTurno";
+            cmbTurno.Size = new Size(426, 28);
+            cmbTurno.TabIndex = 14;
+            // 
+            // lblTurno
+            // 
+            lblTurno.Anchor = AnchorStyles.Top;
+            lblTurno.AutoSize = true;
+            lblTurno.Location = new Point(110, 121);
+            lblTurno.Name = "lblTurno";
+            lblTurno.Size = new Size(50, 20);
+            lblTurno.TabIndex = 13;
+            lblTurno.Text = "Turno:";
             // 
             // cmbTipoMovimiento
             // 
             cmbTipoMovimiento.Anchor = AnchorStyles.Top;
             cmbTipoMovimiento.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTipoMovimiento.FormattingEnabled = true;
-            cmbTipoMovimiento.Location = new Point(155, 60);
+            cmbTipoMovimiento.Location = new Point(157, 68);
             cmbTipoMovimiento.Name = "cmbTipoMovimiento";
             cmbTipoMovimiento.Size = new Size(177, 28);
             cmbTipoMovimiento.TabIndex = 4;
@@ -793,7 +819,7 @@
             // 
             lblTipoMovimiento.Anchor = AnchorStyles.Top;
             lblTipoMovimiento.AutoSize = true;
-            lblTipoMovimiento.Location = new Point(3, 63);
+            lblTipoMovimiento.Location = new Point(5, 71);
             lblTipoMovimiento.Name = "lblTipoMovimiento";
             lblTipoMovimiento.Size = new Size(147, 20);
             lblTipoMovimiento.TabIndex = 1;
@@ -803,7 +829,7 @@
             // 
             lblUsuario.Anchor = AnchorStyles.Top;
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(82, 24);
+            lblUsuario.Location = new Point(84, 32);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 10;
@@ -814,7 +840,7 @@
             cmbUsuario.Anchor = AnchorStyles.Top;
             cmbUsuario.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbUsuario.FormattingEnabled = true;
-            cmbUsuario.Location = new Point(155, 21);
+            cmbUsuario.Location = new Point(157, 29);
             cmbUsuario.Name = "cmbUsuario";
             cmbUsuario.Size = new Size(177, 28);
             cmbUsuario.TabIndex = 11;
@@ -823,7 +849,7 @@
             // 
             btnExportarPDFAuditoria.Anchor = AnchorStyles.Top;
             btnExportarPDFAuditoria.Enabled = false;
-            btnExportarPDFAuditoria.Location = new Point(387, 144);
+            btnExportarPDFAuditoria.Location = new Point(375, 161);
             btnExportarPDFAuditoria.Name = "btnExportarPDFAuditoria";
             btnExportarPDFAuditoria.Size = new Size(149, 35);
             btnExportarPDFAuditoria.TabIndex = 12;
@@ -844,7 +870,7 @@
             // btnConsultarAuditoria
             // 
             btnConsultarAuditoria.Anchor = AnchorStyles.Top;
-            btnConsultarAuditoria.Location = new Point(209, 144);
+            btnConsultarAuditoria.Location = new Point(197, 161);
             btnConsultarAuditoria.Name = "btnConsultarAuditoria";
             btnConsultarAuditoria.Size = new Size(149, 35);
             btnConsultarAuditoria.TabIndex = 7;
@@ -1005,5 +1031,7 @@
         private Label lblKpiSesionesAuditoria;
         private Panel panel12;
         private Label lblKpiTurnosAuditoria;
+        private ComboBox cmbTurno;
+        private Label lblTurno;
     }
 }

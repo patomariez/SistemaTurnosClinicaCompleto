@@ -14,7 +14,6 @@ namespace Controladora
     public class ControladoraTurnos
     {
         private ServicioEmail servicioEmail = new ServicioEmail();
-        //private ServicioWhatsApp servicioWhatsApp = new ServicioWhatsApp();
 
         private static ControladoraTurnos instancia;
 

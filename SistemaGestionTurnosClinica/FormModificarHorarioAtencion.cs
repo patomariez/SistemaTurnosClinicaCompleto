@@ -133,5 +133,14 @@ namespace SistemaGestionTurnosClinica
                 }
             }
         }
+
+        private void FormModificarHorarioAtencion_Shown(object sender, EventArgs e)
+        {
+            if (dgvHorariosAtencion.RowCount <= 0)
+            {
+                MessageBox.Show("Usted no cuenta con horarios de atención cargados", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+        }
     }
 }

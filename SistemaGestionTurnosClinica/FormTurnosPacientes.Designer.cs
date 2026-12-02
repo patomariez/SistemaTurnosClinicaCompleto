@@ -59,13 +59,14 @@
             Column5 = new DataGridViewTextBoxColumn();
             Column6 = new DataGridViewTextBoxColumn();
             btnLimpiar = new Button();
+            btnConfirmarTurno = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvPacientes).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(451, 707);
+            btnVolver.Location = new Point(679, 707);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(152, 47);
             btnVolver.TabIndex = 16;
@@ -75,9 +76,9 @@
             // 
             // btnReprogramarTurno
             // 
-            btnReprogramarTurno.Location = new Point(197, 707);
+            btnReprogramarTurno.Location = new Point(294, 707);
             btnReprogramarTurno.Name = "btnReprogramarTurno";
-            btnReprogramarTurno.Size = new Size(152, 47);
+            btnReprogramarTurno.Size = new Size(182, 47);
             btnReprogramarTurno.TabIndex = 15;
             btnReprogramarTurno.Text = "Reprogramar Turno";
             btnReprogramarTurno.UseVisualStyleBackColor = true;
@@ -90,7 +91,7 @@
             dgvTurnos.Location = new Point(31, 490);
             dgvTurnos.Name = "dgvTurnos";
             dgvTurnos.RowHeadersWidth = 51;
-            dgvTurnos.Size = new Size(736, 188);
+            dgvTurnos.Size = new Size(819, 188);
             dgvTurnos.TabIndex = 14;
             dgvTurnos.CellClick += dgvTurnos_CellClick;
             dgvTurnos.CellFormatting += dgvTurnos_CellFormatting;
@@ -322,12 +323,23 @@
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
             // 
+            // btnConfirmarTurno
+            // 
+            btnConfirmarTurno.Location = new Point(68, 707);
+            btnConfirmarTurno.Name = "btnConfirmarTurno";
+            btnConfirmarTurno.Size = new Size(182, 47);
+            btnConfirmarTurno.TabIndex = 138;
+            btnConfirmarTurno.Text = "Confirmar Turno";
+            btnConfirmarTurno.UseVisualStyleBackColor = true;
+            btnConfirmarTurno.Click += btnConfirmarTurno_Click;
+            // 
             // FormTurnosPacientes
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(862, 777);
+            Controls.Add(btnConfirmarTurno);
             Controls.Add(btnLimpiar);
             Controls.Add(btnTodos);
             Controls.Add(btnFiltrar);
@@ -392,5 +404,6 @@
         private DataGridViewTextBoxColumn Column5;
         private DataGridViewTextBoxColumn Column6;
         private Button btnLimpiar;
+        private Button btnConfirmarTurno;
     }
 }

@@ -42,7 +42,6 @@
             btnVolver = new Button();
             btnMarcarAtendido = new Button();
             btnMarcarAusente = new Button();
-            btnConfirmarTurno = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             SuspendLayout();
             // 
@@ -121,7 +120,7 @@
             // 
             // btnHoy
             // 
-            btnHoy.Location = new Point(422, 35);
+            btnHoy.Location = new Point(545, 35);
             btnHoy.Name = "btnHoy";
             btnHoy.Size = new Size(94, 29);
             btnHoy.TabIndex = 3;
@@ -131,7 +130,7 @@
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(553, 35);
+            btnBuscar.Location = new Point(422, 34);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(98, 29);
             btnBuscar.TabIndex = 4;
@@ -172,24 +171,12 @@
             btnMarcarAusente.UseVisualStyleBackColor = true;
             btnMarcarAusente.Click += btnMarcarAusente_Click;
             // 
-            // btnConfirmarTurno
-            // 
-            btnConfirmarTurno.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnConfirmarTurno.Location = new Point(695, 46);
-            btnConfirmarTurno.Name = "btnConfirmarTurno";
-            btnConfirmarTurno.Size = new Size(158, 43);
-            btnConfirmarTurno.TabIndex = 9;
-            btnConfirmarTurno.Text = "CONFIRMAR TURNO";
-            btnConfirmarTurno.UseVisualStyleBackColor = true;
-            btnConfirmarTurno.Click += btnConfirmarTurno_Click;
-            // 
             // FormAgendaMedica
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(865, 380);
-            Controls.Add(btnConfirmarTurno);
             Controls.Add(btnMarcarAusente);
             Controls.Add(btnMarcarAtendido);
             Controls.Add(btnVolver);
@@ -222,6 +209,5 @@
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
-        private Button btnConfirmarTurno;
     }
 }

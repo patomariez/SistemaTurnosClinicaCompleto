@@ -93,7 +93,7 @@
             btnConfirmarTurno.Name = "btnConfirmarTurno";
             btnConfirmarTurno.Size = new Size(156, 43);
             btnConfirmarTurno.TabIndex = 16;
-            btnConfirmarTurno.Text = "Confirmar Turno";
+            btnConfirmarTurno.Text = "Reservar Turno";
             btnConfirmarTurno.UseVisualStyleBackColor = true;
             btnConfirmarTurno.Click += btnConfirmarTurno_Click;
             // 

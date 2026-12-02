@@ -545,9 +545,11 @@
             // numDiasReposo
             // 
             numDiasReposo.Location = new Point(182, 46);
+            numDiasReposo.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numDiasReposo.Name = "numDiasReposo";
             numDiasReposo.Size = new Size(46, 27);
             numDiasReposo.TabIndex = 8;
+            numDiasReposo.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // lblDiasReposo
             // 

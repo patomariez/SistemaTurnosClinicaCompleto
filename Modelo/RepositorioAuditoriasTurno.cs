@@ -45,6 +45,7 @@ namespace Modelo
                     .ThenInclude(p => p.Usuario)
                 .Include(a => a.Medico)
                     .ThenInclude(m => m.Usuario)
+                .Include(a => a.Especialidad)
                 .Include(a => a.EstadoTurno)
                 .Include(a => a.UsuarioAuditoria)
                 .Include(a => a.TipoMovimiento)

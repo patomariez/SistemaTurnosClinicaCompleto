@@ -114,7 +114,7 @@ namespace Modelo
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .Include(t => t.Evolucion)
-                .Where(t => t.MedicoId == idMedico && t.Fecha == DateOnly.FromDateTime(fechaSeleccionada))
+                .Where(t => t.MedicoId == idMedico && t.Fecha == DateOnly.FromDateTime(fechaSeleccionada) && t.EstadoTurnoId != 5)
                 .OrderBy(t => t.Hora)
                 .ToList();
         }

@@ -175,6 +175,7 @@
             StartPosition = FormStartPosition.CenterParent;
             Text = "Modificar Horario de Atencion";
             Load += FormModificarHorarioAtencion_Load;
+            Shown += FormModificarHorarioAtencion_Shown;
             ((System.ComponentModel.ISupportInitialize)dgvHorariosAtencion).EndInit();
             ResumeLayout(false);
             PerformLayout();

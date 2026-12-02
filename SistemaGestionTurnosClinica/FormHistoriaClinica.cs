@@ -22,6 +22,7 @@ namespace Vista
     public partial class FormHistoriaClinica : Form
     {
         private int _idTurnoSeleccionado;
+        private string _nombrePacienteArchivo;
         private Evolucion evolucionSeleccionada;
         private List<Receta> recetasTemporales = new List<Receta>();
         private List<Certificado> certificadosTemporales = new List<Certificado>();
@@ -50,12 +51,14 @@ namespace Vista
             lblDatosPaciente.Text = $"PACIENTE: {apellido}, {nombre} | DNI: {dni}";
 
             string fecha = turnoActual.Fecha.ToString("dd/MM/yyyy");
-            string hora = turnoActual.Hora.ToString(@"hh\:mm");
+            string hora = turnoActual.Hora.ToString("HH:mm");
             string especialidad = turnoActual.Especialidad != null ? turnoActual.Especialidad.Nombre : "Sin asignar";
 
             lblDatosTurno.Text = $"TURNO: {fecha} a las {hora} hs | Especialidad: {especialidad}";
 
             CargarHistorialPaciente(turnoActual.PacienteId);
+
+            _nombrePacienteArchivo = $"{turnoActual.Paciente.Usuario.Apellido}_{turnoActual.Paciente.Usuario.Nombre}";
         }
 
         private void GenerarPDFReceta(Receta receta, string rutaArchivo)
@@ -158,13 +161,6 @@ namespace Vista
 
             dgvEvoluciones.Columns.Add(new DataGridViewTextBoxColumn
             {
-                Name = "EvolucionId",
-                HeaderText = "ID Evolución",
-                DataPropertyName = "EvolucionId"
-            });
-
-            dgvEvoluciones.Columns.Add(new DataGridViewTextBoxColumn
-            {
                 Name = "Fecha",
                 HeaderText = "Fecha",
                 DataPropertyName = "FechaRegistro"
@@ -183,8 +179,6 @@ namespace Vista
                 HeaderText = "Síntomas",
                 DataPropertyName = "Sintomas"
             });
-
-            dgvEvoluciones.Columns["EvolucionId"].Visible = false;
 
             var listaEvoluciones = ControladoraEvoluciones.Instancia.ObtenerEvolucionesPorIdPaciente(idPaciente);
 
@@ -210,10 +204,9 @@ namespace Vista
 
         private void dgvEvoluciones_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && dgvEvoluciones.Rows[e.RowIndex].DataBoundItem is Evolucion evolucion)
             {
-                dynamic filaOculta = dgvEvoluciones.Rows[e.RowIndex].DataBoundItem;
-                evolucionSeleccionada = ControladoraEvoluciones.Instancia.BuscarEvolucionPorId(filaOculta.EvolucionId);
+                evolucionSeleccionada = evolucion;
             }
 
             rtbDiagnosticoHistorial.Clear();
@@ -246,18 +239,39 @@ namespace Vista
 
         private void dgvDocumentosHistoricos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
             var documento = dgvDocumentosHistoricos.Rows[e.RowIndex].DataBoundItem;
             string nombreColumna = dgvDocumentosHistoricos.Columns[e.ColumnIndex].Name;
 
             if (documento is Receta receta)
             {
-                if (nombreColumna == "Tipo") e.Value = "Receta";
-                if (nombreColumna == "Detalle") e.Value = receta.Prescripcion;
+                if (nombreColumna == "Tipo")
+                {
+                    e.Value = "Receta";
+                    e.FormattingApplied = true;
+                }
+                else if (nombreColumna == "Detalle")
+                {
+                    e.Value = receta.Prescripcion;
+                    e.FormattingApplied = true;
+                }
             }
             else if (documento is Certificado certificado)
             {
-                if (nombreColumna == "Tipo") e.Value = "Certificado";
-                if (nombreColumna == "Detalle") e.Value = $"Reposo: {certificado.DiasReposo} días. {certificado.Diagnostico}";
+                if (nombreColumna == "Tipo")
+                {
+                    e.Value = "Certificado";
+                    e.FormattingApplied = true;
+                }
+                else if (nombreColumna == "Detalle")
+                {
+                    e.Value = $"Reposo: {certificado.DiasReposo} días. {certificado.Diagnostico}";
+                    e.FormattingApplied = true;
+                }
             }
         }
 
@@ -371,9 +385,9 @@ namespace Vista
 
         private void dgvRecetas_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvRecetas.Rows[e.RowIndex].DataBoundItem != null)
+            if (e.RowIndex >= 0 && dgvRecetas.Rows[e.RowIndex].DataBoundItem is Receta receta)
             {
-                recetaSeleccionada = (Receta)dgvRecetas.Rows[e.RowIndex].DataBoundItem;
+                recetaSeleccionada = receta;
             }
         }
 
@@ -382,6 +396,12 @@ namespace Vista
             if (string.IsNullOrWhiteSpace(rtbCertificado.Text))
             {
                 MessageBox.Show("Debe escribir el detalle del certificado", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (numDiasReposo.Value <= 0)
+            {
+                MessageBox.Show("Debe indicar una cantidad de días de reposo válida", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -408,7 +428,7 @@ namespace Vista
             ActualizarGrillaCertificados();
 
             rtbCertificado.Clear();
-            numDiasReposo.Value = 0;
+            numDiasReposo.Value = 1;
             chbIncluirDiagnostico.Checked = false;
         }
 
@@ -459,33 +479,34 @@ namespace Vista
 
         private void dgvCertificados_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvCertificados.Rows[e.RowIndex].DataBoundItem != null)
+            if (e.RowIndex >= 0 && dgvCertificados.Rows[e.RowIndex].DataBoundItem is Certificado certificado)
             {
-                certificadoSeleccionado = (Certificado)dgvCertificados.Rows[e.RowIndex].DataBoundItem;
+                certificadoSeleccionado = certificado;
             }
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(rtbSintomasEvolucion.Text) || string.IsNullOrWhiteSpace(rtbDiagnosticoEvolucion.Text))
-            {
-                MessageBox.Show("Los campos Síntomas y Diagnóstico son obligatorios", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            var nuevaEvolucion = new Evolucion
-            {
-                TurnoId = _idTurnoSeleccionado,
-                Sintomas = rtbSintomasEvolucion.Text.Trim(),
-                Diagnostico = rtbDiagnosticoEvolucion.Text.Trim(),
-                Observaciones = rtbObservacionesEvolucion.Text.Trim(),
-                FechaRegistro = DateTime.Now,
-                Recetas = recetasTemporales,
-                Certificados = certificadosTemporales
-            };
-
             try
             {
+                if (string.IsNullOrWhiteSpace(rtbSintomasEvolucion.Text) || string.IsNullOrWhiteSpace(rtbDiagnosticoEvolucion.Text))
+                {
+                    MessageBox.Show("Los campos Síntomas y Diagnóstico son obligatorios", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                ControladoraTurnos.Instancia.MarcarAsistencia(_idTurnoSeleccionado, true);
+
+                var nuevaEvolucion = new Evolucion
+                {
+                    TurnoId = _idTurnoSeleccionado,
+                    Sintomas = rtbSintomasEvolucion.Text.Trim(),
+                    Diagnostico = rtbDiagnosticoEvolucion.Text.Trim(),
+                    Observaciones = rtbObservacionesEvolucion.Text.Trim(),
+                    FechaRegistro = DateTime.Now,
+                    Recetas = recetasTemporales,
+                    Certificados = certificadosTemporales
+                };
                 ControladoraEvoluciones.Instancia.AgregarEvolucion(nuevaEvolucion);
 
                 MessageBox.Show("Atención clínica registrada correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -498,8 +519,6 @@ namespace Vista
                         ExportarDocumentosLote(nuevaEvolucion);
                     }
                 }
-
-                ControladoraTurnos.Instancia.MarcarAsistencia(_idTurnoSeleccionado, true);
 
                 this.Close();
             }
@@ -522,7 +541,7 @@ namespace Vista
                         int contadorRecetas = 1;
                         foreach (var receta in evolucionGuardada.Recetas)
                         {
-                            string nombreArchivo = $"Receta_{DateTime.Now:yyyyMMdd-HHmm}_{receta.Evolucion.Turno.Paciente.Usuario.NombreCompleto}_{contadorRecetas}.pdf";
+                            string nombreArchivo = $"Receta_{DateTime.Now:yyyyMMdd-HHmm}_{_nombrePacienteArchivo}_{contadorRecetas}.pdf";
                             string rutaCompleta = Path.Combine(fbd.SelectedPath, nombreArchivo);
 
                             GenerarPDFReceta(receta, rutaCompleta);
@@ -532,7 +551,7 @@ namespace Vista
                         int contadorCertificados = 1;
                         foreach (var certificado in evolucionGuardada.Certificados)
                         {
-                            string nombreArchivo = $"Certificado_{DateTime.Now:yyyyMMdd-HHmm}_{certificado.Evolucion.Turno.Paciente.Usuario.NombreCompleto}_{contadorCertificados}.pdf";
+                            string nombreArchivo = $"Certificado_{DateTime.Now:yyyyMMdd-HHmm}_{_nombrePacienteArchivo}_{contadorCertificados}.pdf";
                             string rutaCompleta = Path.Combine(fbd.SelectedPath, nombreArchivo);
 
                             GenerarPDFCertificado(certificado, rutaCompleta);

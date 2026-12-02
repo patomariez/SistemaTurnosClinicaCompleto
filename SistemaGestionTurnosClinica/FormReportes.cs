@@ -29,6 +29,7 @@ namespace SistemaGestionTurnosClinica
         private string filtroEspecialidadAplicado = "Todas";
         private string filtroMedicoAplicado = "Todos";
         private string filtroUsuarioAuditoriaAplicado = "Todos";
+        private string filtroTurnoAplicado = "Todos";
         private string filtroTipoMovimientoAuditoriaAplicado = "Todos"; // Estos string son para la cabecera del PDF
         private DateOnly filtroDesdeAplicado;
         private DateOnly filtroHastaAplicado;
@@ -97,6 +98,15 @@ namespace SistemaGestionTurnosClinica
             cmbTipoMovimiento.ValueMember = "TipoMovimientoId";
             cmbTipoMovimiento.DataSource = listaTiposMovimiento;
             cmbTipoMovimiento.SelectedIndex = 0;
+
+            var listaTurnos = ControladoraTurnos.Instancia.ListarTurnos().OrderByDescending(t => t.TurnoId).Select(t => new {TurnoId = t.TurnoId, Descripcion = $"#{t.TurnoId} - {t.Paciente?.Usuario?.NombreCompleto} ({t.Fecha:dd/MM/yyyy} - {t.Hora:HH:mm})"}).ToList();
+            listaTurnos.Insert(0, new { TurnoId = 0, Descripcion = "Todos" });
+
+            cmbTurno.DataSource = null;
+            cmbTurno.DisplayMember = "Descripcion";
+            cmbTurno.ValueMember = "TurnoId";
+            cmbTurno.DataSource = listaTurnos;
+            cmbTurno.SelectedIndex = 0;
         }
 
         public void RefrescarGrillaRepMedico(List<ReporteMedicoDTO> resultados)
@@ -241,35 +251,35 @@ namespace SistemaGestionTurnosClinica
                 DataPropertyName = "FechaHoraMovimiento",
                 HeaderText = "Fecha y Hora",
                 DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm:ss" },
-                FillWeight = 16
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             });
 
             dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Modulo",
                 HeaderText = "Módulo",
-                FillWeight = 11
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             });
 
             dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "TipoMovimiento",
                 HeaderText = "Movimiento",
-                FillWeight = 14
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             });
 
             dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Usuario",
                 HeaderText = "Usuario",
-                FillWeight = 15
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             });
 
             dgvReporteAuditoria.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Detalle",
                 HeaderText = "Detalle de la Operación",
-                FillWeight = 44
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvReporteAuditoria.DataSource = null;
@@ -344,7 +354,7 @@ namespace SistemaGestionTurnosClinica
             int noCancelados = totalGeneral - datos.Sum(d => d.Cancelados);
 
             double efectividadGlobal = noCancelados > 0 ? Math.Round((double)atendidosGeneral / noCancelados * 100, 1) : 0;
-            double ausentismoGlobal = totalGeneral > 0 ? Math.Round((double)ausentesGeneral / noCancelados * 100, 1) : 0;
+            double ausentismoGlobal = noCancelados > 0 ? Math.Round((double)ausentesGeneral / noCancelados * 100, 1) : 0;
 
             lblKpiTotalMedicos.Text = $"Total Turnos: {totalGeneral}";
             lblKpiEfectividadMedicos.Text = $"Efectividad: {efectividadGlobal:0.0}%";
@@ -536,7 +546,7 @@ namespace SistemaGestionTurnosClinica
                 cmbMedicoMed.DisplayMember = "NombreCompleto";
                 cmbMedicoMed.ValueMember = "MedicoId";
                 cmbMedicoMed.DataSource = medicos;
-                cmbMedicoMed.SelectedIndex = -1;
+                cmbMedicoMed.SelectedIndex = 0;
             }
         }
 
@@ -828,13 +838,21 @@ namespace SistemaGestionTurnosClinica
                     idTipoMovimiento = idTipo;
                 }
 
-                List<ReporteAuditoriaDTO> resultados = ControladoraReportes.Instancia.GenerarReporteAuditoria(desde, hasta, idUsuario, idTipoMovimiento);
+                int? idTurno = null;
+
+                if (cmbTurno.SelectedValue is int idTur && idTur > 0)
+                {
+                    idTurno = idTur;
+                }
+
+                List<ReporteAuditoriaDTO> resultados = ControladoraReportes.Instancia.GenerarReporteAuditoria(desde, hasta, idUsuario, idTipoMovimiento, idTurno);
 
                 ultimoReporteAuditoria = resultados;
                 filtroDesdeAuditoriaAplicado = desde;
                 filtroHastaAuditoriaAplicado = hasta;
                 filtroUsuarioAuditoriaAplicado = cmbUsuario.Text;
                 filtroTipoMovimientoAuditoriaAplicado = cmbTipoMovimiento.Text;
+                filtroTurnoAplicado = cmbTurno.Text;
 
                 RefrescarGrillaRepAuditoria(resultados);
                 ActualizarKpisAuditoria(resultados);
@@ -935,7 +953,9 @@ namespace SistemaGestionTurnosClinica
                                 t.Span("Usuario: ").SemiBold();
                                 t.Span($"{filtroUsuarioAuditoriaAplicado}    ");
                                 t.Span("Movimiento: ").SemiBold();
-                                t.Span($"{filtroTipoMovimientoAuditoriaAplicado}");
+                                t.Span($"{filtroTipoMovimientoAuditoriaAplicado}    ");
+                                t.Span("Turno: ").SemiBold();
+                                t.Span($"{filtroTurnoAplicado}");
                             });
                         });
 
@@ -997,6 +1017,23 @@ namespace SistemaGestionTurnosClinica
                 });
             })
             .GeneratePdf(rutaArchivo);
+        }
+
+        private void dgvReporteAuditoria_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvReporteAuditoria.Rows[e.RowIndex].DataBoundItem is ReporteAuditoriaDTO item)
+            {
+                string mov = item.TipoMovimiento.ToUpper();
+
+                if (mov.Contains("ALTA"))
+                    dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(232, 245, 233);
+                else if (mov.Contains("MODIFICACION"))
+                    dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 248, 225);
+                else if (mov.Contains("BAJA"))
+                    dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 235, 238);
+            }
         }
     }
 }

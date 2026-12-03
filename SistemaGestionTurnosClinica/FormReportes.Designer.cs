@@ -84,6 +84,9 @@
             lblHastaFranja = new Label();
             dtpFechaDesdeFranja = new DateTimePicker();
             tabPage3 = new TabPage();
+            lblPaginacionAuditoria = new Label();
+            btnSiguienteAuditoria = new Button();
+            btnAnteriorAuditoria = new Button();
             dgvReporteAuditoria = new DataGridView();
             panel5 = new Panel();
             lblKpiTotalAuditoria = new Label();
@@ -669,6 +672,9 @@
             // 
             // tabPage3
             // 
+            tabPage3.Controls.Add(lblPaginacionAuditoria);
+            tabPage3.Controls.Add(btnSiguienteAuditoria);
+            tabPage3.Controls.Add(btnAnteriorAuditoria);
             tabPage3.Controls.Add(dgvReporteAuditoria);
             tabPage3.Controls.Add(panel5);
             tabPage3.Controls.Add(panel6);
@@ -682,6 +688,38 @@
             tabPage3.Text = "Reporte de Auditoría";
             tabPage3.UseVisualStyleBackColor = true;
             // 
+            // lblPaginacionAuditoria
+            // 
+            lblPaginacionAuditoria.Anchor = AnchorStyles.Bottom;
+            lblPaginacionAuditoria.AutoSize = true;
+            lblPaginacionAuditoria.Location = new Point(688, 593);
+            lblPaginacionAuditoria.Name = "lblPaginacionAuditoria";
+            lblPaginacionAuditoria.Size = new Size(50, 20);
+            lblPaginacionAuditoria.TabIndex = 44;
+            lblPaginacionAuditoria.Text = "label1";
+            // 
+            // btnSiguienteAuditoria
+            // 
+            btnSiguienteAuditoria.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSiguienteAuditoria.Location = new Point(1178, 584);
+            btnSiguienteAuditoria.Name = "btnSiguienteAuditoria";
+            btnSiguienteAuditoria.Size = new Size(182, 29);
+            btnSiguienteAuditoria.TabIndex = 43;
+            btnSiguienteAuditoria.Text = "Siguiente >";
+            btnSiguienteAuditoria.UseVisualStyleBackColor = true;
+            btnSiguienteAuditoria.Click += btnSiguienteAuditoria_Click;
+            // 
+            // btnAnteriorAuditoria
+            // 
+            btnAnteriorAuditoria.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnAnteriorAuditoria.Location = new Point(69, 584);
+            btnAnteriorAuditoria.Name = "btnAnteriorAuditoria";
+            btnAnteriorAuditoria.Size = new Size(182, 29);
+            btnAnteriorAuditoria.TabIndex = 42;
+            btnAnteriorAuditoria.Text = "< Anterior";
+            btnAnteriorAuditoria.UseVisualStyleBackColor = true;
+            btnAnteriorAuditoria.Click += btnAnteriorAuditoria_Click;
+            // 
             // dgvReporteAuditoria
             // 
             dgvReporteAuditoria.AllowUserToAddRows = false;
@@ -690,7 +728,7 @@
             dgvReporteAuditoria.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvReporteAuditoria.BackgroundColor = Color.White;
             dgvReporteAuditoria.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvReporteAuditoria.Location = new Point(6, 331);
+            dgvReporteAuditoria.Location = new Point(3, 303);
             dgvReporteAuditoria.Name = "dgvReporteAuditoria";
             dgvReporteAuditoria.ReadOnly = true;
             dgvReporteAuditoria.RowHeadersVisible = false;
@@ -700,6 +738,7 @@
             dgvReporteAuditoria.Size = new Size(1433, 275);
             dgvReporteAuditoria.TabIndex = 41;
             dgvReporteAuditoria.CellFormatting += dgvReporteAuditoria_CellFormatting;
+            dgvReporteAuditoria.ColumnHeaderMouseDoubleClick += dgvReporteAuditoria_ColumnHeaderMouseDoubleClick;
             // 
             // panel5
             // 
@@ -953,6 +992,7 @@
             panel8.ResumeLayout(false);
             panel8.PerformLayout();
             tabPage3.ResumeLayout(false);
+            tabPage3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReporteAuditoria).EndInit();
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
@@ -1033,5 +1073,8 @@
         private Label lblKpiTurnosAuditoria;
         private ComboBox cmbTurno;
         private Label lblTurno;
+        private Label lblPaginacionAuditoria;
+        private Button btnSiguienteAuditoria;
+        private Button btnAnteriorAuditoria;
     }
 }

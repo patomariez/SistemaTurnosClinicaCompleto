@@ -58,9 +58,10 @@
             dgvTurnos.Location = new Point(12, 249);
             dgvTurnos.Name = "dgvTurnos";
             dgvTurnos.RowHeadersWidth = 51;
-            dgvTurnos.Size = new Size(804, 179);
+            dgvTurnos.Size = new Size(897, 179);
             dgvTurnos.TabIndex = 0;
             dgvTurnos.CellFormatting += dgvTurnos_CellFormatting;
+            dgvTurnos.ColumnHeaderMouseDoubleClick += dgvTurnos_ColumnHeaderMouseDoubleClick;
             // 
             // Column1
             // 
@@ -92,10 +93,11 @@
             // 
             // Column5
             // 
+            Column5.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             Column5.HeaderText = "Especialidad";
-            Column5.MinimumWidth = 6;
+            Column5.MinimumWidth = 155;
             Column5.Name = "Column5";
-            Column5.Width = 125;
+            Column5.Width = 155;
             // 
             // Column6
             // 
@@ -106,14 +108,14 @@
             // 
             // dtpFecha
             // 
-            dtpFecha.Location = new Point(127, 146);
+            dtpFecha.Location = new Point(167, 143);
             dtpFecha.Name = "dtpFecha";
             dtpFecha.Size = new Size(281, 27);
             dtpFecha.TabIndex = 1;
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(246, 197);
+            btnBuscar.Location = new Point(354, 198);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(94, 29);
             btnBuscar.TabIndex = 2;
@@ -124,7 +126,7 @@
             // lblMedico
             // 
             lblMedico.AutoSize = true;
-            lblMedico.Location = new Point(346, 25);
+            lblMedico.Location = new Point(454, 29);
             lblMedico.Name = "lblMedico";
             lblMedico.Size = new Size(62, 20);
             lblMedico.TabIndex = 3;
@@ -133,7 +135,7 @@
             // lblPaciente
             // 
             lblPaciente.AutoSize = true;
-            lblPaciente.Location = new Point(36, 83);
+            lblPaciente.Location = new Point(76, 84);
             lblPaciente.Name = "lblPaciente";
             lblPaciente.Size = new Size(67, 20);
             lblPaciente.TabIndex = 4;
@@ -142,7 +144,7 @@
             // lblFecha
             // 
             lblFecha.AutoSize = true;
-            lblFecha.Location = new Point(46, 146);
+            lblFecha.Location = new Point(86, 143);
             lblFecha.Name = "lblFecha";
             lblFecha.Size = new Size(50, 20);
             lblFecha.TabIndex = 5;
@@ -152,7 +154,7 @@
             // 
             cmbMedico.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMedico.FormattingEnabled = true;
-            cmbMedico.Location = new Point(430, 22);
+            cmbMedico.Location = new Point(538, 26);
             cmbMedico.Name = "cmbMedico";
             cmbMedico.Size = new Size(151, 28);
             cmbMedico.TabIndex = 6;
@@ -161,7 +163,7 @@
             // 
             cmbPaciente.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPaciente.FormattingEnabled = true;
-            cmbPaciente.Location = new Point(127, 83);
+            cmbPaciente.Location = new Point(167, 84);
             cmbPaciente.Name = "cmbPaciente";
             cmbPaciente.Size = new Size(151, 28);
             cmbPaciente.TabIndex = 7;
@@ -169,7 +171,7 @@
             // cbFecha
             // 
             cbFecha.AutoSize = true;
-            cbFecha.Location = new Point(23, 146);
+            cbFecha.Location = new Point(63, 143);
             cbFecha.Name = "cbFecha";
             cbFecha.Size = new Size(18, 17);
             cbFecha.TabIndex = 8;
@@ -179,7 +181,7 @@
             // lblEspecialidad
             // 
             lblEspecialidad.AutoSize = true;
-            lblEspecialidad.Location = new Point(7, 25);
+            lblEspecialidad.Location = new Point(47, 26);
             lblEspecialidad.Name = "lblEspecialidad";
             lblEspecialidad.Size = new Size(96, 20);
             lblEspecialidad.TabIndex = 9;
@@ -189,7 +191,7 @@
             // 
             cmbEspecialidad.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEspecialidad.FormattingEnabled = true;
-            cmbEspecialidad.Location = new Point(127, 22);
+            cmbEspecialidad.Location = new Point(167, 23);
             cmbEspecialidad.Name = "cmbEspecialidad";
             cmbEspecialidad.Size = new Size(151, 28);
             cmbEspecialidad.TabIndex = 10;
@@ -197,7 +199,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(430, 197);
+            btnVolver.Location = new Point(538, 198);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(94, 29);
             btnVolver.TabIndex = 11;
@@ -209,7 +211,7 @@
             // 
             cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(430, 75);
+            cmbEstado.Location = new Point(538, 79);
             cmbEstado.Name = "cmbEstado";
             cmbEstado.Size = new Size(151, 28);
             cmbEstado.TabIndex = 12;
@@ -217,7 +219,7 @@
             // lblEstado
             // 
             lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(351, 75);
+            lblEstado.Location = new Point(459, 79);
             lblEstado.Name = "lblEstado";
             lblEstado.Size = new Size(57, 20);
             lblEstado.TabIndex = 13;
@@ -228,7 +230,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(821, 436);
+            ClientSize = new Size(921, 436);
             Controls.Add(lblEstado);
             Controls.Add(cmbEstado);
             Controls.Add(btnVolver);
@@ -254,12 +256,6 @@
         #endregion
 
         private DataGridView dgvTurnos;
-        private DataGridViewTextBoxColumn Column1;
-        private DataGridViewTextBoxColumn Column2;
-        private DataGridViewTextBoxColumn Column3;
-        private DataGridViewTextBoxColumn Column4;
-        private DataGridViewTextBoxColumn Column5;
-        private DataGridViewTextBoxColumn Column6;
         private DateTimePicker dtpFecha;
         private Button btnBuscar;
         private Label lblMedico;
@@ -273,5 +269,11 @@
         private Button btnVolver;
         private ComboBox cmbEstado;
         private Label lblEstado;
+        private DataGridViewTextBoxColumn Column1;
+        private DataGridViewTextBoxColumn Column2;
+        private DataGridViewTextBoxColumn Column3;
+        private DataGridViewTextBoxColumn Column4;
+        private DataGridViewTextBoxColumn Column5;
+        private DataGridViewTextBoxColumn Column6;
     }
 }

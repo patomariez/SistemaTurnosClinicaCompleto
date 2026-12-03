@@ -37,6 +37,11 @@ namespace SistemaGestionTurnosClinica
         private DateOnly filtroHastaFranjaAplicado;
         private DateOnly filtroDesdeAuditoriaAplicado;
         private DateOnly filtroHastaAuditoriaAplicado;
+        private string columnaOrdenadaAuditoria = "";
+        private int paginaActualAuditoria = 1;
+        private int tamañoPaginaAuditoria = 16;
+        private int totalPaginasAuditoria = 0;
+        private bool ordenAscendenteAuditoria = true;
 
         public FormReportes()
         {
@@ -60,6 +65,8 @@ namespace SistemaGestionTurnosClinica
             dtpFechaDesdeAuditoria.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
             dtpFechaHastaAuditoria.Value = DateTime.Today;
             RefrescarGrillaRepAuditoria(new List<ReporteAuditoriaDTO>());
+
+            MostrarPaginaAuditoria();
         }
 
         public void CargarCombobox()
@@ -99,7 +106,7 @@ namespace SistemaGestionTurnosClinica
             cmbTipoMovimiento.DataSource = listaTiposMovimiento;
             cmbTipoMovimiento.SelectedIndex = 0;
 
-            var listaTurnos = ControladoraTurnos.Instancia.ListarTurnos().OrderByDescending(t => t.TurnoId).Select(t => new {TurnoId = t.TurnoId, Descripcion = $"#{t.TurnoId} - {t.Paciente?.Usuario?.NombreCompleto} ({t.Fecha:dd/MM/yyyy} - {t.Hora:HH:mm})"}).ToList();
+            var listaTurnos = ControladoraTurnos.Instancia.ListarTurnos().OrderByDescending(t => t.TurnoId).Select(t => new { TurnoId = t.TurnoId, Descripcion = $"#{t.TurnoId} - {t.Paciente?.Usuario?.NombreCompleto} ({t.Fecha:dd/MM/yyyy} - {t.Hora:HH:mm})" }).ToList();
             listaTurnos.Insert(0, new { TurnoId = 0, Descripcion = "Todos" });
 
             cmbTurno.DataSource = null;
@@ -854,7 +861,10 @@ namespace SistemaGestionTurnosClinica
                 filtroTipoMovimientoAuditoriaAplicado = cmbTipoMovimiento.Text;
                 filtroTurnoAplicado = cmbTurno.Text;
 
+                columnaOrdenadaAuditoria = "";
+                paginaActualAuditoria = 1;
                 RefrescarGrillaRepAuditoria(resultados);
+                MostrarPaginaAuditoria();
                 ActualizarKpisAuditoria(resultados);
 
                 btnExportarPDFAuditoria.Enabled = resultados.Any();
@@ -1033,6 +1043,100 @@ namespace SistemaGestionTurnosClinica
                     dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 248, 225);
                 else if (mov.Contains("BAJA"))
                     dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 235, 238);
+            }
+        }
+
+        private void dgvReporteAuditoria_ColumnHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (dgvReporteAuditoria.DataSource is not List<ReporteAuditoriaDTO> lista || !lista.Any())
+            {
+                return;
+            }
+
+            string nombreColumna = dgvReporteAuditoria.Columns[e.ColumnIndex].DataPropertyName;
+            if (string.IsNullOrEmpty(nombreColumna))
+            {
+                return;
+            }
+
+            if (columnaOrdenadaAuditoria == nombreColumna)
+            {
+                ordenAscendenteAuditoria = !ordenAscendenteAuditoria;
+            }
+            else
+            {
+                columnaOrdenadaAuditoria = nombreColumna;
+                ordenAscendenteAuditoria = true;
+            }
+
+            var propiedad = typeof(ReporteAuditoriaDTO).GetProperty(nombreColumna);
+            if (propiedad == null)
+            {
+                return;
+            }
+
+            ultimoReporteAuditoria = ordenAscendenteAuditoria ? ultimoReporteAuditoria.OrderBy(x => propiedad.GetValue(x)).ToList()
+                    : ultimoReporteAuditoria.OrderByDescending(x => propiedad.GetValue(x)).ToList();
+
+            paginaActualAuditoria = 1;
+            MostrarPaginaAuditoria();
+
+            // Muestra solo la flecha de la columna activa
+            foreach (DataGridViewColumn col in dgvReporteAuditoria.Columns)
+            {
+                col.SortMode = DataGridViewColumnSortMode.Programmatic;
+                col.HeaderCell.SortGlyphDirection = SortOrder.None;
+            }
+            dgvReporteAuditoria.Columns[e.ColumnIndex].HeaderCell.SortGlyphDirection = ordenAscendenteAuditoria ? SortOrder.Ascending : SortOrder.Descending;
+        }
+
+        private void MostrarPaginaAuditoria()
+        {
+            if (ultimoReporteAuditoria == null || !ultimoReporteAuditoria.Any())
+            {
+                dgvReporteAuditoria.DataSource = null;
+                lblPaginacionAuditoria.Text = "Página 0 de 0";
+                btnAnteriorAuditoria.Enabled = false;
+                btnSiguienteAuditoria.Enabled = false;
+                return;
+            }
+
+            totalPaginasAuditoria = (int)Math.Ceiling((double)ultimoReporteAuditoria.Count / tamañoPaginaAuditoria);
+
+            if (paginaActualAuditoria < 1)
+            {
+                paginaActualAuditoria = 1;
+            }
+            if (paginaActualAuditoria > totalPaginasAuditoria)
+            {
+                paginaActualAuditoria = totalPaginasAuditoria;
+            }
+
+            var registrosPagina = ultimoReporteAuditoria.Skip((paginaActualAuditoria - 1) * tamañoPaginaAuditoria).Take(tamañoPaginaAuditoria).ToList();
+
+            dgvReporteAuditoria.DataSource = null;
+            dgvReporteAuditoria.DataSource = registrosPagina;
+
+            lblPaginacionAuditoria.Text = $"Página {paginaActualAuditoria} / {totalPaginasAuditoria}";
+            btnAnteriorAuditoria.Enabled = paginaActualAuditoria > 1;
+            btnSiguienteAuditoria.Enabled = paginaActualAuditoria < totalPaginasAuditoria;
+        }
+
+        private void btnSiguienteAuditoria_Click(object sender, EventArgs e)
+        {
+            if (paginaActualAuditoria < totalPaginasAuditoria)
+            {
+                paginaActualAuditoria++;
+                MostrarPaginaAuditoria();
+            }
+        }
+
+        private void btnAnteriorAuditoria_Click(object sender, EventArgs e)
+        {
+            if (paginaActualAuditoria > 1)
+            {
+                paginaActualAuditoria--;
+                MostrarPaginaAuditoria();
             }
         }
     }

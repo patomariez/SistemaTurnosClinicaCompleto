@@ -15,6 +15,9 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormConsultarTurnos : Form
     {
+        private string columnaOrdenada = "";
+        private bool ordenAscendente = true;
+
         public FormConsultarTurnos()
         {
             InitializeComponent();
@@ -60,7 +63,8 @@ namespace SistemaGestionTurnosClinica
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Especialidad",
-                HeaderText = "Especialidad"
+                HeaderText = "Especialidad",
+                SortMode = DataGridViewColumnSortMode.Programmatic
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
@@ -139,6 +143,7 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(t => t.Fecha == fechaFiltro);
             }
 
+            columnaOrdenada = "";
             dgvTurnos.DataSource = null;
             dgvTurnos.DataSource = resultados.ToList();
         }
@@ -203,6 +208,48 @@ namespace SistemaGestionTurnosClinica
                         break;
                 }
             }
+        }
+
+        private void dgvTurnos_ColumnHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (dgvTurnos.DataSource is not List<Turno> lista || !lista.Any())
+            {
+                return;
+            }
+
+            string nombreColumna = dgvTurnos.Columns[e.ColumnIndex].Name;
+
+            if (columnaOrdenada == nombreColumna)
+            {
+                ordenAscendente = !ordenAscendente;
+            }
+            else
+            {
+                columnaOrdenada = nombreColumna;
+                ordenAscendente = true;
+            }
+
+            var listaOrdenada = nombreColumna switch
+            {
+                "Fecha" => ordenAscendente ? lista.OrderBy(t => t.Fecha).ThenBy(t => t.Hora).ToList() : lista.OrderByDescending(t => t.Fecha).ThenByDescending(t => t.Hora).ToList(),
+                "Hora" => ordenAscendente ? lista.OrderBy(t => t.Hora).ToList() : lista.OrderByDescending(t => t.Hora).ToList(),
+                "Paciente" => ordenAscendente ? lista.OrderBy(t => t.Paciente?.Usuario?.NombreCompleto).ToList() : lista.OrderByDescending(t => t.Paciente?.Usuario?.NombreCompleto).ToList(),
+                "Medico" => ordenAscendente ? lista.OrderBy(t => t.Medico?.Usuario?.NombreCompleto).ToList() : lista.OrderByDescending(t => t.Medico?.Usuario?.NombreCompleto).ToList(),
+                "Especialidad" => ordenAscendente ? lista.OrderBy(t => t.Especialidad?.Nombre).ToList() : lista.OrderByDescending(t => t.Especialidad?.Nombre).ToList(),
+                "EstadoTurno" => ordenAscendente ? lista.OrderBy(t => t.EstadoTurno?.Nombre).ToList() : lista.OrderByDescending(t => t.EstadoTurno?.Nombre).ToList(),
+                _ => lista
+            };
+
+            dgvTurnos.DataSource = null;
+            dgvTurnos.DataSource = listaOrdenada;
+
+            // Muestra solo la flecha de la columna activa
+            foreach (DataGridViewColumn col in dgvTurnos.Columns)
+            {
+                col.SortMode = DataGridViewColumnSortMode.Programmatic;
+                col.HeaderCell.SortGlyphDirection = SortOrder.None;
+            }
+            dgvTurnos.Columns[e.ColumnIndex].HeaderCell.SortGlyphDirection = ordenAscendente ? SortOrder.Ascending : SortOrder.Descending;
         }
     }
 }

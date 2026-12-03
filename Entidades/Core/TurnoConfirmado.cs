@@ -20,8 +20,7 @@ namespace Entidades.Core
 
         public override void Cancelar()
         {
-            turnoContexto.EstadoTurnoId = 5;
-            turnoContexto.CambiarEstado(new TurnoCancelado(turnoContexto));
+            throw new Exception("No se puede cancelar un turno confirmado");
         }
 
         public override void Atender()

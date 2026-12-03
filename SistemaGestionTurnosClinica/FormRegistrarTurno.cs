@@ -107,8 +107,25 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 DateOnly fecha = DateOnly.FromDateTime(dtpFecha.Value);
+                TimeOnly hora = horaSeleccionada.Value;
 
-                await ControladoraTurnos.Instancia.RegistrarTurno(idPacienteActual.Value, idMedicoSeleccionado.Value, idEspecialidadSeleccionada.Value, fecha, horaSeleccionada.Value);
+                DateTime fechaHoraTurno = fecha.ToDateTime(hora);
+                double horasAnticipacion = (fechaHoraTurno - DateTime.Now).TotalHours;
+
+                if (horasAnticipacion < 24)
+                {
+                    DialogResult confirmacion = MessageBox.Show(
+                        "Está sacando un turno con menos de 24 horas de antelación.\n\n" +
+                        "El mismo quedará confirmado automáticamente y no podrá ser cancelado ni reprogramado.\n\n" +
+                        "¿Desea continuar?", "Turno con menos de 24 horas de anticipación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                    if (confirmacion == DialogResult.No)
+                    {
+                        return;
+                    }
+                }
+
+                await ControladoraTurnos.Instancia.RegistrarTurno(idPacienteActual.Value, idMedicoSeleccionado.Value, idEspecialidadSeleccionada.Value, fecha, hora);
 
                 MessageBox.Show($"¡Turno reservado con éxito!\n\nFecha: {fecha:dd/MM/yyyy}\nHora: {horaSeleccionada.Value:HH:mm}", "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

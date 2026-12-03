@@ -105,7 +105,7 @@ namespace Modelo
 
                 var grupo = context.Grupos
                     .Include(g => g.Acciones)
-                    .FirstOrDefault(g => g.GrupoId == idActual);
+                    .FirstOrDefault(g => g.GrupoId == idActual && g.EstadoGrupoId == 1);
 
                 if (grupo != null)
                 {
@@ -118,7 +118,7 @@ namespace Modelo
                     }
 
                     var idsPadres = context.Grupos
-                        .Where(p => p.Subgrupos.Any(s => s.GrupoId == idActual))
+                        .Where(p => p.Subgrupos.Any(s => s.GrupoId == idActual) && p.EstadoGrupoId == 1)
                         .Select(p => p.GrupoId)
                         .ToList();
 

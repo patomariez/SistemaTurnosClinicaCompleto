@@ -23,24 +23,23 @@ namespace Vista
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
-            string contraseñaActual = txtContraseñaActual.Text;
-            string contraseñaNueva = txtContraseñaNueva.Text;
-            string confirmarContraseña = txtConfirmarContraseña.Text;
-
-            if (string.IsNullOrWhiteSpace(contraseñaActual) || string.IsNullOrWhiteSpace(contraseñaNueva) || string.IsNullOrWhiteSpace(confirmarContraseña))
-            {
-                MessageBox.Show("Recuerde completar todos los campos.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (contraseñaNueva != confirmarContraseña)
-            {
-                MessageBox.Show("Las contraseñas nuevas no coinciden. Verifique y vuelva a intentar", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
             try
             {
+                string contraseñaActual = txtContraseñaActual.Text;
+                string contraseñaNueva = txtContraseñaNueva.Text;
+                string confirmarContraseña = txtConfirmarContraseña.Text;
+
+                if (string.IsNullOrWhiteSpace(contraseñaActual) || string.IsNullOrWhiteSpace(contraseñaNueva) || string.IsNullOrWhiteSpace(confirmarContraseña))
+                {
+                    MessageBox.Show("Recuerde completar todos los campos.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (contraseñaNueva != confirmarContraseña)
+                {
+                    MessageBox.Show("Las contraseñas nuevas no coinciden. Verifique y vuelva a intentar", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
                 int idUsuarioLogueado = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
                 ControladoraUsuarios.Instancia.CambiarContraseña(idUsuarioLogueado, contraseñaActual, contraseñaNueva);

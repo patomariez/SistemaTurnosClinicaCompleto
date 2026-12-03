@@ -97,7 +97,7 @@ namespace Entidades.Servicios
             string cuerpo = $@"
                 <h3>Notificación de Turno</h3>
                 <h3>Hola {turno.Paciente.Usuario.Nombre},</h3>
-                <p>Le informamos que su turno del <b>{turno.Fecha:dd/MM/yyyy}</b> a las <b>{turno.Hora:hh\:mm} hs</b> con el Dr/a. {turno.Medico.Usuario.NombreCompleto} en la especialidad {turno.Especialidad.Nombre} ha sido cancelado.</p>"";
+                <p>Le informamos que su turno del <b>{turno.Fecha:dd/MM/yyyy}</b> a las <b>{turno.Hora:HH:mm} hs</b> con el Dr/a. {turno.Medico.Usuario.NombreCompleto} en la especialidad {turno.Especialidad.Nombre} ha sido cancelado.</p>
                 <br>
                 <p>Saludos,<br>El equipo de DocTurno.</p>";
 
@@ -111,7 +111,7 @@ namespace Entidades.Servicios
             string cuerpo = $@"
                 <h3>Notificación de Turno</h3>
                 <h3>Hola {turno.Paciente.Usuario.Nombre},</h3>
-                <p>Le informamos que su turno del <b>{turno.Fecha:dd/MM/yyyy}</b> a las <b>{turno.Hora:hh\:mm} hs</b> con el Dr/a. {turno.Medico.Usuario.NombreCompleto} en la especialidad {turno.Especialidad.Nombre} ha sido confirmado exitosamente.</p>""
+                <p>Le informamos que su turno del <b>{turno.Fecha:dd/MM/yyyy}</b> a las <b>{turno.Hora:HH:mm} hs</b> con el Dr/a. {turno.Medico.Usuario.NombreCompleto} en la especialidad {turno.Especialidad.Nombre} ha sido confirmado exitosamente.</p>
                 <br>
                 <p>Saludos,<br>El equipo de DocTurno.</p>";
 

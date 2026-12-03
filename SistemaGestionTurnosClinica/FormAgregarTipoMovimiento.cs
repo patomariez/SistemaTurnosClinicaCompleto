@@ -36,6 +36,7 @@ namespace Vista
 
                 ControladoraTiposMovimiento.Instancia.AgregarTipoMovimiento(nombre);
                 MessageBox.Show("Tipo de Movimiento agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtNombre.Clear();
             }
             catch (Exception ex)
             {

@@ -17,7 +17,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormAgendaMedica : Form
     {
         public Turno turnoSeleccionado;
-        int idMedico = Sesion.Instancia.UsuarioLogueado.UsuarioId;
+        int idMedico;
 
         public FormAgendaMedica()
         {
@@ -27,6 +27,16 @@ namespace SistemaGestionTurnosClinica
 
         private void FormAgendaMedica_Load(object sender, EventArgs e)
         {
+            var medico = ControladoraMedicos.Instancia.BuscarMedicoPorIdUsuario(Sesion.Instancia.UsuarioLogueado.UsuarioId);
+
+            if (medico == null)
+            {
+                MessageBox.Show("Debe completar sus datos profesionales de médico antes de consultar la agenda", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+
+            idMedico = medico.PersonaId;
             dtpFecha.Value = DateTime.Now;
             ConfigurarGrilla();
             RefrescarGrilla(idMedico, DateTime.Today);

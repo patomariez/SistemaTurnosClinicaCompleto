@@ -393,9 +393,19 @@ namespace Controladora
                 var repositorioUsuarios = new RepositorioUsuarios(context);
                 var usuario = repositorioUsuarios.BuscarUsuarioPorId(usuarioId);
 
+                if (usuario == null)
+                {
+                    throw new Exception("No se encontró el usuario seleccionado");
+                }
+
                 if (!autenticador.VerificarContraseña(contraseñaActual, usuario.Contraseña))
                 {
                     throw new Exception("La contraseña actual ingresada es incorrecta");
+                }
+
+                if (contraseñaActual == claveNueva)
+                {
+                    throw new Exception("La nueva contraseña debe ser diferente a la contraseña actual");
                 }
 
                 string hashNuevo = autenticador.HashContraseña(claveNueva);

@@ -48,12 +48,20 @@ namespace Controladora
                 foreach (var id in idsAccionesSeleccionadas)
                 {
                     var accion = repositorioAcciones.BuscarAccionPorId(id);
+                    if (accion == null)
+                    {
+                        throw new Exception($"No se encontró la acción seleccionada (ID: {id})");
+                    }
                     grupoNuevo.Acciones.Add(accion);
                 }
 
                 foreach (var id in idsPadresSeleccionados)
                 {
                     var padre = repositorioGrupos.BuscarGrupoPorId(id);
+                    if (padre == null)
+                    {
+                        throw new Exception($"No se encontró el grupo padre seleccionado (ID: {id})");
+                    }
                     padre.Subgrupos.Add(grupoNuevo);
                 }
 
@@ -119,6 +127,10 @@ namespace Controladora
                         foreach (int id in idsNuevosParaAgregar)
                         {
                             var accionNueva = repositorioAcciones.BuscarAccionPorId(id);
+                            if (accionNueva == null)
+                            {
+                                throw new Exception($"No se encontró la acción seleccionada (ID: {id})");
+                            }
                             accionesNuevas.Add(accionNueva);
                         }
 
@@ -142,10 +154,12 @@ namespace Controladora
                     foreach (var idPadreNuevo in idsNuevosPadres)
                     {
                         var padreNuevo = repositorioGrupos.BuscarGrupoPorId(idPadreNuevo);
-                        if (padreNuevo != null)
+                        if (padreNuevo == null)
                         {
-                            padreNuevo.Subgrupos.Add(grupo);
+                            throw new Exception($"No se encontró el grupo padre seleccionado (ID: {idPadreNuevo})");
                         }
+
+                        padreNuevo.Subgrupos.Add(grupo);
                     }
 
                     repositorioGrupos.Modificar(grupo);

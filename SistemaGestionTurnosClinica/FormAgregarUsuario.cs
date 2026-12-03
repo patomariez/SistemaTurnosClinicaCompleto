@@ -24,6 +24,9 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
+                this.Cursor = Cursors.WaitCursor;
+                btnRegistrar.Enabled = false;
+
                 if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
                 {
                     MessageBox.Show("El nombre es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -73,6 +76,11 @@ namespace SistemaGestionTurnosClinica
             catch (Exception ex)
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnRegistrar.Enabled = true;
             }
         }
 

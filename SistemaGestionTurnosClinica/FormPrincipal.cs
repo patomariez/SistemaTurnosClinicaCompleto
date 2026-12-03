@@ -645,6 +645,7 @@ namespace SistemaGestionTurnosClinica
         {
             cerrandoDesdeBoton = true;
             ControladoraUsuarios.Instancia.CerrarSesion();
+            timerVencimiento.Stop();
             this.Close();
         }
 
@@ -740,6 +741,7 @@ namespace SistemaGestionTurnosClinica
             if (respuesta == DialogResult.Yes)
             {
                 ControladoraUsuarios.Instancia.CerrarSesion();
+                timerVencimiento.Stop();
             }
             else if (respuesta == DialogResult.No)
             {

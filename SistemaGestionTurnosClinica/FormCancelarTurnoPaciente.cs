@@ -211,6 +211,9 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
+                this.Cursor = Cursors.WaitCursor;
+                btnCancelarTurno.Enabled = false;
+
                 if (turnoSeleccionado == null)
                 {
                     MessageBox.Show("Recuerde seleccionar un turno de la lista inferior para cancelar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -235,6 +238,11 @@ namespace SistemaGestionTurnosClinica
             catch (Exception ex)
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnCancelarTurno.Enabled = true;
             }
         }
 

@@ -87,6 +87,9 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
+                this.Cursor = Cursors.WaitCursor;
+                btnConfirmarReprogramacion.Enabled = false;
+
                 if (horaSeleccionada == null)
                 {
                     MessageBox.Show("Recuerde seleccionar una hora de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -101,6 +104,11 @@ namespace SistemaGestionTurnosClinica
             catch (Exception ex)
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnConfirmarReprogramacion.Enabled = true;
             }
         }
 

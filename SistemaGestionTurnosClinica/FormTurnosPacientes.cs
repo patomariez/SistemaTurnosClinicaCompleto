@@ -301,20 +301,22 @@ namespace SistemaGestionTurnosClinica
 
         private async void btnConfirmarTurno_Click(object sender, EventArgs e)
         {
-            if (turnoSeleccionado == null)
-            {
-                MessageBox.Show("Recuerde seleccionar un turno de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (turnoSeleccionado.EstadoTurnoId != 1)
-            {
-                MessageBox.Show("Solo se pueden confirmar turnos en estado Pendiente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             try
             {
+                this.Cursor = Cursors.WaitCursor;
+                btnConfirmarTurno.Enabled = false;
+
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId != 1)
+                {
+                    MessageBox.Show("Solo se pueden confirmar turnos en estado Pendiente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 await ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
                 MessageBox.Show("Turno confirmado correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
@@ -323,6 +325,11 @@ namespace SistemaGestionTurnosClinica
             catch (Exception ex)
             {
                 MessageBox.Show("Error al confirmar turno: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnConfirmarTurno.Enabled = true;
             }
         }
     }

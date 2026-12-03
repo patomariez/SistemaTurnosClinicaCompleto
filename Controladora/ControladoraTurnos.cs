@@ -188,6 +188,11 @@ namespace Controladora
                     throw new Exception("No se encontró el turno seleccionado");
                 }
 
+                if (turno.EstadoTurnoId != 1)
+                {
+                    throw new Exception("Solo se pueden cancelar turnos en estado Pendiente");
+                }
+
                 DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
 
                 if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
@@ -368,6 +373,18 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
 
                 Turno turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
+
+                DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
+
+                if (fechaHoraTurno > DateTime.Now)
+                {
+                    throw new Exception("No se puede registrar asistencia ni ausentismo para un turno futuro");
+                }
 
                 turno.RestaurarEstadoDesdeBD();
 

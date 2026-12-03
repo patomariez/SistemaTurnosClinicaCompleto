@@ -44,6 +44,7 @@ namespace Vista
                 int idUsuarioLogueado = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
                 ControladoraUsuarios.Instancia.CambiarContraseña(idUsuarioLogueado, contraseñaActual, contraseñaNueva);
+                MessageBox.Show("Contraseña modificada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
             }

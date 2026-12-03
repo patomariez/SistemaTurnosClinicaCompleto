@@ -121,7 +121,7 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
-            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == pacienteSeleccionado.PersonaId && t.EstadoTurnoId == 1).ToList();
+            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PersonaId);
 
             CargarDataGridTurnos(turnosDelPaciente);
         }
@@ -172,11 +172,8 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaDesde = DateOnly.FromDateTime(dtpFechaDesde.Value);
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
-                var resultados = ControladoraTurnos.Instancia.ListarTurnos()
-                    .Where(t => t.PacienteId == pacienteSeleccionado.PersonaId
-                            && t.Fecha >= fechaDesde
-                            && t.Fecha <= fechaHasta
-                            && t.EstadoTurnoId == 1)
+                var resultados = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PersonaId)
+                    .Where(t => t.Fecha >= fechaDesde && t.Fecha <= fechaHasta)
                     .ToList();
 
                 CargarDataGridTurnos(resultados);

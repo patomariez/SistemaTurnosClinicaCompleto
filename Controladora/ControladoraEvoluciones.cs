@@ -34,19 +34,37 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
                 var repositorioTurnos = new RepositorioTurnos(context);
 
+                Turno turno = repositorioTurnos.BuscarTurnoPorId(evolucion.TurnoId);
+
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno asociado a la evolución");
+                }
+
+                if (turno.Fecha.ToDateTime(turno.Hora) > DateTime.Now)
+                {
+                    throw new InvalidOperationException("No se puede registrar una evolución clínica para un turno futuro");
+                }
+
+                if (repositorioEvoluciones.TurnoTieneEvolucion(evolucion.TurnoId))
+                {
+                    throw new InvalidOperationException("Este turno ya posee una evolución clínica registrada");
+                }
+
                 repositorioEvoluciones.Agregar(evolucion);
 
-                Turno turno = repositorioTurnos.BuscarTurnoPorId(evolucion.TurnoId);
+                turno.EvolucionId = evolucion.EvolucionId;
+                repositorioTurnos.Modificar(turno);
 
                 var auditoria = new AuditoriaTurno
                 {
-                    TurnoId = evolucion.Turno.TurnoId,
-                    PacienteId = evolucion.Turno.PacienteId,
-                    MedicoId = evolucion.Turno.MedicoId,
-                    EspecialidadId = evolucion.Turno.EspecialidadId,
-                    Fecha = evolucion.Turno.Fecha,
-                    Hora = evolucion.Turno.Hora,
-                    EstadoTurnoId = evolucion.Turno.EstadoTurnoId,
+                    TurnoId = turno.TurnoId,
+                    PacienteId = turno.PacienteId,
+                    MedicoId = turno.MedicoId,
+                    EspecialidadId = turno.EspecialidadId,
+                    Fecha = turno.Fecha,
+                    Hora = turno.Hora,
+                    EstadoTurnoId = turno.EstadoTurnoId,
                     EvolucionId = evolucion.EvolucionId,
                     UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
                     FechaMovimientoAuditoria = DateTime.Now,

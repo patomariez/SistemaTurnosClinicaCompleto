@@ -81,6 +81,11 @@ namespace Controladora
                     var repositorioPacientes = new RepositorioPacientes(context);
                     var repositorioTurnos = new RepositorioTurnos(context);
 
+                    if (idEstado == 2 && Sesion.Instancia.UsuarioLogueado != null && Sesion.Instancia.UsuarioLogueado.UsuarioId == usuarioId)
+                    {
+                        throw new Exception("No puede pasar su propio usuario a estado Inactivo mientras tiene la sesión activa");
+                    }
+
                     var medico = repositorioMedicos.BuscarMedicoPorIdUsuario(usuarioId);
 
                     if (medico != null && repositorioTurnos.MedicoTieneTurnosActivos(medico.PersonaId))
@@ -173,7 +178,8 @@ namespace Controladora
                 {
                     repositorioMedicos.Eliminar(medico);
                 }
-                else if (paciente != null)
+
+                if (paciente != null)
                 {
                     repositorioPacientes.Eliminar(paciente);
                 }
@@ -209,6 +215,30 @@ namespace Controladora
             }
         }
 
+        public bool UsuarioTieneTurnosActivos(int idUsuario)
+        {
+            using (var context = new Context())
+            {
+                var repositorioMedicos = new RepositorioMedicos(context);
+                var repositorioPacientes = new RepositorioPacientes(context);
+                var repositorioTurnos = new RepositorioTurnos(context);
+
+                var medico = repositorioMedicos.BuscarMedicoPorIdUsuario(idUsuario);
+                if (medico != null && repositorioTurnos.MedicoTieneTurnosActivos(medico.PersonaId))
+                {
+                    return true;
+                }
+
+                var paciente = repositorioPacientes.BuscarPacientePorIdUsuario(idUsuario);
+                if (paciente != null && repositorioTurnos.PacienteTieneTurnosActivos(paciente.PersonaId))
+                {
+                    return true;
+                }
+
+                return false;
+            }
+        }
+
         public void GuardarGruposUsuario(int idUsuario, List<int> idsGrupos)
         {
             using (var context = new Context())
@@ -218,7 +248,11 @@ namespace Controladora
 
                 var usuario = repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
 
-                if (usuario != null)
+                if (usuario == null)
+                {
+                    throw new Exception("No se encontró el usuario seleccionado");
+                }
+                else
                 {
                     usuario.Grupos.Clear();
 
@@ -235,7 +269,6 @@ namespace Controladora
                     repositorioUsuarios.Modificar(usuario);
                 }
             }
-
         }
 
         public void GuardarAccionesUsuario(int idUsuario, List<int> idsAcciones)
@@ -284,7 +317,8 @@ namespace Controladora
 
                     foreach (var grupo in usuario.Grupos.Where(g => g.EstadoGrupoId == 1))
                     {
-                        ArmarRamasComposite(grupo);
+                        var idsGruposVisitados = new HashSet<int>();
+                        ArmarRamasComposite(grupo, context, idsGruposVisitados);
                         usuario.Permisos.Add(grupo);
                     }
                 }
@@ -292,26 +326,30 @@ namespace Controladora
             }
         }
 
-        private void ArmarRamasComposite(Grupo grupo)
+        private void ArmarRamasComposite(Grupo grupo, Context context, HashSet<int> idsGruposVisitados = null)
         {
-            using (var context = new Context())
+            if (idsGruposVisitados.Contains(grupo.GrupoId))
             {
-                var repositorioGrupos = new RepositorioGrupos(context);
+                return;
+            }
 
-                grupo.Hijos.Clear();
+            idsGruposVisitados.Add(grupo.GrupoId);
 
-                foreach (var accion in grupo.Acciones)
-                {
-                    grupo.AgregarHijo(accion);
-                }
+            var repositorioGrupos = new RepositorioGrupos(context);
 
-                var gruposPadres = repositorioGrupos.ObtenerPadresDeGrupo(grupo.GrupoId);
+            grupo.Hijos.Clear();
 
-                foreach (var padre in gruposPadres.Where(p => p.EstadoGrupoId == 1))
-                {
-                    ArmarRamasComposite(padre);
-                    grupo.AgregarHijo(padre);
-                }
+            foreach (var accion in grupo.Acciones)
+            {
+                grupo.AgregarHijo(accion);
+            }
+
+            var gruposPadres = repositorioGrupos.ObtenerPadresDeGrupo(grupo.GrupoId);
+
+            foreach (var padre in gruposPadres.Where(p => p.EstadoGrupoId == 1))
+            {
+                ArmarRamasComposite(padre, context, idsGruposVisitados);
+                grupo.AgregarHijo(padre);
             }
         }
 
@@ -322,29 +360,29 @@ namespace Controladora
                 var repositorioUsuarios = new RepositorioUsuarios(context);
                 Usuario usuarioLogueado = BuscarUsuarioConPerfilYAcciones(nombreUsuario);
 
+                if (usuarioLogueado == null || !BCrypt.Net.BCrypt.Verify(claveIngresada, usuarioLogueado.Contraseña))
+                {
+                    return null;
+                }
+
                 if (usuarioLogueado.EstadoUsuarioId != 1)
                 {
                     throw new Exception("El usuario se encuentra inactivo. Comuníquese con el administrador");
                 }
 
-                if (usuarioLogueado != null && BCrypt.Net.BCrypt.Verify(claveIngresada, usuarioLogueado.Contraseña))
+                Sesion.Instancia.IniciarSesion(usuarioLogueado);
+
+                var login = new BitacoraSesion
                 {
-                    Sesion.Instancia.IniciarSesion(usuarioLogueado);
+                    UsuarioId = usuarioLogueado.UsuarioId,
+                    FechaMovimiento = DateTime.Now,
+                    TipoMovimientoId = 4
+                };
 
-                    var login = new BitacoraSesion
-                    {
-                        UsuarioId = usuarioLogueado.UsuarioId,
-                        FechaMovimiento = DateTime.Now,
-                        TipoMovimientoId = 4
-                    };
+                var repositorioBitacora = new RepositorioBitacoras(context);
+                repositorioBitacora.Agregar(login);
 
-                    var repositorioBitacora = new RepositorioBitacoras(context);
-                    repositorioBitacora.Agregar(login);
-
-                    return usuarioLogueado;
-                }
-
-                return null;
+                return usuarioLogueado;
             }
         }
 
@@ -369,7 +407,7 @@ namespace Controladora
             }
         }
 
-        public void RecuperarContraseña(string nombreUsuario, string mailUsuario)
+        public async Task RecuperarContraseña(string nombreUsuario, string mailUsuario)
         {
             using (var context = new Context())
             {
@@ -381,11 +419,16 @@ namespace Controladora
                     throw new Exception("Los datos ingresados no coinciden con los registros");
                 }
 
+                if (usuario.EstadoUsuarioId != 1)
+                {
+                    throw new Exception("El usuario se encuentra inactivo. Comuníquese con el administrador");
+                }
+
                 string nuevaContraseña = autenticador.GenerarContraseñaTemporal();
                 usuario.Contraseña = BCrypt.Net.BCrypt.HashPassword(nuevaContraseña);
 
                 repositorioUsuarios.Modificar(usuario);
-                servicioMail.EnviarEmailRecuperacion(usuario.Mail, nuevaContraseña);
+                await servicioMail.EnviarEmailRecuperacion(usuario.Mail, nuevaContraseña);
             }
         }
 

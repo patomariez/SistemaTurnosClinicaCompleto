@@ -118,25 +118,6 @@ namespace SistemaGestionTurnosClinica
                     }
 
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-
-                    bool esAutoInactivacion = (Sesion.Instancia.UsuarioLogueado != null && usuarioSeleccionado.UsuarioId == Sesion.Instancia.UsuarioLogueado.UsuarioId && idEstado == 2);
-
-                    if (esAutoInactivacion)
-                    {
-                        DialogResult respuesta = MessageBox.Show(
-                            "Está a punto de cambiar su propio usuario a estado Inválido\n\n" +
-                            "Si continúa, su sesión se cerrará inmediatamente y no podrá volver a ingresar hasta que otro administrador lo reactive\n\n" +
-                            "¿Desea continuar de todas formas?",
-                            "Advertencia de Auto-inactivación",
-                            MessageBoxButtons.YesNo,
-                            MessageBoxIcon.Warning);
-
-                        if (respuesta == DialogResult.No)
-                        {
-                            return;
-                        }
-                    }
-
                     string usuario = txtUsuario.Text;
                     string nombre = txtNombre.Text;
                     string apellido = txtApellido.Text;
@@ -145,13 +126,6 @@ namespace SistemaGestionTurnosClinica
 
                     ControladoraUsuarios.Instancia.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, nombre, apellido, mail, telefono, idEstado);
                     MessageBox.Show("Usuario modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    if (esAutoInactivacion)
-                    {
-                        ControladoraUsuarios.Instancia.CerrarSesion();
-                        Application.Restart();
-                        return;
-                    }
 
                     txtUsuario.Clear();
                     txtTelefono.Clear();

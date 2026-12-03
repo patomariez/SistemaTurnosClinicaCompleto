@@ -57,7 +57,7 @@ namespace SistemaGestionTurnosClinica
                     dgv.AllowUserToResizeRows = false;
                     dgv.AllowUserToAddRows = false;
                     dgv.AllowUserToDeleteRows = false;
-                    dgv.ReadOnly = true;
+                    //dgv.ReadOnly = true;
                     dgv.MultiSelect = false;
                     dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
                 }

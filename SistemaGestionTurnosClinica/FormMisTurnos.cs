@@ -17,7 +17,7 @@ namespace SistemaGestionTurnosClinica
     public partial class FormMisTurnos : Form
     {
         public Turno turnoSeleccionado;
-        int? idPacienteActual;
+        int idPacienteActual;
 
         public FormMisTurnos()
         {
@@ -85,7 +85,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrilla()
         {
-            var misTurnos = ControladoraTurnos.Instancia.ListarTurnos().Where(t => t.PacienteId == idPacienteActual && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2)).ToList();
+            var misTurnos = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(idPacienteActual);
             CargarDataGrid(misTurnos);
         }
 

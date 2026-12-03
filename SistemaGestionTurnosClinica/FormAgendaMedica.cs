@@ -103,24 +103,32 @@ namespace SistemaGestionTurnosClinica
 
         private void btnMarcarAtendido_Click(object sender, EventArgs e)
         {
-            if (turnoSeleccionado == null)
-            {
-                MessageBox.Show("Recuerde seleccionar un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            else if (turnoSeleccionado.EstadoTurnoId == 1)
-            {
-                MessageBox.Show("Solo se puede atender un turno si fue confirmado previamente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-            else if (turnoSeleccionado.EstadoTurnoId == 3 || turnoSeleccionado.EstadoTurnoId == 4)
-            {
-                MessageBox.Show("El turno seleccionado ya fue atendido o el paciente se ausentó", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             try
             {
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                else if (turnoSeleccionado.EstadoTurnoId == 1)
+                {
+                    MessageBox.Show("Solo se puede atender un turno si fue confirmado previamente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                else if (turnoSeleccionado.EstadoTurnoId == 3 || turnoSeleccionado.EstadoTurnoId == 4)
+                {
+                    MessageBox.Show("El turno seleccionado ya fue atendido o el paciente se ausentó", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DateTime fechaHoraTurno = turnoSeleccionado.Fecha.ToDateTime(turnoSeleccionado.Hora);
+
+                if (fechaHoraTurno > DateTime.Now)
+                {
+                    MessageBox.Show("No se puede atender un turno futuro", "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 var formularioAtencion = new FormHistoriaClinica(turnoSeleccionado.TurnoId);
                 formularioAtencion.ShowDialog();
 

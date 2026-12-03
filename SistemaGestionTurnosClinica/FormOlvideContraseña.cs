@@ -19,23 +19,23 @@ namespace SistemaGestionTurnosClinica
             GestorDeEstilo.AplicarEstiloMedico(this);
         }
 
-        private void btnAceptar_Click(object sender, EventArgs e)
+        private async void btnAceptar_Click(object sender, EventArgs e)
         {
-            string usuario = txtUsuario.Text.Trim();
-            string email = txtEmail.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(email))
-            {
-                MessageBox.Show("Debe ingresar su usuario y correo electrónico", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             try
             {
                 this.Cursor = Cursors.WaitCursor;
+                btnAceptar.Enabled = false;
 
-                ControladoraUsuarios.Instancia.RecuperarContraseña(usuario, email);
-                this.Cursor = Cursors.Default;
+                string usuario = txtUsuario.Text.Trim();
+                string email = txtEmail.Text.Trim();
+
+                if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(email))
+                {
+                    MessageBox.Show("Debe ingresar su usuario y correo electrónico", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                await ControladoraUsuarios.Instancia.RecuperarContraseña(usuario, email);
 
                 MessageBox.Show("Si los datos son correctos, se ha enviado una nueva contraseña a su correo", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
@@ -43,6 +43,11 @@ namespace SistemaGestionTurnosClinica
             catch (Exception ex)
             {
                 MessageBox.Show($"Error: {ex.Message}", "Error al recuperar", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnAceptar.Enabled = true;
             }
         }
 

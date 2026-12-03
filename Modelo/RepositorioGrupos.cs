@@ -104,8 +104,8 @@ namespace Modelo
                 gruposVisitados.Add(idActual);
 
                 var grupo = context.Grupos
-                                   .Include(g => g.Acciones)
-                                   .FirstOrDefault(g => g.GrupoId == idActual);
+                    .Include(g => g.Acciones)
+                    .FirstOrDefault(g => g.GrupoId == idActual);
 
                 if (grupo != null)
                 {
@@ -118,9 +118,9 @@ namespace Modelo
                     }
 
                     var idsPadres = context.Grupos
-                                           .Where(p => p.Subgrupos.Any(s => s.GrupoId == idActual))
-                                           .Select(p => p.GrupoId)
-                                           .ToList();
+                        .Where(p => p.Subgrupos.Any(s => s.GrupoId == idActual))
+                        .Select(p => p.GrupoId)
+                        .ToList();
 
                     foreach (var idPadre in idsPadres)
                     {
@@ -138,8 +138,8 @@ namespace Modelo
             var colaGrupos = new Queue<int>();
 
             var grupoInicial = context.Grupos
-                                      .Include(g => g.Subgrupos)
-                                      .FirstOrDefault(g => g.GrupoId == idGrupoBase);
+                .Include(g => g.Subgrupos)
+                .FirstOrDefault(g => g.GrupoId == idGrupoBase);
 
             if (grupoInicial != null)
             {
@@ -158,8 +158,8 @@ namespace Modelo
                 idsDescendientes.Add(idActual);
 
                 var grupo = context.Grupos
-                                   .Include(g => g.Subgrupos)
-                                   .FirstOrDefault(g => g.GrupoId == idActual);
+                    .Include(g => g.Subgrupos)
+                    .FirstOrDefault(g => g.GrupoId == idActual);
 
                 if (grupo != null)
                 {

@@ -160,8 +160,7 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
-            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnos()
-                .Where(t => t.PacienteId == pacienteSeleccionado.PersonaId && t.EstadoTurnoId != 5).ToList();
+            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PersonaId);
 
             CargarDataGridTurnos(turnosDelPaciente);
         }
@@ -253,9 +252,16 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvPacientes_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvTurnos.Rows[e.RowIndex].DataBoundItem is Turno turno)
+            if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
             {
-                turnoSeleccionado = turno;
+                pacienteSeleccionado = paciente;
+                txtNombre.Text = paciente.Usuario.Nombre;
+                txtApellido.Text = paciente.Usuario.Apellido;
+                txtMail.Text = paciente.Usuario.Mail;
+                txtUsuario.Text = paciente.Usuario.NombreUsuario;
+                txtTelefono.Text = paciente.Usuario.Telefono.ToString();
+                turnoSeleccionado = null;
+                RefrescarGrillaTurnos();
             }
         }
 

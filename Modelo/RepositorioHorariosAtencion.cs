@@ -61,9 +61,12 @@ namespace Modelo
               .FirstOrDefault(h => h.HorarioAtencionId == id);
         }
 
-        public HorarioAtencion ObtenerHorarioPorMedicoYDia(int idMedico, string dia)
+        public List<HorarioAtencion> ObtenerHorarioPorMedicoYDia(int idMedico, string dia)
         {
-            return context.Horarios_Atencion.FirstOrDefault(h => h.MedicoId == idMedico && h.Dia == dia);
+            return context.Horarios_Atencion
+                .Where(h => h.MedicoId == idMedico && h.Dia == dia)
+                .OrderBy(h => h.HoraInicio)
+                .ToList();
         }
 
         public bool MedicoTieneHorarios(int medicoId)

@@ -33,6 +33,12 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
+                if ((horaFin - horaInicio).TotalMinutes < 15)
+                {
+                    MessageBox.Show("El horario de atención debe durar al menos 15 minutos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 ControladoraHorariosAtencion.Instancia.AgregarHorario(idMedico, dia, horaInicio, horaFin);
                 MessageBox.Show("Horario agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

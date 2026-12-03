@@ -64,7 +64,7 @@ namespace Modelo
 
         public bool PlanRepetido(Plan plan)
         {
-            return context.Planes.Any(p => p.Nombre.Trim().ToLower() == plan.Nombre.Trim().ToLower() && p.PlanId != plan.PlanId);
+            return context.Planes.Any(p => p.Nombre.Trim().ToLower() == plan.Nombre.Trim().ToLower() && p.PlanId != plan.PlanId && p.EmpresaId == plan.EmpresaId);
         }
 
     }

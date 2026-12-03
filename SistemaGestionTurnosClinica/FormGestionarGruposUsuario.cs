@@ -110,6 +110,21 @@ namespace SistemaGestionTurnosClinica
                     idsGruposSeleccionados.Add(grupo.GrupoId);
                 }
 
+                bool seQuitaronGrupos = usuarioSeleccionado.Grupos.Any(g => !idsGruposSeleccionados.Contains(g.GrupoId));
+
+                if (seQuitaronGrupos && ControladoraUsuarios.Instancia.UsuarioTieneTurnosActivos(usuarioSeleccionado.UsuarioId))
+                {
+                    DialogResult confirmacion = MessageBox.Show(
+                        "Este usuario posee un perfil clínico con turnos pendientes o confirmados.\n\n" +
+                        "Quitarle grupos restringirá su acceso a las pantallas del sistema, pero sus turnos seguirán vigentes en la agenda.\n\n" +
+                        "¿Desea guardar los cambios de todas formas?", "Advertencia de Permisos", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+                    if (confirmacion == DialogResult.No)
+                    {
+                        return;
+                    }
+                }
+
                 ControladoraUsuarios.Instancia.GuardarGruposUsuario(usuarioSeleccionado.UsuarioId, idsGruposSeleccionados);
                 MessageBox.Show("Grupos actualizados correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

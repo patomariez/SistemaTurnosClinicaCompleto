@@ -97,12 +97,12 @@ namespace Controladora
                 // Defino las franjas horarias
                 var franjasBase = new List<(int Orden, string Nombre)>
                 {
-                    (1, "08:00 - 10:00"),
+                    (1, "Antes de 10:00"),
                     (2, "10:00 - 12:00"),
                     (3, "12:00 - 14:00"),
                     (4, "14:00 - 16:00"),
                     (5, "16:00 - 18:00"),
-                    (6, "18:00 - 20:00")
+                    (6, "18:00 en adelante")
                 };
 
                 var resultado = new List<ReporteFranjaHorariaDTO>();
@@ -124,7 +124,7 @@ namespace Controladora
 
                     double efectividad = turnosNoCancelados > 0 ? Math.Round((double)atendidos / turnosNoCancelados * 100, 1) : 0;
 
-                    double ausentismo = total > 0 ? Math.Round((double)ausentes / total * 100, 1) : 0;
+                    double ausentismo = turnosNoCancelados > 0 ? Math.Round((double)ausentes / turnosNoCancelados * 100, 1) : 0;
 
                     resultado.Add(new ReporteFranjaHorariaDTO
                     {

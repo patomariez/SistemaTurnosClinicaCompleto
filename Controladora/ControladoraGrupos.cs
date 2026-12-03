@@ -78,6 +78,8 @@ namespace Controladora
                 }
                 else
                 {
+                    grupo.Nombre = nombre;
+
                     var grupoRepetido = repositorioGrupos.GrupoRepetido(grupo);
 
                     if (grupoRepetido)
@@ -96,7 +98,6 @@ namespace Controladora
                         throw new Exception("No se puede asignar un subgrupo descendiente como grupo padre, ya que generaría una referencia circular");
                     }
 
-                    grupo.Nombre = nombre;  
                     grupo.Descripcion = descripcion;
                     grupo.EstadoGrupoId = idEstado;
 

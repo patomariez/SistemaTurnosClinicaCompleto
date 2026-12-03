@@ -53,7 +53,7 @@ namespace Controladora
                         }
                     }
 
-                    bool matriculaRepetida = repositorioMedicos.MatriculaRepetida(medicoExistente);
+                    bool matriculaRepetida = repositorioMedicos.MatriculaRepetida(medicoNuevo);
                     if (matriculaRepetida)
                     {
                         throw new Exception($"La matrícula N° {matricula} ya se encuentra registrada en otro médico");

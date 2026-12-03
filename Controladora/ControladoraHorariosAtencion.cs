@@ -32,6 +32,11 @@ namespace Controladora
             {
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
 
+                if (horaInicio >= horaFin)
+                {
+                    throw new Exception("La hora de inicio debe ser anterior a la hora de fin");
+                }
+
                 HorarioAtencion horarioNuevo = new HorarioAtencion();
                 horarioNuevo.MedicoId = idMedico;
                 horarioNuevo.Dia = dia;

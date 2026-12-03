@@ -290,10 +290,16 @@ namespace Vista
                 sfd.Filter = "Archivo PDF (*.pdf)|*.pdf";
                 sfd.Title = "Exportar documento clínico";
 
+                int numeroDocumento = dgvDocumentosHistoricos.CurrentRow.Index + 1;
+
                 if (documento is Receta)
-                    sfd.FileName = $"Receta_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
+                {
+                    sfd.FileName = $"Receta_{DateTime.Now:yyyyMMdd-HHmm}_{_nombrePacienteArchivo}_{numeroDocumento}.pdf";
+                }
                 else if (documento is Certificado)
-                    sfd.FileName = $"Certificado_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
+                {
+                    sfd.FileName = $"Certificado_{DateTime.Now:yyyyMMdd-HHmm}_{_nombrePacienteArchivo}_{numeroDocumento}.pdf";
+                }
 
                 if (sfd.ShowDialog() == DialogResult.OK)
                 {
@@ -495,8 +501,6 @@ namespace Vista
                     return;
                 }
 
-                ControladoraTurnos.Instancia.MarcarAsistencia(_idTurnoSeleccionado, true);
-
                 var nuevaEvolucion = new Evolucion
                 {
                     TurnoId = _idTurnoSeleccionado,
@@ -508,6 +512,7 @@ namespace Vista
                     Certificados = certificadosTemporales
                 };
                 ControladoraEvoluciones.Instancia.AgregarEvolucion(nuevaEvolucion);
+                ControladoraTurnos.Instancia.MarcarAsistencia(_idTurnoSeleccionado, true);
 
                 MessageBox.Show("Atención clínica registrada correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

@@ -23,13 +23,13 @@ namespace Modelo
             context.SaveChanges();
         }
 
-        public Evolucion BuscarEvolucionPorId(int id)
+        public Evolucion BuscarEvolucionPorId(int idEvolucion)
         {
             return context.Evoluciones
                 .Include(e => e.Turno)
                 .Include(e => e.Recetas)
                 .Include(e => e.Certificados)
-                .FirstOrDefault(e => e.EvolucionId == id);
+                .FirstOrDefault(e => e.EvolucionId == idEvolucion);
         }
 
         public List<Evolucion> ObtenerEvolucionesPorIdPaciente(int idPaciente)
@@ -40,6 +40,11 @@ namespace Modelo
                     .Include(e => e.Certificados)
                     .Where(e => e.Turno.Paciente.PersonaId == idPaciente)
                     .ToList();
+        }
+
+        public bool TurnoTieneEvolucion(int idTurno)
+        {
+            return context.Evoluciones.Any(e => e.TurnoId == idTurno);
         }
     }
 }

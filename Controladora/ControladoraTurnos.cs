@@ -38,16 +38,43 @@ namespace Controladora
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
 
+                var paciente = new RepositorioPacientes(context).BuscarPacientePorId(idPaciente);
+
+                if (paciente == null || paciente.Usuario.EstadoUsuarioId != 1)
+                {
+                    throw new Exception("El paciente seleccionado no existe o se encuentra inactivo");
+                }
+
+                var medico = new RepositorioMedicos(context).BuscarMedicoPorId(idMedico);
+
+                if (medico == null || medico.Usuario.EstadoUsuarioId != 1)
+                {
+                    throw new Exception("El médico seleccionado no existe o se encuentra inactivo");
+                }
+
+                var especialidad = new RepositorioEspecialidades(context).BuscarEspecialidadPorId(idEspecialidad);
+
+                if (especialidad == null || especialidad.EstadoEspecialidadId != 1)
+                {
+                    throw new Exception("La especialidad seleccionada no existe o se encuentra inactiva");
+                }
+
+                if (!medico.Especialidades.Any(e => e.EspecialidadId == idEspecialidad))
+                {
+                    throw new Exception("El médico seleccionado no atiende la especialidad indicada");
+                }
+
                 if (fecha.ToDateTime(hora) <= DateTime.Now)
                 {
                     throw new InvalidOperationException("No se puede registrar un turno en una fecha u hora anterior a la actual");
                 }
 
-                // 2. Validar que el médico atienda ese día y en esa franja horaria
                 string diaTexto = TraducirDiaSemana(fecha.DayOfWeek);
-                var horarioAtencion = repositorioHorarios.ObtenerHorarioPorMedicoYDia(idMedico, diaTexto);
+                var horariosAtencion = repositorioHorarios.ObtenerHorarioPorMedicoYDia(idMedico, diaTexto);
 
-                if (horarioAtencion == null || hora < horarioAtencion.HoraInicio || hora >= horarioAtencion.HoraFin)
+                bool atiendeEnEsaHora = horariosAtencion.Any(h => hora >= h.HoraInicio && hora < h.HoraFin);
+
+                if (!atiendeEnEsaHora)
                 {
                     throw new InvalidOperationException("El médico seleccionado no atiende en el día u horario elegido");
                 }
@@ -131,11 +158,13 @@ namespace Controladora
                 }
 
                 string diaTexto = TraducirDiaSemana(fecha.DayOfWeek);
-                var horarioAtencion = repositorioHorarios.ObtenerHorarioPorMedicoYDia(turnoExistente.MedicoId, diaTexto);
+                var horariosAtencion = repositorioHorarios.ObtenerHorarioPorMedicoYDia(turnoExistente.MedicoId, diaTexto);
 
-                if (horarioAtencion == null || hora < horarioAtencion.HoraInicio || hora >= horarioAtencion.HoraFin)
+                bool atiendeEnEsaHora = horariosAtencion.Any(h => hora >= h.HoraInicio && hora < h.HoraFin);
+
+                if (!atiendeEnEsaHora)
                 {
-                    throw new InvalidOperationException("El médico no atiende en el nuevo día u horario seleccionado");
+                    throw new InvalidOperationException("El médico seleccionado no atiende en el día u horario elegido");
                 }
 
                 if (repositorioTurnos.MedicoTieneTurnoEnFechaYHora(turnoExistente.MedicoId, fecha, hora, idTurno))
@@ -239,28 +268,29 @@ namespace Controladora
 
                 string diaTexto = TraducirDiaSemana(fechaElegida.DayOfWeek);
 
-                var horarioAtencion = repositorioHorariosAtencion.ObtenerHorarioPorMedicoYDia(idMedico, diaTexto);
+                var horariosAtencion = repositorioHorariosAtencion.ObtenerHorarioPorMedicoYDia(idMedico, diaTexto);
 
-                if (horarioAtencion == null)
+                if (!horariosAtencion.Any())
                 {
                     return horariosDisponibles;
                 }
 
                 var horasOcupadas = repositorioTurnos.ObtenerHorasOcupadas(idMedico, fechaElegida);
 
-                TimeOnly horaActual = horarioAtencion.HoraInicio;
-                TimeOnly horaFin = horarioAtencion.HoraFin;
-
-                while (horaActual < horaFin)
+                foreach (var franja in horariosAtencion)
                 {
-                    bool esHorarioPasadoHoy = (fechaElegida == DateOnly.FromDateTime(DateTime.Now) && horaActual <= TimeOnly.FromDateTime(DateTime.Now));
-
-                    if (!horasOcupadas.Contains(horaActual) && !esHorarioPasadoHoy)
+                    TimeOnly horaActual = franja.HoraInicio;
+                    while (horaActual < franja.HoraFin)
                     {
-                        horariosDisponibles.Add(horaActual);
-                    }
+                        bool esHorarioPasadoHoy = (fechaElegida == DateOnly.FromDateTime(DateTime.Now) && horaActual <= TimeOnly.FromDateTime(DateTime.Now));
 
-                    horaActual = horaActual.AddMinutes(15);
+                        if (!horasOcupadas.Contains(horaActual) && !esHorarioPasadoHoy)
+                        {
+                            horariosDisponibles.Add(horaActual);
+                        }
+
+                        horaActual = horaActual.AddMinutes(15);
+                    }
                 }
 
                 return horariosDisponibles;
@@ -288,6 +318,15 @@ namespace Controladora
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
                 return repositorioTurnos.Listar();
+            }
+        }
+
+        public List<Turno> ListarTurnosPendientesPorPaciente(int idPaciente)
+        {
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                return repositorioTurnos.ListarTurnosPendientesPorPaciente(idPaciente);
             }
         }
 
@@ -329,6 +368,11 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
 
                 var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
 
                 DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
 

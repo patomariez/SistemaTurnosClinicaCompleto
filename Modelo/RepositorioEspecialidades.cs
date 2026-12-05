@@ -58,6 +58,11 @@ namespace Modelo
             return context.Especialidades.Any(e => e.Nombre.Trim().ToLower() == especialidad.Nombre.Trim().ToLower() && e.EspecialidadId != especialidad.EspecialidadId);
         }
 
+        public bool EstadoEspecialidadEnUso(int idEstadoEspecialidad)
+        {
+            return context.Especialidades.Any(e => e.EstadoEspecialidadId == idEstadoEspecialidad);
+        }
+
         public Especialidad BuscarEspecialidadPorId(int id)
         {
             return context.Especialidades.Find(id);

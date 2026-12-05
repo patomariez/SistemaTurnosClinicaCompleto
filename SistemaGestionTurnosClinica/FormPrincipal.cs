@@ -139,102 +139,6 @@ namespace SistemaGestionTurnosClinica
             return esVisible;
         }
 
-        /*private void AplicarSeguridad()
-        {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-
-            if (usuario == null) return;
-
-            foreach (ToolStripItem menuPrincipal in menuStrip1.Items)
-            {
-                if (menuPrincipal is ToolStripMenuItem menuDesplegable)
-                {
-                    bool tieneAlMenosUnaOpcionVisible = false;
-
-                    foreach (ToolStripItem subOpcion in menuDesplegable.DropDownItems)
-                    {
-                        if (subOpcion is ToolStripSeparator) continue;
-
-                        bool opcionHabilitada = false;
-
-                        if (subOpcion.Tag != null && !string.IsNullOrWhiteSpace(subOpcion.Tag.ToString()))
-                        {
-                            string nombrePermiso = subOpcion.Tag.ToString().Trim();
-                            opcionHabilitada = usuario.TieneAcceso(nombrePermiso);
-                        }
-
-                        subOpcion.Visible = opcionHabilitada;
-
-                        if (opcionHabilitada)
-                        {
-                            tieneAlMenosUnaOpcionVisible = true;
-                        }
-                    }
-
-                    menuDesplegable.Visible = tieneAlMenosUnaOpcionVisible;
-                }
-            }
-        }*/
-
-        /*private void AplicarSeguridad()
-        {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-            if (usuario == null) return;
-
-            // Llamamos al método mágico pasándole todos los ítems del menú principal
-            FiltrarMenuPorPermisos(menuStrip1.Items, usuario);
-        }*/
-
-        // Este es el método recursivo nuevo
-        /*private void FiltrarMenuPorPermisos(ToolStripItemCollection items, Usuario usuario)
-        {
-            foreach (ToolStripItem item in items)
-            {
-                if (item is ToolStripSeparator) continue;
-
-                if (item is ToolStripMenuItem menuItem)
-                {
-                    // 1. ¿Tiene submenús adentro?
-                    if (menuItem.HasDropDownItems)
-                    {
-                        // Se llama a sí mismo para revisar los hijos primero
-                        FiltrarMenuPorPermisos(menuItem.DropDownItems, usuario);
-
-                        // Después de revisar los hijos, se fija si quedó al menos uno visible
-                        bool tieneHijosVisibles = false;
-                        foreach (ToolStripItem hijo in menuItem.DropDownItems)
-                        {
-                            if (hijo.Visible && !(hijo is ToolStripSeparator))
-                            {
-                                tieneHijosVisibles = true;
-                                break;
-                            }
-                        }
-
-                        // Ocultamos o mostramos el menú padre dependiendo de sus hijos
-                        menuItem.Visible = tieneHijosVisibles;
-                    }
-                    // 2. Es un botón final sin submenús
-                    else
-                    {
-                        // Verificamos si TIENE un Tag escrito en el diseñador
-                        if (menuItem.Tag != null && !string.IsNullOrWhiteSpace(menuItem.Tag.ToString()))
-                        {
-                            string nombrePermiso = menuItem.Tag.ToString().Trim();
-                            menuItem.Visible = usuario.TieneAcceso(nombrePermiso);
-                        }
-                        else
-                        {
-                            // ¡EL FIX! 
-                            // Si no tiene Tag, asumimos que es de acceso público o que 
-                            // lo vas a manejar manualmente en el Load. No lo ocultamos.
-                            menuItem.Visible = true;
-                        }
-                    }
-                }
-            }
-        }*/
-
         private void agregarToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var formularioAgregarUsuario = new FormAgregarUsuario();
@@ -760,6 +664,60 @@ namespace SistemaGestionTurnosClinica
             {
                 timerVencimiento.Start();
             }
+        }
+
+        private void agregarToolStripMenuItem11_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarEstadoUsuario = new FormAgregarEstadoUsuario();
+            formularioAgregarEstadoUsuario.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem12_Click(object sender, EventArgs e)
+        {
+            var formularioModificarEstadoUsuario = new FormModificarEstadoUsuario();
+            formularioModificarEstadoUsuario.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem13_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarEstadoUsuario = new FormEliminarEstadoUsuario();
+            formularioEliminarEstadoUsuario.ShowDialog();
+        }
+
+        private void agregarToolStripMenuItem12_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarEstadoGrupo = new FormAgregarEstadoGrupo();
+            formularioAgregarEstadoGrupo.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem13_Click(object sender, EventArgs e)
+        {
+            var formularioModificarEstadoGrupo = new FormModificarEstadoGrupo();
+            formularioModificarEstadoGrupo.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem14_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarEstadoGrupo = new FormEliminarEstadoGrupo();
+            formularioEliminarEstadoGrupo.ShowDialog();
+        }
+
+        private void agregarToolStripMenuItem13_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarEstadoEspecialidad = new FormAgregarEstadoEspecialidad();
+            formularioAgregarEstadoEspecialidad.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem14_Click(object sender, EventArgs e)
+        {
+            var formularioModificarEstadoEspecialidad = new FormModificarEstadoEspecialidad();
+            formularioModificarEstadoEspecialidad.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem15_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarEstadoEspecialidad = new FormEliminarEstadoEspecialidad();
+            formularioEliminarEstadoEspecialidad .ShowDialog();
         }
     }
 }

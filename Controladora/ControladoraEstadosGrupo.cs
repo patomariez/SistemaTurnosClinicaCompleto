@@ -1,4 +1,5 @@
-﻿using Entidades.Seguridad;
+﻿using Entidades.Core;
+using Entidades.Seguridad;
 using Modelo;
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,80 @@ namespace Controladora
                 }
 
                 return instancia;
+            }
+        }
+
+        public void AgregarEstadoGrupo(string nombre)
+        {
+            using (var context = new Context())
+            {
+                var repositorioEstadosGrupo = new RepositorioEstadosGrupo(context);
+
+                string nombreEstado = nombre.Trim();
+
+                EstadoGrupo nuevoEstado = new EstadoGrupo();
+                nuevoEstado.Nombre = nombreEstado;
+
+                if (repositorioEstadosGrupo.EstadoGrupoRepetido(nuevoEstado))
+                {
+                    throw new Exception($"Ya existe un estado de grupo registrado con el nombre '{nombreEstado}'");
+                }
+
+                repositorioEstadosGrupo.Agregar(nuevoEstado);
+            }
+        }
+
+        public void ModificarEstadoGrupo(int idEstadoGrupo, string nombre)
+        {
+            using (var context = new Context())
+            {
+                var repositorioEstadosGrupo = new RepositorioEstadosGrupo(context);
+
+                var existente = repositorioEstadosGrupo.BuscarEstadoGrupoPorId(idEstadoGrupo);
+
+                if (existente == null)
+                {
+                    throw new Exception("No se encontró el estado de grupo seleccionado");
+                }
+
+                string nombreEstado = nombre.Trim();
+
+                existente.Nombre = nombreEstado;
+
+                if (repositorioEstadosGrupo.EstadoGrupoRepetido(existente))
+                {
+                    throw new Exception($"Ya existe otro estado de grupo registrado con el nombre '{nombreEstado}'");
+                }
+
+                repositorioEstadosGrupo.Modificar(existente);
+            }
+        }
+
+        public void EliminarEstadoGrupo(int idEstadoGrupo)
+        {
+            using (var context = new Context())
+            {
+                var repositorioEstadosGrupo = new RepositorioEstadosGrupo(context);
+                var repositorioGrupos = new RepositorioGrupos(context);
+
+                var existente = repositorioEstadosGrupo.BuscarEstadoGrupoPorId(idEstadoGrupo);
+
+                if (existente == null)
+                {
+                    throw new Exception("No se encontró el estado de grupo seleccionado");
+                }
+
+                if (idEstadoGrupo == 1 || idEstadoGrupo == 2)
+                {
+                    throw new Exception($"No se puede eliminar el estado '{existente.Nombre}' porque es un estado base del sistema");
+                }
+
+                if (repositorioGrupos.EstadoGrupoEnUso(idEstadoGrupo))
+                {
+                    throw new Exception($"No se puede eliminar el estado '{existente.Nombre}' porque tiene grupos asociados");
+                }
+
+                repositorioEstadosGrupo.Eliminar(existente);
             }
         }
 

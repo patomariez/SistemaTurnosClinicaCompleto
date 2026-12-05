@@ -17,14 +17,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public IReadOnlyCollection<Formulario> Listar()
-        {
-            return context.Formularios
-                .Include(f => f.Modulo)
-                .ToList()
-                .AsReadOnly();
-        }
-
         public void Agregar(Formulario formulario)
         {
             context.Formularios.Add(formulario);
@@ -46,6 +38,14 @@ namespace Modelo
         public Formulario BuscarFormularioPorId(int id)
         {
             return context.Formularios.Find(id);
+        }
+
+        public IReadOnlyCollection<Formulario> Listar()
+        {
+            return context.Formularios
+                .Include(f => f.Modulo)
+                .ToList()
+                .AsReadOnly();
         }
 
         public IReadOnlyCollection<Formulario> ListarFormulariosPorModulo (int idModulo)

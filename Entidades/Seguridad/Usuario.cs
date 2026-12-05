@@ -29,28 +29,6 @@ namespace Entidades.Seguridad
             return Permisos.Any(permiso => permiso.TieneAcceso(nombreFormulario));
         }
 
-        /*public void ConstruirComposite()
-        {
-            Permisos.Clear();
-
-            foreach (var accion in this.Acciones)
-            {
-                Permisos.Add(accion);
-            }
-
-            foreach (var grupo in this.Grupos)
-            {
-                grupo.Hijos.Clear();
-
-                foreach (var accionGrupo in grupo.Acciones)
-                {
-                    grupo.Agregar(accionGrupo);
-                }
-
-                Permisos.Add(grupo);
-            }
-        }*/
-
         public string NombreCompleto
         {
             get { return $"{Nombre} {Apellido}"; }

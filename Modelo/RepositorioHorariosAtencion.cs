@@ -38,10 +38,10 @@ namespace Modelo
         public IReadOnlyCollection<HorarioAtencion> Listar()
         {
             return context.Horarios_Atencion
-                  .Include(h => h.Medico)
-                  .ThenInclude(m => m.Usuario)
-                  .ToList()
-                  .AsReadOnly();
+                .Include(h => h.Medico)
+                    .ThenInclude(m => m.Usuario)
+                .ToList()
+                .AsReadOnly();
         }
 
         public IReadOnlyCollection<HorarioAtencion> ListarPorIdUsuarioMedico(int idUsuarioMedico)
@@ -57,8 +57,8 @@ namespace Modelo
         public HorarioAtencion BuscarHorarioPorId(int id)
         {
             return context.Horarios_Atencion
-              .Include(h => h.Medico)
-              .FirstOrDefault(h => h.HorarioAtencionId == id);
+                .Include(h => h.Medico)
+                .FirstOrDefault(h => h.HorarioAtencionId == id);
         }
 
         public List<HorarioAtencion> ObtenerHorarioPorMedicoYDia(int idMedico, string dia)
@@ -76,8 +76,7 @@ namespace Modelo
 
         public bool HorarioSolapado(HorarioAtencion horario)
         {
-            return context.Horarios_Atencion.Any(h => h.MedicoId == horario.MedicoId && h.Dia == horario.Dia 
-            && h.HorarioAtencionId != horario.HorarioAtencionId && (horario.HoraInicio < h.HoraFin && horario.HoraFin > h.HoraInicio));
+            return context.Horarios_Atencion.Any(h => h.MedicoId == horario.MedicoId && h.Dia == horario.Dia && h.HorarioAtencionId != horario.HorarioAtencionId && (horario.HoraInicio < h.HoraFin && horario.HoraFin > h.HoraInicio));
         }
     }
 }

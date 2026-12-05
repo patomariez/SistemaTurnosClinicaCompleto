@@ -83,7 +83,7 @@
             dgvEstados.RowHeadersWidth = 51;
             dgvEstados.Size = new Size(535, 267);
             dgvEstados.TabIndex = 39;
-            dgvEstados.CellClick += dgvModulos_CellClick;
+            dgvEstados.CellClick += dgvEstados_CellClick;
             // 
             // Column2
             // 

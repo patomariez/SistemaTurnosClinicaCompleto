@@ -15,7 +15,7 @@ namespace Vista
 {
     public partial class FormEliminarEstadoTurno : Form
     {
-        public EstadoTurno estadoSeleccionado;
+        private EstadoTurno estadoSeleccionado;
 
         public FormEliminarEstadoTurno()
         {
@@ -79,7 +79,6 @@ namespace Vista
 
             dgvEstados.DataSource = null;
             dgvEstados.DataSource = ControladoraEstadosTurno.Instancia.ListarEstadosTurno();
-
         }
 
         private void dgvEstados_CellClick(object sender, DataGridViewCellEventArgs e)

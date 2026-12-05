@@ -20,5 +20,33 @@ namespace Modelo
         {
             return context.Estados_Grupo.ToList().AsReadOnly();
         }
+
+        public void Agregar(EstadoGrupo estado)
+        {
+            context.Estados_Grupo.Add(estado);
+            context.SaveChanges();
+        }
+
+        public void Modificar(EstadoGrupo estado)
+        {
+            context.Estados_Grupo.Update(estado);
+            context.SaveChanges();
+        }
+
+        public void Eliminar(EstadoGrupo estado)
+        {
+            context.Estados_Grupo.Remove(estado);
+            context.SaveChanges();
+        }
+
+        public EstadoGrupo BuscarEstadoGrupoPorId(int id)
+        {
+            return context.Estados_Grupo.Find(id);
+        }
+
+        public bool EstadoGrupoRepetido(EstadoGrupo estado)
+        {
+            return context.Estados_Grupo.Any(e => e.Nombre.ToLower() == estado.Nombre.Trim().ToLower() && e.EstadoGrupoId != estado.EstadoGrupoId);
+        }
     }
 }

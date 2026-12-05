@@ -42,6 +42,12 @@ namespace Controladora
                     medicoNuevo.UsuarioId = idUsuario;
                     medicoNuevo.Matricula = matricula;
 
+                    bool matriculaRepetida = repositorioMedicos.MatriculaRepetida(medicoNuevo);
+                    if (matriculaRepetida)
+                    {
+                        throw new Exception($"La matrícula N° {matricula} ya se encuentra registrada en otro médico");
+                    }
+
                     medicoNuevo.Especialidades = new List<Especialidad>();
 
                     foreach (int id in idsEspecialidades)
@@ -53,17 +59,18 @@ namespace Controladora
                         }
                     }
 
-                    bool matriculaRepetida = repositorioMedicos.MatriculaRepetida(medicoNuevo);
-                    if (matriculaRepetida)
-                    {
-                        throw new Exception($"La matrícula N° {matricula} ya se encuentra registrada en otro médico");
-                    }
-
                     repositorioMedicos.Agregar(medicoNuevo);
                 }
                 else
                 {
                     medicoExistente.Matricula = matricula;
+
+                    bool matriculaRepetida = repositorioMedicos.MatriculaRepetida(medicoExistente);
+                    if (matriculaRepetida)
+                    {
+                        throw new Exception($"La matrícula N° {matricula} ya se encuentra registrada en otro médico");
+                    }
+
                     var especialidadesParaQuitar = medicoExistente.Especialidades.Where(e => !idsEspecialidades.Contains(e.EspecialidadId)).ToList();
 
                     foreach (var esp in especialidadesParaQuitar)
@@ -81,12 +88,6 @@ namespace Controladora
                         {
                             medicoExistente.Especialidades.Add(especialidadNueva);
                         }
-                    }
-
-                    bool matriculaRepetida = repositorioMedicos.MatriculaRepetida(medicoExistente);
-                    if (matriculaRepetida)
-                    {
-                        throw new Exception($"La matrícula N° {matricula} ya se encuentra registrada en otro médico");
                     }
 
                     repositorioMedicos.Modificar(medicoExistente);

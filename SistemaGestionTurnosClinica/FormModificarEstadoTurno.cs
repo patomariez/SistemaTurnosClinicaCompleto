@@ -16,7 +16,7 @@ namespace Vista
 {
     public partial class FormModificarEstadoTurno : Form
     {
-        public EstadoTurno estadoSeleccionado;
+        private EstadoTurno estadoSeleccionado;
 
         public FormModificarEstadoTurno()
         {
@@ -62,7 +62,6 @@ namespace Vista
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         private void btnVolver_Click(object sender, EventArgs e)
@@ -85,10 +84,9 @@ namespace Vista
 
             dgvEstados.DataSource = null;
             dgvEstados.DataSource = ControladoraEstadosTurno.Instancia.ListarEstadosTurno();
-
         }
 
-        private void dgvModulos_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvEstados_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && dgvEstados.Rows[e.RowIndex].DataBoundItem is EstadoTurno estado)
             {

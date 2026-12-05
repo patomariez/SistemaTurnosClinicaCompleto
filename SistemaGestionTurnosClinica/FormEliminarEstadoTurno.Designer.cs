@@ -106,7 +106,7 @@
             MaximizeBox = false;
             Name = "FormEliminarEstadoTurno";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "FormEliminarEstadoTurno";
+            Text = "Eliminar Estado de Turno";
             Load += FormEliminarEstadoTurno_Load;
             ((System.ComponentModel.ISupportInitialize)dgvEstados).EndInit();
             ResumeLayout(false);

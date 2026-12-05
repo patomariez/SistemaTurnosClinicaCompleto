@@ -41,11 +41,6 @@ namespace Controladora
                     Paciente pacienteNuevo = new Paciente();
                     pacienteNuevo.UsuarioId = idUsuario;
                     pacienteNuevo.DNI = dni;
-                    pacienteNuevo.FechaNacimiento = fechaNacimiento;
-                    pacienteNuevo.Direccion = direccion;
-                    pacienteNuevo.TipoSangreId = idTipoSangre;
-                    pacienteNuevo.PlanObraSocialId = idPlan;
-                    pacienteNuevo.HistorialMedico = historial;
 
                     bool dniEnUso = repositorioPacientes.DniEnUso(pacienteNuevo);
                     if (dniEnUso)
@@ -53,22 +48,29 @@ namespace Controladora
                         throw new Exception($"El DNI {dni} ya se encuentra registrado en otro usuario del sistema");
                     }
 
+                    pacienteNuevo.FechaNacimiento = fechaNacimiento;
+                    pacienteNuevo.Direccion = direccion;
+                    pacienteNuevo.TipoSangreId = idTipoSangre;
+                    pacienteNuevo.PlanObraSocialId = idPlan;
+                    pacienteNuevo.HistorialMedico = historial;
+
                     repositorioPacientes.Agregar(pacienteNuevo);
                 }
                 else
                 {
                     pacienteExistente.DNI = dni;
-                    pacienteExistente.FechaNacimiento = fechaNacimiento;
-                    pacienteExistente.Direccion = direccion;
-                    pacienteExistente.TipoSangreId = idTipoSangre;
-                    pacienteExistente.PlanObraSocialId = idPlan;
-                    pacienteExistente.HistorialMedico = historial;
 
                     bool dniEnUso = repositorioPacientes.DniEnUso(pacienteExistente);
                     if (dniEnUso)
                     {
                         throw new Exception($"El DNI {dni} ya se encuentra registrado en otro usuario del sistema");
                     }
+
+                    pacienteExistente.FechaNacimiento = fechaNacimiento;
+                    pacienteExistente.Direccion = direccion;
+                    pacienteExistente.TipoSangreId = idTipoSangre;
+                    pacienteExistente.PlanObraSocialId = idPlan;
+                    pacienteExistente.HistorialMedico = historial;
 
                     repositorioPacientes.Modificar(pacienteExistente);
                 }
@@ -109,24 +111,6 @@ namespace Controladora
             {
                 var repositorioPacientes = new RepositorioPacientes(context);
                 return repositorioPacientes.BuscarPacientePorId(idPaciente);
-            }
-        }
-
-        public bool ValidarPlanEnUso(int idPlan)
-        {
-            using (var context = new Context())
-            {
-                var repositorioPacientes = new RepositorioPacientes(context);
-                return repositorioPacientes.PlanTienePacientes(idPlan);
-            }
-        }
-
-        public bool ValidarTipoSangreEnUso(int idTipo)
-        {
-            using (var context = new Context())
-            {
-                var repositorioPacientes = new RepositorioPacientes(context);
-                return repositorioPacientes.TipoSangreTienePacientes(idTipo);
             }
         }
     }

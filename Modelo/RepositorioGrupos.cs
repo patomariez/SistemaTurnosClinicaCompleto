@@ -62,11 +62,11 @@ namespace Modelo
         public Grupo BuscarGrupoPorId(int id)
         {
             return context.Grupos
-                          .Include(g => g.Acciones)
-                          .Include(g => g.Subgrupos)
-                            .ThenInclude(s => s.Acciones)
-                          .Include(g => g.EstadoGrupo)
-                          .FirstOrDefault(g => g.GrupoId == id);
+                .Include(g => g.Acciones)
+                .Include(g => g.Subgrupos)
+                    .ThenInclude(s => s.Acciones)
+                .Include(g => g.EstadoGrupo)
+                .FirstOrDefault(g => g.GrupoId == id);
         }
 
         public bool ValidarAccionEnUso(int idAccion)
@@ -77,12 +77,12 @@ namespace Modelo
         public List<Grupo> ObtenerPadresDeGrupo(int idGrupo)
         {
             return context.Grupos
-                          .Include(p => p.Subgrupos)
-                          .Include(p => p.Acciones)
-                            .ThenInclude(a => a.Formulario)
-                                .ThenInclude(f => f.Modulo)
-                          .Where(p => p.Subgrupos.Any(s => s.GrupoId == idGrupo))
-                          .ToList();
+                .Include(p => p.Subgrupos)
+                .Include(p => p.Acciones)
+                    .ThenInclude(a => a.Formulario)
+                        .ThenInclude(f => f.Modulo)
+                .Where(p => p.Subgrupos.Any(s => s.GrupoId == idGrupo))
+                .ToList();
         }
 
         public List<Accion> ObtenerAccionesEfectivas(List<int> idsGruposBase)
@@ -183,5 +183,9 @@ namespace Modelo
             return context.Grupos.Any(g => (g.GrupoId == idGrupo && g.Subgrupos.Any()) || g.Subgrupos.Any(s => s.GrupoId == idGrupo));
         }
 
+        public bool EstadoGrupoEnUso(int idEstadoGrupo)
+        {
+            return context.Grupos.Any(g => g.EstadoGrupoId == idEstadoGrupo);
+        }
     }
 }

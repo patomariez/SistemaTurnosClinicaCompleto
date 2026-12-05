@@ -56,7 +56,6 @@ namespace Modelo
             {
                 if (idUsuario.Value == -1)
                 {
-                    // Filtra las acciones automáticas ejecutadas por el bot IMAP (UsuarioAuditoriaId == null)
                     query = query.Where(a => a.UsuarioAuditoriaId == null);
                 }
                 else if (idUsuario.Value > 0)

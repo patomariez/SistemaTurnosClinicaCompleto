@@ -145,9 +145,9 @@ namespace SistemaGestionTurnosClinica
             lstGruposPadre.DataSource = listaPadresSeleccionados;
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosGrupo.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoGrupoId";
+            cmbEstado.DataSource = ControladoraEstadosGrupo.Instancia.ListarEstados();
             cmbEstado.SelectedIndex = -1;
         }
 
@@ -155,10 +155,20 @@ namespace SistemaGestionTurnosClinica
         {
             int totalRegistros = accionesActuales.Count;
             int totalPaginas = (int)Math.Ceiling((double)totalRegistros / tamañoPagina);
-            if (totalPaginas == 0) totalPaginas = 1;
+            if (totalPaginas == 0)
+            {
+                totalPaginas = 1;
+            }
 
-            if (paginaActual > totalPaginas) paginaActual = totalPaginas;
-            if (paginaActual < 1) paginaActual = 1;
+            if (paginaActual > totalPaginas)
+            {
+                paginaActual = totalPaginas;
+            }
+
+            if (paginaActual < 1)
+            {
+                paginaActual = 1;
+            }
 
             var pagina = accionesActuales
                 .Skip((paginaActual - 1) * tamañoPagina)
@@ -181,7 +191,10 @@ namespace SistemaGestionTurnosClinica
 
             foreach (DataGridViewRow fila in dgvAcciones.Rows)
             {
-                if (fila.IsNewRow) continue;
+                if (fila.IsNewRow)
+                {
+                    continue;
+                }
 
                 Accion accionGrilla = (Accion)fila.DataBoundItem;
                 if (accionGrilla != null)
@@ -271,7 +284,10 @@ namespace SistemaGestionTurnosClinica
 
             foreach (DataGridViewRow fila in dgvGruposPadre.Rows)
             {
-                if (fila.IsNewRow) continue;
+                if (fila.IsNewRow)
+                {
+                    continue;
+                }
 
                 Grupo grupoEnGrilla = (Grupo)fila.DataBoundItem;
                 if (grupoEnGrilla != null)
@@ -400,7 +416,10 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvGruposPadre_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-            if (ignorarEventosGrillaPadres) return;
+            if (ignorarEventosGrillaPadres)
+            {
+                return;
+            }
 
             if (e.RowIndex >= 0 && dgvGruposPadre.Columns[e.ColumnIndex].Name == "EstadoPadre")
             {

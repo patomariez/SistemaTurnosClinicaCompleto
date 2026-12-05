@@ -44,5 +44,9 @@ namespace Modelo
             return context.Estados_Especialidad.Find(id);
         }
 
+        public bool EstadoEspecialidadRepetido(EstadoEspecialidad estado)
+        {
+            return context.Estados_Especialidad.Any(e => e.Nombre.ToLower() == estado.Nombre.Trim().ToLower() && e.EstadoEspecialidadId != estado.EstadoEspecialidadId);
+        }
     }
 }

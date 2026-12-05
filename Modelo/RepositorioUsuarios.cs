@@ -18,27 +18,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public IReadOnlyCollection<Usuario> Listar()
-        {
-            return context.Usuarios
-                .Include(u => u.Grupos)
-                .Include(u => u.Acciones)
-                .Include(u => u.EstadoUsuario)
-                .ToList()
-                .AsReadOnly();
-        }
-
-        public IReadOnlyCollection<Usuario> ListarActivos()
-        {
-            return context.Usuarios
-                .Include(u => u.Grupos)
-                .Include(u => u.Acciones)
-                .Include(u => u.EstadoUsuario)
-                .Where (u => u.EstadoUsuarioId == 1)
-                .ToList()
-                .AsReadOnly();
-        }
-
         public void Agregar(Usuario usuario)
         {
             context.Usuarios.Add(usuario);
@@ -68,6 +47,27 @@ namespace Modelo
                 .FirstOrDefault(u => u.UsuarioId == id);
         }
 
+        public IReadOnlyCollection<Usuario> Listar()
+        {
+            return context.Usuarios
+                .Include(u => u.Grupos)
+                .Include(u => u.Acciones)
+                .Include(u => u.EstadoUsuario)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public IReadOnlyCollection<Usuario> ListarActivos()
+        {
+            return context.Usuarios
+                .Include(u => u.Grupos)
+                .Include(u => u.Acciones)
+                .Include(u => u.EstadoUsuario)
+                .Where(u => u.EstadoUsuarioId == 1)
+                .ToList()
+                .AsReadOnly();
+        }
+
         public bool NombreUsuarioRepetido(Usuario usuarioAValidar)
         {
             return context.Usuarios.Any(u => u.NombreUsuario.Trim().ToLower() == usuarioAValidar.NombreUsuario.Trim().ToLower() && u.UsuarioId != usuarioAValidar.UsuarioId);
@@ -86,6 +86,11 @@ namespace Modelo
         public bool AccionTieneUsuarios(int idAccion)
         {
             return context.Usuarios.Any(u => u.Acciones.Any(a => a.AccionId == idAccion));
+        }
+
+        public bool EstadoUsuarioEnUso(int idEstadoUsuario)
+        {
+            return context.Usuarios.Any(u => u.EstadoUsuarioId == idEstadoUsuario);
         }
 
         public Usuario BuscarUsuarioConPerfilYAcciones(string nombreUsuario)

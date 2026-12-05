@@ -19,7 +19,6 @@ namespace Entidades.Servicios
     {
         private string emailOrigen = "docturno562@gmail.com";
         private string contraseñaEmail = "dczo fqzw uhht ufuo"; // Contraseña de la cuenta de correo electrónico
-        private string numeroWhatsAppClinica = "3462381300"; // Número de WhatsApp personal
 
         public async Task EnviarClavePorEmail(string emailDestino, string contraseña)
         {

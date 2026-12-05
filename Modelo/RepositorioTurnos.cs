@@ -97,12 +97,10 @@ namespace Modelo
         public List<TimeOnly> ObtenerHorasOcupadas(int idMedico, DateOnly fecha)
         {
             return context.Turnos
-                          .Include(t => t.EstadoTurno)
-                          .Where(t => t.MedicoId == idMedico
-                                   && t.Fecha == fecha
-                                   && t.EstadoTurnoId != 5)
-                          .Select(t => t.Hora)
-                          .ToList();
+                .Include(t => t.EstadoTurno)
+                .Where(t => t.MedicoId == idMedico && t.Fecha == fecha && t.EstadoTurnoId != 5)
+                .Select(t => t.Hora)
+                .ToList();
         }
 
         public List<Turno> BuscarTurnosMedicoPorFecha(int idMedico, DateTime fechaSeleccionada)
@@ -138,8 +136,7 @@ namespace Modelo
 
         public bool PacienteTieneTurnoEnFechaYHora(int idPaciente, DateOnly fecha, TimeOnly hora, int? idTurnoExcluir = null)
         {
-            return context.Turnos.Any(t =>
-                t.PacienteId == idPaciente && t.Fecha == fecha && t.Hora == hora && t.EstadoTurnoId != 5 &&
+            return context.Turnos.Any(t => t.PacienteId == idPaciente && t.Fecha == fecha && t.Hora == hora && t.EstadoTurnoId != 5 &&
                 (!idTurnoExcluir.HasValue || t.TurnoId != idTurnoExcluir.Value));
         }
 

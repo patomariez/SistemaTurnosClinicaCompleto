@@ -60,13 +60,13 @@ namespace Modelo
         public IReadOnlyCollection<Paciente> ListarPacientesConUsuarios()
         {
             return context.Pacientes
-                          .Include(p => p.Usuario)
-                          .Include(p => p.TipoSangre)
-                          .Include(p => p.PlanObraSocial)
-                            .ThenInclude(plan => plan.Empresa)
-                          .Include(p => p.Usuario)
-                            .ThenInclude(u => u.EstadoUsuario)
-                          .ToList();
+                .Include(p => p.Usuario)
+                .Include(p => p.TipoSangre)
+                .Include(p => p.PlanObraSocial)
+                    .ThenInclude(plan => plan.Empresa)
+                .Include(p => p.Usuario)
+                    .ThenInclude(u => u.EstadoUsuario)
+                .ToList();
         }
 
         public IReadOnlyCollection<Paciente> ListarActivosConUsuario()

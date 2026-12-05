@@ -46,8 +46,8 @@ namespace Modelo
                 .HasMany(u => u.Grupos)
                 .WithMany()
                 .UsingEntity<Dictionary<string, object>>("USUARIOS_GRUPOS",
-                    j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoId"),   // Clave limpia de Grupo
-                    j => j.HasOne<Usuario>().WithMany().HasForeignKey("UsuarioId") // Clave limpia de Usuario
+                    j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoId"),
+                    j => j.HasOne<Usuario>().WithMany().HasForeignKey("UsuarioId")
                 );
 
             // 2. Relación Usuario <-> Acción (Muchos a Muchos Unidireccional)
@@ -55,8 +55,8 @@ namespace Modelo
                 .HasMany(u => u.Acciones)
                 .WithMany()
                 .UsingEntity<Dictionary<string, object>>("USUARIOS_ACCIONES",
-                    j => j.HasOne<Accion>().WithMany().HasForeignKey("AccionId"),  // Clave limpia de Acción
-                    j => j.HasOne<Usuario>().WithMany().HasForeignKey("UsuarioId") // Clave limpia de Usuario
+                    j => j.HasOne<Accion>().WithMany().HasForeignKey("AccionId"),
+                    j => j.HasOne<Usuario>().WithMany().HasForeignKey("UsuarioId") 
                 );
 
             // 3. Relación Grupo <-> Acción (Para tu patrón Composite)
@@ -64,16 +64,16 @@ namespace Modelo
                 .HasMany(g => g.Acciones)
                 .WithMany()
                 .UsingEntity<Dictionary<string, object>>("GRUPOS_ACCIONES",
-                    j => j.HasOne<Accion>().WithMany().HasForeignKey("AccionId"),  // Clave limpia de Acción
-                    j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoId")     // Clave limpia de Grupo
+                    j => j.HasOne<Accion>().WithMany().HasForeignKey("AccionId"),
+                    j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoId")     
                 );
 
             modelBuilder.Entity<Medico>()
                 .HasMany(m => m.Especialidades)
-                .WithMany() // Escribí (e => e.Medicos) acá adentro si la relación es bidireccional en tus clases
+                .WithMany()
                 .UsingEntity<Dictionary<string, object>>("MEDICOS_ESPECIALIDADES",
-                    j => j.HasOne<Especialidad>().WithMany().HasForeignKey("EspecialidadId"), // Clave del Destino
-                    j => j.HasOne<Medico>().WithMany().HasForeignKey("PersonaId")              // Clave del Origen
+                    j => j.HasOne<Especialidad>().WithMany().HasForeignKey("EspecialidadId"), 
+                    j => j.HasOne<Medico>().WithMany().HasForeignKey("PersonaId")              
                 );
 
             // 5. Relación recursiva Grupo <-> Grupo (GRUPOS_GRUPOS)
@@ -81,40 +81,9 @@ namespace Modelo
                 .HasMany(g => g.Subgrupos)
                 .WithMany()
                 .UsingEntity<Dictionary<string, object>>("GRUPOS_GRUPOS",
-                    j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoHijoId"),  // Clave del Destino (El subgrupo)
-                    j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoPadreId")  // Clave del Origen (El grupo que lo contiene)
+                    j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoHijoId"),  
+                    j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoPadreId")  
                 );
-
-            // Médico <-> Especialidad (Muchos a Muchos)
-            /*modelBuilder.Entity<Medico>()
-                .HasMany(m => m.Especialidades)
-                .WithMany()
-                .UsingEntity(j => j.ToTable("MEDICOS_ESPECIALIDADES"));
-
-            // Usuario <-> Grupo (T_USUARIO_GRUPO)
-            modelBuilder.Entity<Usuario>()
-                .HasMany(u => u.Grupos)
-                .WithMany()
-                .UsingEntity(j => j.ToTable("USUARIOS_GRUPOS"));
-
-            // Usuario <-> Accion (T_USUARIO_ACCION)
-            modelBuilder.Entity<Usuario>()
-                .HasMany(u => u.Acciones)
-                .WithMany()
-                .UsingEntity(j => j.ToTable("USUARIOS_ACCIONES"));
-
-            // Grupo <-> Accion (T_GRUPO_ACCION)
-            modelBuilder.Entity<Grupo>()
-                .HasMany(g => g.Acciones)
-                .WithMany()
-                .UsingEntity(j => j.ToTable("GRUPOS_ACCIONES"));
-
-            // LA TABLA AMARILLA: Grupo <-> Grupo (Subgrupos auto-referenciados)
-            // Esto mapea la relación recursiva de tu diagrama
-            modelBuilder.Entity<Grupo>()
-                .HasMany(g => g.Subgrupos)
-                .WithMany()
-                .UsingEntity(j => j.ToTable("GRUPOS_GRUPOS"));*/
 
             // =========================================================================
             // 2. CONFIGURACIÓN DE HERENCIA (Persona -> Medico / Paciente)
@@ -145,7 +114,7 @@ namespace Modelo
                 new EstadoEspecialidad { EstadoEspecialidadId = 2, Nombre = "Inactivo" }
             );
 
-            // B. Estados específicos del ciclo de vida del Turno (Para el Patrón State)
+            // B. Estados específicos del ciclo de vida del Turno
             modelBuilder.Entity<EstadoTurno>().HasData(
                 new EstadoTurno { EstadoTurnoId = 1, Nombre = "Pendiente" },
                 new EstadoTurno { EstadoTurnoId = 2, Nombre = "Confirmado" },
@@ -154,7 +123,7 @@ namespace Modelo
                 new EstadoTurno { EstadoTurnoId = 5, Nombre = "Cancelado" }
             );
 
-            // C. Módulos y Formularios base para probar el MenuStrip
+            // C. Módulos y Formularios base
             modelBuilder.Entity<Modulo>().HasData(
                 new Modulo { ModuloId = 1, Nombre = "Seguridad" }
             );
@@ -163,13 +132,13 @@ namespace Modelo
                 new Formulario { FormularioId = 1, Nombre = "FormPrincipal", ModuloId = 1 }
             );
 
-            // D. Acciones iniciales que coincidan con los nombres de tus ToolStripMenuItems
+            // D. Acciones iniciales
             modelBuilder.Entity<Accion>().HasData(
                 new Accion { AccionId = 1, Nombre = "Ver Usuarios", Descripcion = "Permite ver el menú usuarios", FormularioId = 1 },
                 new Accion { AccionId = 2, Nombre = "agregarToolStripMenuItem", Descripcion = "Permite abrir alta de usuarios", FormularioId = 1 }
             );
 
-            // E. Roles/Grupos Base
+            // E. Grupos Base
             modelBuilder.Entity<Grupo>().HasData(
                 new Grupo { GrupoId = 1, Nombre = "Administrador", Descripcion = "Acceso total al sistema", EstadoGrupoId = 1 },
                 new Grupo { GrupoId = 2, Nombre = "Medico", Descripcion = "Perfil de atención médica", EstadoGrupoId = 1 },
@@ -177,8 +146,7 @@ namespace Modelo
             );
 
             // F. Usuario Administrador Inicial
-            // NOTA: La contraseña está pre-hasheada con una estructura válida de BCrypt. 
-            // Corresponde al texto plano: "Admin123$" (sin las comillas).
+            // NOTA: La contraseña corresponde a: "Admin123$".
             modelBuilder.Entity<Usuario>().HasData(
                 new Usuario
                 {
@@ -193,12 +161,6 @@ namespace Modelo
                 }
             );
 
-            modelBuilder.Entity<Turno>()
-                .HasOne(t => t.EstadoTurno)
-                .WithMany()
-                .HasForeignKey(t => t.EstadoTurnoId)
-                .OnDelete(DeleteBehavior.Restrict);
-
             var cascadeFKs = modelBuilder.Model.GetEntityTypes()
                 .SelectMany(t => t.GetForeignKeys())
                 .Where(fk => !fk.IsOwnership && fk.DeleteBehavior == DeleteBehavior.Cascade);
@@ -208,37 +170,29 @@ namespace Modelo
                 fk.DeleteBehavior = DeleteBehavior.Restrict;
             }
 
-            // Plan -> Empresa (RESTRINGIDO)
-            modelBuilder.Entity<Plan>()
-                .HasOne(p => p.Empresa)
-                .WithMany(e => e.Planes)
-                .HasForeignKey(p => p.EmpresaId)
-                .OnDelete(DeleteBehavior.Cascade);
-
             modelBuilder.Entity<Paciente>()
-                .HasOne(p => p.PlanObraSocial) // Usá el nombre exacto de tu propiedad de navegación
+                .HasOne(p => p.PlanObraSocial) 
                 .WithMany()
-                .HasForeignKey(p => p.PlanObraSocialId) // Usá el nombre exacto de tu clave foránea (que debe ser int?)
+                .HasForeignKey(p => p.PlanObraSocialId)
                 .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Evolucion>()
                 .HasOne(e => e.Turno)
                 .WithOne(t => t.Evolucion)
-                .HasForeignKey<Evolucion>(e => e.TurnoId) // EF ahora sabe que Evolucion tiene la FK
+                .HasForeignKey<Evolucion>(e => e.TurnoId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // B. Composición 1 a N: Evolucion -> Recetas
-            // Sobreescribe el DeleteBehavior general para permitir que la Evolucion maneje su ciclo de vida
+            // Permite eliminar recetas de evolución en cascada
             modelBuilder.Entity<Evolucion>()
-                .HasMany(e => e.Recetas) // Tu propiedad List<Receta> en la clase Evolucion
-                .WithOne(r => r.Evolucion) // Tu propiedad Evolucion en la clase Receta
+                .HasMany(e => e.Recetas)
+                .WithOne(r => r.Evolucion)
                 .HasForeignKey(r => r.EvolucionId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // C. Composición 1 a N: Evolucion -> Certificados
+            // Permite eliminar certificados de evolución en cascada
             modelBuilder.Entity<Evolucion>()
-                .HasMany(e => e.Certificados) // Tu propiedad List<Certificado> en la clase Evolucion
-                .WithOne(c => c.Evolucion) // Tu propiedad Evolucion en la clase Certificado
+                .HasMany(e => e.Certificados) 
+                .WithOne(c => c.Evolucion)
                 .HasForeignKey(c => c.EvolucionId)
                 .OnDelete(DeleteBehavior.Cascade);
 
@@ -252,7 +206,7 @@ namespace Modelo
                 .HasOne(a => a.UsuarioAuditoria)
                 .WithMany()
                 .HasForeignKey(a => a.UsuarioAuditoriaId)
-                .IsRequired(false) // Permite null para cuando el sistema IMAP modifica el turno
+                .IsRequired(false) // Permite null para cuando el sistema modifica el turno
                 .OnDelete(DeleteBehavior.NoAction);
 
             modelBuilder.Entity<AuditoriaTurno>()

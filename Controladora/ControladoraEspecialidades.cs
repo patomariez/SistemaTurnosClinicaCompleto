@@ -31,6 +31,7 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
+
                 Especialidad especialidadNueva = new Especialidad();
                 especialidadNueva.Nombre = nombre;
                 especialidadNueva.EstadoEspecialidadId = 1;

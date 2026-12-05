@@ -36,7 +36,6 @@ namespace Modelo
 
         public List<BitacoraSesion> ObtenerBitacorasPorRango(DateTime fechaInicio, DateTime fechaFin, int? idUsuario, int? idTipoMovimiento)
         {
-            // El bot SISTEMA_IMAP (idUsuario == -1) no inicia ni cierra sesión
             if (idUsuario.HasValue && idUsuario.Value == -1)
             {
                 return new List<BitacoraSesion>();

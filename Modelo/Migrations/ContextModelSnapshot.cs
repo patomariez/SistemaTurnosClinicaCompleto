@@ -968,7 +968,7 @@ namespace Modelo.Migrations
                     b.HasOne("Entidades.Parámetros.Empresa", "Empresa")
                         .WithMany("Planes")
                         .HasForeignKey("EmpresaId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Empresa");

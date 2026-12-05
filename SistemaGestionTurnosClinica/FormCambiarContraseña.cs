@@ -8,6 +8,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -31,7 +32,14 @@ namespace Vista
 
                 if (string.IsNullOrWhiteSpace(contraseñaActual) || string.IsNullOrWhiteSpace(contraseñaNueva) || string.IsNullOrWhiteSpace(confirmarContraseña))
                 {
-                    MessageBox.Show("Recuerde completar todos los campos.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Recuerde completar todos los campos", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (!Regex.IsMatch(contraseñaNueva, @"^[a-zA-Z0-9!@#$%^&*._-]{8,20}$"))
+                {
+                    MessageBox.Show("La nueva contraseña debe tener entre 8 y 20 caracteres y no contener espacios", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtContraseñaNueva.Focus();
                     return;
                 }
 

@@ -44,5 +44,9 @@ namespace Modelo
             return context.Estados_Usuario.Find(id);
         }
 
+        public bool EstadoUsuarioRepetido(EstadoUsuario estado)
+        {
+            return context.Estados_Usuario.Any(e => e.Nombre.ToLower() == estado.Nombre.Trim().ToLower() && e.EstadoUsuarioId != estado.EstadoUsuarioId);
+        }
     }
 }

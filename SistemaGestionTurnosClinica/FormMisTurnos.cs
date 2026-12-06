@@ -35,7 +35,7 @@ namespace SistemaGestionTurnosClinica
             }
 
             dtpFechaDesde.Value = DateTime.Today;
-            dtpFechaHasta.Value = DateTime.Today;
+            dtpFechaHasta.Value = DateTime.Today.AddMonths(1);
             dtpFechaDesde.MinDate = DateTime.Today;
             dtpFechaHasta.MinDate = DateTime.Today;
 
@@ -97,10 +97,7 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
                 var resultados = ControladoraTurnos.Instancia.ListarTurnos()
-                    .Where(t => t.PacienteId == idPacienteActual
-                            && t.Fecha >= fechaDesde
-                            && t.Fecha <= fechaHasta
-                            && t.EstadoTurnoId == 1)
+                    .Where(t => t.PacienteId == idPacienteActual && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && t.EstadoTurnoId == 1)
                     .ToList();
 
                 turnoSeleccionado = null;
@@ -147,7 +144,7 @@ namespace SistemaGestionTurnosClinica
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             dtpFechaDesde.Value = DateTime.Today;
-            dtpFechaHasta.Value = DateTime.Today;
+            dtpFechaHasta.Value = DateTime.Today.AddMonths(1);
             turnoSeleccionado = null;
             RefrescarGrilla();
         }

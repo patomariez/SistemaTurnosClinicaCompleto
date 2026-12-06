@@ -67,18 +67,18 @@ namespace Vista
             {
                 container.Page(page =>
                 {
-                    // Tamaño A5 vertical (típico de recetas) con márgenes limpios
+                    // Tamaño A5 vertical con márgenes limpios
                     page.Size(PageSizes.A5);
                     page.Margin(1.5f, Unit.Centimetre);
                     page.PageColor(Colors.White);
                     page.DefaultTextStyle(x => x.FontSize(11).FontFamily(Fonts.TimesNewRoman));
 
-                    // CABECERA
+                    // Cabecera
                     page.Header().AlignCenter()
                         .Text("CLÍNICA DOCTURNO - RECETARIO MÉDICO")
                         .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
 
-                    // CUERPO
+                    // Cuerpo
                     page.Content().PaddingVertical(1, Unit.Centimetre).Column(col =>
                     {
                         col.Spacing(5);
@@ -95,11 +95,16 @@ namespace Vista
                         col.Item().Text(receta.Prescripcion);
                     });
 
-                    // PIE DE PÁGINA (Firma)
+                    // Pie
                     page.Footer().AlignRight().Column(col =>
                     {
                         col.Item().Text(".................................................").AlignRight();
                         col.Item().Text("Firma y Sello del Médico         ").AlignRight();
+                        col.Item().PaddingTop(10).Text(x =>
+                        {
+                            x.Span("Generado por Sistema DocTurno el ");
+                            x.Span($"{DateTime.Now:dd/MM/yyyy HH:mm}").SemiBold();
+                        });
                     });
                 });
             })
@@ -133,7 +138,7 @@ namespace Vista
 
                         col.Item().PaddingTop(10).LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
 
-                        col.Item().PaddingTop(15).Text(cuerpoCertificado).LineHeight(1.5f); // Interlineado para lectura
+                        col.Item().PaddingTop(15).Text(cuerpoCertificado).LineHeight(1.5f);
 
                         col.Item().PaddingTop(10).Text("Detalle Adicional:").SemiBold();
                         col.Item().Text(certificado.Descripcion);
@@ -180,10 +185,8 @@ namespace Vista
                 DataPropertyName = "Sintomas"
             });
 
-            var listaEvoluciones = ControladoraEvoluciones.Instancia.ObtenerEvolucionesPorIdPaciente(idPaciente);
-
             dgvEvoluciones.DataSource = null;
-            dgvEvoluciones.DataSource = listaEvoluciones;
+            dgvEvoluciones.DataSource = ControladoraEvoluciones.Instancia.ObtenerEvolucionesPorIdPaciente(idPaciente);
             evolucionSeleccionada = null;
 
             dgvDocumentosHistoricos.AutoGenerateColumns = false;
@@ -207,34 +210,35 @@ namespace Vista
             if (e.RowIndex >= 0 && dgvEvoluciones.Rows[e.RowIndex].DataBoundItem is Evolucion evolucion)
             {
                 evolucionSeleccionada = evolucion;
-            }
 
-            rtbDiagnosticoHistorial.Clear();
-            rtbDiagnosticoHistorial.Text = evolucionSeleccionada != null ? evolucionSeleccionada.Diagnostico : string.Empty;
 
-            rtbSintomasHistorial.Clear();
-            rtbSintomasHistorial.Text = evolucionSeleccionada != null ? evolucionSeleccionada.Sintomas : string.Empty;
+                rtbDiagnosticoHistorial.Clear();
+                rtbDiagnosticoHistorial.Text = evolucionSeleccionada != null ? evolucionSeleccionada.Diagnostico : string.Empty;
 
-            rtbObservacionesHistorial.Clear();
-            rtbObservacionesHistorial.Text = evolucionSeleccionada != null ? evolucionSeleccionada.Observaciones : string.Empty;
+                rtbSintomasHistorial.Clear();
+                rtbSintomasHistorial.Text = evolucionSeleccionada != null ? evolucionSeleccionada.Sintomas : string.Empty;
 
-            List<object> documentosUnificados = new List<object>();
+                rtbObservacionesHistorial.Clear();
+                rtbObservacionesHistorial.Text = evolucionSeleccionada != null ? evolucionSeleccionada.Observaciones : string.Empty;
 
-            if (evolucionSeleccionada != null)
-            {
-                if (evolucionSeleccionada.Recetas != null)
+                List<object> documentosUnificados = new List<object>();
+
+                if (evolucionSeleccionada != null)
                 {
-                    documentosUnificados.AddRange(evolucionSeleccionada.Recetas);
+                    if (evolucionSeleccionada.Recetas != null)
+                    {
+                        documentosUnificados.AddRange(evolucionSeleccionada.Recetas);
+                    }
+
+                    if (evolucionSeleccionada.Certificados != null)
+                    {
+                        documentosUnificados.AddRange(evolucionSeleccionada.Certificados);
+                    }
                 }
 
-                if (evolucionSeleccionada.Certificados != null)
-                {
-                    documentosUnificados.AddRange(evolucionSeleccionada.Certificados);
-                }
+                dgvDocumentosHistoricos.DataSource = null;
+                dgvDocumentosHistoricos.DataSource = documentosUnificados;
             }
-
-            dgvDocumentosHistoricos.DataSource = null;
-            dgvDocumentosHistoricos.DataSource = documentosUnificados;
         }
 
         private void dgvDocumentosHistoricos_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -338,11 +342,9 @@ namespace Vista
                 return;
             }
 
-            var nuevaReceta = new Receta
-            {
-                FechaEmision = dtpFechaReceta.Value.Date,
-                Prescripcion = rtbPrescripcion.Text.Trim()
-            };
+            Receta nuevaReceta = new Receta();
+            nuevaReceta.FechaEmision = dtpFechaReceta.Value.Date;
+            nuevaReceta.Prescripcion = rtbPrescripcion.Text.Trim();
 
             recetasTemporales.Add(nuevaReceta);
 
@@ -411,7 +413,8 @@ namespace Vista
                 return;
             }
 
-            string diagnosticoParaCertificado = "No especificado";
+            string diagnosticoParaCertificado;
+
             if (chbIncluirDiagnostico.Checked)
             {
                 if (string.IsNullOrWhiteSpace(rtbDiagnosticoEvolucion.Text))
@@ -419,16 +422,19 @@ namespace Vista
                     MessageBox.Show("Seleccionó incluir el diagnóstico pero el campo Diagnóstico está vacío", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
+
                 diagnosticoParaCertificado = rtbDiagnosticoEvolucion.Text.Trim();
             }
-
-            var nuevoCertificado = new Certificado
+            else
             {
-                DiasReposo = (int)numDiasReposo.Value,
-                Diagnostico = diagnosticoParaCertificado,
-                Descripcion = rtbCertificado.Text.Trim(),
-                FechaEmision = DateTime.Now
-            };
+                diagnosticoParaCertificado = "No especificado";
+            }
+
+            Certificado nuevoCertificado = new Certificado();
+            nuevoCertificado.DiasReposo = (int)numDiasReposo.Value;
+            nuevoCertificado.Diagnostico = diagnosticoParaCertificado;
+            nuevoCertificado.Descripcion = rtbCertificado.Text.Trim();
+            nuevoCertificado.FechaEmision = DateTime.Now;
 
             certificadosTemporales.Add(nuevoCertificado);
             ActualizarGrillaCertificados();
@@ -501,16 +507,15 @@ namespace Vista
                     return;
                 }
 
-                var nuevaEvolucion = new Evolucion
-                {
-                    TurnoId = _idTurnoSeleccionado,
-                    Sintomas = rtbSintomasEvolucion.Text.Trim(),
-                    Diagnostico = rtbDiagnosticoEvolucion.Text.Trim(),
-                    Observaciones = rtbObservacionesEvolucion.Text.Trim(),
-                    FechaRegistro = DateTime.Now,
-                    Recetas = recetasTemporales,
-                    Certificados = certificadosTemporales
-                };
+                Evolucion nuevaEvolucion = new Evolucion();
+                nuevaEvolucion.TurnoId = _idTurnoSeleccionado;
+                nuevaEvolucion.Sintomas = rtbSintomasEvolucion.Text.Trim();
+                nuevaEvolucion.Diagnostico = rtbDiagnosticoEvolucion.Text.Trim();
+                nuevaEvolucion.Observaciones = rtbObservacionesEvolucion.Text.Trim();
+                nuevaEvolucion.FechaRegistro = DateTime.Now;
+                nuevaEvolucion.Recetas = recetasTemporales;
+                nuevaEvolucion.Certificados = certificadosTemporales;
+
                 ControladoraEvoluciones.Instancia.AgregarEvolucion(nuevaEvolucion);
                 ControladoraTurnos.Instancia.MarcarAsistencia(_idTurnoSeleccionado, true);
 
@@ -576,9 +581,8 @@ namespace Vista
 
         private void btnCancelar_Click(object sender, EventArgs e)
         {
-            bool hayDatosModificados = !string.IsNullOrWhiteSpace(rtbSintomasEvolucion.Text) || !string.IsNullOrWhiteSpace(rtbDiagnosticoEvolucion.Text) ||
-                               recetasTemporales.Any() ||
-                               certificadosTemporales.Any();
+            bool hayDatosModificados = !string.IsNullOrWhiteSpace(rtbSintomasEvolucion.Text) 
+                || !string.IsNullOrWhiteSpace(rtbDiagnosticoEvolucion.Text) || recetasTemporales.Any() || certificadosTemporales.Any();
 
             if (hayDatosModificados)
             {

@@ -38,7 +38,7 @@ namespace SistemaGestionTurnosClinica
         private void dtpFecha_ValueChanged(object sender, EventArgs e)
         {
             horaSeleccionada = null;
-            fechaSeleccionada = (DateOnly.FromDateTime(dtpFecha.Value));
+            fechaSeleccionada = DateOnly.FromDateTime(dtpFecha.Value);
             CargarHoras(true);    
         }
 
@@ -70,8 +70,8 @@ namespace SistemaGestionTurnosClinica
             dgvHoras.Rows.Clear();
             foreach (var hora in horariosDisponibles)
             {
-                int idx = dgvHoras.Rows.Add(hora.ToString("HH:mm"));
-                dgvHoras.Rows[idx].Tag = hora;
+                int ind = dgvHoras.Rows.Add(hora.ToString("HH:mm"));
+                dgvHoras.Rows[ind].Tag = hora;
             }
         }
 

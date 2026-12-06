@@ -67,6 +67,7 @@ namespace Modelo
         {
             return context.Medicos
                 .Include(m => m.Usuario)
+                    .ThenInclude(u => u.EstadoUsuario)
                 .Include(m => m.Especialidades)
                 .Where(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad))
                 .ToList();
@@ -76,9 +77,21 @@ namespace Modelo
         {
             return context.Medicos
                 .Include(m => m.Usuario)
+                    .ThenInclude(u => u.EstadoUsuario)
                 .Include(m => m.Especialidades)
                 .Where(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad) && m.Usuario.EstadoUsuarioId == 1)
                 .ToList();
+        }
+
+        public IReadOnlyCollection<Medico> ListarMedicosActivosConEspecialidadActiva()
+        {
+            return context.Medicos
+                .Include(m => m.Usuario)
+                    .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.Especialidades)
+                .Where(m => m.Usuario.EstadoUsuarioId == 1 && m.Especialidades.Any(e => e.EstadoEspecialidadId == 1))
+                .ToList()
+                .AsReadOnly();
         }
 
         public Medico BuscarMedicoPorId(int id)
@@ -106,6 +119,5 @@ namespace Modelo
         {
             return context.Medicos.Any(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad));
         }
-
     }
 }

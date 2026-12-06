@@ -64,11 +64,16 @@ namespace Entidades.Core
         {
             switch (this.EstadoTurnoId)
             {
-                case 1: EstadoLogico = new TurnoPendiente(this); break;
-                case 2: EstadoLogico = new TurnoConfirmado(this); break;
-                case 3: EstadoLogico = new TurnoAtendido(this); break;
-                case 4: EstadoLogico = new TurnoAusente(this); break;
-                case 5: EstadoLogico = new TurnoCancelado(this); break;
+                case 1: EstadoLogico = new TurnoPendiente(this); 
+                    break;
+                case 2: EstadoLogico = new TurnoConfirmado(this); 
+                    break;
+                case 3: EstadoLogico = new TurnoAtendido(this); 
+                    break;
+                case 4: EstadoLogico = new TurnoAusente(this); 
+                    break;
+                case 5: EstadoLogico = new TurnoCancelado(this); 
+                    break;
             }
         }
     }

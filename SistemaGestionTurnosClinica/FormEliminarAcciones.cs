@@ -30,7 +30,7 @@ namespace Vista
 
         private void FormEliminarAcciones_Load(object sender, EventArgs e)
         {
-            RefrescarGrilla();
+            CargarGrilla();
             CargarCombobox();
 
             accionesActuales = ControladoraAcciones.Instancia.ListarAcciones().ToList();
@@ -47,7 +47,7 @@ namespace Vista
             cmbModulo.SelectedIndex = -1;
         }
 
-        public void RefrescarGrilla()
+        public void CargarGrilla()
         {
             dgvAcciones.AutoGenerateColumns = false;
             dgvAcciones.Columns.Clear();

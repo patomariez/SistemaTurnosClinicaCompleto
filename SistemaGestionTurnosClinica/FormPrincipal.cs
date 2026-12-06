@@ -1,4 +1,5 @@
 ﻿using Controladora;
+using Entidades.Personas;
 using Entidades.Seguridad;
 using Entidades.Servicios;
 using Microsoft.Identity.Client;
@@ -46,36 +47,40 @@ namespace SistemaGestionTurnosClinica
 
         private async void FormPrincipal_Load(object sender, EventArgs e)
         {
+            CargarDatosBienvenida();
             AplicarSeguridad();
-            var usuario = Sesion.Instancia.UsuarioLogueado;
 
-            bool puedeCrear = usuario.TieneAcceso("Form Crear Turno Admin") || usuario.TieneAcceso("Form Crear Turno Paciente");
-            bool puedeReprogramar = usuario.TieneAcceso("Form Reprogramar Turno Admin") || usuario.TieneAcceso("Form Reprogramar Turno Paciente");
-            bool puedeCancelar = usuario.TieneAcceso("Form Cancelar Turno Admin") || usuario.TieneAcceso("Form Cancelar Turno Paciente");
-
-            crearToolStripMenuItem.Visible = puedeCrear;
-            reprogramarToolStripMenuItem.Visible = puedeReprogramar;
-            eliminarToolStripMenuItem8.Visible = puedeCancelar;
-
-            if (puedeCrear || puedeReprogramar || puedeCancelar)
+            var usuario = Sesion.Instancia.UsuarioLogueado; 
+            if (usuario != null)
             {
-                turnosToolStripMenuItem.Visible = true;
-            }
+                bool puedeCrear = usuario.TieneAcceso("Form Crear Turno Admin") || usuario.TieneAcceso("Form Crear Turno Paciente");
+                bool puedeReprogramar = usuario.TieneAcceso("Form Reprogramar Turno Admin") || usuario.TieneAcceso("Form Reprogramar Turno Paciente");
+                bool puedeCancelar = usuario.TieneAcceso("Form Cancelar Turno Admin") || usuario.TieneAcceso("Form Cancelar Turno Paciente");
 
-            bool puedeModificarPaciente = usuario.TieneAcceso("Form Gestionar Datos Paciente Admin") || usuario.TieneAcceso("Form Gestionar Datos Paciente Paciente");
-            modificarDatosToolStripMenuItem1.Visible = puedeModificarPaciente;
+                crearToolStripMenuItem.Visible = puedeCrear;
+                reprogramarToolStripMenuItem.Visible = puedeReprogramar;
+                eliminarToolStripMenuItem8.Visible = puedeCancelar;
 
-            if (puedeModificarPaciente)
-            {
-                pacientesToolStripMenuItem.Visible = true;
-            }
+                if (puedeCrear || puedeReprogramar || puedeCancelar)
+                {
+                    turnosToolStripMenuItem.Visible = true;
+                }
 
-            bool puedeModificarMedico = usuario.TieneAcceso("Form Gestionar Datos Médico Admin") || usuario.TieneAcceso("Form Gestionar Datos Médico Médico");
-            modificarDatosToolStripMenuItem.Visible = puedeModificarMedico;
+                bool puedeModificarPaciente = usuario.TieneAcceso("Form Gestionar Datos Paciente Admin") || usuario.TieneAcceso("Form Gestionar Datos Paciente Paciente");
+                modificarDatosToolStripMenuItem1.Visible = puedeModificarPaciente;
 
-            if (puedeModificarMedico)
-            {
-                médicosToolStripMenuItem.Visible = true;
+                if (puedeModificarPaciente)
+                {
+                    pacientesToolStripMenuItem.Visible = true;
+                }
+
+                bool puedeModificarMedico = usuario.TieneAcceso("Form Gestionar Datos Médico Admin") || usuario.TieneAcceso("Form Gestionar Datos Médico Médico");
+                modificarDatosToolStripMenuItem.Visible = puedeModificarMedico;
+
+                if (puedeModificarMedico)
+                {
+                    médicosToolStripMenuItem.Visible = true;
+                }
             }
 
             // Llamada para cancelar turnos cuando falte menos de 24 horas
@@ -83,6 +88,57 @@ namespace SistemaGestionTurnosClinica
 
             timerVencimiento.Interval = 300000; // 5 Minutos
             timerVencimiento.Start();
+        }
+
+        private void CargarDatosBienvenida()
+        {
+            var usuario = Sesion.Instancia.UsuarioLogueado;
+
+            if (usuario != null)
+            {
+                lblBienvenida.Text = $"¡Hola, {usuario.Nombre}!";
+
+                var nombresGrupos = usuario.Permisos.OfType<Grupo>().Select(g => g.Nombre).Distinct().ToList();
+
+                string textoGrupos = nombresGrupos.Any() ? string.Join(", ", nombresGrupos) : "Permisos Individuales";
+
+                lblUsuario.Text = $"Usuario: {usuario.Nombre} {usuario.Apellido}";
+                lblGrupos.Text = $"Grupos: {textoGrupos}";
+                lblFecha.Text = DateTime.Now.ToString("dd/MM/yyyy");
+
+                var paciente = ControladoraPacientes.Instancia.BuscarPacientePorIdUsuario(usuario.UsuarioId);
+                if (paciente != null)
+                {
+                    pnlProximoTurno.Visible = true;
+                    lblTitulo.Text = "PRÓXIMO TURNO AGENDADO";
+
+                    var hoy = DateOnly.FromDateTime(DateTime.Now);
+                    var horaActual = TimeOnly.FromDateTime(DateTime.Now);
+
+                    var proximoTurno = ControladoraTurnos.Instancia
+                            .ListarTurnosPendientesPorPaciente(paciente.PersonaId)
+                            .Where(t => (t.Fecha > hoy || (t.Fecha == hoy && t.Hora >= horaActual))
+                                        && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
+                            .OrderBy(t => t.Fecha)
+                            .ThenBy(t => t.Hora)
+                            .FirstOrDefault();
+
+                    if (proximoTurno != null)
+                    {
+                        lblDetalleTurno.Text = $"Fecha: {proximoTurno.Fecha:dd/MM/yyyy} - {proximoTurno.Hora:HH:mm} hs\n" +
+                                               $"Profesional: Dr/a. {proximoTurno.Medico.Usuario.Apellido}, {proximoTurno.Medico.Usuario.Nombre}\n" +
+                                               $"Especialidad: {proximoTurno.Especialidad.Nombre}  |  Estado: {proximoTurno.EstadoTurno.Nombre}";
+                    }
+                    else
+                    {
+                        lblDetalleTurno.Text = "No tenés turnos próximos agendados.\nPodés solicitar uno desde el menú superior 'Turnos'.";
+                    }
+                }
+                else
+                {
+                    pnlProximoTurno.Visible = false;
+                }
+            }
         }
 
         private void AplicarSeguridad()
@@ -717,7 +773,7 @@ namespace SistemaGestionTurnosClinica
         private void eliminarToolStripMenuItem15_Click(object sender, EventArgs e)
         {
             var formularioEliminarEstadoEspecialidad = new FormEliminarEstadoEspecialidad();
-            formularioEliminarEstadoEspecialidad .ShowDialog();
+            formularioEliminarEstadoEspecialidad.ShowDialog();
         }
     }
 }

@@ -60,6 +60,7 @@ namespace SistemaGestionTurnosClinica
                     //dgv.ReadOnly = true;
                     dgv.MultiSelect = false;
                     dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+                    dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = dgv.ColumnHeadersDefaultCellStyle.BackColor;
                 }
                 // PESTAÑA
                 else if (control is TabPage tab)

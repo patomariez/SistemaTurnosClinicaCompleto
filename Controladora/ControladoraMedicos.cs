@@ -157,5 +157,14 @@ namespace Controladora
                 return repositorioMedicos.ListarMedicosActivosPorEspecialidad(idEspecialidad);
             }
         }
+
+        public IReadOnlyCollection<Medico> ListarMedicosActivosConEspecialidadActiva()
+        {
+            using (var context = new Context())
+            {
+                var repositorioMedicos = new RepositorioMedicos(context);
+                return repositorioMedicos.ListarMedicosActivosConEspecialidadActiva();
+            }
+        }
     }
 }

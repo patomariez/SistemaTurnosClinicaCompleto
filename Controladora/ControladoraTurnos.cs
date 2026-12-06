@@ -235,9 +235,7 @@ namespace Controladora
 
                 await servicioEmail.NotificarTurnoCanceladoAsync(turno);
 
-                int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null
-                             ? Sesion.Instancia.UsuarioLogueado.UsuarioId
-                             : null;
+                int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.UsuarioId : null;
 
                 var auditoria = new AuditoriaTurno
                 {
@@ -387,9 +385,7 @@ namespace Controladora
 
                 await servicioEmail.NotificarTurnoConfirmadoAsync(turno);
 
-                int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null
-                             ? Sesion.Instancia.UsuarioLogueado.UsuarioId
-                             : null;
+                int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.UsuarioId : null;
 
                 var auditoria = new AuditoriaTurno
                 {

@@ -133,7 +133,7 @@ namespace SistemaGestionTurnosClinica
 
                 DateTime fechaHoraTurno = turnoSeleccionado.Fecha.ToDateTime(turnoSeleccionado.Hora);
 
-                if (fechaHoraTurno > DateTime.Now)
+                if (fechaHoraTurno > DateTime.Now) //Valido esto aca asi no espera a completar toda la evolución para decirle que no se puede
                 {
                     MessageBox.Show("No se puede atender un turno futuro", "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -152,20 +152,20 @@ namespace SistemaGestionTurnosClinica
 
         private void btnMarcarAusente_Click(object sender, EventArgs e)
         {
-            if (turnoSeleccionado == null)
-            {
-                MessageBox.Show("Recuerde seleccionar un turno de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (turnoSeleccionado.EstadoTurnoId != 2)
-            {
-                MessageBox.Show("Solo se puede marcar ausente un turno que se encuentre en estado Confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             try
             {
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId != 2)
+                {
+                    MessageBox.Show("Solo se puede marcar ausente un turno que se encuentre en estado Confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 ControladoraTurnos.Instancia.MarcarAsistencia(turnoSeleccionado.TurnoId, false);
 
                 RefrescarGrilla(idMedico, dtpFecha.Value);

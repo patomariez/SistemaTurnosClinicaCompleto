@@ -26,8 +26,11 @@ namespace SistemaGestionTurnosClinica
 
         private void FormTurnosPacientes_Load(object sender, EventArgs e)
         {
-            dtpFechaDesde.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
-            dtpFechaHasta.Value = DateTime.Now.AddMonths(1);
+            dtpFechaDesde.Value = DateTime.Today;
+            dtpFechaHasta.Value = DateTime.Today.AddMonths(1);
+            dtpFechaDesde.MinDate = DateTime.Today;
+            dtpFechaHasta.MinDate = DateTime.Today;
+
             RefrescarGrillaPacientes();
         }
 
@@ -83,19 +86,29 @@ namespace SistemaGestionTurnosClinica
             IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(txtNombre.Text.Trim().ToLower()));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Apellido.ToLower().Contains(txtApellido.Text.Trim().ToLower()));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.NombreUsuario.ToLower().Contains(txtUsuario.Text.Trim().ToLower()));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Mail.ToLower().Contains(txtMail.Text.Trim().ToLower()));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Telefono.ToString().Contains(txtTelefono.Text.Trim()));
+            }
 
             pacienteSeleccionado = null;
             turnoSeleccionado = null;
@@ -116,14 +129,11 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrillaTurnos()
         {
-            if (pacienteSeleccionado == null)
+            if (pacienteSeleccionado != null)
             {
-                return;
+                var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PersonaId);
+                CargarDataGridTurnos(turnosDelPaciente);
             }
-
-            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PersonaId);
-
-            CargarDataGridTurnos(turnosDelPaciente);
         }
 
         private void CargarDataGridTurnos(List<Turno> lista)
@@ -186,8 +196,8 @@ namespace SistemaGestionTurnosClinica
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
-            dtpFechaDesde.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
-            dtpFechaHasta.Value = DateTime.Now.AddMonths(1);
+            dtpFechaDesde.Value = DateTime.Today;
+            dtpFechaHasta.Value = DateTime.Today.AddMonths(1);
             turnoSeleccionado = null;
             RefrescarGrillaTurnos();
         }

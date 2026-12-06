@@ -42,26 +42,31 @@
             btnVolver = new Button();
             btnLimpiar = new Button();
             btnConfirmarTurno = new Button();
+            panel1 = new Panel();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // dtpFechaDesde
             // 
-            dtpFechaDesde.Location = new Point(148, 31);
+            dtpFechaDesde.Format = DateTimePickerFormat.Short;
+            dtpFechaDesde.Location = new Point(113, 18);
             dtpFechaDesde.Name = "dtpFechaDesde";
-            dtpFechaDesde.Size = new Size(278, 27);
+            dtpFechaDesde.Size = new Size(128, 27);
             dtpFechaDesde.TabIndex = 0;
             // 
             // dtpFechaHasta
             // 
-            dtpFechaHasta.Location = new Point(148, 90);
+            dtpFechaHasta.Format = DateTimePickerFormat.Short;
+            dtpFechaHasta.Location = new Point(369, 18);
             dtpFechaHasta.Name = "dtpFechaHasta";
-            dtpFechaHasta.Size = new Size(278, 27);
+            dtpFechaHasta.Size = new Size(128, 27);
             dtpFechaHasta.TabIndex = 1;
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(465, 36);
+            btnBuscar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnBuscar.Location = new Point(553, 16);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(94, 29);
             btnBuscar.TabIndex = 2;
@@ -72,7 +77,7 @@
             // lblFechaHasta
             // 
             lblFechaHasta.AutoSize = true;
-            lblFechaHasta.Location = new Point(31, 90);
+            lblFechaHasta.Location = new Point(274, 23);
             lblFechaHasta.Name = "lblFechaHasta";
             lblFechaHasta.Size = new Size(89, 20);
             lblFechaHasta.TabIndex = 3;
@@ -81,7 +86,7 @@
             // lblFechaDesde
             // 
             lblFechaDesde.AutoSize = true;
-            lblFechaDesde.Location = new Point(26, 36);
+            lblFechaDesde.Location = new Point(13, 23);
             lblFechaDesde.Name = "lblFechaDesde";
             lblFechaDesde.Size = new Size(94, 20);
             lblFechaDesde.TabIndex = 4;
@@ -89,12 +94,13 @@
             // 
             // dgvTurnos
             // 
+            dgvTurnos.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvTurnos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTurnos.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4 });
-            dgvTurnos.Location = new Point(26, 153);
+            dgvTurnos.Location = new Point(3, 90);
             dgvTurnos.Name = "dgvTurnos";
             dgvTurnos.RowHeadersWidth = 51;
-            dgvTurnos.Size = new Size(736, 188);
+            dgvTurnos.Size = new Size(792, 261);
             dgvTurnos.TabIndex = 5;
             dgvTurnos.CellClick += dgvTurnos_CellClick;
             dgvTurnos.CellFormatting += dgvTurnos_CellFormatting;
@@ -129,9 +135,10 @@
             // 
             // btnReprogramarTurno
             // 
+            btnReprogramarTurno.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnReprogramarTurno.Location = new Point(250, 370);
             btnReprogramarTurno.Name = "btnReprogramarTurno";
-            btnReprogramarTurno.Size = new Size(184, 47);
+            btnReprogramarTurno.Size = new Size(184, 36);
             btnReprogramarTurno.TabIndex = 7;
             btnReprogramarTurno.Text = "Reprogramar Turno";
             btnReprogramarTurno.UseVisualStyleBackColor = true;
@@ -139,9 +146,10 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(594, 370);
+            btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnVolver.Location = new Point(535, 370);
             btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(152, 47);
+            btnVolver.Size = new Size(152, 36);
             btnVolver.TabIndex = 8;
             btnVolver.Text = "Volver";
             btnVolver.UseVisualStyleBackColor = true;
@@ -149,7 +157,8 @@
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(465, 76);
+            btnLimpiar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnLimpiar.Location = new Point(680, 16);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(94, 29);
             btnLimpiar.TabIndex = 9;
@@ -159,36 +168,48 @@
             // 
             // btnConfirmarTurno
             // 
+            btnConfirmarTurno.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnConfirmarTurno.Location = new Point(45, 370);
             btnConfirmarTurno.Name = "btnConfirmarTurno";
-            btnConfirmarTurno.Size = new Size(182, 47);
+            btnConfirmarTurno.Size = new Size(182, 36);
             btnConfirmarTurno.TabIndex = 10;
             btnConfirmarTurno.Text = "Confirmar Turno";
             btnConfirmarTurno.UseVisualStyleBackColor = true;
             btnConfirmarTurno.Click += btnConfirmarTurno_Click;
+            // 
+            // panel1
+            // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panel1.BackColor = Color.LightSteelBlue;
+            panel1.Controls.Add(btnLimpiar);
+            panel1.Controls.Add(dtpFechaDesde);
+            panel1.Controls.Add(dtpFechaHasta);
+            panel1.Controls.Add(lblFechaHasta);
+            panel1.Controls.Add(lblFechaDesde);
+            panel1.Controls.Add(btnBuscar);
+            panel1.Location = new Point(3, 12);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(792, 60);
+            panel1.TabIndex = 11;
             // 
             // FormMisTurnos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(800, 440);
+            ClientSize = new Size(801, 420);
+            Controls.Add(panel1);
             Controls.Add(btnConfirmarTurno);
-            Controls.Add(btnLimpiar);
             Controls.Add(btnVolver);
             Controls.Add(btnReprogramarTurno);
             Controls.Add(dgvTurnos);
-            Controls.Add(lblFechaDesde);
-            Controls.Add(lblFechaHasta);
-            Controls.Add(btnBuscar);
-            Controls.Add(dtpFechaHasta);
-            Controls.Add(dtpFechaDesde);
             Name = "FormMisTurnos";
             Text = "Mis Turnos";
             Load += FormMisTurnos_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -207,5 +228,6 @@
         private Button btnVolver;
         private Button btnLimpiar;
         private Button btnConfirmarTurno;
+        private Panel panel1;
     }
 }

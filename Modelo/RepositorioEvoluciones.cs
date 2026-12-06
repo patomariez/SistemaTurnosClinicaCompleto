@@ -35,11 +35,11 @@ namespace Modelo
         public List<Evolucion> ObtenerEvolucionesPorIdPaciente(int idPaciente)
         {
             return context.Evoluciones
-                    .Include(e => e.Turno)
-                    .Include(e => e.Recetas)
-                    .Include(e => e.Certificados)
-                    .Where(e => e.Turno.Paciente.PersonaId == idPaciente)
-                    .ToList();
+                .Include(e => e.Turno)
+                .Include(e => e.Recetas)
+                .Include(e => e.Certificados)
+                .Where(e => e.Turno.Paciente.PersonaId == idPaciente)
+                .ToList();
         }
 
         public bool TurnoTieneEvolucion(int idTurno)

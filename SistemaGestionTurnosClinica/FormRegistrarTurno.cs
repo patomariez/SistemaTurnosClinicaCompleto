@@ -1,4 +1,5 @@
 ﻿using Controladora;
+using Entidades.Parámetros;
 using Entidades.Personas;
 using Entidades.Seguridad;
 using System;
@@ -74,12 +75,10 @@ namespace SistemaGestionTurnosClinica
             cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidadesActivas();
             cmbEspecialidad.SelectedIndex = -1;
 
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
-
             cmbMedico.DataSource = null;
             cmbMedico.DisplayMember = "NombreCompleto";
             cmbMedico.ValueMember = "MedicoId";
-            cmbMedico.DataSource = listaMedicos.Select(m => new
+            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosConEspecialidadActiva().Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario.NombreCompleto
@@ -161,9 +160,17 @@ namespace SistemaGestionTurnosClinica
                 int idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
                 Medico medico = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedico);
 
-                var especialidad = cmbEspecialidad.SelectedIndex >= 0
-                    ? medico.Especialidades.FirstOrDefault(esp => esp.EspecialidadId == Convert.ToInt32(cmbEspecialidad.SelectedValue))
-                    : medico.Especialidades.FirstOrDefault(esp => esp.EstadoEspecialidadId == 1) ?? medico.Especialidades.FirstOrDefault();
+                Especialidad especialidad = null;
+
+                if (cmbEspecialidad.SelectedIndex >= 0)
+                {
+                    int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
+                    especialidad = medico.Especialidades.FirstOrDefault(esp => esp.EspecialidadId == idEspecialidad && esp.EstadoEspecialidadId == 1);
+                }
+                else
+                {
+                    especialidad = medico.Especialidades.FirstOrDefault(e => e.EstadoEspecialidadId == 1);
+                }
 
                 if (especialidad == null)
                 {
@@ -204,15 +211,23 @@ namespace SistemaGestionTurnosClinica
 
             if (filas.Count == 0)
             {
-                string criterio = cmbMedico.SelectedIndex >= 0 ? "el médico seleccionado" : "la especialidad seleccionada";
-                MessageBox.Show($"No hay horarios disponibles para {criterio} en la fecha elegida ({fechaElegida:dd/MM/yyyy}).", "Sin disponibilidad", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                string criterio = "";
+                if (cmbMedico.SelectedIndex >= 0)
+                {
+                    criterio = "el médico seleccionado";
+                }
+                else
+                {
+                    criterio = "la especialidad seleccionada";
+                }
+                MessageBox.Show($"No hay horarios disponibles para {criterio} en la fecha elegida ({fechaElegida:dd/MM/yyyy})", "Sin disponibilidad", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            foreach (var item in filas.OrderBy(x => x.Hora))
+            foreach (var item in filas.OrderBy(i => i.Hora))
             {
-                int idx = dgvHoras.Rows.Add(item.MedicoNombre, item.EspecialidadNombre, item.Hora.ToString("HH:mm"));
-                dgvHoras.Rows[idx].Tag = (item.MedicoId, item.EspecialidadId, item.Hora);
+                int ind = dgvHoras.Rows.Add(item.MedicoNombre, item.EspecialidadNombre, item.Hora.ToString("HH:mm"));
+                dgvHoras.Rows[ind].Tag = (item.MedicoId, item.EspecialidadId, item.Hora);
             }
         }
 

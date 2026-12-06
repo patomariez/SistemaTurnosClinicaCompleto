@@ -26,8 +26,8 @@ namespace SistemaGestionTurnosClinica
 
         private void FormCancelarTurnoPaciente_Load(object sender, EventArgs e)
         {
-            dtpFechaDesde.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
-            dtpFechaHasta.Value = DateTime.Now.AddMonths(1);
+            dtpFechaDesde.Value = DateTime.Today;
+            dtpFechaHasta.Value = DateTime.Today.AddMonths(1);
 
             RefrescarGrillaPacientes();
         }
@@ -139,10 +139,7 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
                 var resultados = ControladoraTurnos.Instancia.ListarTurnos()
-                    .Where(t => t.PacienteId == pacienteSeleccionado.PersonaId
-                             && t.Fecha >= fechaDesde
-                             && t.Fecha <= fechaHasta
-                             && t.EstadoTurnoId != 5)
+                    .Where(t => t.PacienteId == pacienteSeleccionado.PersonaId && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && t.EstadoTurnoId != 5)
                     .ToList();
 
                 CargarDataGridTurnos(resultados);
@@ -155,14 +152,11 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrillaTurnos()
         {
-            if (pacienteSeleccionado == null)
+            if (pacienteSeleccionado != null)
             {
-                return;
+                var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PersonaId);
+                CargarDataGridTurnos(turnosDelPaciente);
             }
-
-            var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PersonaId);
-
-            CargarDataGridTurnos(turnosDelPaciente);
         }
 
         private void CargarDataGridTurnos(List<Turno> lista)
@@ -200,8 +194,8 @@ namespace SistemaGestionTurnosClinica
 
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
-            dtpFechaDesde.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
-            dtpFechaHasta.Value = DateTime.Now.AddMonths(1);
+            dtpFechaDesde.Value = DateTime.Today;
+            dtpFechaHasta.Value = DateTime.Today.AddMonths(1);
             turnoSeleccionado = null;
             RefrescarGrillaTurnos();
         }

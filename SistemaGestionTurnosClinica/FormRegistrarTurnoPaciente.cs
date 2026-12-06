@@ -1,4 +1,5 @@
 ﻿using Controladora;
+using Entidades.Parámetros;
 using Entidades.Personas;
 using System;
 using System.Collections.Generic;
@@ -115,10 +116,10 @@ namespace SistemaGestionTurnosClinica
             cmbMedico.DataSource = null;
             cmbMedico.DisplayMember = "NombreCompleto";
             cmbMedico.ValueMember = "MedicoId";
-            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario().Select(m => new
+            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosConEspecialidadActiva().Select(m => new
             {
                 MedicoId = m.PersonaId,
-                NombreCompleto = m.Usuario != null ? $"{m.Usuario.Nombre} {m.Usuario.Apellido}" : "Sin Nombre"
+                NombreCompleto = m.Usuario.NombreCompleto
             }).ToList();
             cmbMedico.SelectedIndex = -1;
         }
@@ -128,19 +129,29 @@ namespace SistemaGestionTurnosClinica
             IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesActivos();
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(txtNombre.Text.Trim().ToLower()));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Apellido.ToLower().Contains(txtApellido.Text.Trim().ToLower()));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.NombreUsuario.ToLower().Contains(txtUsuario.Text.Trim().ToLower()));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Mail.ToLower().Contains(txtMail.Text.Trim().ToLower()));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
+            {
                 resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Telefono.ToString().Contains(txtTelefono.Text.Trim()));
+            }
 
             pacienteSeleccionado = null;
             lblUsuarioPaciente.Text = "";
@@ -173,9 +184,17 @@ namespace SistemaGestionTurnosClinica
                 int idMedico = Convert.ToInt32(cmbMedico.SelectedValue);
                 Medico medico = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedico);
 
-                var especialidad = cmbEspecialidad.SelectedIndex >= 0
-                    ? medico.Especialidades.FirstOrDefault(esp => esp.EspecialidadId == Convert.ToInt32(cmbEspecialidad.SelectedValue))
-                    : medico.Especialidades.FirstOrDefault(esp => esp.EstadoEspecialidadId == 1) ?? medico.Especialidades.FirstOrDefault();
+                Especialidad especialidad = null;
+
+                if (cmbEspecialidad.SelectedIndex >= 0)
+                {
+                    int idEspecialidad = Convert.ToInt32(cmbEspecialidad.SelectedValue);
+                    especialidad = medico.Especialidades.FirstOrDefault(esp => esp.EspecialidadId == idEspecialidad && esp.EstadoEspecialidadId == 1);
+                }
+                else
+                {
+                    especialidad = medico.Especialidades.FirstOrDefault(e => e.EstadoEspecialidadId == 1);
+                }
 
                 if (especialidad == null)
                 {
@@ -187,7 +206,7 @@ namespace SistemaGestionTurnosClinica
 
                 foreach (var hora in horasDisponibles)
                 {
-                    filas.Add((idMedico, especialidad.EspecialidadId, $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}", especialidad.Nombre, hora));
+                    filas.Add((idMedico, especialidad.EspecialidadId, medico.Usuario.NombreCompleto, especialidad.Nombre, hora));
                 }
             }
             else if (cmbEspecialidad.SelectedIndex >= 0)
@@ -201,7 +220,7 @@ namespace SistemaGestionTurnosClinica
                     var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(medico.PersonaId, fechaElegida);
                     foreach (var hora in horasDisponibles)
                     {
-                        filas.Add((medico.PersonaId, idEspecialidad, $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}", nombreEspecialidad, hora));
+                        filas.Add((medico.PersonaId, idEspecialidad, medico.Usuario.NombreCompleto, nombreEspecialidad, hora));
                     }
                 }
             }
@@ -215,15 +234,23 @@ namespace SistemaGestionTurnosClinica
 
             if (filas.Count == 0)
             {
-                string criterio = cmbMedico.SelectedIndex >= 0 ? "el médico seleccionado" : "la especialidad seleccionada";
+                string criterio = "";
+                if (cmbMedico.SelectedIndex >= 0)
+                {
+                    criterio = "el médico seleccionado";
+                }
+                else
+                {
+                    criterio = "la especialidad seleccionada";
+                }
                 MessageBox.Show($"No hay horarios disponibles para {criterio} en la fecha elegida ({fechaElegida:dd/MM/yyyy}).", "Sin disponibilidad", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             foreach (var item in filas.OrderBy(x => x.Hora))
             {
-                int idx = dgvHoras.Rows.Add(item.MedicoNombre, item.EspecialidadNombre, item.Hora.ToString("HH:mm"));
-                dgvHoras.Rows[idx].Tag = (item.MedicoId, item.EspecialidadId, item.Hora);
+                int ind = dgvHoras.Rows.Add(item.MedicoNombre, item.EspecialidadNombre, item.Hora.ToString("HH:mm"));
+                dgvHoras.Rows[ind].Tag = (item.MedicoId, item.EspecialidadId, item.Hora);
             }
         }
 
@@ -307,7 +334,7 @@ namespace SistemaGestionTurnosClinica
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosPorEspecialidad(idEspecialidad).Select(m => new
                 {
                     MedicoId = m.PersonaId,
-                    NombreCompleto = m.Usuario != null ? $"{m.Usuario.Nombre} {m.Usuario.Apellido}" : "Sin Nombre"
+                    NombreCompleto = m.Usuario.NombreCompleto
                 }).ToList();
                 cmbMedico.SelectedIndex = -1;
             }

@@ -119,10 +119,22 @@
             panel2 = new Panel();
             pictureBox1 = new PictureBox();
             timerVencimiento = new System.Windows.Forms.Timer(components);
+            statusStrip1 = new StatusStrip();
+            lblUsuario = new ToolStripStatusLabel();
+            lblGrupos = new ToolStripStatusLabel();
+            lblFecha = new ToolStripStatusLabel();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            pnlProximoTurno = new Panel();
+            lblBienvenida = new Label();
+            lblTitulo = new Label();
+            lblDetalleTurno = new Label();
             menuStrip1.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            statusStrip1.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
+            pnlProximoTurno.SuspendLayout();
             SuspendLayout();
             // 
             // btnMiPerfil
@@ -163,7 +175,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { seguridadToolStripMenuItem, parámetrosToolStripMenuItem, pacientesToolStripMenuItem, médicosToolStripMenuItem, turnosToolStripMenuItem, agendaMédicaToolStripMenuItem, reportesToolStripMenuItem });
             menuStrip1.Location = new Point(23, 9);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(889, 31);
+            menuStrip1.Size = new Size(739, 31);
             menuStrip1.TabIndex = 4;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -625,7 +637,7 @@
             // agregarToolStripMenuItem13
             // 
             agregarToolStripMenuItem13.Name = "agregarToolStripMenuItem13";
-            agregarToolStripMenuItem13.Size = new Size(224, 28);
+            agregarToolStripMenuItem13.Size = new Size(172, 28);
             agregarToolStripMenuItem13.Tag = "Form Agregar Estado Especialidad";
             agregarToolStripMenuItem13.Text = "Agregar";
             agregarToolStripMenuItem13.Click += agregarToolStripMenuItem13_Click;
@@ -633,7 +645,7 @@
             // modificarToolStripMenuItem14
             // 
             modificarToolStripMenuItem14.Name = "modificarToolStripMenuItem14";
-            modificarToolStripMenuItem14.Size = new Size(224, 28);
+            modificarToolStripMenuItem14.Size = new Size(172, 28);
             modificarToolStripMenuItem14.Tag = "Form Modificar Estado Especialidad";
             modificarToolStripMenuItem14.Text = "Modificar";
             modificarToolStripMenuItem14.Click += modificarToolStripMenuItem14_Click;
@@ -641,7 +653,7 @@
             // eliminarToolStripMenuItem15
             // 
             eliminarToolStripMenuItem15.Name = "eliminarToolStripMenuItem15";
-            eliminarToolStripMenuItem15.Size = new Size(224, 28);
+            eliminarToolStripMenuItem15.Size = new Size(172, 28);
             eliminarToolStripMenuItem15.Tag = "Form Eliminar Estado Especialidad";
             eliminarToolStripMenuItem15.Text = "Eliminar";
             eliminarToolStripMenuItem15.Click += eliminarToolStripMenuItem15_Click;
@@ -807,16 +819,17 @@
             panel2.Dock = DockStyle.Right;
             panel2.Location = new Point(1244, 50);
             panel2.Name = "panel2";
-            panel2.Size = new Size(200, 463);
+            panel2.Size = new Size(200, 606);
             panel2.TabIndex = 6;
             // 
             // pictureBox1
             // 
-            pictureBox1.Dock = DockStyle.Fill;
+            pictureBox1.Anchor = AnchorStyles.None;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(0, 50);
+            pictureBox1.Location = new Point(3, 115);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(1244, 463);
+            tableLayoutPanel1.SetRowSpan(pictureBox1, 2);
+            pictureBox1.Size = new Size(553, 323);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 7;
             pictureBox1.TabStop = false;
@@ -825,13 +838,106 @@
             // 
             timerVencimiento.Tick += timerVencimiento_Tick;
             // 
+            // statusStrip1
+            // 
+            statusStrip1.ImageScalingSize = new Size(20, 20);
+            statusStrip1.Items.AddRange(new ToolStripItem[] { lblUsuario, lblGrupos, lblFecha });
+            statusStrip1.Location = new Point(0, 630);
+            statusStrip1.Name = "statusStrip1";
+            statusStrip1.Size = new Size(1244, 26);
+            statusStrip1.TabIndex = 8;
+            statusStrip1.Text = "statusStrip1";
+            // 
+            // lblUsuario
+            // 
+            lblUsuario.Name = "lblUsuario";
+            lblUsuario.Size = new Size(151, 20);
+            lblUsuario.Text = "toolStripStatusLabel1";
+            // 
+            // lblGrupos
+            // 
+            lblGrupos.Name = "lblGrupos";
+            lblGrupos.Size = new Size(927, 20);
+            lblGrupos.Spring = true;
+            lblGrupos.Text = "toolStripStatusLabel2";
+            // 
+            // lblFecha
+            // 
+            lblFecha.Name = "lblFecha";
+            lblFecha.Size = new Size(151, 20);
+            lblFecha.Text = "toolStripStatusLabel3";
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.Anchor = AnchorStyles.None;
+            tableLayoutPanel1.AutoSize = true;
+            tableLayoutPanel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            tableLayoutPanel1.BackColor = Color.Transparent;
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 47.36842F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 52.63158F));
+            tableLayoutPanel1.Controls.Add(pnlProximoTurno, 1, 1);
+            tableLayoutPanel1.Controls.Add(pictureBox1, 0, 0);
+            tableLayoutPanel1.Controls.Add(lblBienvenida, 1, 0);
+            tableLayoutPanel1.Location = new Point(12, 56);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 47.36842F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 52.63158F));
+            tableLayoutPanel1.Size = new Size(1182, 553);
+            tableLayoutPanel1.TabIndex = 4;
+            // 
+            // pnlProximoTurno
+            // 
+            pnlProximoTurno.BackColor = Color.White;
+            pnlProximoTurno.BorderStyle = BorderStyle.FixedSingle;
+            pnlProximoTurno.Controls.Add(lblTitulo);
+            pnlProximoTurno.Controls.Add(lblDetalleTurno);
+            pnlProximoTurno.Location = new Point(562, 264);
+            pnlProximoTurno.Name = "pnlProximoTurno";
+            pnlProximoTurno.Size = new Size(440, 120);
+            pnlProximoTurno.TabIndex = 9;
+            // 
+            // lblBienvenida
+            // 
+            lblBienvenida.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblBienvenida.AutoSize = true;
+            lblBienvenida.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBienvenida.Location = new Point(562, 223);
+            lblBienvenida.Name = "lblBienvenida";
+            lblBienvenida.Size = new Size(96, 38);
+            lblBienvenida.TabIndex = 8;
+            lblBienvenida.Text = "label1";
+            lblBienvenida.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblTitulo
+            // 
+            lblTitulo.AutoSize = true;
+            lblTitulo.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTitulo.Location = new Point(33, 17);
+            lblTitulo.Name = "lblTitulo";
+            lblTitulo.Size = new Size(59, 25);
+            lblTitulo.TabIndex = 9;
+            lblTitulo.Text = "label1";
+            // 
+            // lblDetalleTurno
+            // 
+            lblDetalleTurno.AutoSize = true;
+            lblDetalleTurno.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblDetalleTurno.Location = new Point(33, 58);
+            lblDetalleTurno.Name = "lblDetalleTurno";
+            lblDetalleTurno.Size = new Size(59, 25);
+            lblDetalleTurno.TabIndex = 10;
+            lblDetalleTurno.Text = "label2";
+            // 
             // FormPrincipal
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(1444, 513);
-            Controls.Add(pictureBox1);
+            ClientSize = new Size(1444, 656);
+            Controls.Add(tableLayoutPanel1);
+            Controls.Add(statusStrip1);
             Controls.Add(panel2);
             Controls.Add(panel1);
             MainMenuStrip = menuStrip1;
@@ -846,7 +952,14 @@
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            statusStrip1.ResumeLayout(false);
+            statusStrip1.PerformLayout();
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
+            pnlProximoTurno.ResumeLayout(false);
+            pnlProximoTurno.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -939,5 +1052,14 @@
         private ToolStripMenuItem agregarToolStripMenuItem13;
         private ToolStripMenuItem modificarToolStripMenuItem14;
         private ToolStripMenuItem eliminarToolStripMenuItem15;
+        private StatusStrip statusStrip1;
+        private ToolStripStatusLabel lblUsuario;
+        private ToolStripStatusLabel lblGrupos;
+        private ToolStripStatusLabel lblFecha;
+        private TableLayoutPanel tableLayoutPanel1;
+        private Label lblBienvenida;
+        private Panel pnlProximoTurno;
+        private Label lblTitulo;
+        private Label lblDetalleTurno;
     }
 }

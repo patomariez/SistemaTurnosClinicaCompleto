@@ -104,15 +104,5 @@ namespace Controladora
                 return repositorioTiposMovimiento.Listar();
             }
         }
-
-        public TipoMovimiento BuscarTipoMovimientoPorId(int id)
-        {
-            using (var context = new Context())
-            {
-                var repositorioTiposMovimiento = new RepositorioTiposMovimiento(context);
-
-                return repositorioTiposMovimiento.BuscarTipoMovimientoPorId(id);
-            }
-        }
     }
 }

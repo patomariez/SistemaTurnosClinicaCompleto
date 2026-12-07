@@ -195,6 +195,53 @@ namespace Modelo
                 .ToList();
         }
 
+        public Turno? ObtenerProximoTurnoPaciente(int idPaciente)
+        {
+            var hoy = DateOnly.FromDateTime(DateTime.Now);
+            var horaActual = TimeOnly.FromDateTime(DateTime.Now);
+
+            return context.Turnos
+                .Include(t => t.Medico)
+                    .ThenInclude(m => m.Usuario)
+                .Include(t => t.Especialidad)
+                .Include(t => t.EstadoTurno)
+                .Where(t => t.PacienteId == idPaciente && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2) && (t.Fecha > hoy || (t.Fecha == hoy && t.Hora >= horaActual)))
+                .OrderBy(t => t.Fecha)
+                .ThenBy(t => t.Hora)
+                .FirstOrDefault();
+        }
+
+        public Turno? ObtenerProximoTurnoMedico(int idMedico)
+        {
+            var hoy = DateOnly.FromDateTime(DateTime.Now);
+            var horaActual = TimeOnly.FromDateTime(DateTime.Now);
+
+            return context.Turnos
+                .Include(t => t.Paciente)
+                    .ThenInclude(p => p.Usuario)
+                .Include(t => t.Especialidad)
+                .Include(t => t.EstadoTurno)
+                .Where(t => t.MedicoId == idMedico && t.EstadoTurnoId == 2 && (t.Fecha > hoy || (t.Fecha == hoy && t.Hora >= horaActual)))
+                .OrderBy(t => t.Fecha)
+                .ThenBy(t => t.Hora)
+                .FirstOrDefault();
+        }
+
+        public (int TotalActivos, int Confirmados, int Pendientes) ObtenerResumenTurnosHoy()
+        {
+            var hoy = DateOnly.FromDateTime(DateTime.Now);
+
+            var turnosHoy = context.Turnos
+                .Where(t => t.Fecha == hoy && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
+                .Select(t => t.EstadoTurnoId)
+                .ToList();
+
+            int confirmados = turnosHoy.Count(id => id == 2);
+            int pendientes = turnosHoy.Count(id => id == 1);
+
+            return (turnosHoy.Count, confirmados, pendientes);
+        }
+
         public bool PacienteTieneTurnosActivos(int idPaciente)
         {
             return context.Turnos.Any(t => t.PacienteId == idPaciente && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2));

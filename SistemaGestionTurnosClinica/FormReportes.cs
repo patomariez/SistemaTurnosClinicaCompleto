@@ -79,13 +79,13 @@ namespace SistemaGestionTurnosClinica
             cmbEspecialidadMed.DisplayMember = "Nombre";
             cmbEspecialidadMed.ValueMember = "EspecialidadId";
             cmbEspecialidadMed.DataSource = especialidades;
-            cmbEspecialidadMed.SelectedIndex = -1;
+            cmbEspecialidadMed.SelectedIndex = 0;
 
             cmbEspecialidadFranja.DataSource = null;
             cmbEspecialidadFranja.DisplayMember = "Nombre";
             cmbEspecialidadFranja.ValueMember = "EspecialidadId";
-            cmbEspecialidadFranja.DataSource = especialidades;
-            cmbEspecialidadFranja.SelectedIndex = -1;
+            cmbEspecialidadFranja.DataSource = especialidades.ToList(); //Debo agregarle ToList para que tenga su propio cursor y no sea igual que cmbEspecialidadMed
+            cmbEspecialidadFranja.SelectedIndex = 0;
 
             var listaUsuariosAud = ControladoraUsuarios.Instancia.ListarUsuarios().Select(u => new { UsuarioId = u.UsuarioId, NombreUsuario = u.NombreUsuario }).ToList();
             listaUsuariosAud.Insert(0, new { UsuarioId = -1, NombreUsuario = "SISTEMA" });
@@ -174,7 +174,7 @@ namespace SistemaGestionTurnosClinica
             dgvReporteMedicos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "PorcentajeOcupacion",
-                HeaderText = "Ocup. Agenda",
+                HeaderText = "Ocup. %",
                 DefaultCellStyle = new DataGridViewCellStyle { Format = "0.0'%'" }
             });
 
@@ -226,7 +226,7 @@ namespace SistemaGestionTurnosClinica
             dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "PorcentajeDemanda",
-                HeaderText = "% Demanda",
+                HeaderText = "Demanda %",
                 DefaultCellStyle = new DataGridViewCellStyle { Format = "0.0'%'" }
             });
 
@@ -329,8 +329,8 @@ namespace SistemaGestionTurnosClinica
                 filtroMedicoAplicado = cmbMedicoMed.Text;
 
                 RefrescarGrillaRepMedico(resultados);
-                ActualizarKpis(resultados);
-                ActualizarGrafico(resultados);
+                ActualizarKpisMedico(resultados);
+                ActualizarGraficoMedico(resultados);
 
                 btnExportarPDFMed.Enabled = resultados.Any();
 
@@ -345,7 +345,7 @@ namespace SistemaGestionTurnosClinica
             }
         }
 
-        private void ActualizarKpis(List<ReporteMedicoDTO> datos)
+        private void ActualizarKpisMedico(List<ReporteMedicoDTO> datos)
         {
             if (!datos.Any())
             {
@@ -368,12 +368,16 @@ namespace SistemaGestionTurnosClinica
             lblKpiAusentismoMedicos.Text = $"Ausentismo: {ausentismoGlobal:0.0}%";
         }
 
-        private void ActualizarGrafico(List<ReporteMedicoDTO> datos)
+        private void ActualizarGraficoMedico(List<ReporteMedicoDTO> datos)
         {
-            chartMedicos.Series["Atendidos"].Points.Clear();
-            chartMedicos.Series["Ausentes"].Points.Clear();
-            chartMedicos.Series["Cancelados"].Points.Clear();
-            chartMedicos.Series["Pendientes"].Points.Clear();
+            foreach (var serie in chartMedicos.Series)
+            {
+                serie.Points.Clear();
+                serie.IsXValueIndexed = true; // Separa las franjas a lo largo del eje X
+            }
+
+            chartMedicos.ChartAreas[0].AxisX.Interval = 1;
+            chartMedicos.ChartAreas[0].AxisX.LabelStyle.Angle = 0;
 
             foreach (var item in datos)
             {
@@ -416,15 +420,31 @@ namespace SistemaGestionTurnosClinica
         private void GenerarPDFReporteMedicos(string rutaArchivo)
         {
             byte[] imagenGrafico;
-            using (var ms = new MemoryStream())
+            DockStyle dockOriginal = chartMedicos.Dock;
+            System.Drawing.Size tamañoOriginal = chartMedicos.Size;
+            Point ubicacionOriginal = chartMedicos.Location;
+
+            try
             {
-                chartMedicos.SaveImage(ms, ChartImageFormat.Png);
-                imagenGrafico = ms.ToArray();
+                // Expandimos temporalmente chartMedicos a formato panorámico para el PDF
+                chartMedicos.Dock = DockStyle.None;
+                chartMedicos.Size = new System.Drawing.Size(1050, 320);
+
+                using (var ms = new MemoryStream())
+                {
+                    chartMedicos.SaveImage(ms, ChartImageFormat.Png);
+                    imagenGrafico = ms.ToArray();
+                }
+            }
+            finally
+            {
+                // Restauramos su tamaño y posición original en el formulario
+                chartMedicos.Size = tamañoOriginal;
+                chartMedicos.Location = ubicacionOriginal;
+                chartMedicos.Dock = dockOriginal;
             }
 
-            string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null
-                ? Sesion.Instancia.UsuarioLogueado.NombreUsuario
-                : "Sistema";
+            string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.NombreUsuario : "Sistema";
 
             Document.Create(container =>
             {
@@ -494,7 +514,7 @@ namespace SistemaGestionTurnosClinica
 
                             table.Header(header =>
                             {
-                                string[] titulos = { "Médico", "Total", "Atendidos", "Ausentes", "Cancelados", "Pend./Conf.", "% Efectividad", "% Ausentismo", "% Ocup. Agenda" };
+                                string[] titulos = { "Médico", "Total", "Atendidos", "Ausentes", "Cancelados", "Pend./Conf.", "% Efectividad", "% Ausentismo", "% Ocupación" };
                                 foreach (var titulo in titulos)
                                 {
                                     header.Cell().Background(Colors.Blue.Darken3).Padding(5)
@@ -545,7 +565,6 @@ namespace SistemaGestionTurnosClinica
                 {
                     listaMedicos = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).ToList();
                 }
-
 
                 cmbMedicoMed.DataSource = null;
                 var medicos = listaMedicos.Select(m => new { MedicoId = m.PersonaId, NombreCompleto = m.Usuario.NombreCompleto }).ToList();
@@ -680,15 +699,9 @@ namespace SistemaGestionTurnosClinica
 
         private void GenerarPDFReporteFranja(string rutaArchivo)
         {
-            /*byte[] imagenGrafico;
-            using (var ms = new MemoryStream())
-            {
-                chartFranja.SaveImage(ms, ChartImageFormat.Png);
-                imagenGrafico = ms.ToArray();
-            }*/
             byte[] imagenGrafico;
             DockStyle dockOriginal = chartFranja.Dock;
-            System.Drawing.Size tamanoOriginal = chartFranja.Size;
+            System.Drawing.Size tamañoOriginal = chartFranja.Size;
             Point ubicacionOriginal = chartFranja.Location;
 
             try
@@ -706,14 +719,12 @@ namespace SistemaGestionTurnosClinica
             finally
             {
                 // Restauramos su tamaño y posición original en el formulario
-                chartFranja.Size = tamanoOriginal;
+                chartFranja.Size = tamañoOriginal;
                 chartFranja.Location = ubicacionOriginal;
                 chartFranja.Dock = dockOriginal;
             }
 
-            string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null
-                ? Sesion.Instancia.UsuarioLogueado.NombreUsuario
-                : "Sistema";
+            string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.NombreUsuario : "Sistema";
 
             Document.Create(container =>
             {
@@ -1038,11 +1049,17 @@ namespace SistemaGestionTurnosClinica
                 string mov = item.TipoMovimiento.ToUpper();
 
                 if (mov.Contains("ALTA"))
+                {
                     dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(232, 245, 233);
+                }
                 else if (mov.Contains("MODIFICACION"))
+                {
                     dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 248, 225);
+                }
                 else if (mov.Contains("BAJA"))
+                {
                     dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 235, 238);
+                }
             }
         }
 
@@ -1075,8 +1092,14 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
-            ultimoReporteAuditoria = ordenAscendenteAuditoria ? ultimoReporteAuditoria.OrderBy(x => propiedad.GetValue(x)).ToList()
-                    : ultimoReporteAuditoria.OrderByDescending(x => propiedad.GetValue(x)).ToList();
+            if (ordenAscendenteAuditoria)
+            {
+                ultimoReporteAuditoria = ultimoReporteAuditoria.OrderBy(x => propiedad.GetValue(x)).ToList();
+            }
+            else
+            {
+                ultimoReporteAuditoria = ultimoReporteAuditoria.OrderByDescending(x => propiedad.GetValue(x)).ToList();
+            }
 
             paginaActualAuditoria = 1;
             MostrarPaginaAuditoria();
@@ -1087,7 +1110,15 @@ namespace SistemaGestionTurnosClinica
                 col.SortMode = DataGridViewColumnSortMode.Programmatic;
                 col.HeaderCell.SortGlyphDirection = SortOrder.None;
             }
-            dgvReporteAuditoria.Columns[e.ColumnIndex].HeaderCell.SortGlyphDirection = ordenAscendenteAuditoria ? SortOrder.Ascending : SortOrder.Descending;
+
+            if (ordenAscendenteAuditoria)
+            {
+                dgvReporteAuditoria.Columns[e.ColumnIndex].HeaderCell.SortGlyphDirection = SortOrder.Ascending;
+            }
+            else
+            {
+                dgvReporteAuditoria.Columns[e.ColumnIndex].HeaderCell.SortGlyphDirection = SortOrder.Descending;
+            }
         }
 
         private void MostrarPaginaAuditoria()

@@ -100,43 +100,96 @@ namespace SistemaGestionTurnosClinica
 
                 var nombresGrupos = usuario.Permisos.OfType<Grupo>().Select(g => g.Nombre).Distinct().ToList();
 
-                string textoGrupos = nombresGrupos.Any() ? string.Join(", ", nombresGrupos) : "Permisos Individuales";
+                string textoGrupos = "";
+
+                if (nombresGrupos.Any())
+                {
+                    textoGrupos = string.Join(", ", nombresGrupos);
+                }
+                else
+                {
+                    textoGrupos = "Permisos individuales";
+                }
 
                 lblUsuario.Text = $"Usuario: {usuario.Nombre} {usuario.Apellido}";
                 lblGrupos.Text = $"Grupos: {textoGrupos}";
                 lblFecha.Text = DateTime.Now.ToString("dd/MM/yyyy");
 
+                var medico = ControladoraMedicos.Instancia.BuscarMedicoPorIdUsuario(usuario.UsuarioId);
                 var paciente = ControladoraPacientes.Instancia.BuscarPacientePorIdUsuario(usuario.UsuarioId);
                 if (paciente != null)
                 {
                     pnlProximoTurno.Visible = true;
                     lblTitulo.Text = "PRÓXIMO TURNO AGENDADO";
 
-                    var hoy = DateOnly.FromDateTime(DateTime.Now);
-                    var horaActual = TimeOnly.FromDateTime(DateTime.Now);
-
-                    var proximoTurno = ControladoraTurnos.Instancia
-                            .ListarTurnosPendientesPorPaciente(paciente.PersonaId)
-                            .Where(t => (t.Fecha > hoy || (t.Fecha == hoy && t.Hora >= horaActual))
-                                        && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
-                            .OrderBy(t => t.Fecha)
-                            .ThenBy(t => t.Hora)
-                            .FirstOrDefault();
+                    var proximoTurno = ControladoraTurnos.Instancia.BuscarProximoTurnoPaciente(paciente.PersonaId);
 
                     if (proximoTurno != null)
                     {
-                        lblDetalleTurno.Text = $"Fecha: {proximoTurno.Fecha:dd/MM/yyyy} - {proximoTurno.Hora:HH:mm} hs\n" +
-                                               $"Profesional: Dr/a. {proximoTurno.Medico.Usuario.Apellido}, {proximoTurno.Medico.Usuario.Nombre}\n" +
-                                               $"Especialidad: {proximoTurno.Especialidad.Nombre}  |  Estado: {proximoTurno.EstadoTurno.Nombre}";
+                        lblFechaHora.Text = $"{proximoTurno.Fecha:dd/MM/yyyy} — {proximoTurno.Hora:HH:mm} hs";
+
+                        lblMedicoEsp.Text = $"Dr/a. {proximoTurno.Medico.Usuario.Apellido}, {proximoTurno.Medico.Usuario.Nombre}  -  {proximoTurno.Especialidad.Nombre}";
+
+                        lblEstado.Visible = true;
+                        lblEstado.Text = proximoTurno.EstadoTurno.Nombre.ToUpper();
+
+                        if (proximoTurno.EstadoTurnoId == 2) //Confirmado
+                        {
+                            lblEstado.BackColor = Color.FromArgb(220, 252, 231); //Verde suave
+                            lblEstado.ForeColor = Color.FromArgb(21, 128, 61);   //Verde oscuro
+                        }
+                        else //Pendiente
+                        {
+                            lblEstado.BackColor = Color.FromArgb(254, 243, 199); // Amarillo suave
+                            lblEstado.ForeColor = Color.FromArgb(180, 83, 9);    // Amarillo oscuro
+                        }
                     }
                     else
                     {
-                        lblDetalleTurno.Text = "No tenés turnos próximos agendados.\nPodés solicitar uno desde el menú superior 'Turnos'.";
+                        lblFechaHora.Text = "Sin turnos próximos";
+                        lblMedicoEsp.Text = "Podés solicitar un nuevo turno desde el menú 'Turnos'";
+                        lblEstado.Visible = false;
                     }
                 }
+                else if (medico != null)
+                {
+                    pnlProximoTurno.Visible = true;
+                    lblTitulo.Text = "PRÓXIMO PACIENTE CONFIRMADO";
+
+                    var proximoTurno = ControladoraTurnos.Instancia.BuscarProximoTurnoMedico(medico.PersonaId);
+
+                    if (proximoTurno != null)
+                    {
+                        lblFechaHora.Text = $"{proximoTurno.Fecha:dd/MM/yyyy} — {proximoTurno.Hora:HH:mm} hs";
+                        lblMedicoEsp.Text = $"Paciente: {proximoTurno.Paciente.Usuario.Apellido}, {proximoTurno.Paciente.Usuario.Nombre}  -  {proximoTurno.Especialidad.Nombre}";
+
+                        lblEstado.Visible = true;
+                        lblEstado.Text = "CONFIRMADO";
+                        lblEstado.BackColor = Color.FromArgb(220, 252, 231);
+                        lblEstado.ForeColor = Color.FromArgb(21, 128, 61);
+                    }
+                    else
+                    {
+                        lblFechaHora.Text = "Sin turnos confirmados próximos";
+                        lblMedicoEsp.Text = "Podés consultar tu agenda completa desde 'Agenda Médica'";
+                        lblEstado.Visible = false;
+                    }
+                }
+
                 else
                 {
-                    pnlProximoTurno.Visible = false;
+                    pnlProximoTurno.Visible = true;
+                    lblTitulo.Text = "RESUMEN OPERATIVO DE HOY";
+
+                    var resumen = ControladoraTurnos.Instancia.ObtenerResumenTurnosHoy();
+
+                    lblFechaHora.Text = $"{resumen.TotalActivos} {(resumen.TotalActivos == 1 ? "turno activo" : "turnos activos")} para hoy";
+                    lblMedicoEsp.Text = $"Confirmados: {resumen.Confirmados}  -  Pendientes de confirmación: {resumen.Pendientes}";
+
+                    lblEstado.Visible = true;
+                    lblEstado.Text = "CLÍNICA ACTIVA";
+                    lblEstado.BackColor = Color.FromArgb(219, 234, 254); // Azul suave
+                    lblEstado.ForeColor = Color.FromArgb(30, 64, 175);   // Azul oscuro
                 }
             }
         }
@@ -476,22 +529,26 @@ namespace SistemaGestionTurnosClinica
                 {
                     var formularioAdmin = new FormRegistrarTurnoPaciente();
                     formularioAdmin.ShowDialog();
+                    CargarDatosBienvenida();
                 }
                 else if (respuesta == DialogResult.No)
                 {
                     var formularioPaciente = new FormRegistrarTurno();
                     formularioPaciente.ShowDialog();
+                    CargarDatosBienvenida();
                 }
             }
             else if (esAdmin)
             {
                 var formularioAdmin = new FormRegistrarTurnoPaciente();
                 formularioAdmin.ShowDialog();
+                CargarDatosBienvenida();
             }
             else if (esPaciente)
             {
                 var formularioPaciente = new FormRegistrarTurno();
                 formularioPaciente.ShowDialog();
+                CargarDatosBienvenida();
             }
         }
 
@@ -516,22 +573,26 @@ namespace SistemaGestionTurnosClinica
                 {
                     var formularioAdmin = new FormTurnosPacientes();
                     formularioAdmin.ShowDialog();
+                    CargarDatosBienvenida();
                 }
                 else if (respuesta == DialogResult.No)
                 {
                     var formularioPaciente = new FormMisTurnos();
                     formularioPaciente.ShowDialog();
+                    CargarDatosBienvenida();
                 }
             }
             else if (esAdmin)
             {
                 var formularioAdmin = new FormTurnosPacientes();
                 formularioAdmin.ShowDialog();
+                CargarDatosBienvenida();
             }
             else if (esPaciente)
             {
                 var formularioPaciente = new FormMisTurnos();
                 formularioPaciente.ShowDialog();
+                CargarDatosBienvenida();
             }
         }
 
@@ -556,24 +617,26 @@ namespace SistemaGestionTurnosClinica
                 {
                     var formularioAdmin = new FormCancelarTurnoPaciente();
                     formularioAdmin.ShowDialog();
+                    CargarDatosBienvenida();
                 }
                 else if (respuesta == DialogResult.No)
                 {
                     var formularioPaciente = new FormCancelarTurno();
-
                     formularioPaciente.ShowDialog();
+                    CargarDatosBienvenida();
                 }
             }
             else if (esAdmin)
             {
                 var formularioAdmin = new FormCancelarTurnoPaciente();
                 formularioAdmin.ShowDialog();
+                CargarDatosBienvenida();
             }
             else if (esPaciente)
             {
                 var formularioPaciente = new FormCancelarTurno();
-
                 formularioPaciente.ShowDialog();
+                CargarDatosBienvenida();
             }
         }
 

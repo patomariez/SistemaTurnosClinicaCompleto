@@ -124,10 +124,13 @@
             lblGrupos = new ToolStripStatusLabel();
             lblFecha = new ToolStripStatusLabel();
             tableLayoutPanel1 = new TableLayoutPanel();
-            pnlProximoTurno = new Panel();
             lblBienvenida = new Label();
+            pnlProximoTurno = new Panel();
+            lblMedicoEsp = new Label();
+            lblEstado = new Label();
+            panel3 = new Panel();
+            lblFechaHora = new Label();
             lblTitulo = new Label();
-            lblDetalleTurno = new Label();
             menuStrip1.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -824,12 +827,12 @@
             // 
             // pictureBox1
             // 
-            pictureBox1.Anchor = AnchorStyles.None;
+            pictureBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(3, 115);
+            pictureBox1.Location = new Point(10, 112);
+            pictureBox1.Margin = new Padding(10);
             pictureBox1.Name = "pictureBox1";
-            tableLayoutPanel1.SetRowSpan(pictureBox1, 2);
-            pictureBox1.Size = new Size(553, 323);
+            pictureBox1.Size = new Size(1209, 285);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 7;
             pictureBox1.TabStop = false;
@@ -869,66 +872,106 @@
             // 
             // tableLayoutPanel1
             // 
-            tableLayoutPanel1.Anchor = AnchorStyles.None;
-            tableLayoutPanel1.AutoSize = true;
+            tableLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tableLayoutPanel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             tableLayoutPanel1.BackColor = Color.Transparent;
-            tableLayoutPanel1.ColumnCount = 2;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 47.36842F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 52.63158F));
-            tableLayoutPanel1.Controls.Add(pnlProximoTurno, 1, 1);
-            tableLayoutPanel1.Controls.Add(pictureBox1, 0, 0);
-            tableLayoutPanel1.Controls.Add(lblBienvenida, 1, 0);
-            tableLayoutPanel1.Location = new Point(12, 56);
+            tableLayoutPanel1.ColumnCount = 1;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tableLayoutPanel1.Controls.Add(lblBienvenida, 0, 0);
+            tableLayoutPanel1.Controls.Add(pictureBox1, 0, 1);
+            tableLayoutPanel1.Controls.Add(pnlProximoTurno, 0, 2);
+            tableLayoutPanel1.Location = new Point(9, 56);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
-            tableLayoutPanel1.RowCount = 2;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 47.36842F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 52.63158F));
-            tableLayoutPanel1.Size = new Size(1182, 553);
-            tableLayoutPanel1.TabIndex = 4;
-            // 
-            // pnlProximoTurno
-            // 
-            pnlProximoTurno.BackColor = Color.White;
-            pnlProximoTurno.BorderStyle = BorderStyle.FixedSingle;
-            pnlProximoTurno.Controls.Add(lblTitulo);
-            pnlProximoTurno.Controls.Add(lblDetalleTurno);
-            pnlProximoTurno.Location = new Point(562, 264);
-            pnlProximoTurno.Name = "pnlProximoTurno";
-            pnlProximoTurno.Size = new Size(440, 120);
-            pnlProximoTurno.TabIndex = 9;
+            tableLayoutPanel1.RowCount = 3;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 17.9504948F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 53.51485F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 28.5346527F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel1.Size = new Size(1229, 571);
+            tableLayoutPanel1.TabIndex = 9;
             // 
             // lblBienvenida
             // 
-            lblBienvenida.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblBienvenida.AutoSize = true;
-            lblBienvenida.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblBienvenida.Location = new Point(562, 223);
+            lblBienvenida.Dock = DockStyle.Fill;
+            lblBienvenida.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBienvenida.ForeColor = Color.MidnightBlue;
+            lblBienvenida.Location = new Point(0, 0);
+            lblBienvenida.Margin = new Padding(0, 0, 0, 15);
             lblBienvenida.Name = "lblBienvenida";
-            lblBienvenida.Size = new Size(96, 38);
-            lblBienvenida.TabIndex = 8;
-            lblBienvenida.Text = "label1";
+            lblBienvenida.Size = new Size(1229, 87);
+            lblBienvenida.TabIndex = 10;
+            lblBienvenida.Text = "lblBienvenida";
             lblBienvenida.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pnlProximoTurno
+            // 
+            pnlProximoTurno.Anchor = AnchorStyles.None;
+            pnlProximoTurno.BackColor = Color.White;
+            pnlProximoTurno.Controls.Add(lblMedicoEsp);
+            pnlProximoTurno.Controls.Add(lblEstado);
+            pnlProximoTurno.Controls.Add(panel3);
+            pnlProximoTurno.Controls.Add(lblFechaHora);
+            pnlProximoTurno.Controls.Add(lblTitulo);
+            pnlProximoTurno.Location = new Point(364, 424);
+            pnlProximoTurno.Margin = new Padding(0, 15, 0, 0);
+            pnlProximoTurno.Name = "pnlProximoTurno";
+            pnlProximoTurno.Size = new Size(500, 145);
+            pnlProximoTurno.TabIndex = 11;
+            // 
+            // lblMedicoEsp
+            // 
+            lblMedicoEsp.AutoSize = true;
+            lblMedicoEsp.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblMedicoEsp.ForeColor = Color.FromArgb(51, 65, 85);
+            lblMedicoEsp.Location = new Point(34, 103);
+            lblMedicoEsp.Name = "lblMedicoEsp";
+            lblMedicoEsp.Size = new Size(55, 23);
+            lblMedicoEsp.TabIndex = 14;
+            lblMedicoEsp.Text = "label1";
+            // 
+            // lblEstado
+            // 
+            lblEstado.BackColor = Color.FromArgb(219, 234, 254);
+            lblEstado.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblEstado.ForeColor = Color.FromArgb(30, 64, 175);
+            lblEstado.Location = new Point(375, 9);
+            lblEstado.Name = "lblEstado";
+            lblEstado.Size = new Size(110, 24);
+            lblEstado.TabIndex = 13;
+            lblEstado.Text = "label1";
+            lblEstado.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.FromArgb(0, 123, 255);
+            panel3.Dock = DockStyle.Left;
+            panel3.Location = new Point(0, 0);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(8, 145);
+            panel3.TabIndex = 12;
+            // 
+            // lblFechaHora
+            // 
+            lblFechaHora.AutoSize = true;
+            lblFechaHora.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFechaHora.ForeColor = Color.FromArgb(15, 23, 42);
+            lblFechaHora.Location = new Point(34, 50);
+            lblFechaHora.Name = "lblFechaHora";
+            lblFechaHora.Size = new Size(70, 28);
+            lblFechaHora.TabIndex = 10;
+            lblFechaHora.Text = "label2";
             // 
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTitulo.Location = new Point(33, 17);
+            lblTitulo.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.ForeColor = Color.FromArgb(100, 116, 139);
+            lblTitulo.Location = new Point(34, 13);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(59, 25);
-            lblTitulo.TabIndex = 9;
-            lblTitulo.Text = "label1";
-            // 
-            // lblDetalleTurno
-            // 
-            lblDetalleTurno.AutoSize = true;
-            lblDetalleTurno.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDetalleTurno.Location = new Point(33, 58);
-            lblDetalleTurno.Name = "lblDetalleTurno";
-            lblDetalleTurno.Size = new Size(59, 25);
-            lblDetalleTurno.TabIndex = 10;
-            lblDetalleTurno.Text = "label2";
+            lblTitulo.Size = new Size(51, 20);
+            lblTitulo.TabIndex = 11;
+            lblTitulo.Text = "label3";
             // 
             // FormPrincipal
             // 
@@ -1059,7 +1102,10 @@
         private TableLayoutPanel tableLayoutPanel1;
         private Label lblBienvenida;
         private Panel pnlProximoTurno;
+        private Label lblFechaHora;
         private Label lblTitulo;
-        private Label lblDetalleTurno;
+        private Panel panel3;
+        private Label lblEstado;
+        private Label lblMedicoEsp;
     }
 }

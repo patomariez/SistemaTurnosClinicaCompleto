@@ -317,7 +317,7 @@ namespace Controladora
             }
         }
 
-        public List<Turno> ListarTurnosPendientesPorPaciente(int idPaciente)
+        public IReadOnlyCollection<Turno> ListarTurnosPendientesPorPaciente(int idPaciente)
         {
             using (var context = new Context())
             {

@@ -45,7 +45,7 @@ namespace SistemaGestionTurnosClinica
             CargarDataGrid(misTurnos);
         }
 
-        private void CargarDataGrid(List<Turno> lista)
+        private void CargarDataGrid(IReadOnlyCollection<Turno> lista)
         {
             dgvTurnos.AutoGenerateColumns = false;
             dgvTurnos.Columns.Clear();

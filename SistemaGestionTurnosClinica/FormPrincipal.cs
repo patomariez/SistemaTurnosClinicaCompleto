@@ -261,6 +261,7 @@ namespace SistemaGestionTurnosClinica
         {
             var formularioModificarUsuario = new FormModificarUsuario();
             formularioModificarUsuario.ShowDialog();
+            CargarDatosBienvenida();
         }
 
         private void eliminarToolStripMenuItem_Click(object sender, EventArgs e)
@@ -659,6 +660,7 @@ namespace SistemaGestionTurnosClinica
         {
             var formularioMiPerfil = new FormMiPerfil();
             formularioMiPerfil.ShowDialog();
+            CargarDatosBienvenida();
         }
 
         private void btnCambiarClave_Click(object sender, EventArgs e)

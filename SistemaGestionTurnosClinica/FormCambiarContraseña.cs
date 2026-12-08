@@ -36,7 +36,7 @@ namespace Vista
                     return;
                 }
 
-                if (!Regex.IsMatch(contraseñaNueva, @"^[a-zA-Z0-9!@#$%^&*._-]{8,20}$"))
+                if (!Regex.IsMatch(contraseñaNueva, @"^\S{8,20}$"))
                 {
                     MessageBox.Show("La nueva contraseña debe tener entre 8 y 20 caracteres y no contener espacios", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtContraseñaNueva.Focus();

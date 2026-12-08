@@ -35,7 +35,7 @@ namespace Modelo
             context.SaveChanges();
         }
 
-        public List<Turno> Listar()
+        public IReadOnlyCollection<Turno> Listar()
         {
             return context.Turnos
                 .Include(t => t.Paciente)
@@ -44,7 +44,8 @@ namespace Modelo
                     .ThenInclude(m => m.Usuario)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
-                .ToList();
+                .ToList()
+                .AsReadOnly();
         }
 
 
@@ -182,7 +183,7 @@ namespace Modelo
                 .ToList();
         }
 
-        public List<Turno> ListarTurnosPendientesPorPaciente(int idPaciente)
+        public IReadOnlyCollection<Turno> ListarTurnosPendientesPorPaciente(int idPaciente)
         {
             return context.Turnos
                 .Include(t => t.Paciente)

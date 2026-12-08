@@ -159,7 +159,7 @@ namespace SistemaGestionTurnosClinica
             }
         }
 
-        private void CargarDataGridTurnos(List<Turno> lista)
+        private void CargarDataGridTurnos(IReadOnlyCollection<Turno> lista)
         {
             dgvTurnos.AutoGenerateColumns = false;
             dgvTurnos.Columns.Clear();

@@ -123,7 +123,8 @@ namespace SistemaGestionTurnosClinica
             dgvReporteMedicos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "NombreMedico",
-                HeaderText = "Médico"
+                HeaderText = "Médico",
+                MinimumWidth = 180
             });
 
             dgvReporteMedicos.Columns.Add(new DataGridViewTextBoxColumn

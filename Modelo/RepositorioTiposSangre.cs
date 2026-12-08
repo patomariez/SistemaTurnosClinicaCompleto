@@ -19,7 +19,9 @@ namespace Modelo
 
         public IReadOnlyCollection<TipoSangre> Listar()
         {
-            return context.Tipos_Sangre.ToList().AsReadOnly();
+            return context.Tipos_Sangre
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(TipoSangre tipo)

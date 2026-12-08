@@ -50,7 +50,8 @@ namespace Modelo
                 .Include(m => m.Usuario)
                     .ThenInclude(u => u.EstadoUsuario)
                 .Include(m => m.Especialidades)
-                .ToList();
+                .ToList()
+                .AsReadOnly();
         }
 
         public IReadOnlyCollection<Medico> ListarMedicosActivosConUsuarios()
@@ -60,7 +61,8 @@ namespace Modelo
                     .ThenInclude(u => u.EstadoUsuario)
                 .Include(m => m.Especialidades)
                 .Where(m => m.Usuario.EstadoUsuarioId == 1)
-                .ToList();
+                .ToList()
+                .AsReadOnly();
         }
 
         public IReadOnlyCollection<Medico> ListarMedicosPorEspecialidad(int idEspecialidad)
@@ -70,7 +72,8 @@ namespace Modelo
                     .ThenInclude(u => u.EstadoUsuario)
                 .Include(m => m.Especialidades)
                 .Where(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad))
-                .ToList();
+                .ToList()
+                .AsReadOnly();
         }
 
         public IReadOnlyCollection<Medico> ListarMedicosActivosPorEspecialidad(int idEspecialidad)
@@ -80,7 +83,8 @@ namespace Modelo
                     .ThenInclude(u => u.EstadoUsuario)
                 .Include(m => m.Especialidades)
                 .Where(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad) && m.Usuario.EstadoUsuarioId == 1)
-                .ToList();
+                .ToList()
+                .AsReadOnly();
         }
 
         public IReadOnlyCollection<Medico> ListarMedicosActivosConEspecialidadActiva()

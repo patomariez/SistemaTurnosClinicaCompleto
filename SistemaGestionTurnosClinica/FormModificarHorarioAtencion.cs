@@ -15,7 +15,7 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormModificarHorarioAtencion : Form
     {
-        int idMedico = Sesion.Instancia.UsuarioLogueado.UsuarioId;
+        int idMedico;
         public HorarioAtencion horarioSeleccionado;
 
         public FormModificarHorarioAtencion()
@@ -26,6 +26,17 @@ namespace SistemaGestionTurnosClinica
 
         private void FormModificarHorarioAtencion_Load(object sender, EventArgs e)
         {
+            var medico = ControladoraMedicos.Instancia.BuscarMedicoPorIdUsuario(Sesion.Instancia.UsuarioLogueado.UsuarioId);
+
+            if (medico == null)
+            {
+                MessageBox.Show("No se encontró el perfil médico asociado al usuario logueado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
+            }
+
+            idMedico = medico.PersonaId;
+
             RefrescarGrilla();
         }
 

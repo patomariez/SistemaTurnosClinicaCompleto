@@ -5,12 +5,26 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormGestionarHorarios : Form
     {
-        int idMedico = Sesion.Instancia.UsuarioLogueado.UsuarioId;
+        int idMedico;
 
         public FormGestionarHorarios()
         {
             InitializeComponent();
             GestorDeEstilo.AplicarEstiloMedico(this);
+        }
+
+        private void FormGestionarHorarios_Load(object sender, EventArgs e)
+        {
+            var medico = ControladoraMedicos.Instancia.BuscarMedicoPorIdUsuario(Sesion.Instancia.UsuarioLogueado.UsuarioId);
+
+            if (medico == null)
+            {
+                MessageBox.Show("No se encontró el perfil médico asociado al usuario logueado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
+            }
+
+            idMedico = medico.PersonaId;
         }
 
         private void btnRegistrar_Click(object sender, EventArgs e)

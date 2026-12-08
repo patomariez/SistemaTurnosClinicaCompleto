@@ -18,7 +18,9 @@ namespace Modelo
 
         public IReadOnlyCollection<TipoMovimiento> Listar()
         {
-            return context.Tipos_Movimiento.ToList().AsReadOnly();
+            return context.Tipos_Movimiento
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(TipoMovimiento tipoMovimiento)

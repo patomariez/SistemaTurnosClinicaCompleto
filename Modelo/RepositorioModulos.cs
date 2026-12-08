@@ -18,7 +18,9 @@ namespace Modelo
 
         public IReadOnlyCollection<Modulo> Listar()
         {
-            return context.Modulos.ToList().AsReadOnly();
+            return context.Modulos
+                .ToList()
+                .AsReadOnly();
         }
 
         public void Agregar(Modulo modulo)

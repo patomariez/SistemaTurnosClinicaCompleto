@@ -59,7 +59,10 @@ namespace Modelo
 
         public IReadOnlyCollection<Plan> ListarPlanesPorEmpresa(int idEmpresa)
         {
-            return context.Planes.Where(p => p.EmpresaId == idEmpresa).ToList();
+            return context.Planes
+                .Where(p => p.EmpresaId == idEmpresa)
+                .ToList()
+                .AsReadOnly();
         }
 
         public bool PlanRepetido(Plan plan)

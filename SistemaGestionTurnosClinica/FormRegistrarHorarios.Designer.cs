@@ -132,6 +132,7 @@
             Controls.Add(btnRegistrar);
             Name = "FormGestionarHorarios";
             Text = "Registrar Horarios";
+            Load += FormGestionarHorarios_Load;
             ResumeLayout(false);
             PerformLayout();
         }

@@ -66,7 +66,8 @@ namespace Modelo
                     .ThenInclude(plan => plan.Empresa)
                 .Include(p => p.Usuario)
                     .ThenInclude(u => u.EstadoUsuario)
-                .ToList();
+                .ToList()
+                .AsReadOnly();
         }
 
         public IReadOnlyCollection<Paciente> ListarActivosConUsuario()
@@ -79,7 +80,8 @@ namespace Modelo
                   .Include(p => p.Usuario)
                     .ThenInclude(u => u.EstadoUsuario)
                   .Where(p => p.Usuario.EstadoUsuarioId == 1)
-                  .ToList();
+                  .ToList()
+                  .AsReadOnly();
         }
 
         public bool DniEnUso(Paciente paciente)

@@ -108,7 +108,7 @@ namespace SistemaGestionTurnosClinica
                 }
                 else
                 {
-                    textoGrupos = "Permisos individuales";
+                    textoGrupos = "Sin Grupos Asignados";
                 }
 
                 lblUsuario.Text = $"Usuario: {usuario.Nombre} {usuario.Apellido}";
@@ -175,8 +175,7 @@ namespace SistemaGestionTurnosClinica
                         lblEstado.Visible = false;
                     }
                 }
-
-                else
+                else if (usuario.TieneAcceso("FormPrincipal.VerResumenTurnos"))
                 {
                     pnlProximoTurno.Visible = true;
                     lblTitulo.Text = "RESUMEN OPERATIVO DE HOY";
@@ -190,6 +189,10 @@ namespace SistemaGestionTurnosClinica
                     lblEstado.Text = "CLÍNICA ACTIVA";
                     lblEstado.BackColor = Color.FromArgb(219, 234, 254); // Azul suave
                     lblEstado.ForeColor = Color.FromArgb(30, 64, 175);   // Azul oscuro
+                }
+                else
+                {
+                    pnlProximoTurno.Visible = false;
                 }
             }
         }

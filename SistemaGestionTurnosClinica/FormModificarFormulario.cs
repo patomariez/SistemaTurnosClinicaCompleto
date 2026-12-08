@@ -83,7 +83,7 @@ namespace Vista
 
                 string nombre = txtNombre.Text.Trim();
 
-                if (string.IsNullOrWhiteSpace(nombre) || !Regex.IsMatch(nombre, @"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]{3,60}$"))
+                if (string.IsNullOrWhiteSpace(nombre) || !Regex.IsMatch(nombre, @"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ.\s]{3,60}$"))
                 {
                     MessageBox.Show("Ingrese un nombre de formulario válido", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtNombre.Focus();

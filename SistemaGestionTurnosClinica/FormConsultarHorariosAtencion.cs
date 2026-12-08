@@ -30,7 +30,7 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
 
             cmbMedico.DataSource = null;
             cmbMedico.DisplayMember = "NombreCompleto";
@@ -121,8 +121,8 @@ namespace SistemaGestionTurnosClinica
 
             cbFiltrarHora.Checked = false;
 
-            dtpHoraInicio.Value = DateTime.Now;
-            dtpHoraFin.Value = DateTime.Now;
+            dtpHoraInicio.Value = DateTime.Today;
+            dtpHoraFin.Value = DateTime.Today;
 
             RefrescarGrilla();
         }

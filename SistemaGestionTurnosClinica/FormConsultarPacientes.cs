@@ -22,7 +22,17 @@ namespace SistemaGestionTurnosClinica
 
         private void FormConsultarPacientes_Load(object sender, EventArgs e)
         {
+            CargarCombobox();
             RefrescarGrilla();
+        }
+
+        private void CargarCombobox()
+        {
+            cmbEstado.DataSource = null;
+            cmbEstado.DisplayMember = "Nombre";
+            cmbEstado.ValueMember = "EstadoUsuarioId";
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
+            cmbEstado.SelectedIndex = -1;
         }
 
         public void RefrescarGrilla(string textoBuscado = "")
@@ -65,18 +75,28 @@ namespace SistemaGestionTurnosClinica
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Estado",
+                HeaderText = "Estado",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+            });
+
             var listaPacientes = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
 
             if (!string.IsNullOrWhiteSpace(textoBuscado))
             {
-                string filtro = textoBuscado.Trim().ToLower();
+                string filtro = textoBuscado.Trim();
 
-                listaPacientes = listaPacientes.Where(p =>
-                    (p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(filtro)) ||
-                    (p.Usuario != null && p.Usuario.Apellido.ToLower().Contains(filtro)) ||
-                    (p.Usuario != null && p.Usuario.NombreUsuario.ToLower().Contains(filtro)) ||
-                    p.DNI.ToString().Contains(filtro)
+                listaPacientes = listaPacientes.Where(m => m.Usuario?.NombreCompleto.Contains(filtro, StringComparison.OrdinalIgnoreCase) == true ||
+                    m.Usuario?.NombreUsuario.Contains(filtro, StringComparison.OrdinalIgnoreCase) == true ||
+                    m.DNI.ToString().Contains(filtro)
                 ).ToList();
+            }
+            if (cmbEstado.SelectedIndex >= 0)
+            {
+                int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
+                listaPacientes = listaPacientes.Where(p => p.Usuario?.EstadoUsuarioId == idEstado).ToList();
             }
 
             dgvPacientes.DataSource = null;
@@ -123,6 +143,7 @@ namespace SistemaGestionTurnosClinica
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             txtBusquedaRapida.Text = "";
+            cmbEstado.SelectedIndex = -1;
             RefrescarGrilla();
         }
 
@@ -148,6 +169,10 @@ namespace SistemaGestionTurnosClinica
                         break;
                     case "Apellido":
                         e.Value = paciente.Usuario?.Apellido;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Estado":
+                        e.Value = paciente.Usuario?.EstadoUsuario?.Nombre;
                         e.FormattingApplied = true;
                         break;
                 }

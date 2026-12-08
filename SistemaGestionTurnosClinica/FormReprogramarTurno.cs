@@ -29,8 +29,10 @@ namespace SistemaGestionTurnosClinica
         private void FormReprogramarTurno_Load(object sender, EventArgs e)
         {
             dtpFecha.MinDate = DateTime.Today;
-            lblFechaActual.Text = turnoAReprogramar.Fecha.ToString();
-            lblHoraActual.Text = turnoAReprogramar.Hora.ToString();
+
+            lblFechaHoraActual.Text = $"{turnoAReprogramar.Fecha:dd/MM/yyyy} — {turnoAReprogramar.Hora:HH:mm} hs";
+            lblProfesionalActual.Text = $"Dr/a. {turnoAReprogramar.Medico.Usuario.Apellido}, {turnoAReprogramar.Medico.Usuario.Nombre} - {turnoAReprogramar.Especialidad.Nombre}";
+
             fechaSeleccionada = DateOnly.FromDateTime(dtpFecha.Value);
             CargarHoras(false);
         }
@@ -39,7 +41,7 @@ namespace SistemaGestionTurnosClinica
         {
             horaSeleccionada = null;
             fechaSeleccionada = DateOnly.FromDateTime(dtpFecha.Value);
-            CargarHoras(true);    
+            CargarHoras(true);
         }
 
         public void CargarHoras(bool mostrarAviso)
@@ -73,6 +75,8 @@ namespace SistemaGestionTurnosClinica
                 int ind = dgvHoras.Rows.Add(hora.ToString("HH:mm"));
                 dgvHoras.Rows[ind].Tag = hora;
             }
+
+            dgvHoras.ClearSelection();
         }
 
         private void dgvHoras_CellClick(object sender, DataGridViewCellEventArgs e)

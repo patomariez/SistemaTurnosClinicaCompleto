@@ -256,7 +256,8 @@ namespace SistemaGestionTurnosClinica
                 List<int> idsPadresFinales = listaPadresSeleccionados.Select(p => p.GrupoId).ToList();
 
                 ControladoraGrupos.Instancia.ModificarGrupo(grupoSeleccionado.GrupoId, nombre, descripcion, idEstado, idsAccionesFinales, idsPadresFinales);
-                MessageBox.Show("Grupo modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Grupo modificado exitosamente. \n\n" +
+                                "Si pertenece a este grupo (o a un subgrupo del mismo), cierre sesión y vuelva a ingresar para aplicar los cambios en su menú", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 txtNombre.Clear();
                 txtDescripcion.Clear();

@@ -15,8 +15,12 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormConsultarTurnos : Form
     {
+        private List<Turno> turnosFiltrados = new List<Turno>();
         private string columnaOrdenada = "";
         private bool ordenAscendente = true;
+        private int paginaActual = 1;
+        private int tamañoPagina = 9;
+        private int totalPaginas = 0;
 
         public FormConsultarTurnos()
         {
@@ -29,6 +33,7 @@ namespace SistemaGestionTurnosClinica
             dtpFecha.Enabled = false;
             ConfigurarGrilla();
             CargarCombobox();
+            MostrarPagina();
         }
 
         private void ConfigurarGrilla()
@@ -51,13 +56,15 @@ namespace SistemaGestionTurnosClinica
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Paciente",
-                HeaderText = "Paciente"
+                HeaderText = "Paciente",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Medico",
-                HeaderText = "Médico"
+                HeaderText = "Médico",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
@@ -79,13 +86,13 @@ namespace SistemaGestionTurnosClinica
             cmbEspecialidad.DataSource = null;
             cmbEspecialidad.DisplayMember = "Nombre";
             cmbEspecialidad.ValueMember = "EspecialidadId";
-            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidadesActivas();
+            cmbEspecialidad.DataSource = ControladoraEspecialidades.Instancia.ListarEspecialidades();
             cmbEspecialidad.SelectedIndex = -1;
 
             cmbPaciente.DataSource = null;
             cmbPaciente.DisplayMember = "NombreCompleto";
             cmbPaciente.ValueMember = "PacienteId";
-            cmbPaciente.DataSource = ControladoraPacientes.Instancia.ListarPacientesActivos().Select(p => new
+            cmbPaciente.DataSource = ControladoraPacientes.Instancia.ListarPacientesConUsuario().Select(p => new
             {
                 PacienteId = p.PersonaId,
                 NombreCompleto = p.Usuario.NombreCompleto
@@ -101,7 +108,7 @@ namespace SistemaGestionTurnosClinica
             cmbMedico.DataSource = null;
             cmbMedico.DisplayMember = "NombreCompleto";
             cmbMedico.ValueMember = "MedicoId";
-            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario().Select(m => new
+            cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
             {
                 MedicoId = m.PersonaId,
                 NombreCompleto = m.Usuario.NombreCompleto
@@ -143,9 +150,10 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(t => t.Fecha == fechaFiltro);
             }
 
+            turnosFiltrados = resultados.ToList();
             columnaOrdenada = "";
-            dgvTurnos.DataSource = null;
-            dgvTurnos.DataSource = resultados.ToList();
+            paginaActual = 1;
+            MostrarPagina();
         }
 
         private void btnVolver_Click(object sender, EventArgs e)
@@ -161,6 +169,18 @@ namespace SistemaGestionTurnosClinica
                 cmbMedico.DisplayMember = "NombreCompleto";
                 cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
+                {
+                    MedicoId = m.PersonaId,
+                    NombreCompleto = m.Usuario.NombreCompleto
+                }).ToList();
+                cmbMedico.SelectedIndex = -1;
+            }
+            else
+            {
+                cmbMedico.DataSource = null;
+                cmbMedico.DisplayMember = "NombreCompleto";
+                cmbMedico.ValueMember = "MedicoId";
+                cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
                 {
                     MedicoId = m.PersonaId,
                     NombreCompleto = m.Usuario.NombreCompleto
@@ -212,7 +232,7 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvTurnos_ColumnHeaderMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
         {
-            if (dgvTurnos.DataSource is not List<Turno> lista || !lista.Any())
+            if (turnosFiltrados == null || !turnosFiltrados.Any())
             {
                 return;
             }
@@ -229,19 +249,19 @@ namespace SistemaGestionTurnosClinica
                 ordenAscendente = true;
             }
 
-            var listaOrdenada = nombreColumna switch
+            turnosFiltrados = nombreColumna switch
             {
-                "Fecha" => ordenAscendente ? lista.OrderBy(t => t.Fecha).ThenBy(t => t.Hora).ToList() : lista.OrderByDescending(t => t.Fecha).ThenByDescending(t => t.Hora).ToList(),
-                "Hora" => ordenAscendente ? lista.OrderBy(t => t.Hora).ToList() : lista.OrderByDescending(t => t.Hora).ToList(),
-                "Paciente" => ordenAscendente ? lista.OrderBy(t => t.Paciente?.Usuario?.NombreCompleto).ToList() : lista.OrderByDescending(t => t.Paciente?.Usuario?.NombreCompleto).ToList(),
-                "Medico" => ordenAscendente ? lista.OrderBy(t => t.Medico?.Usuario?.NombreCompleto).ToList() : lista.OrderByDescending(t => t.Medico?.Usuario?.NombreCompleto).ToList(),
-                "Especialidad" => ordenAscendente ? lista.OrderBy(t => t.Especialidad?.Nombre).ToList() : lista.OrderByDescending(t => t.Especialidad?.Nombre).ToList(),
-                "EstadoTurno" => ordenAscendente ? lista.OrderBy(t => t.EstadoTurno?.Nombre).ToList() : lista.OrderByDescending(t => t.EstadoTurno?.Nombre).ToList(),
-                _ => lista
+                "Fecha" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Fecha).ThenBy(t => t.Hora).ToList() : turnosFiltrados.OrderByDescending(t => t.Fecha).ThenByDescending(t => t.Hora).ToList(),
+                "Hora" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Hora).ToList() : turnosFiltrados.OrderByDescending(t => t.Hora).ToList(),
+                "Paciente" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Paciente?.Usuario?.NombreCompleto).ToList() : turnosFiltrados.OrderByDescending(t => t.Paciente?.Usuario?.NombreCompleto).ToList(),
+                "Medico" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Medico?.Usuario?.NombreCompleto).ToList() : turnosFiltrados.OrderByDescending(t => t.Medico?.Usuario?.NombreCompleto).ToList(),
+                "Especialidad" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Especialidad?.Nombre).ToList() : turnosFiltrados.OrderByDescending(t => t.Especialidad?.Nombre).ToList(),
+                "EstadoTurno" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.EstadoTurno?.Nombre).ToList() : turnosFiltrados.OrderByDescending(t => t.EstadoTurno?.Nombre).ToList(),
+                _ => turnosFiltrados
             };
 
-            dgvTurnos.DataSource = null;
-            dgvTurnos.DataSource = listaOrdenada;
+            paginaActual = 1;
+            MostrarPagina();
 
             // Muestra solo la flecha de la columna activa
             foreach (DataGridViewColumn col in dgvTurnos.Columns)
@@ -250,6 +270,73 @@ namespace SistemaGestionTurnosClinica
                 col.HeaderCell.SortGlyphDirection = SortOrder.None;
             }
             dgvTurnos.Columns[e.ColumnIndex].HeaderCell.SortGlyphDirection = ordenAscendente ? SortOrder.Ascending : SortOrder.Descending;
+        }
+
+        private void MostrarPagina()
+        {
+            if (turnosFiltrados == null || !turnosFiltrados.Any())
+            {
+                dgvTurnos.DataSource = null;
+                lblPaginacion.Text = "Página 0 de 0";
+                btnAnterior.Enabled = false;
+                btnSiguiente.Enabled = false;
+                return;
+            }
+
+            totalPaginas = (int)Math.Ceiling((double)turnosFiltrados.Count / tamañoPagina);
+
+            if (paginaActual < 1)
+            {
+                paginaActual = 1;
+            }
+            if (paginaActual > totalPaginas)
+            {
+                paginaActual = totalPaginas;
+            }
+
+            var registrosPagina = turnosFiltrados
+                .Skip((paginaActual - 1) * tamañoPagina)
+                .Take(tamañoPagina)
+                .ToList();
+
+            dgvTurnos.DataSource = null;
+            dgvTurnos.DataSource = registrosPagina;
+
+            lblPaginacion.Text = $"Página {paginaActual} / {totalPaginas}";
+            btnAnterior.Enabled = paginaActual > 1;
+            btnSiguiente.Enabled = paginaActual < totalPaginas;
+        }
+
+        private void btnSiguiente_Click(object sender, EventArgs e)
+        {
+            if (paginaActual < totalPaginas)
+            {
+                paginaActual++;
+                MostrarPagina();
+            }
+        }
+
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+            if (paginaActual > 1)
+            {
+                paginaActual--;
+                MostrarPagina();
+            }
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            cmbEspecialidad.SelectedIndex = -1;
+            cmbPaciente.SelectedIndex = -1;
+            cmbMedico.SelectedIndex = -1;
+            cmbEstado.SelectedIndex = -1;
+            cbFecha.Checked = false;
+
+            turnosFiltrados.Clear();
+            columnaOrdenada = "";
+            paginaActual = 1;
+            MostrarPagina();
         }
     }
 }

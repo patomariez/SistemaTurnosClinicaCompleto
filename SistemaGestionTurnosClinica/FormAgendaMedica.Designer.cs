@@ -69,6 +69,7 @@
             dgvTurnos.Columns.AddRange(new DataGridViewColumn[] { TurnoId, Column6, Column1, Column2, Column3, Column4 });
             dgvTurnos.Location = new Point(12, 106);
             dgvTurnos.Name = "dgvTurnos";
+            dgvTurnos.ReadOnly = true;
             dgvTurnos.RowHeadersWidth = 51;
             dgvTurnos.Size = new Size(829, 198);
             dgvTurnos.TabIndex = 2;
@@ -81,6 +82,7 @@
             TurnoId.HeaderText = "TurnoId";
             TurnoId.MinimumWidth = 6;
             TurnoId.Name = "TurnoId";
+            TurnoId.ReadOnly = true;
             TurnoId.Visible = false;
             // 
             // Column6
@@ -89,6 +91,7 @@
             Column6.HeaderText = "Fecha";
             Column6.MinimumWidth = 6;
             Column6.Name = "Column6";
+            Column6.ReadOnly = true;
             // 
             // Column1
             // 
@@ -96,6 +99,7 @@
             Column1.HeaderText = "Hora";
             Column1.MinimumWidth = 6;
             Column1.Name = "Column1";
+            Column1.ReadOnly = true;
             // 
             // Column2
             // 
@@ -103,6 +107,7 @@
             Column2.HeaderText = "Paciente";
             Column2.MinimumWidth = 6;
             Column2.Name = "Column2";
+            Column2.ReadOnly = true;
             // 
             // Column3
             // 
@@ -110,6 +115,7 @@
             Column3.HeaderText = "Especialidad";
             Column3.MinimumWidth = 6;
             Column3.Name = "Column3";
+            Column3.ReadOnly = true;
             // 
             // Column4
             // 
@@ -117,6 +123,7 @@
             Column4.HeaderText = "Estado";
             Column4.MinimumWidth = 6;
             Column4.Name = "Column4";
+            Column4.ReadOnly = true;
             // 
             // btnHoy
             // 

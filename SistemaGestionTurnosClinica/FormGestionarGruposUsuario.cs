@@ -126,7 +126,8 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 ControladoraUsuarios.Instancia.GuardarGruposUsuario(usuarioSeleccionado.UsuarioId, idsGruposSeleccionados);
-                MessageBox.Show("Grupos actualizados correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Grupos actualizados correctamente.\n\n" +
+                                "Si modificó sus grupos, cierre sesión y vuelva a ingresar para aplicar los cambios en su menú", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 RefrescarGrilla();
             }

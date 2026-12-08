@@ -71,20 +71,19 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarCombobox()
         {
-            var listaEspecialidades = ControladoraEspecialidades.Instancia.ListarEspecialidades().ToList();
-            var especialidades = listaEspecialidades.Select(e => new { EspecialidadId = e.EspecialidadId, Nombre = e.Nombre }).ToList();
-            especialidades.Insert(0, new { EspecialidadId = 0, Nombre = "Todas" });
+            var listaEspecialidades = ControladoraEspecialidades.Instancia.ListarEspecialidades().Select(e => new { EspecialidadId = e.EspecialidadId, Nombre = e.Nombre }).ToList();
+            listaEspecialidades.Insert(0, new { EspecialidadId = 0, Nombre = "Todas" });
 
             cmbEspecialidadMed.DataSource = null;
             cmbEspecialidadMed.DisplayMember = "Nombre";
             cmbEspecialidadMed.ValueMember = "EspecialidadId";
-            cmbEspecialidadMed.DataSource = especialidades;
+            cmbEspecialidadMed.DataSource = listaEspecialidades;
             cmbEspecialidadMed.SelectedIndex = 0;
 
             cmbEspecialidadFranja.DataSource = null;
             cmbEspecialidadFranja.DisplayMember = "Nombre";
             cmbEspecialidadFranja.ValueMember = "EspecialidadId";
-            cmbEspecialidadFranja.DataSource = especialidades.ToList(); //Debo agregarle ToList para que tenga su propio cursor y no sea igual que cmbEspecialidadMed
+            cmbEspecialidadFranja.DataSource = listaEspecialidades.ToList(); //Debo agregarle ToList para que tenga su propio cursor y no sea igual que cmbEspecialidadMed
             cmbEspecialidadFranja.SelectedIndex = 0;
 
             var listaUsuariosAud = ControladoraUsuarios.Instancia.ListarUsuarios().Select(u => new { UsuarioId = u.UsuarioId, NombreUsuario = u.NombreUsuario }).ToList();
@@ -641,7 +640,7 @@ namespace SistemaGestionTurnosClinica
             int noCancelados = totalGeneral - datos.Sum(d => d.Cancelados);
 
             double efectividadGlobal = noCancelados > 0 ? Math.Round((double)atendidosGeneral / noCancelados * 100, 1) : 0;
-            double ausentismoGlobal = totalGeneral > 0 ? Math.Round((double)ausentesGeneral / totalGeneral * 100, 1) : 0;
+            double ausentismoGlobal = totalGeneral > 0 ? Math.Round((double)ausentesGeneral / noCancelados * 100, 1) : 0;
 
             lblKpiTotalFranja.Text = $"Total Turnos: {totalGeneral}";
             lblKpiEfectividadFranja.Text = $"Efectividad: {efectividadGlobal:0.0}%";

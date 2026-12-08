@@ -79,13 +79,11 @@ namespace Controladora
                     throw new InvalidOperationException("El médico seleccionado no atiende en el día u horario elegido");
                 }
 
-                // 3. Validar que el médico no tenga otro turno no cancelado en esa fecha y hora
                 if (repositorioTurnos.MedicoTieneTurnoEnFechaYHora(idMedico, fecha, hora))
                 {
                     throw new InvalidOperationException("El médico ya tiene un turno asignado en esa fecha y horario");
                 }
 
-                // 4. Validar que el paciente no tenga otro turno superpuesto en esa fecha y hora
                 if (repositorioTurnos.PacienteTieneTurnoEnFechaYHora(idPaciente, fecha, hora))
                 {
                     throw new InvalidOperationException("El paciente ya posee otro turno registrado en esa misma fecha y horario");
@@ -100,7 +98,7 @@ namespace Controladora
                 nuevoTurno.EspecialidadId = idEspecialidad;
                 nuevoTurno.Fecha = fecha;
                 nuevoTurno.Hora = hora;
-                nuevoTurno.EstadoTurnoId = horasAnticipacion < 24 ? 2 : 1;
+                nuevoTurno.EstadoTurnoId = horasAnticipacion < 48 ? 2 : 1;
 
                 repositorioTurnos.Agregar(nuevoTurno);
 
@@ -463,6 +461,7 @@ namespace Controladora
                     Fecha = turno.Fecha,
                     Hora = turno.Hora,
                     EstadoTurnoId = turno.EstadoTurnoId,
+                    EvolucionId = turno.EvolucionId,
                     UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
                     FechaMovimientoAuditoria = DateTime.Now,
                     TipoMovimientoId = 3

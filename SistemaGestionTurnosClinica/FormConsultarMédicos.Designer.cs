@@ -51,13 +51,16 @@
             lblBusquedaRapida = new Label();
             btnBuscar = new Button();
             btnLimpiar = new Button();
+            Column5 = new DataGridViewTextBoxColumn();
+            lblEstado = new Label();
+            cmbEstado = new ComboBox();
             grbFicha.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvMedicos).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(900, 319);
+            btnVolver.Location = new Point(1151, 310);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(94, 29);
             btnVolver.TabIndex = 14;
@@ -78,7 +81,7 @@
             grbFicha.Controls.Add(lblMatricula);
             grbFicha.Controls.Add(lblEspecialidades);
             grbFicha.Controls.Add(lblTelefono);
-            grbFicha.Location = new Point(815, 24);
+            grbFicha.Location = new Point(921, 24);
             grbFicha.Name = "grbFicha";
             grbFicha.Size = new Size(351, 280);
             grbFicha.TabIndex = 13;
@@ -189,12 +192,12 @@
             // 
             dgvMedicos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMedicos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvMedicos.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, PersonaId });
+            dgvMedicos.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, PersonaId, Column5 });
             dgvMedicos.Location = new Point(12, 116);
             dgvMedicos.Name = "dgvMedicos";
             dgvMedicos.ReadOnly = true;
             dgvMedicos.RowHeadersWidth = 51;
-            dgvMedicos.Size = new Size(797, 188);
+            dgvMedicos.Size = new Size(878, 188);
             dgvMedicos.TabIndex = 11;
             dgvMedicos.CellClick += dgvMedicos_CellClick;
             dgvMedicos.CellFormatting += dgvMedicos_CellFormatting;
@@ -258,7 +261,7 @@
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(377, 50);
+            btnBuscar.Location = new Point(583, 50);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(94, 29);
             btnBuscar.TabIndex = 8;
@@ -268,7 +271,7 @@
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(477, 51);
+            btnLimpiar.Location = new Point(683, 51);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(94, 28);
             btnLimpiar.TabIndex = 15;
@@ -276,12 +279,38 @@
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
             // 
+            // Column5
+            // 
+            Column5.HeaderText = "Estado";
+            Column5.MinimumWidth = 6;
+            Column5.Name = "Column5";
+            Column5.ReadOnly = true;
+            // 
+            // lblEstado
+            // 
+            lblEstado.AutoSize = true;
+            lblEstado.Location = new Point(386, 22);
+            lblEstado.Name = "lblEstado";
+            lblEstado.Size = new Size(57, 20);
+            lblEstado.TabIndex = 17;
+            lblEstado.Text = "Estado:";
+            // 
+            // cmbEstado
+            // 
+            cmbEstado.FormattingEnabled = true;
+            cmbEstado.Location = new Point(386, 52);
+            cmbEstado.Name = "cmbEstado";
+            cmbEstado.Size = new Size(151, 28);
+            cmbEstado.TabIndex = 16;
+            // 
             // FormConsultarMédicos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(1178, 350);
+            ClientSize = new Size(1284, 350);
+            Controls.Add(lblEstado);
+            Controls.Add(cmbEstado);
             Controls.Add(btnLimpiar);
             Controls.Add(btnVolver);
             Controls.Add(grbFicha);
@@ -291,7 +320,7 @@
             Controls.Add(lblBusquedaRapida);
             Controls.Add(btnBuscar);
             Name = "FormConsultarMédicos";
-            Text = "FormConsultarMédicos";
+            Text = "Consultar Médicos";
             Load += FormConsultarMédicos_Load;
             grbFicha.ResumeLayout(false);
             grbFicha.PerformLayout();
@@ -325,5 +354,8 @@
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn PersonaId;
+        private DataGridViewTextBoxColumn Column5;
+        private Label lblEstado;
+        private ComboBox cmbEstado;
     }
 }

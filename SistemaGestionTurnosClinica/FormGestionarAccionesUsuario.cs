@@ -169,7 +169,8 @@ namespace SistemaGestionTurnosClinica
                 List<int> idsAccionesFinales = listaAccionesUsuario.Select(a => a.AccionId).ToList();
                 ControladoraUsuarios.Instancia.GuardarAccionesUsuario(usuarioSeleccionado.UsuarioId, idsAccionesFinales);
 
-                MessageBox.Show("Acciones actualizadas correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Acciones actualizadas correctamente. \n\n" +
+                                "Si modificó sus acciones, cierre sesión y vuelva a ingresar para aplicar los cambios en su menú", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 RefrescarGrilla();
             }
             catch (Exception ex)

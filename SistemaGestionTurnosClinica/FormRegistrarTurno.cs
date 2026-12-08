@@ -111,12 +111,12 @@ namespace SistemaGestionTurnosClinica
                 DateTime fechaHoraTurno = fecha.ToDateTime(hora);
                 double horasAnticipacion = (fechaHoraTurno - DateTime.Now).TotalHours;
 
-                if (horasAnticipacion < 24)
+                if (horasAnticipacion < 48)
                 {
                     DialogResult confirmacion = MessageBox.Show(
-                        "Está sacando un turno con menos de 24 horas de antelación.\n\n" +
+                        "Está sacando un turno con menos de 48 horas de antelación.\n\n" +
                         "El mismo quedará confirmado automáticamente y no podrá ser cancelado ni reprogramado.\n\n" +
-                        "¿Desea continuar?", "Turno con menos de 24 horas de anticipación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                        "¿Desea continuar?", "Turno con menos de 48 horas de anticipación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
                     if (confirmacion == DialogResult.No)
                     {

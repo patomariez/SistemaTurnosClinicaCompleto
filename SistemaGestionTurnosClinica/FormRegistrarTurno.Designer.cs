@@ -55,8 +55,8 @@
             // tableLayoutPanel1
             // 
             tableLayoutPanel1.ColumnCount = 2;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 44.27558F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 55.72442F));
             tableLayoutPanel1.Controls.Add(dgvHoras, 1, 0);
             tableLayoutPanel1.Controls.Add(panel2, 0, 0);
             tableLayoutPanel1.Location = new Point(12, 12);
@@ -66,7 +66,7 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel1.Size = new Size(954, 260);
+            tableLayoutPanel1.Size = new Size(987, 260);
             tableLayoutPanel1.TabIndex = 127;
             // 
             // dgvHoras
@@ -76,12 +76,12 @@
             dgvHoras.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvHoras.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3 });
             dgvHoras.Dock = DockStyle.Fill;
-            dgvHoras.Location = new Point(480, 3);
+            dgvHoras.Location = new Point(440, 3);
             dgvHoras.Name = "dgvHoras";
             dgvHoras.ReadOnly = true;
             dgvHoras.RowHeadersWidth = 51;
             dgvHoras.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvHoras.Size = new Size(471, 254);
+            dgvHoras.Size = new Size(544, 254);
             dgvHoras.TabIndex = 15;
             dgvHoras.CellClick += dgvHoras_CellClick_1;
             // 
@@ -126,7 +126,7 @@
             panel2.Controls.Add(dtpFecha);
             panel2.Location = new Point(3, 3);
             panel2.Name = "panel2";
-            panel2.Size = new Size(471, 254);
+            panel2.Size = new Size(431, 254);
             panel2.TabIndex = 126;
             // 
             // label1
@@ -190,7 +190,7 @@
             cmbEspecialidad.FormattingEnabled = true;
             cmbEspecialidad.Location = new Point(171, 24);
             cmbEspecialidad.Name = "cmbEspecialidad";
-            cmbEspecialidad.Size = new Size(151, 28);
+            cmbEspecialidad.Size = new Size(183, 28);
             cmbEspecialidad.TabIndex = 9;
             cmbEspecialidad.SelectedIndexChanged += cmbEspecialidad_SelectedIndexChanged_1;
             // 
@@ -209,7 +209,7 @@
             cmbMedico.FormattingEnabled = true;
             cmbMedico.Location = new Point(171, 70);
             cmbMedico.Name = "cmbMedico";
-            cmbMedico.Size = new Size(151, 28);
+            cmbMedico.Size = new Size(183, 28);
             cmbMedico.TabIndex = 10;
             // 
             // lblEspecialidad
@@ -232,7 +232,7 @@
             // btnVolver
             // 
             btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnVolver.Location = new Point(536, 295);
+            btnVolver.Location = new Point(570, 295);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(87, 27);
             btnVolver.TabIndex = 129;
@@ -256,7 +256,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(969, 334);
+            ClientSize = new Size(1003, 334);
             Controls.Add(btnVolver);
             Controls.Add(btnConfirmarTurno);
             Controls.Add(tableLayoutPanel1);

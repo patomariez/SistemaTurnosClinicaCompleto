@@ -48,6 +48,10 @@
             btnVolver = new Button();
             cmbEstado = new ComboBox();
             lblEstado = new Label();
+            lblPaginacion = new Label();
+            btnAnterior = new Button();
+            btnSiguiente = new Button();
+            btnLimpiar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             SuspendLayout();
             // 
@@ -58,7 +62,7 @@
             dgvTurnos.Location = new Point(12, 249);
             dgvTurnos.Name = "dgvTurnos";
             dgvTurnos.RowHeadersWidth = 51;
-            dgvTurnos.Size = new Size(897, 179);
+            dgvTurnos.Size = new Size(897, 310);
             dgvTurnos.TabIndex = 0;
             dgvTurnos.CellFormatting += dgvTurnos_CellFormatting;
             dgvTurnos.ColumnHeaderMouseDoubleClick += dgvTurnos_ColumnHeaderMouseDoubleClick;
@@ -115,7 +119,7 @@
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(354, 198);
+            btnBuscar.Location = new Point(293, 198);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(94, 29);
             btnBuscar.TabIndex = 2;
@@ -199,7 +203,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(538, 198);
+            btnVolver.Location = new Point(623, 198);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(94, 29);
             btnVolver.TabIndex = 11;
@@ -225,12 +229,55 @@
             lblEstado.TabIndex = 13;
             lblEstado.Text = "Estado:";
             // 
+            // lblPaginacion
+            // 
+            lblPaginacion.AutoSize = true;
+            lblPaginacion.Location = new Point(413, 569);
+            lblPaginacion.Name = "lblPaginacion";
+            lblPaginacion.Size = new Size(87, 20);
+            lblPaginacion.TabIndex = 82;
+            lblPaginacion.Text = "Página 1 / 1";
+            // 
+            // btnAnterior
+            // 
+            btnAnterior.Location = new Point(100, 565);
+            btnAnterior.Name = "btnAnterior";
+            btnAnterior.Size = new Size(139, 29);
+            btnAnterior.TabIndex = 81;
+            btnAnterior.Text = "< Anterior";
+            btnAnterior.UseVisualStyleBackColor = true;
+            btnAnterior.Click += btnAnterior_Click;
+            // 
+            // btnSiguiente
+            // 
+            btnSiguiente.Location = new Point(706, 565);
+            btnSiguiente.Name = "btnSiguiente";
+            btnSiguiente.Size = new Size(139, 29);
+            btnSiguiente.TabIndex = 80;
+            btnSiguiente.Text = "Siguiente >";
+            btnSiguiente.UseVisualStyleBackColor = true;
+            btnSiguiente.Click += btnSiguiente_Click;
+            // 
+            // btnLimpiar
+            // 
+            btnLimpiar.Location = new Point(422, 198);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(94, 29);
+            btnLimpiar.TabIndex = 83;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnLimpiar_Click;
+            // 
             // FormConsultarTurnos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(921, 436);
+            ClientSize = new Size(921, 622);
+            Controls.Add(btnLimpiar);
+            Controls.Add(lblPaginacion);
+            Controls.Add(btnAnterior);
+            Controls.Add(btnSiguiente);
             Controls.Add(lblEstado);
             Controls.Add(cmbEstado);
             Controls.Add(btnVolver);
@@ -275,5 +322,9 @@
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column5;
         private DataGridViewTextBoxColumn Column6;
+        private Label lblPaginacion;
+        private Button btnAnterior;
+        private Button btnSiguiente;
+        private Button btnLimpiar;
     }
 }

@@ -22,7 +22,17 @@ namespace SistemaGestionTurnosClinica
 
         private void FormConsultarMédicos_Load(object sender, EventArgs e)
         {
+            CargarCombobox();
             RefrescarGrilla();
+        }
+
+        private void CargarCombobox()
+        {
+            cmbEstado.DataSource = null;
+            cmbEstado.DisplayMember = "Nombre";
+            cmbEstado.ValueMember = "EstadoUsuarioId";
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
+            cmbEstado.SelectedIndex = -1;
         }
 
         public void RefrescarGrilla(string textoBuscado = "")
@@ -36,23 +46,61 @@ namespace SistemaGestionTurnosClinica
             dgvMedicos.AutoGenerateColumns = false;
             dgvMedicos.Columns.Clear();
 
-            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn { Name = "Matricula", DataPropertyName = "Matricula", HeaderText = "Matrícula" });
-            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn { Name = "Usuario", HeaderText = "Usuario" });
-            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn { Name = "Nombre", HeaderText = "Nombre" });
-            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn { Name = "Apellido", HeaderText = "Apellido", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill });
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Matricula",
+                DataPropertyName = "Matricula",
+                HeaderText = "Matrícula"
+            });
 
-            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosActivosConUsuario();
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Usuario",
+                HeaderText = "Usuario"
+            });
 
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Nombre",
+                HeaderText = "Nombre"
+            });
+
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Apellido",
+                HeaderText = "Apellido",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Apellido",
+                HeaderText = "Apellido",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
+            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Estado",
+                HeaderText = "Estado",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+            });
+
+            var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
+            
             if (!string.IsNullOrWhiteSpace(textoBuscado))
             {
-                string filtro = textoBuscado.Trim().ToLower();
+                string filtro = textoBuscado.Trim();
 
-                listaMedicos = listaMedicos.Where(m =>
-                    (m.Usuario != null && m.Usuario.Nombre.ToLower().Contains(filtro)) ||
-                    (m.Usuario != null && m.Usuario.Apellido.ToLower().Contains(filtro)) ||
-                    (m.Usuario != null && m.Usuario.NombreUsuario.ToLower().Contains(filtro)) ||
+                listaMedicos = listaMedicos.Where(m => m.Usuario?.NombreCompleto.Contains(filtro, StringComparison.OrdinalIgnoreCase) == true ||
+                    m.Usuario?.NombreUsuario.Contains(filtro, StringComparison.OrdinalIgnoreCase) == true ||
                     m.Matricula.ToString().Contains(filtro)
                 ).ToList();
+            }
+            if (cmbEstado.SelectedIndex >= 0)
+            {
+                int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
+                listaMedicos = listaMedicos.Where(m => m.Usuario?.EstadoUsuarioId == idEstado).ToList();
             }
 
             dgvMedicos.DataSource = null;
@@ -73,7 +121,7 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0 && dgvMedicos.Rows[e.RowIndex].DataBoundItem is Medico medico)
             {
-                lblNombreCompletar.Text = medico.Usuario != null ? $"{medico.Usuario.Nombre} {medico.Usuario.Apellido}" : "-";
+                lblNombreCompletar.Text = medico.Usuario != null ? $"{medico.Usuario.NombreCompleto}" : "-";
                 lblMatriculaCompletar.Text = medico.Matricula == 0 ? "Sin registrar" : medico.Matricula.ToString();
                 lblTelefonoCompletar.Text = medico.Usuario != null ? medico.Usuario.Telefono.ToString() : "-";
                 lblEmailCompletar.Text = medico.Usuario?.Mail ?? "-";
@@ -87,6 +135,7 @@ namespace SistemaGestionTurnosClinica
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             txtBusqueda.Text = "";
+            cmbEstado.SelectedIndex = -1;
             RefrescarGrilla();
         }
 
@@ -112,6 +161,10 @@ namespace SistemaGestionTurnosClinica
                         break;
                     case "Apellido":
                         e.Value = medico.Usuario?.Apellido;
+                        e.FormattingApplied = true;
+                        break;
+                    case "Estado":
+                        e.Value = medico.Usuario?.EstadoUsuario?.Nombre;
                         e.FormattingApplied = true;
                         break;
                 }

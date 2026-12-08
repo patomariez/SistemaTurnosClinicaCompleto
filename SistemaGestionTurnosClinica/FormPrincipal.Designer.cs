@@ -935,9 +935,9 @@
             lblEstado.BackColor = Color.FromArgb(219, 234, 254);
             lblEstado.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblEstado.ForeColor = Color.FromArgb(30, 64, 175);
-            lblEstado.Location = new Point(375, 9);
+            lblEstado.Location = new Point(359, 9);
             lblEstado.Name = "lblEstado";
-            lblEstado.Size = new Size(110, 24);
+            lblEstado.Size = new Size(126, 24);
             lblEstado.TabIndex = 13;
             lblEstado.Text = "label1";
             lblEstado.TextAlign = ContentAlignment.MiddleCenter;

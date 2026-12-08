@@ -51,7 +51,16 @@ namespace Entidades.Servicios
 
         public async Task NotificarTurnoCreadoAsync(Turno turno)
         {
-            string asunto = "Turno Creado - DocTurno";
+            bool estaConfirmado = turno.EstadoTurnoId == 2;
+            string asunto = estaConfirmado ? "Turno Creado y Confirmado - DocTurno" : "Turno Creado - DocTurno";
+
+            DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
+            DateTime limiteConfirmacion = fechaHoraTurno.AddHours(-24);
+
+            string textoEstado = estaConfirmado 
+                ? "<p><strong>Estado:</strong> Su turno fue <strong>Confirmado</strong> automáticamente.</p>"
+                : $@"<p><strong>Estado:</strong> Pendiente de confirmación.</p>
+                     <p><strong>Recuerde:</strong> Tiene tiempo para confirmarlo hasta 24 horas antes (<strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>); de lo contrario, será cancelado automáticamente.</p>";
 
             string cuerpo = $@"
                 <h3>Notificación de Turno</h3>
@@ -63,6 +72,7 @@ namespace Entidades.Servicios
                     <li><strong>Médico:</strong> {turno.Medico.Usuario.NombreCompleto}</li>
                     <li><strong>Especialidad:</strong> {turno.Especialidad.Nombre}</li>
                 </ul>
+                {textoEstado}
                 <br>
                 <p>Saludos,<br>El equipo de DocTurno.</p>";
 

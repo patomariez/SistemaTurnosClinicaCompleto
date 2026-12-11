@@ -29,12 +29,6 @@ namespace Modelo
             context.SaveChanges();
         }
 
-        public void Eliminar(Turno turno)
-        {
-            context.Turnos.Remove(turno);
-            context.SaveChanges();
-        }
-
         public IReadOnlyCollection<Turno> Listar()
         {
             return context.Turnos

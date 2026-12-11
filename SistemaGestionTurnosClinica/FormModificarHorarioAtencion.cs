@@ -86,8 +86,8 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 string dia = cmbDia.Text.Trim();
-                TimeOnly horaInicio = TimeOnly.FromDateTime(dtpHoraInicio.Value);
-                TimeOnly horaFin = TimeOnly.FromDateTime(dtpHoraFin.Value);
+                TimeOnly horaInicio = new TimeOnly(dtpHoraInicio.Value.Hour, dtpHoraInicio.Value.Minute);
+                TimeOnly horaFin = new TimeOnly(dtpHoraFin.Value.Hour, dtpHoraFin.Value.Minute);
 
                 if (horaInicio >= horaFin)
                 {

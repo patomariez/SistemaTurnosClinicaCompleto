@@ -41,6 +41,7 @@ namespace SistemaGestionTurnosClinica
         private int paginaActualAuditoria = 1;
         private int tamañoPaginaAuditoria = 16;
         private int totalPaginasAuditoria = 0;
+        private int? idTurnoFiltrado = null;
         private bool ordenAscendenteAuditoria = true;
 
         public FormReportes()
@@ -104,15 +105,6 @@ namespace SistemaGestionTurnosClinica
             cmbTipoMovimiento.ValueMember = "TipoMovimientoId";
             cmbTipoMovimiento.DataSource = listaTiposMovimiento;
             cmbTipoMovimiento.SelectedIndex = 0;
-
-            var listaTurnos = ControladoraTurnos.Instancia.ListarTurnos().OrderByDescending(t => t.TurnoId).Select(t => new { TurnoId = t.TurnoId, Descripcion = $"#{t.TurnoId} - {t.Paciente?.Usuario?.NombreCompleto} ({t.Fecha:dd/MM/yyyy} - {t.Hora:HH:mm})" }).ToList();
-            listaTurnos.Insert(0, new { TurnoId = 0, Descripcion = "Todos" });
-
-            cmbTurno.DataSource = null;
-            cmbTurno.DisplayMember = "Descripcion";
-            cmbTurno.ValueMember = "TurnoId";
-            cmbTurno.DataSource = listaTurnos;
-            cmbTurno.SelectedIndex = 0;
         }
 
         public void RefrescarGrillaRepMedico(List<ReporteMedicoDTO> resultados)
@@ -858,9 +850,21 @@ namespace SistemaGestionTurnosClinica
 
                 int? idTurno = null;
 
-                if (cmbTurno.SelectedValue is int idTur && idTur > 0)
+                if (idTurnoFiltrado != null)
                 {
-                    idTurno = idTur;
+                    idTurno = idTurnoFiltrado;
+
+                    var turno = ControladoraTurnos.Instancia.BuscarTurnoPorId(idTurno.Value);
+
+                    if (turno != null)
+                    {
+                        filtroTurnoAplicado = $"#{turno.TurnoId} - {turno.Paciente?.Usuario?.NombreCompleto} ({turno.Fecha:dd/MM/yyyy} - {turno.Hora:HH:mm})";
+                        lblFiltroTurno.Text = $"Mostrando historial completo: {filtroTurnoAplicado}";
+                    }
+                }
+                else
+                {
+                    filtroTurnoAplicado = "Todos";
                 }
 
                 List<ReporteAuditoriaDTO> resultados = ControladoraReportes.Instancia.GenerarReporteAuditoria(desde, hasta, idUsuario, idTipoMovimiento, idTurno);
@@ -870,7 +874,6 @@ namespace SistemaGestionTurnosClinica
                 filtroHastaAuditoriaAplicado = hasta;
                 filtroUsuarioAuditoriaAplicado = cmbUsuario.Text;
                 filtroTipoMovimientoAuditoriaAplicado = cmbTipoMovimiento.Text;
-                filtroTurnoAplicado = cmbTurno.Text;
 
                 columnaOrdenadaAuditoria = "";
                 paginaActualAuditoria = 1;
@@ -1060,6 +1063,10 @@ namespace SistemaGestionTurnosClinica
                 {
                     dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(255, 235, 238);
                 }
+                else
+                {
+                    dgvReporteAuditoria.Rows[e.RowIndex].DefaultCellStyle.BackColor = System.Drawing.Color.White;
+                }
             }
         }
 
@@ -1169,6 +1176,35 @@ namespace SistemaGestionTurnosClinica
                 paginaActualAuditoria--;
                 MostrarPaginaAuditoria();
             }
+        }
+
+        private void dgvReporteAuditoria_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            if (dgvReporteAuditoria.Rows[e.RowIndex].DataBoundItem is ReporteAuditoriaDTO item && item.Modulo == "Turnos")
+            {
+                var match = System.Text.RegularExpressions.Regex.Match(item.Detalle, @"Turno #(\d+)");
+                if (match.Success && int.TryParse(match.Groups[1].Value, out int idTurno))
+                {
+                    if (idTurnoFiltrado == idTurno) return;
+
+                    idTurnoFiltrado = idTurno;
+                    lblFiltroTurno.Text = $"Mostrando historial completo: Turno #{idTurno}";
+                    btnLimpiarFiltroTurno.Visible = true;
+
+                    btnConsultarAuditoria.PerformClick();
+                }
+            }
+        }
+
+        private void btnLimpiarFiltroTurno_Click(object sender, EventArgs e)
+        {
+            idTurnoFiltrado = null;
+            lblFiltroTurno.Text = "Turno: (Doble click en una fila para ver la trazabilidad de un turno)";
+            btnLimpiarFiltroTurno.Visible = false;
+
+            btnConsultarAuditoria.PerformClick();
         }
     }
 }

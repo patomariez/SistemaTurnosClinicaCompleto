@@ -28,20 +28,20 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series9 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series10 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series11 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series12 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title3 = new System.Windows.Forms.DataVisualization.Charting.Title();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series13 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series14 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series15 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series16 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title4 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series7 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series8 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title2 = new System.Windows.Forms.DataVisualization.Charting.Title();
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
             panel7 = new Panel();
@@ -95,8 +95,8 @@
             panel12 = new Panel();
             lblKpiTurnosAuditoria = new Label();
             panel4 = new Panel();
-            cmbTurno = new ComboBox();
-            lblTurno = new Label();
+            btnLimpiarFiltroTurno = new Button();
+            lblFiltroTurno = new Label();
             cmbTipoMovimiento = new ComboBox();
             lblTipoMovimiento = new Label();
             lblUsuario = new Label();
@@ -334,52 +334,52 @@
             // 
             // chartMedicos
             // 
-            chartArea3.AxisX.Interval = 1D;
-            chartArea3.AxisX.IsLabelAutoFit = false;
-            chartArea3.AxisX.LabelStyle.Angle = -25;
-            chartArea3.AxisX.MajorGrid.Enabled = false;
-            chartArea3.AxisY.MajorGrid.LineColor = Color.FromArgb(230, 230, 230);
-            chartArea3.Name = "ChartArea1";
-            chartMedicos.ChartAreas.Add(chartArea3);
+            chartArea1.AxisX.Interval = 1D;
+            chartArea1.AxisX.IsLabelAutoFit = false;
+            chartArea1.AxisX.LabelStyle.Angle = -25;
+            chartArea1.AxisX.MajorGrid.Enabled = false;
+            chartArea1.AxisY.MajorGrid.LineColor = Color.FromArgb(230, 230, 230);
+            chartArea1.Name = "ChartArea1";
+            chartMedicos.ChartAreas.Add(chartArea1);
             chartMedicos.Dock = DockStyle.Fill;
-            legend3.Alignment = StringAlignment.Center;
-            legend3.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Top;
-            legend3.Name = "Legend1";
-            chartMedicos.Legends.Add(legend3);
+            legend1.Alignment = StringAlignment.Center;
+            legend1.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Top;
+            legend1.Name = "Legend1";
+            chartMedicos.Legends.Add(legend1);
             chartMedicos.Location = new Point(933, 3);
             chartMedicos.Name = "chartMedicos";
-            series9.ChartArea = "ChartArea1";
-            series9.Color = Color.FromArgb(0, 123, 255);
-            series9.IsValueShownAsLabel = true;
-            series9.Legend = "Legend1";
-            series9.Name = "Atendidos";
-            series10.ChartArea = "ChartArea1";
-            series10.Color = Color.FromArgb(220, 53, 69);
-            series10.IsValueShownAsLabel = true;
-            series10.Legend = "Legend1";
-            series10.Name = "Ausentes";
-            series11.ChartArea = "ChartArea1";
-            series11.Color = Color.FromArgb(108, 117, 125);
-            series11.IsValueShownAsLabel = true;
-            series11.Legend = "Legend1";
-            series11.Name = "Cancelados";
-            series12.ChartArea = "ChartArea1";
-            series12.Color = Color.FromArgb(255, 193, 7);
-            series12.IsValueShownAsLabel = true;
-            series12.Legend = "Legend1";
-            series12.Name = "Pendientes";
-            chartMedicos.Series.Add(series9);
-            chartMedicos.Series.Add(series10);
-            chartMedicos.Series.Add(series11);
-            chartMedicos.Series.Add(series12);
+            series1.ChartArea = "ChartArea1";
+            series1.Color = Color.FromArgb(0, 123, 255);
+            series1.IsValueShownAsLabel = true;
+            series1.Legend = "Legend1";
+            series1.Name = "Atendidos";
+            series2.ChartArea = "ChartArea1";
+            series2.Color = Color.FromArgb(220, 53, 69);
+            series2.IsValueShownAsLabel = true;
+            series2.Legend = "Legend1";
+            series2.Name = "Ausentes";
+            series3.ChartArea = "ChartArea1";
+            series3.Color = Color.FromArgb(108, 117, 125);
+            series3.IsValueShownAsLabel = true;
+            series3.Legend = "Legend1";
+            series3.Name = "Cancelados";
+            series4.ChartArea = "ChartArea1";
+            series4.Color = Color.FromArgb(255, 193, 7);
+            series4.IsValueShownAsLabel = true;
+            series4.Legend = "Legend1";
+            series4.Name = "Pendientes";
+            chartMedicos.Series.Add(series1);
+            chartMedicos.Series.Add(series2);
+            chartMedicos.Series.Add(series3);
+            chartMedicos.Series.Add(series4);
             chartMedicos.Size = new Size(780, 404);
             chartMedicos.TabIndex = 1;
             chartMedicos.Text = "chart1";
-            title3.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            title3.ForeColor = Color.FromArgb(0, 48, 73);
-            title3.Name = "Title1";
-            title3.Text = "Distribución de Turnos por Médico";
-            chartMedicos.Titles.Add(title3);
+            title1.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            title1.ForeColor = Color.FromArgb(0, 48, 73);
+            title1.Name = "Title1";
+            title1.Text = "Distribución de Turnos por Médico";
+            chartMedicos.Titles.Add(title1);
             // 
             // panel2
             // 
@@ -455,52 +455,52 @@
             // 
             // chartFranja
             // 
-            chartArea4.AxisX.Interval = 1D;
-            chartArea4.AxisX.IsLabelAutoFit = false;
-            chartArea4.AxisX.LabelStyle.Angle = -25;
-            chartArea4.AxisX.MajorGrid.Enabled = false;
-            chartArea4.AxisY.MajorGrid.LineColor = Color.FromArgb(230, 230, 230);
-            chartArea4.Name = "ChartArea1";
-            chartFranja.ChartAreas.Add(chartArea4);
+            chartArea2.AxisX.Interval = 1D;
+            chartArea2.AxisX.IsLabelAutoFit = false;
+            chartArea2.AxisX.LabelStyle.Angle = -25;
+            chartArea2.AxisX.MajorGrid.Enabled = false;
+            chartArea2.AxisY.MajorGrid.LineColor = Color.FromArgb(230, 230, 230);
+            chartArea2.Name = "ChartArea1";
+            chartFranja.ChartAreas.Add(chartArea2);
             chartFranja.Dock = DockStyle.Fill;
-            legend4.Alignment = StringAlignment.Center;
-            legend4.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Top;
-            legend4.Name = "Legend1";
-            chartFranja.Legends.Add(legend4);
+            legend2.Alignment = StringAlignment.Center;
+            legend2.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Top;
+            legend2.Name = "Legend1";
+            chartFranja.Legends.Add(legend2);
             chartFranja.Location = new Point(946, 3);
             chartFranja.Name = "chartFranja";
-            series13.ChartArea = "ChartArea1";
-            series13.Color = Color.FromArgb(0, 123, 255);
-            series13.IsValueShownAsLabel = true;
-            series13.Legend = "Legend1";
-            series13.Name = "Atendidos";
-            series14.ChartArea = "ChartArea1";
-            series14.Color = Color.FromArgb(220, 53, 69);
-            series14.IsValueShownAsLabel = true;
-            series14.Legend = "Legend1";
-            series14.Name = "Ausentes";
-            series15.ChartArea = "ChartArea1";
-            series15.Color = Color.FromArgb(108, 117, 125);
-            series15.IsValueShownAsLabel = true;
-            series15.Legend = "Legend1";
-            series15.Name = "Cancelados";
-            series16.ChartArea = "ChartArea1";
-            series16.Color = Color.FromArgb(255, 193, 7);
-            series16.IsValueShownAsLabel = true;
-            series16.Legend = "Legend1";
-            series16.Name = "Pendientes";
-            chartFranja.Series.Add(series13);
-            chartFranja.Series.Add(series14);
-            chartFranja.Series.Add(series15);
-            chartFranja.Series.Add(series16);
+            series5.ChartArea = "ChartArea1";
+            series5.Color = Color.FromArgb(0, 123, 255);
+            series5.IsValueShownAsLabel = true;
+            series5.Legend = "Legend1";
+            series5.Name = "Atendidos";
+            series6.ChartArea = "ChartArea1";
+            series6.Color = Color.FromArgb(220, 53, 69);
+            series6.IsValueShownAsLabel = true;
+            series6.Legend = "Legend1";
+            series6.Name = "Ausentes";
+            series7.ChartArea = "ChartArea1";
+            series7.Color = Color.FromArgb(108, 117, 125);
+            series7.IsValueShownAsLabel = true;
+            series7.Legend = "Legend1";
+            series7.Name = "Cancelados";
+            series8.ChartArea = "ChartArea1";
+            series8.Color = Color.FromArgb(255, 193, 7);
+            series8.IsValueShownAsLabel = true;
+            series8.Legend = "Legend1";
+            series8.Name = "Pendientes";
+            chartFranja.Series.Add(series5);
+            chartFranja.Series.Add(series6);
+            chartFranja.Series.Add(series7);
+            chartFranja.Series.Add(series8);
             chartFranja.Size = new Size(767, 403);
             chartFranja.TabIndex = 16;
             chartFranja.Text = "chart1";
-            title4.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            title4.ForeColor = Color.FromArgb(0, 48, 73);
-            title4.Name = "Title1";
-            title4.Text = "Distribución de Turnos por Franja Horaria";
-            chartFranja.Titles.Add(title4);
+            title2.Font = new Font("Segoe UI", 7.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            title2.ForeColor = Color.FromArgb(0, 48, 73);
+            title2.Name = "Title1";
+            title2.Text = "Distribución de Turnos por Franja Horaria";
+            chartFranja.Titles.Add(title2);
             // 
             // dgvReporteFranja
             // 
@@ -737,6 +737,7 @@
             dgvReporteAuditoria.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvReporteAuditoria.Size = new Size(1716, 368);
             dgvReporteAuditoria.TabIndex = 41;
+            dgvReporteAuditoria.CellDoubleClick += dgvReporteAuditoria_CellDoubleClick;
             dgvReporteAuditoria.CellFormatting += dgvReporteAuditoria_CellFormatting;
             dgvReporteAuditoria.ColumnHeaderMouseDoubleClick += dgvReporteAuditoria_ColumnHeaderMouseDoubleClick;
             // 
@@ -807,8 +808,8 @@
             // 
             panel4.BackColor = Color.White;
             panel4.BorderStyle = BorderStyle.FixedSingle;
-            panel4.Controls.Add(cmbTurno);
-            panel4.Controls.Add(lblTurno);
+            panel4.Controls.Add(btnLimpiarFiltroTurno);
+            panel4.Controls.Add(lblFiltroTurno);
             panel4.Controls.Add(cmbTipoMovimiento);
             panel4.Controls.Add(lblTipoMovimiento);
             panel4.Controls.Add(lblUsuario);
@@ -824,25 +825,26 @@
             panel4.Size = new Size(731, 210);
             panel4.TabIndex = 3;
             // 
-            // cmbTurno
+            // btnLimpiarFiltroTurno
             // 
-            cmbTurno.Anchor = AnchorStyles.Top;
-            cmbTurno.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbTurno.FormattingEnabled = true;
-            cmbTurno.Location = new Point(166, 118);
-            cmbTurno.Name = "cmbTurno";
-            cmbTurno.Size = new Size(426, 28);
-            cmbTurno.TabIndex = 14;
+            btnLimpiarFiltroTurno.Location = new Point(67, 114);
+            btnLimpiarFiltroTurno.Name = "btnLimpiarFiltroTurno";
+            btnLimpiarFiltroTurno.Size = new Size(23, 29);
+            btnLimpiarFiltroTurno.TabIndex = 14;
+            btnLimpiarFiltroTurno.Text = "X";
+            btnLimpiarFiltroTurno.UseVisualStyleBackColor = true;
+            btnLimpiarFiltroTurno.Visible = false;
+            btnLimpiarFiltroTurno.Click += btnLimpiarFiltroTurno_Click;
             // 
-            // lblTurno
+            // lblFiltroTurno
             // 
-            lblTurno.Anchor = AnchorStyles.Top;
-            lblTurno.AutoSize = true;
-            lblTurno.Location = new Point(110, 121);
-            lblTurno.Name = "lblTurno";
-            lblTurno.Size = new Size(50, 20);
-            lblTurno.TabIndex = 13;
-            lblTurno.Text = "Turno:";
+            lblFiltroTurno.Anchor = AnchorStyles.Top;
+            lblFiltroTurno.AutoSize = true;
+            lblFiltroTurno.Location = new Point(96, 118);
+            lblFiltroTurno.Name = "lblFiltroTurno";
+            lblFiltroTurno.Size = new Size(449, 20);
+            lblFiltroTurno.TabIndex = 13;
+            lblFiltroTurno.Text = "Turno: (Doble click en una fila para ver la trazabilidad de un turno)";
             // 
             // cmbTipoMovimiento
             // 
@@ -1072,9 +1074,10 @@
         private Panel panel12;
         private Label lblKpiTurnosAuditoria;
         private ComboBox cmbTurno;
-        private Label lblTurno;
+        private Label lblFiltroTurno;
         private Label lblPaginacionAuditoria;
         private Button btnSiguienteAuditoria;
         private Button btnAnteriorAuditoria;
+        private Button btnLimpiarFiltroTurno;
     }
 }

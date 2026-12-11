@@ -69,9 +69,9 @@ namespace Modelo
                 .ToList();
         }
 
-        public bool MedicoTieneHorarios(int medicoId)
+        public bool MedicoTieneHorarios(int idMedico)
         {
-            return context.Horarios_Atencion.Any(h => h.MedicoId == medicoId);
+            return context.Horarios_Atencion.Any(h => h.MedicoId == idMedico);
         }
 
         public bool HorarioSolapado(HorarioAtencion horario)

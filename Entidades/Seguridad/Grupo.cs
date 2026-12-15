@@ -25,15 +25,9 @@ namespace Entidades.Seguridad
             Hijos.Add(componente);
         }
 
-        public void QuitarHijo(Componente componente)
-        {
-            Hijos.Remove(componente);
-        }
-
         public override bool TieneAcceso(string nombreFormulario)
         {
             return Hijos.Any(hijo => hijo.TieneAcceso(nombreFormulario));
         }
-
     }
 }

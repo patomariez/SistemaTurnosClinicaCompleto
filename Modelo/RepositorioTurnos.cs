@@ -65,11 +65,11 @@ namespace Modelo
                          && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
                 .ToList();
 
-            bool hayChoque = turnosFuturosPendientes.Any(t =>
-                TraducirDiaSemana(t.Fecha.DayOfWeek) == horarioAEliminar.Dia &&
-                t.Hora >= horarioAEliminar.HoraInicio &&
-                t.Hora < horarioAEliminar.HoraFin
-            );
+            bool hayChoque = turnosFuturosPendientes
+                .Any(t => TraducirDiaSemana(t.Fecha.DayOfWeek) == horarioAEliminar.Dia &&
+                    t.Hora >= horarioAEliminar.HoraInicio &&
+                    t.Hora < horarioAEliminar.HoraFin
+                );
 
             return hayChoque;
         }
@@ -200,7 +200,7 @@ namespace Modelo
                     .ThenInclude(m => m.Usuario)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
-                .Where(t => t.PacienteId == idPaciente && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2) && (t.Fecha > hoy || (t.Fecha == hoy && t.Hora >= horaActual)))
+                .Where(t => t.PacienteId == idPaciente && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2) && (t.Fecha >= hoy))
                 .OrderBy(t => t.Fecha)
                 .ThenBy(t => t.Hora)
                 .FirstOrDefault();
@@ -216,7 +216,7 @@ namespace Modelo
                     .ThenInclude(p => p.Usuario)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
-                .Where(t => t.MedicoId == idMedico && t.EstadoTurnoId == 2 && (t.Fecha > hoy || (t.Fecha == hoy && t.Hora >= horaActual)))
+                .Where(t => t.MedicoId == idMedico && t.EstadoTurnoId == 2 && (t.Fecha >= hoy))
                 .OrderBy(t => t.Fecha)
                 .ThenBy(t => t.Hora)
                 .FirstOrDefault();

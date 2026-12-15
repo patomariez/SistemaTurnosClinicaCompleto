@@ -34,25 +34,28 @@ namespace Controladora
         {
             using (var context = new Context())
             {
+                var repositorioPacientes = new RepositorioPacientes(context);
+                var repositorioMedicos = new RepositorioMedicos(context);
+                var repositorioEspecialidades = new RepositorioEspecialidades(context);
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
 
-                var paciente = new RepositorioPacientes(context).BuscarPacientePorId(idPaciente);
+                var paciente = repositorioPacientes.BuscarPacientePorId(idPaciente);
 
                 if (paciente == null || paciente.Usuario.EstadoUsuarioId != 1)
                 {
                     throw new Exception("El paciente seleccionado no existe o se encuentra inactivo");
                 }
 
-                var medico = new RepositorioMedicos(context).BuscarMedicoPorId(idMedico);
+                var medico = repositorioMedicos.BuscarMedicoPorId(idMedico);
 
                 if (medico == null || medico.Usuario.EstadoUsuarioId != 1)
                 {
                     throw new Exception("El médico seleccionado no existe o se encuentra inactivo");
                 }
 
-                var especialidad = new RepositorioEspecialidades(context).BuscarEspecialidadPorId(idEspecialidad);
+                var especialidad = repositorioEspecialidades.BuscarEspecialidadPorId(idEspecialidad);
 
                 if (especialidad == null || especialidad.EstadoEspecialidadId != 1)
                 {
@@ -118,7 +121,7 @@ namespace Controladora
 
                 repositorioAuditorias.Agregar(auditoria);
 
-                var turnoCompleto = repositorioTurnos.BuscarTurnoPorId(nuevoTurno.TurnoId);
+                var turnoCompleto = repositorioTurnos.BuscarTurnoPorId(nuevoTurno.TurnoId); // Para traer las propiedades de navegación (Paciente, Medico, etc)
 
                 await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto);
             }
@@ -461,10 +464,8 @@ namespace Controladora
             }
         }
 
-        public async Task<int> CancelarTurnosNoConfirmadosAsync()
+        public async Task CancelarTurnosNoConfirmadosAsync()
         {
-            int cantidadCancelados = 0;
-
             using (var context = new Context())
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
@@ -477,11 +478,11 @@ namespace Controladora
                 {
                     DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
 
-                    // Si faltan menos de 24 horas (o el turno ya pasó) y sigue Pendiente
+                    // Si faltan menos de 24 horas o el turno ya pasó y sigue Pendiente
                     if ((fechaHoraTurno - ahora).TotalHours < 24)
                     {
                         turno.RestaurarEstadoDesdeBD();
-                        turno.Cancelar(); // Pasa a EstadoTurnoId = 5 (Cancelado)
+                        turno.Cancelar();
                         repositorioTurnos.Modificar(turno);
 
                         var auditoria = new AuditoriaTurno
@@ -493,9 +494,9 @@ namespace Controladora
                             Fecha = turno.Fecha,
                             Hora = turno.Hora,
                             EstadoTurnoId = turno.EstadoTurnoId,
-                            UsuarioAuditoriaId = null, // Null indica que lo ejecutó el sistema automáticamente
+                            UsuarioAuditoriaId = null, // SISTEMA
                             FechaMovimientoAuditoria = DateTime.Now,
-                            TipoMovimientoId = 2 // 2 = BAJA (si aún usás la clase estática, poné TipoMovimiento.Baja)
+                            TipoMovimientoId = 2
                         };
 
                         repositorioAuditorias.Agregar(auditoria);
@@ -504,17 +505,13 @@ namespace Controladora
                         {
                             await servicioEmail.NotificarTurnoCanceladoAsync(turno);
                         }
-                        catch
+                        catch (Exception ex)
                         {
-                            // Si falla el envío de mail, no interrumpe la cancelación de los demás turnos
+                            System.Diagnostics.Debug.WriteLine($"Error al notificar cancelación del turno {turno.TurnoId}: {ex.Message}");   // Si falla el envío de mail, no interrumpe la cancelación de los demás turnos
                         }
-
-                        cantidadCancelados++;
                     }
                 }
             }
-
-            return cantidadCancelados;
         }
     }
 }

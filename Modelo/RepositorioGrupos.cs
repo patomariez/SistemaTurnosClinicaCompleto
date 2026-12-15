@@ -85,53 +85,6 @@ namespace Modelo
                 .ToList();
         }
 
-        public List<Accion> ObtenerAccionesEfectivas(List<int> idsGruposBase)
-        {
-            var accionesEfectivas = new List<Accion>();
-            var gruposVisitados = new HashSet<int>();
-            var colaGrupos = new Queue<int>();
-
-            foreach (var id in idsGruposBase)
-            {
-                colaGrupos.Enqueue(id);
-            }
-
-            while (colaGrupos.Count > 0)
-            {
-                int idActual = colaGrupos.Dequeue();
-
-                if (gruposVisitados.Contains(idActual)) continue;
-                gruposVisitados.Add(idActual);
-
-                var grupo = context.Grupos
-                    .Include(g => g.Acciones)
-                    .FirstOrDefault(g => g.GrupoId == idActual && g.EstadoGrupoId == 1);
-
-                if (grupo != null)
-                {
-                    foreach (var accion in grupo.Acciones)
-                    {
-                        if (!accionesEfectivas.Any(a => a.AccionId == accion.AccionId))
-                        {
-                            accionesEfectivas.Add(accion);
-                        }
-                    }
-
-                    var idsPadres = context.Grupos
-                        .Where(p => p.Subgrupos.Any(s => s.GrupoId == idActual) && p.EstadoGrupoId == 1)
-                        .Select(p => p.GrupoId)
-                        .ToList();
-
-                    foreach (var idPadre in idsPadres)
-                    {
-                        colaGrupos.Enqueue(idPadre);
-                    }
-                }
-            }
-
-            return accionesEfectivas;
-        }
-
         public List<int> ObtenerIdsDescendientes(int idGrupoBase)
         {
             var idsDescendientes = new HashSet<int>();
@@ -153,7 +106,10 @@ namespace Modelo
             {
                 int idActual = colaGrupos.Dequeue();
 
-                if (idsDescendientes.Contains(idActual)) continue;
+                if (idsDescendientes.Contains(idActual))
+                {
+                    continue;
+                }
 
                 idsDescendientes.Add(idActual);
 

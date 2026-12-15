@@ -23,15 +23,6 @@ namespace Modelo
             context.SaveChanges();
         }
 
-        public Evolucion BuscarEvolucionPorId(int idEvolucion)
-        {
-            return context.Evoluciones
-                .Include(e => e.Turno)
-                .Include(e => e.Recetas)
-                .Include(e => e.Certificados)
-                .FirstOrDefault(e => e.EvolucionId == idEvolucion);
-        }
-
         public List<Evolucion> ObtenerEvolucionesPorIdPaciente(int idPaciente)
         {
             return context.Evoluciones

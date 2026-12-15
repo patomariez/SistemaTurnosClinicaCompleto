@@ -17,7 +17,7 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormGestionarMisDatosMédico : Form
     {
-        int idMedicoActual = Sesion.Instancia.UsuarioLogueado.UsuarioId;
+        int idUsuario = Sesion.Instancia.UsuarioLogueado.UsuarioId;
 
         public FormGestionarMisDatosMédico()
         {
@@ -41,7 +41,7 @@ namespace SistemaGestionTurnosClinica
 
         public void CargarDatosRegistrados()
         {
-            var medicoActual = ControladoraMedicos.Instancia.BuscarMedicoPorId(idMedicoActual);
+            var medicoActual = ControladoraMedicos.Instancia.BuscarMedicoPorIdUsuario(idUsuario);
 
             if (medicoActual != null && medicoActual.Matricula != 0)
             {
@@ -95,7 +95,7 @@ namespace SistemaGestionTurnosClinica
                     }
                 }
 
-                ControladoraMedicos.Instancia.RegistrarDatos(idMedicoActual, matricula, idsEspecialidades);
+                ControladoraMedicos.Instancia.RegistrarDatos(idUsuario, matricula, idsEspecialidades);
 
                 MessageBox.Show($"Datos profesionales guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

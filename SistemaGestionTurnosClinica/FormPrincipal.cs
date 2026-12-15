@@ -50,7 +50,7 @@ namespace SistemaGestionTurnosClinica
             CargarDatosBienvenida();
             AplicarSeguridad();
 
-            var usuario = Sesion.Instancia.UsuarioLogueado; 
+            var usuario = Sesion.Instancia.UsuarioLogueado;
             if (usuario != null)
             {
                 bool puedeCrear = usuario.TieneAcceso("Form Crear Turno Admin") || usuario.TieneAcceso("Form Crear Turno Paciente");
@@ -84,10 +84,19 @@ namespace SistemaGestionTurnosClinica
             }
 
             // Llamada para cancelar turnos cuando falte menos de 24 horas
-            await ControladoraTurnos.Instancia.CancelarTurnosNoConfirmadosAsync();
-
-            timerVencimiento.Interval = 300000; // 5 Minutos
-            timerVencimiento.Start();
+            try
+            {
+                await ControladoraTurnos.Instancia.CancelarTurnosNoConfirmadosAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error en barrido inicial de vencimientos: {ex.Message}");
+            }
+            finally
+            {
+                timerVencimiento.Interval = 300000; // 5 Minutos
+                timerVencimiento.Start();
+            }
         }
 
         private void CargarDatosBienvenida()
@@ -111,7 +120,7 @@ namespace SistemaGestionTurnosClinica
                     textoGrupos = "Sin Grupos Asignados";
                 }
 
-                lblUsuario.Text = $"Usuario: {usuario.Nombre} {usuario.Apellido}";
+                lblUsuario.Text = $"Usuario: {usuario.NombreCompleto}";
                 lblGrupos.Text = $"Grupos: {textoGrupos}";
                 lblFecha.Text = DateTime.Now.ToString("dd/MM/yyyy");
 
@@ -200,7 +209,10 @@ namespace SistemaGestionTurnosClinica
         private void AplicarSeguridad()
         {
             var usuario = Sesion.Instancia.UsuarioLogueado;
-            if (usuario == null) return;
+            if (usuario == null)
+            {
+                return;
+            }
 
             foreach (ToolStripItem item in menuStrip1.Items)
             {
@@ -228,7 +240,10 @@ namespace SistemaGestionTurnosClinica
             {
                 foreach (ToolStripItem subOpcion in menuItem.DropDownItems)
                 {
-                    if (subOpcion is ToolStripSeparator) continue;
+                    if (subOpcion is ToolStripSeparator)
+                    {
+                        continue;
+                    }
 
                     if (subOpcion is ToolStripMenuItem hijoMenu)
                     {
@@ -783,6 +798,10 @@ namespace SistemaGestionTurnosClinica
             try
             {
                 await ControladoraTurnos.Instancia.CancelarTurnosNoConfirmadosAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error en timerVencimiento: {ex.Message}");
             }
             finally
             {

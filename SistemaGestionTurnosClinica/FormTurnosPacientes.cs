@@ -324,6 +324,7 @@ namespace SistemaGestionTurnosClinica
                     MessageBox.Show("Solo se pueden confirmar turnos en estado Pendiente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
+
                 await ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
                 MessageBox.Show("Turno confirmado correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

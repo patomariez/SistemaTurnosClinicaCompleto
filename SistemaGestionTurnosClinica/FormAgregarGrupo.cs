@@ -18,7 +18,6 @@ namespace SistemaGestionTurnosClinica
         public BindingList<Accion> listaAccionesGrupo = new BindingList<Accion>();
         public BindingList<Grupo> listaPadresGrupo = new BindingList<Grupo>();
 
-        private bool ignorarEventosPadres = false;
         private bool ignorarEventosGrilla = false;
 
         private List<Accion> accionesActuales = new List<Accion>();
@@ -244,8 +243,6 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvGruposPadre_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-            if (ignorarEventosPadres) return;
-
             if (e.RowIndex >= 0 && dgvGruposPadre.Columns[e.ColumnIndex].Name == "EstadoPadre")
             {
                 if (dgvGruposPadre.Rows[e.RowIndex].DataBoundItem is Grupo grupoSeleccionadoGrilla)

@@ -19,13 +19,6 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public Medico ObtenerMedicoPorUsuarioId(int idUsuario)
-        {
-            return context.Medicos
-                .Include(m => m.Especialidades)
-                .FirstOrDefault(m => m.UsuarioId == idUsuario);
-        }
-
         public void Agregar(Medico medico)
         {
             context.Medicos.Add(medico);

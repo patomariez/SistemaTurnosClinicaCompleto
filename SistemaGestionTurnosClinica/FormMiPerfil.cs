@@ -112,7 +112,10 @@ namespace SistemaGestionTurnosClinica
 
         private void RecolectarAccionesRecursivo(IEnumerable<Componente> componentes, List<Accion> destino)
         {
-            if (componentes == null) return;
+            if (componentes == null)
+            {
+                return;
+            }
 
             foreach (var comp in componentes)
             {

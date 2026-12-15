@@ -88,7 +88,6 @@
             btnSiguienteAuditoria = new Button();
             btnAnteriorAuditoria = new Button();
             dgvReporteAuditoria = new DataGridView();
-            panel5 = new Panel();
             lblKpiTotalAuditoria = new Label();
             panel6 = new Panel();
             lblKpiSesionesAuditoria = new Label();
@@ -108,6 +107,7 @@
             dtpFechaDesdeAuditoria = new DateTimePicker();
             dtpFechaHastaAuditoria = new DateTimePicker();
             btnVolver = new Button();
+            panel13 = new Panel();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             panel7.SuspendLayout();
@@ -127,10 +127,10 @@
             panel8.SuspendLayout();
             tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReporteAuditoria).BeginInit();
-            panel5.SuspendLayout();
             panel6.SuspendLayout();
             panel12.SuspendLayout();
             panel4.SuspendLayout();
+            panel13.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
@@ -525,19 +525,19 @@
             panel11.BorderStyle = BorderStyle.FixedSingle;
             panel11.Controls.Add(lblKpiTotalFranja);
             panel11.ForeColor = Color.FromArgb(0, 48, 73);
-            panel11.Location = new Point(41, 244);
+            panel11.Location = new Point(41, 234);
             panel11.Name = "panel11";
-            panel11.Size = new Size(161, 39);
+            panel11.Size = new Size(161, 49);
             panel11.TabIndex = 35;
             // 
             // lblKpiTotalFranja
             // 
             lblKpiTotalFranja.AutoSize = true;
-            lblKpiTotalFranja.Location = new Point(42, 13);
+            lblKpiTotalFranja.Location = new Point(38, 15);
             lblKpiTotalFranja.Name = "lblKpiTotalFranja";
-            lblKpiTotalFranja.Size = new Size(50, 20);
+            lblKpiTotalFranja.Size = new Size(90, 20);
             lblKpiTotalFranja.TabIndex = 1;
-            lblKpiTotalFranja.Text = "label3";
+            lblKpiTotalFranja.Text = "Total Turnos";
             lblKpiTotalFranja.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel9
@@ -546,19 +546,19 @@
             panel9.BorderStyle = BorderStyle.FixedSingle;
             panel9.Controls.Add(lblKpiAusentismoFranja);
             panel9.ForeColor = Color.FromArgb(0, 48, 73);
-            panel9.Location = new Point(1483, 244);
+            panel9.Location = new Point(1483, 234);
             panel9.Name = "panel9";
-            panel9.Size = new Size(185, 39);
+            panel9.Size = new Size(185, 49);
             panel9.TabIndex = 37;
             // 
             // lblKpiAusentismoFranja
             // 
             lblKpiAusentismoFranja.AutoSize = true;
-            lblKpiAusentismoFranja.Location = new Point(56, 13);
+            lblKpiAusentismoFranja.Location = new Point(26, 15);
             lblKpiAusentismoFranja.Name = "lblKpiAusentismoFranja";
-            lblKpiAusentismoFranja.Size = new Size(50, 20);
+            lblKpiAusentismoFranja.Size = new Size(134, 20);
             lblKpiAusentismoFranja.TabIndex = 16;
-            lblKpiAusentismoFranja.Text = "label3";
+            lblKpiAusentismoFranja.Text = "Ausentismo Global";
             lblKpiAusentismoFranja.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel10
@@ -567,19 +567,19 @@
             panel10.BorderStyle = BorderStyle.FixedSingle;
             panel10.Controls.Add(lblKpiEfectividadFranja);
             panel10.ForeColor = Color.FromArgb(0, 48, 73);
-            panel10.Location = new Point(857, 244);
+            panel10.Location = new Point(857, 234);
             panel10.Name = "panel10";
-            panel10.Size = new Size(185, 39);
+            panel10.Size = new Size(185, 49);
             panel10.TabIndex = 36;
             // 
             // lblKpiEfectividadFranja
             // 
             lblKpiEfectividadFranja.AutoSize = true;
-            lblKpiEfectividadFranja.Location = new Point(53, 13);
+            lblKpiEfectividadFranja.Location = new Point(28, 15);
             lblKpiEfectividadFranja.Name = "lblKpiEfectividadFranja";
-            lblKpiEfectividadFranja.Size = new Size(50, 20);
+            lblKpiEfectividadFranja.Size = new Size(131, 20);
             lblKpiEfectividadFranja.TabIndex = 16;
-            lblKpiEfectividadFranja.Text = "label2";
+            lblKpiEfectividadFranja.Text = "Efectividad Global";
             lblKpiEfectividadFranja.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel8
@@ -672,11 +672,11 @@
             // 
             // tabPage3
             // 
+            tabPage3.Controls.Add(panel13);
             tabPage3.Controls.Add(lblPaginacionAuditoria);
             tabPage3.Controls.Add(btnSiguienteAuditoria);
             tabPage3.Controls.Add(btnAnteriorAuditoria);
             tabPage3.Controls.Add(dgvReporteAuditoria);
-            tabPage3.Controls.Add(panel5);
             tabPage3.Controls.Add(panel6);
             tabPage3.Controls.Add(panel12);
             tabPage3.Controls.Add(panel4);
@@ -741,25 +741,14 @@
             dgvReporteAuditoria.CellFormatting += dgvReporteAuditoria_CellFormatting;
             dgvReporteAuditoria.ColumnHeaderMouseDoubleClick += dgvReporteAuditoria_ColumnHeaderMouseDoubleClick;
             // 
-            // panel5
-            // 
-            panel5.BackColor = Color.White;
-            panel5.BorderStyle = BorderStyle.FixedSingle;
-            panel5.Controls.Add(lblKpiTotalAuditoria);
-            panel5.ForeColor = Color.FromArgb(0, 48, 73);
-            panel5.Location = new Point(46, 258);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(161, 39);
-            panel5.TabIndex = 38;
-            // 
             // lblKpiTotalAuditoria
             // 
             lblKpiTotalAuditoria.AutoSize = true;
-            lblKpiTotalAuditoria.Location = new Point(22, 13);
+            lblKpiTotalAuditoria.Location = new Point(29, 15);
             lblKpiTotalAuditoria.Name = "lblKpiTotalAuditoria";
-            lblKpiTotalAuditoria.Size = new Size(50, 20);
+            lblKpiTotalAuditoria.Size = new Size(107, 20);
             lblKpiTotalAuditoria.TabIndex = 1;
-            lblKpiTotalAuditoria.Text = "label3";
+            lblKpiTotalAuditoria.Text = "Total Registros";
             lblKpiTotalAuditoria.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel6
@@ -768,19 +757,19 @@
             panel6.BorderStyle = BorderStyle.FixedSingle;
             panel6.Controls.Add(lblKpiSesionesAuditoria);
             panel6.ForeColor = Color.FromArgb(0, 48, 73);
-            panel6.Location = new Point(1406, 258);
+            panel6.Location = new Point(1406, 248);
             panel6.Name = "panel6";
-            panel6.Size = new Size(265, 39);
+            panel6.Size = new Size(265, 49);
             panel6.TabIndex = 40;
             // 
             // lblKpiSesionesAuditoria
             // 
             lblKpiSesionesAuditoria.AutoSize = true;
-            lblKpiSesionesAuditoria.Location = new Point(56, 13);
+            lblKpiSesionesAuditoria.Location = new Point(71, 15);
             lblKpiSesionesAuditoria.Name = "lblKpiSesionesAuditoria";
-            lblKpiSesionesAuditoria.Size = new Size(50, 20);
+            lblKpiSesionesAuditoria.Size = new Size(131, 20);
             lblKpiSesionesAuditoria.TabIndex = 16;
-            lblKpiSesionesAuditoria.Text = "label3";
+            lblKpiSesionesAuditoria.Text = "Registros Sesiones";
             lblKpiSesionesAuditoria.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel12
@@ -789,19 +778,19 @@
             panel12.BorderStyle = BorderStyle.FixedSingle;
             panel12.Controls.Add(lblKpiTurnosAuditoria);
             panel12.ForeColor = Color.FromArgb(0, 48, 73);
-            panel12.Location = new Point(845, 258);
+            panel12.Location = new Point(845, 248);
             panel12.Name = "panel12";
-            panel12.Size = new Size(185, 39);
+            panel12.Size = new Size(185, 49);
             panel12.TabIndex = 39;
             // 
             // lblKpiTurnosAuditoria
             // 
             lblKpiTurnosAuditoria.AutoSize = true;
-            lblKpiTurnosAuditoria.Location = new Point(53, 13);
+            lblKpiTurnosAuditoria.Location = new Point(40, 15);
             lblKpiTurnosAuditoria.Name = "lblKpiTurnosAuditoria";
-            lblKpiTurnosAuditoria.Size = new Size(50, 20);
+            lblKpiTurnosAuditoria.Size = new Size(118, 20);
             lblKpiTurnosAuditoria.TabIndex = 16;
-            lblKpiTurnosAuditoria.Text = "label2";
+            lblKpiTurnosAuditoria.Text = "Registros Turnos";
             lblKpiTurnosAuditoria.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel4
@@ -956,6 +945,17 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
+            // panel13
+            // 
+            panel13.BackColor = Color.White;
+            panel13.BorderStyle = BorderStyle.FixedSingle;
+            panel13.Controls.Add(lblKpiTotalAuditoria);
+            panel13.ForeColor = Color.FromArgb(0, 48, 73);
+            panel13.Location = new Point(69, 248);
+            panel13.Name = "panel13";
+            panel13.Size = new Size(161, 49);
+            panel13.TabIndex = 45;
+            // 
             // FormReportes
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -996,14 +996,14 @@
             tabPage3.ResumeLayout(false);
             tabPage3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReporteAuditoria).EndInit();
-            panel5.ResumeLayout(false);
-            panel5.PerformLayout();
             panel6.ResumeLayout(false);
             panel6.PerformLayout();
             panel12.ResumeLayout(false);
             panel12.PerformLayout();
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
+            panel13.ResumeLayout(false);
+            panel13.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -1067,7 +1067,6 @@
         private DateTimePicker dtpFechaDesdeAuditoria;
         private DateTimePicker dtpFechaHastaAuditoria;
         private DataGridView dgvReporteAuditoria;
-        private Panel panel5;
         private Label lblKpiTotalAuditoria;
         private Panel panel6;
         private Label lblKpiSesionesAuditoria;
@@ -1079,5 +1078,6 @@
         private Button btnSiguienteAuditoria;
         private Button btnAnteriorAuditoria;
         private Button btnLimpiarFiltroTurno;
+        private Panel panel13;
     }
 }

@@ -34,7 +34,7 @@ namespace Controladora
                 var repositorioMedicos = new RepositorioMedicos(context);
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
 
-                Medico medicoExistente = repositorioMedicos.ObtenerMedicoPorUsuarioId(idUsuario);
+                Medico medicoExistente = repositorioMedicos.BuscarMedicoPorIdUsuario(idUsuario);
 
                 if (medicoExistente == null)
                 {
@@ -110,15 +110,6 @@ namespace Controladora
             {
                 var repositorioMedicos = new RepositorioMedicos(context);
                 return repositorioMedicos.BuscarMedicoPorIdUsuario(idMedico);
-            }
-        }
-
-        public bool ValidarEspecialidadEnUso(int idEspecialidad)
-        {
-            using (var context = new Context())
-            {
-                var repositorioMedicos = new RepositorioMedicos(context);
-                return repositorioMedicos.EspecialidadTieneMedicosAsignados(idEspecialidad);
             }
         }
 

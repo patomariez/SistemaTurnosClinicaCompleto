@@ -225,12 +225,11 @@ namespace SistemaGestionTurnosClinica
                 {
                     if (accionGrilla != null)
                     {
-                        // Si la acción de la grilla existe en nuestra lista mágica, la tildamos
+                        // Si la acción de la grilla está en la lista, la tildamos
                         bool yaEstaSeleccionada = listaAccionesUsuario.Any(a => a.AccionId == accionGrilla.AccionId);
                         fila.Cells["Estado"].Value = yaEstaSeleccionada;
                     }
                 }
-
             }
 
             ignorarEventosGrilla = false; // Prendemos el motorcito de nuevo
@@ -302,10 +301,20 @@ namespace SistemaGestionTurnosClinica
         {
             int totalRegistros = accionesActuales.Count;
             int totalPaginas = (int)Math.Ceiling((double)totalRegistros / tamañoPagina);
-            if (totalPaginas == 0) totalPaginas = 1;
+            if (totalPaginas == 0)
+            {
+                totalPaginas = 1;
+            }
 
-            if (paginaActual > totalPaginas) paginaActual = totalPaginas;
-            if (paginaActual < 1) paginaActual = 1;
+            if (paginaActual > totalPaginas)
+            {
+                paginaActual = totalPaginas;
+            }
+
+            if (paginaActual < 1)
+            {
+                paginaActual = 1;
+            }
 
             var pagina = accionesActuales
                 .Skip((paginaActual - 1) * tamañoPagina)

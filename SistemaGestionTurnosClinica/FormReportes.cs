@@ -182,7 +182,8 @@ namespace SistemaGestionTurnosClinica
             dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "FranjaHoraria",
-                HeaderText = "Franja Horaria"
+                HeaderText = "Franja Horaria",
+                MinimumWidth = 180
             });
 
             dgvReporteFranja.Columns.Add(new DataGridViewTextBoxColumn
@@ -419,6 +420,7 @@ namespace SistemaGestionTurnosClinica
             try
             {
                 // Expandimos temporalmente chartMedicos a formato panorámico para el PDF
+                chartMedicos.Visible = false;
                 chartMedicos.Dock = DockStyle.None;
                 chartMedicos.Size = new System.Drawing.Size(1050, 320);
 
@@ -434,6 +436,7 @@ namespace SistemaGestionTurnosClinica
                 chartMedicos.Size = tamañoOriginal;
                 chartMedicos.Location = ubicacionOriginal;
                 chartMedicos.Dock = dockOriginal;
+                chartMedicos.Visible = true;
             }
 
             string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.NombreUsuario : "Sistema";
@@ -699,6 +702,7 @@ namespace SistemaGestionTurnosClinica
             try
             {
                 // Expandimos temporalmente el gráfico a formato panorámico para el PDF
+                chartFranja.Visible = false;
                 chartFranja.Dock = DockStyle.None;
                 chartFranja.Size = new System.Drawing.Size(1050, 320);
 
@@ -714,6 +718,7 @@ namespace SistemaGestionTurnosClinica
                 chartFranja.Size = tamañoOriginal;
                 chartFranja.Location = ubicacionOriginal;
                 chartFranja.Dock = dockOriginal;
+                chartFranja.Visible = true;
             }
 
             string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.NombreUsuario : "Sistema";
@@ -967,13 +972,15 @@ namespace SistemaGestionTurnosClinica
                                 .FontSize(9).FontColor(Colors.Grey.Darken1);
                         });
 
+                        string textoPeriodo = filtroTurnoAplicado != "Todos" ? "Histórico completo" : $"{filtroDesdeAuditoriaAplicado:dd/MM/yyyy} al {filtroHastaAuditoriaAplicado:dd/MM/yyyy}";
+
                         col.Item().PaddingTop(6).Background(Colors.Grey.Lighten4).Padding(8).Row(row =>
                         {
                             row.RelativeItem().Text(t =>
                             {
                                 t.Span("Filtros Aplicados  |  ").SemiBold();
                                 t.Span("Período: ").SemiBold();
-                                t.Span($"{filtroDesdeAuditoriaAplicado:dd/MM/yyyy} al {filtroHastaAuditoriaAplicado:dd/MM/yyyy}    ");
+                                t.Span($"{textoPeriodo}    ");
                                 t.Span("Usuario: ").SemiBold();
                                 t.Span($"{filtroUsuarioAuditoriaAplicado}    ");
                                 t.Span("Movimiento: ").SemiBold();
@@ -1150,7 +1157,10 @@ namespace SistemaGestionTurnosClinica
                 paginaActualAuditoria = totalPaginasAuditoria;
             }
 
-            var registrosPagina = ultimoReporteAuditoria.Skip((paginaActualAuditoria - 1) * tamañoPaginaAuditoria).Take(tamañoPaginaAuditoria).ToList();
+            var registrosPagina = ultimoReporteAuditoria
+                .Skip((paginaActualAuditoria - 1) * tamañoPaginaAuditoria)
+                .Take(tamañoPaginaAuditoria)
+                .ToList();
 
             dgvReporteAuditoria.DataSource = null;
             dgvReporteAuditoria.DataSource = registrosPagina;

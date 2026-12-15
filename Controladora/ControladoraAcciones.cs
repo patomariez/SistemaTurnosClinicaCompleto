@@ -31,6 +31,7 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioAcciones = new RepositorioAcciones(context);
+
                 Accion accionNueva = new Accion();
                 accionNueva.Nombre = nombre;
                 accionNueva.Descripcion = descripcion;
@@ -43,7 +44,6 @@ namespace Controladora
 
                 repositorioAcciones.Agregar(accionNueva);
             }
-
         }
 
         public void ModificarAccion(int accionId, string nombre, string descripcion, int idFormulario)
@@ -100,15 +100,6 @@ namespace Controladora
                 repositorioAcciones.Eliminar(accionExistente);
             }
 
-        }
-
-        public Accion BuscarAccionPorId(int idAccion)
-        {
-            using (var context = new Context())
-            {
-                var repositorioAcciones = new RepositorioAcciones(context);
-                return repositorioAcciones.BuscarAccionPorId(idAccion);
-            }
         }
 
         public IReadOnlyCollection<Accion> ListarAcciones()

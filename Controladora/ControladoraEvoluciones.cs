@@ -75,15 +75,6 @@ namespace Controladora
             }
         }
 
-        public Evolucion BuscarEvolucionPorId(int id)
-        {
-            using (var context = new Context())
-            {
-                var repositorioEvoluciones = new RepositorioEvoluciones(context);
-                return repositorioEvoluciones.BuscarEvolucionPorId(id);
-            }
-        }
-
         public List<Evolucion> ObtenerEvolucionesPorIdPaciente(int idPaciente)
         {
             using (var context = new Context())

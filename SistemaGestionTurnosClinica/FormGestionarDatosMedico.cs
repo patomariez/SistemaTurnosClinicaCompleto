@@ -38,7 +38,7 @@ namespace SistemaGestionTurnosClinica
 
             dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                Name = "NombreUsuario",
+                Name = "Usuario",
                 HeaderText = "Usuario"
             });
 
@@ -161,7 +161,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                int idMedicoActual = medicoSeleccionado.PersonaId;
+                int idUsuarioMedico = medicoSeleccionado.UsuarioId;
 
                 int matricula = int.Parse(txtMatricula.Text.Trim());
 
@@ -176,7 +176,7 @@ namespace SistemaGestionTurnosClinica
 
                 }
 
-                ControladoraMedicos.Instancia.RegistrarDatos(idMedicoActual, matricula, idsEspecialidades);
+                ControladoraMedicos.Instancia.RegistrarDatos(idUsuarioMedico, matricula, idsEspecialidades);
                 MessageBox.Show("Datos profesionales guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

@@ -11,7 +11,6 @@ namespace Entidades.Seguridad
         private static Sesion instancia;
 
         public Usuario UsuarioLogueado { get; private set; }
-        public List<Accion> PermisosEfectivos { get; set; }
 
         private Sesion() { }
 

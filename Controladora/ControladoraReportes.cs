@@ -98,10 +98,10 @@ namespace Controladora
                 var franjasBase = new List<(int Orden, string Nombre)>
                 {
                     (1, "Antes de 10:00"),
-                    (2, "10:00 - 12:00"),
-                    (3, "12:00 - 14:00"),
-                    (4, "14:00 - 16:00"),
-                    (5, "16:00 - 18:00"),
+                    (2, "10:00 - 11:59"),
+                    (3, "12:00 - 13:59"),
+                    (4, "14:00 - 15:59"),
+                    (5, "16:00 - 17:59"),
                     (6, "18:00 en adelante")
                 };
 
@@ -219,7 +219,7 @@ namespace Controladora
 
         public List<ReporteAuditoriaDTO> GenerarReporteAuditoria(DateOnly desde, DateOnly hasta, int? idUsuario, int? idTipoMovimiento, int? idTurno)
         {
-            // Cubrimos desde las 00:00:00 del día 'Desde' hasta las 23:59:59 del día 'Hasta'
+            // Cubro desde las 00:00:00 del día 'Desde' hasta las 23:59:59 del día 'Hasta'
             DateTime fechaInicio = desde.ToDateTime(TimeOnly.MinValue);
             DateTime fechaFin = hasta.ToDateTime(TimeOnly.MaxValue);
 

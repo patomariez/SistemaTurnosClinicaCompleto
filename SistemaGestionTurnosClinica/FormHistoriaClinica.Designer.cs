@@ -62,7 +62,6 @@
             btnAgregarReceta = new Button();
             lblFechaReceta = new Label();
             dtpFechaReceta = new DateTimePicker();
-            lblNotaReceta = new Label();
             lblRp = new Label();
             rtbPrescripcion = new RichTextBox();
             tabCertificado = new TabPage();
@@ -76,7 +75,6 @@
             lblDiasReposo = new Label();
             btnAgregarCertificado = new Button();
             rtbCertificado = new RichTextBox();
-            lblNotaCertificado = new Label();
             panel1 = new Panel();
             btnGuardar = new Button();
             btnCancelar = new Button();
@@ -364,7 +362,6 @@
             tabReceta.Controls.Add(btnAgregarReceta);
             tabReceta.Controls.Add(lblFechaReceta);
             tabReceta.Controls.Add(dtpFechaReceta);
-            tabReceta.Controls.Add(lblNotaReceta);
             tabReceta.Controls.Add(lblRp);
             tabReceta.Controls.Add(rtbPrescripcion);
             tabReceta.Location = new Point(4, 29);
@@ -416,9 +413,9 @@
             // 
             // btnAgregarReceta
             // 
-            btnAgregarReceta.Location = new Point(119, 93);
+            btnAgregarReceta.Location = new Point(133, 90);
             btnAgregarReceta.Name = "btnAgregarReceta";
-            btnAgregarReceta.Size = new Size(181, 64);
+            btnAgregarReceta.Size = new Size(167, 43);
             btnAgregarReceta.TabIndex = 3;
             btnAgregarReceta.Text = "Agregar Receta";
             btnAgregarReceta.UseVisualStyleBackColor = true;
@@ -439,15 +436,6 @@
             dtpFechaReceta.Name = "dtpFechaReceta";
             dtpFechaReceta.Size = new Size(286, 27);
             dtpFechaReceta.TabIndex = 4;
-            // 
-            // lblNotaReceta
-            // 
-            lblNotaReceta.AutoSize = true;
-            lblNotaReceta.Location = new Point(383, 472);
-            lblNotaReceta.Name = "lblNotaReceta";
-            lblNotaReceta.Size = new Size(655, 20);
-            lblNotaReceta.TabIndex = 3;
-            lblNotaReceta.Text = "Nota: Al finalizar la atención, esta receta se exportará automáticamente como un documento PDF";
             // 
             // lblRp
             // 
@@ -476,7 +464,6 @@
             tabCertificado.Controls.Add(lblDiasReposo);
             tabCertificado.Controls.Add(btnAgregarCertificado);
             tabCertificado.Controls.Add(rtbCertificado);
-            tabCertificado.Controls.Add(lblNotaCertificado);
             tabCertificado.Location = new Point(4, 29);
             tabCertificado.Name = "tabCertificado";
             tabCertificado.Padding = new Padding(3);
@@ -562,9 +549,9 @@
             // 
             // btnAgregarCertificado
             // 
-            btnAgregarCertificado.Location = new Point(153, 157);
+            btnAgregarCertificado.Location = new Point(115, 157);
             btnAgregarCertificado.Name = "btnAgregarCertificado";
-            btnAgregarCertificado.Size = new Size(156, 37);
+            btnAgregarCertificado.Size = new Size(216, 36);
             btnAgregarCertificado.TabIndex = 6;
             btnAgregarCertificado.Text = "Agregar Certificado";
             btnAgregarCertificado.UseVisualStyleBackColor = true;
@@ -577,15 +564,6 @@
             rtbCertificado.Size = new Size(525, 405);
             rtbCertificado.TabIndex = 5;
             rtbCertificado.Text = "";
-            // 
-            // lblNotaCertificado
-            // 
-            lblNotaCertificado.AutoSize = true;
-            lblNotaCertificado.Location = new Point(350, 472);
-            lblNotaCertificado.Name = "lblNotaCertificado";
-            lblNotaCertificado.Size = new Size(685, 20);
-            lblNotaCertificado.TabIndex = 4;
-            lblNotaCertificado.Text = "Nota: Al finalizar la atención, este certificado se exportará automáticamente como un documento PDF";
             // 
             // panel1
             // 
@@ -678,7 +656,6 @@
         private DataGridViewTextBoxColumn Column3;
         private Label lblRp;
         private RichTextBox rtbPrescripcion;
-        private Label lblNotaReceta;
         private DataGridView dgvRecetas;
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column5;
@@ -687,7 +664,6 @@
         private DateTimePicker dtpFechaReceta;
         private Button btnEliminar;
         private TabPage tabCertificado;
-        private Label lblNotaCertificado;
         private RichTextBox rtbCertificado;
         private CheckBox chbIncluirDiagnostico;
         private NumericUpDown numDiasReposo;

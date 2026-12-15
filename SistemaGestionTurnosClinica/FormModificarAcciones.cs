@@ -233,10 +233,21 @@ namespace Vista
         {
             int totalRegistros = accionesActuales.Count;
             int totalPaginas = (int)Math.Ceiling((double)totalRegistros / tamañoPagina);
-            if (totalPaginas == 0) totalPaginas = 1;
 
-            if (paginaActual > totalPaginas) paginaActual = totalPaginas;
-            if (paginaActual < 1) paginaActual = 1;
+            if (totalPaginas == 0)
+            {
+                totalPaginas = 1;
+            }
+
+            if (paginaActual > totalPaginas)
+            {
+                paginaActual = totalPaginas;
+            }
+
+            if (paginaActual < 1)
+            {
+                paginaActual = 1;
+            }
 
             var pagina = accionesActuales
                 .Skip((paginaActual - 1) * tamañoPagina)

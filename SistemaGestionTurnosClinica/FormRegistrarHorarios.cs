@@ -19,7 +19,7 @@ namespace SistemaGestionTurnosClinica
 
             if (medico == null)
             {
-                MessageBox.Show("No se encontró el perfil médico asociado al usuario logueado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("No se encontró el perfil médico asociado al usuario logueado", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 this.Close();
                 return;
             }

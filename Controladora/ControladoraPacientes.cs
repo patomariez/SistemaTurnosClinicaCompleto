@@ -104,14 +104,5 @@ namespace Controladora
                 return repositorioPacientes.BuscarPacientePorIdUsuario(idUsuario);
             }
         }
-
-        public Paciente BuscarPacientePorId(int idPaciente)
-        {
-            using (var context = new Context())
-            {
-                var repositorioPacientes = new RepositorioPacientes(context);
-                return repositorioPacientes.BuscarPacientePorId(idPaciente);
-            }
-        }
     }
 }

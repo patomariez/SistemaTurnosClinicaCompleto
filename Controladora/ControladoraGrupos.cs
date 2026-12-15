@@ -71,7 +71,6 @@ namespace Controladora
 
         public void ModificarGrupo(int idGrupo, string nombre, string descripcion, int idEstado, List<int> idsAccionesFinales, List<int> idsPadresFinales)
         {
-            // 1. Traemos el grupo desde la base de datos con las acciones que tiene AHORA
             using (var context = new Context())
             {
                 var repositorioGrupos = new RepositorioGrupos(context);
@@ -122,8 +121,6 @@ namespace Controladora
 
                     if (idsNuevosParaAgregar.Any())
                     {
-                        List<Accion> accionesNuevas = new List<Accion>();
-
                         foreach (int id in idsNuevosParaAgregar)
                         {
                             var accionNueva = repositorioAcciones.BuscarAccionPorId(id);
@@ -131,12 +128,8 @@ namespace Controladora
                             {
                                 throw new Exception($"No se encontró la acción seleccionada (ID: {id})");
                             }
-                            accionesNuevas.Add(accionNueva);
-                        }
 
-                        foreach (var accion in accionesNuevas)
-                        {
-                            grupo.Acciones.Add(accion);
+                            grupo.Acciones.Add(accionNueva);
                         }
                     }
 
@@ -221,24 +214,6 @@ namespace Controladora
             {
                 var repositorioGrupos = new RepositorioGrupos(context);
                 return repositorioGrupos.BuscarGrupoPorId(idGrupo);
-            }
-        }
-
-        public bool ValidarAccionEnUso(int idAccion)
-        {
-            using (var context = new Context())
-            {
-                var repositorioGrupos = new RepositorioGrupos(context);
-                return repositorioGrupos.ValidarAccionEnUso(idAccion);
-            }
-        }
-
-        public List<Accion> ObtenerAccionesEfectivas(List<int> idsGruposBase)
-        {
-            using (var context = new Context())
-            {
-                var repositorioGrupos = new RepositorioGrupos(context);
-                return repositorioGrupos.ObtenerAccionesEfectivas(idsGruposBase);
             }
         }
 

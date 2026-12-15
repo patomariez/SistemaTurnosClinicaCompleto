@@ -206,15 +206,6 @@ namespace Controladora
             }
         }
 
-        public Usuario BuscarUsuarioPorId(int idUsuario)
-        {
-            using (var context = new Context())
-            {
-                var repositorioUsuarios = new RepositorioUsuarios(context);
-                return repositorioUsuarios.BuscarUsuarioPorId(idUsuario);
-            }
-        }
-
         public bool UsuarioTieneTurnosActivos(int idUsuario)
         {
             using (var context = new Context())
@@ -358,6 +349,8 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
+                var repositorioBitacoras = new RepositorioBitacoras(context);
+
                 Usuario usuarioLogueado = BuscarUsuarioConPerfilYAcciones(nombreUsuario);
 
                 if (usuarioLogueado == null || !BCrypt.Net.BCrypt.Verify(claveIngresada, usuarioLogueado.Contraseña))
@@ -379,8 +372,7 @@ namespace Controladora
                     TipoMovimientoId = 4
                 };
 
-                var repositorioBitacora = new RepositorioBitacoras(context);
-                repositorioBitacora.Agregar(login);
+                repositorioBitacoras.Agregar(login);
 
                 return usuarioLogueado;
             }
@@ -448,14 +440,15 @@ namespace Controladora
             {
                 using (var context = new Context())
                 {
+                    var repositorioBitacora = new RepositorioBitacoras(context);
+
                     var logout = new BitacoraSesion
                     {
                         UsuarioId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
-                        FechaMovimiento = DateTime.Now,
+                        FechaMovimiento = DateTime.Now, 
                         TipoMovimientoId = 5
                     };
 
-                    var repositorioBitacora = new RepositorioBitacoras(context);
                     repositorioBitacora.Agregar(logout);
                 }
 

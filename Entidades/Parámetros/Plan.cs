@@ -15,10 +15,5 @@ namespace Entidades.Parámetros
         public Empresa Empresa { get; set; }
         public int EmpresaId { get; set; }
         public decimal Descuento { get; set; }
-
-        /*public override string ToString() 
-        { 
-            return Nombre; 
-        }*/
     }
 }

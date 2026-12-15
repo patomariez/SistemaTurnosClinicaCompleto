@@ -38,9 +38,7 @@ namespace Modelo
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // =========================================================================
-            // 1. MAPEO DE TABLAS PUENTE
-            // =========================================================================
+            //Tablas puente
 
             modelBuilder.Entity<Usuario>()
                 .HasMany(u => u.Grupos)
@@ -50,7 +48,6 @@ namespace Modelo
                     j => j.HasOne<Usuario>().WithMany().HasForeignKey("UsuarioId")
                 );
 
-            // 2. Relación Usuario <-> Acción (Muchos a Muchos Unidireccional)
             modelBuilder.Entity<Usuario>()
                 .HasMany(u => u.Acciones)
                 .WithMany()
@@ -59,7 +56,6 @@ namespace Modelo
                     j => j.HasOne<Usuario>().WithMany().HasForeignKey("UsuarioId") 
                 );
 
-            // 3. Relación Grupo <-> Acción (Para tu patrón Composite)
             modelBuilder.Entity<Grupo>()
                 .HasMany(g => g.Acciones)
                 .WithMany()
@@ -76,7 +72,6 @@ namespace Modelo
                     j => j.HasOne<Medico>().WithMany().HasForeignKey("PersonaId")              
                 );
 
-            // 5. Relación recursiva Grupo <-> Grupo (GRUPOS_GRUPOS)
             modelBuilder.Entity<Grupo>()
                 .HasMany(g => g.Subgrupos)
                 .WithMany()
@@ -85,20 +80,15 @@ namespace Modelo
                     j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoPadreId")  
                 );
 
-            // =========================================================================
-            // 2. CONFIGURACIÓN DE HERENCIA (Persona -> Medico / Paciente)
-            // Usamos TPH (Table Per Hierarchy) que mete todo en una tabla limpia con discriminador
-            // =========================================================================
+            // Table Per Hierarchy
+
             modelBuilder.Entity<Persona>()
                 .HasDiscriminator<string>("TipoPersona")
                 .HasValue<Medico>("Medico")
                 .HasValue<Paciente>("Paciente");
 
-            // =========================================================================
-            // 3. HARDCODEO DE DATOS INICIALES (Seed Data)
-            // =========================================================================
+            // Datos iniciales
 
-            // A. Estados Generales del Sistema
             modelBuilder.Entity<EstadoUsuario>().HasData(
                 new EstadoUsuario { EstadoUsuarioId = 1, Nombre = "Activo" },
                 new EstadoUsuario { EstadoUsuarioId = 2, Nombre = "Inactivo" }
@@ -114,7 +104,6 @@ namespace Modelo
                 new EstadoEspecialidad { EstadoEspecialidadId = 2, Nombre = "Inactivo" }
             );
 
-            // B. Estados específicos del ciclo de vida del Turno
             modelBuilder.Entity<EstadoTurno>().HasData(
                 new EstadoTurno { EstadoTurnoId = 1, Nombre = "Pendiente" },
                 new EstadoTurno { EstadoTurnoId = 2, Nombre = "Confirmado" },
@@ -123,7 +112,6 @@ namespace Modelo
                 new EstadoTurno { EstadoTurnoId = 5, Nombre = "Cancelado" }
             );
 
-            // C. Módulos y Formularios base
             modelBuilder.Entity<Modulo>().HasData(
                 new Modulo { ModuloId = 1, Nombre = "Seguridad" }
             );
@@ -132,21 +120,18 @@ namespace Modelo
                 new Formulario { FormularioId = 1, Nombre = "FormPrincipal", ModuloId = 1 }
             );
 
-            // D. Acciones iniciales
             modelBuilder.Entity<Accion>().HasData(
                 new Accion { AccionId = 1, Nombre = "Ver Usuarios", Descripcion = "Permite ver el menú usuarios", FormularioId = 1 },
                 new Accion { AccionId = 2, Nombre = "agregarToolStripMenuItem", Descripcion = "Permite abrir alta de usuarios", FormularioId = 1 }
             );
 
-            // E. Grupos Base
             modelBuilder.Entity<Grupo>().HasData(
                 new Grupo { GrupoId = 1, Nombre = "Administrador", Descripcion = "Acceso total al sistema", EstadoGrupoId = 1 },
                 new Grupo { GrupoId = 2, Nombre = "Medico", Descripcion = "Perfil de atención médica", EstadoGrupoId = 1 },
                 new Grupo { GrupoId = 3, Nombre = "Paciente", Descripcion = "Perfil de autogestión de turnos", EstadoGrupoId = 1 }
             );
 
-            // F. Usuario Administrador Inicial
-            // NOTA: La contraseña corresponde a: "Admin123$".
+            // La contraseña es: "Admin123$".
             modelBuilder.Entity<Usuario>().HasData(
                 new Usuario
                 {

@@ -603,6 +603,7 @@
             Controls.Add(panel1);
             Controls.Add(tabAtencion);
             Controls.Add(groupBox1);
+            MaximizeBox = false;
             Name = "FormHistoriaClinica";
             Text = "Historia Clínica";
             Load += FormHistoriaClinica_Load;

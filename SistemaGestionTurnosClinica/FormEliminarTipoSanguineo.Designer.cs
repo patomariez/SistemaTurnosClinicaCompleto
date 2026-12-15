@@ -44,6 +44,7 @@
             // 
             cmbFactor.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFactor.FormattingEnabled = true;
+            cmbFactor.Items.AddRange(new object[] { "+", "-" });
             cmbFactor.Location = new Point(601, 95);
             cmbFactor.Name = "cmbFactor";
             cmbFactor.Size = new Size(47, 28);

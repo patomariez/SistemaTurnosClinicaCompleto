@@ -100,6 +100,7 @@
             Controls.Add(lblEmail);
             Controls.Add(btnAceptar);
             Controls.Add(btnVolver);
+            MaximizeBox = false;
             Name = "FormOlvideContraseña";
             Text = "Olvidé mi Contraseña";
             ResumeLayout(false);

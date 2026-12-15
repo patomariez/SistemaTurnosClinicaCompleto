@@ -168,6 +168,7 @@
             Controls.Add(btnBuscar);
             Controls.Add(dtpFechaHasta);
             Controls.Add(dtpFechaDesde);
+            MaximizeBox = false;
             Name = "FormCancelarTurno";
             Text = "Cancelar Turno";
             Load += FormCancelarTurno_Load;

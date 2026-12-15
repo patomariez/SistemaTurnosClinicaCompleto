@@ -138,7 +138,7 @@
             MaximizeBox = false;
             Name = "FormModificarTipoSanguineo";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "FormModificarTipoSanguineo";
+            Text = "Modificar Tipo Sanguineo";
             Load += FormModificarTipoSanguineo_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTiposSanguineo).EndInit();
             ResumeLayout(false);

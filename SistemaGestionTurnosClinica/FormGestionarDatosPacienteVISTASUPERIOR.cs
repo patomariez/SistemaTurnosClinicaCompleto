@@ -229,7 +229,7 @@ namespace SistemaGestionTurnosClinica
                     idPlan = Convert.ToInt32(cmbPlan.SelectedValue);
                 }
 
-                int idPacienteActual = pacienteSeleccionado.PersonaId;
+                int idUsuarioPaciente = pacienteSeleccionado.UsuarioId;
 
                 int dni = int.Parse(txtDni.Text);
                 string direccion = txtDireccion.Text.Trim();
@@ -252,7 +252,7 @@ namespace SistemaGestionTurnosClinica
                     historial = txtHistorial.Text.Trim();
                 }
 
-                ControladoraPacientes.Instancia.RegistrarDatos(idPacienteActual, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial);
+                ControladoraPacientes.Instancia.RegistrarDatos(idUsuarioPaciente, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial);
                 MessageBox.Show("Datos clínicos modificados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

@@ -228,6 +228,7 @@
             Controls.Add(dgvHorarios);
             Controls.Add(lblMedico);
             Controls.Add(btnBuscar);
+            MaximizeBox = false;
             Name = "FormConsultarHorariosAtencion";
             Text = "Consultar Horarios de Atencion";
             Load += FormConsultarHorariosAtencion_Load;

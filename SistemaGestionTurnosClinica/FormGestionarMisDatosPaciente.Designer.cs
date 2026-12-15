@@ -232,6 +232,7 @@
             Controls.Add(lblTipoSanguineo);
             Controls.Add(btnGuardar);
             Controls.Add(btnVolver);
+            MaximizeBox = false;
             Name = "FormGestionarMisDatosPaciente";
             Text = "Modificar Mis Datos Paciente";
             Load += FormModificarMisDatosPaciente_Load;

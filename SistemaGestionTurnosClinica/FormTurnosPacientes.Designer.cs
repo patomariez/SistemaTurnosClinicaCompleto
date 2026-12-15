@@ -362,6 +362,7 @@
             Controls.Add(btnBuscar);
             Controls.Add(dtpFechaHasta);
             Controls.Add(dtpFechaDesde);
+            MaximizeBox = false;
             Name = "FormTurnosPacientes";
             Text = "Turnos de Pacientes";
             Load += FormTurnosPacientes_Load;

@@ -103,6 +103,7 @@
             Controls.Add(lblEspecialidades);
             Controls.Add(btnGuardar);
             Controls.Add(btnVolver);
+            MaximizeBox = false;
             Name = "FormGestionarMisDatosMédico";
             Text = "Gestionar Mis Datos de Médico";
             Load += FormGestionarMisDatosMédico_Load;

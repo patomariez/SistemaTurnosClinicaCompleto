@@ -315,6 +315,7 @@
             Controls.Add(lblEspecialidades);
             Controls.Add(btnRegistrar);
             Controls.Add(btnVolver);
+            MaximizeBox = false;
             Name = "FormRegistrarDatosMedico";
             Text = "Gestionar Datos de Medico";
             Load += FormRegistrarDatosMedico_Load;

@@ -384,6 +384,7 @@
             Controls.Add(txtBusquedaRapida);
             Controls.Add(lblBusquedaRapida);
             Controls.Add(btnBuscar);
+            MaximizeBox = false;
             Name = "FormConsultarPacientes";
             Text = "Consultar Pacientes";
             Load += FormConsultarPacientes_Load;

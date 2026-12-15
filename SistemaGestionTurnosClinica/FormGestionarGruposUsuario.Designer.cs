@@ -225,6 +225,7 @@
             Controls.Add(btnGuardar);
             Controls.Add(btnVolver);
             Controls.Add(dgvUsuarios);
+            MaximizeBox = false;
             Name = "FormGestionarGruposUsuario";
             Text = "Gestionar Grupos de Usuario";
             Load += FormGestionarGruposUsuario_Load;

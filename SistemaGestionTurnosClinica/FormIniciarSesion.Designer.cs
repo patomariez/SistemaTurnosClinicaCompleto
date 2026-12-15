@@ -114,6 +114,7 @@
             Controls.Add(btnRegistrarme);
             Controls.Add(btnOlvideMiContraseña);
             Controls.Add(btnIniciarSesion);
+            MaximizeBox = false;
             Name = "FormIniciarSesion";
             Text = "Iniciar Sesion";
             ResumeLayout(false);

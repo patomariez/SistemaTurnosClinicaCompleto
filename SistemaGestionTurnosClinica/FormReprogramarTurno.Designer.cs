@@ -189,6 +189,7 @@
             Controls.Add(dgvHoras);
             Controls.Add(lblHorariosDisponibles);
             Controls.Add(lblNuevaFecha);
+            MaximizeBox = false;
             Name = "FormReprogramarTurno";
             Text = "Reprogramar Turno";
             Load += FormReprogramarTurno_Load;

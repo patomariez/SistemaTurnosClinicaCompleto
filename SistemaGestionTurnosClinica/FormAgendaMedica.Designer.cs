@@ -192,6 +192,7 @@
             Controls.Add(dgvTurnos);
             Controls.Add(dtpFecha);
             Controls.Add(lblFecha);
+            MaximizeBox = false;
             Name = "FormAgendaMedica";
             Text = "Agenda Médica";
             Load += FormAgendaMedica_Load;

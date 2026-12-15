@@ -480,6 +480,7 @@
             Controls.Add(panel1);
             Controls.Add(btnVolver);
             Controls.Add(btnConfirmarTurno);
+            MaximizeBox = false;
             Name = "FormRegistrarTurnoPaciente";
             Text = "Registrar Turno de Paciente";
             Load += FormRegistrarTurnoPaciente_Load;

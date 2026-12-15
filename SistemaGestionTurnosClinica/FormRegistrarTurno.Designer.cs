@@ -260,6 +260,7 @@
             Controls.Add(btnVolver);
             Controls.Add(btnConfirmarTurno);
             Controls.Add(tableLayoutPanel1);
+            MaximizeBox = false;
             Name = "FormRegistrarTurno";
             Text = "Registrar Turno";
             Load += FormRegistrarTurno_Load;

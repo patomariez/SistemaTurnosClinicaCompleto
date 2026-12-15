@@ -343,6 +343,7 @@
             Controls.Add(btnBuscar);
             Controls.Add(dtpFechaHasta);
             Controls.Add(dtpFechaDesde);
+            MaximizeBox = false;
             Name = "FormCancelarTurnoPaciente";
             Text = "Cancelar Turno de Paciente";
             Load += FormCancelarTurnoPaciente_Load;

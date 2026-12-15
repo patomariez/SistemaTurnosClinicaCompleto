@@ -204,6 +204,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            MaximizeBox = false;
             Name = "FormHistorialTurnos";
             Text = "FormHistorialTurnos";
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();

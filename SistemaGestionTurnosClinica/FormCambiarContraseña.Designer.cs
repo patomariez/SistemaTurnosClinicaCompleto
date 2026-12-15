@@ -123,6 +123,7 @@
             Controls.Add(lblConfirmarContraseña);
             Controls.Add(btnCancelar);
             Controls.Add(btnGuardar);
+            MaximizeBox = false;
             Name = "FormCambiarContraseña";
             Text = "Cambiar Contraseña";
             ResumeLayout(false);

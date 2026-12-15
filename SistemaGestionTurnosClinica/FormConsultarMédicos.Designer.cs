@@ -47,11 +47,11 @@
             Column3 = new DataGridViewTextBoxColumn();
             Column4 = new DataGridViewTextBoxColumn();
             PersonaId = new DataGridViewTextBoxColumn();
+            Column5 = new DataGridViewTextBoxColumn();
             txtBusqueda = new TextBox();
             lblBusquedaRapida = new Label();
             btnBuscar = new Button();
             btnLimpiar = new Button();
-            Column5 = new DataGridViewTextBoxColumn();
             lblEstado = new Label();
             cmbEstado = new ComboBox();
             grbFicha.SuspendLayout();
@@ -243,6 +243,13 @@
             PersonaId.ReadOnly = true;
             PersonaId.Visible = false;
             // 
+            // Column5
+            // 
+            Column5.HeaderText = "Estado";
+            Column5.MinimumWidth = 6;
+            Column5.Name = "Column5";
+            Column5.ReadOnly = true;
+            // 
             // txtBusqueda
             // 
             txtBusqueda.Location = new Point(81, 52);
@@ -279,13 +286,6 @@
             btnLimpiar.UseVisualStyleBackColor = true;
             btnLimpiar.Click += btnLimpiar_Click;
             // 
-            // Column5
-            // 
-            Column5.HeaderText = "Estado";
-            Column5.MinimumWidth = 6;
-            Column5.Name = "Column5";
-            Column5.ReadOnly = true;
-            // 
             // lblEstado
             // 
             lblEstado.AutoSize = true;
@@ -319,6 +319,7 @@
             Controls.Add(txtBusqueda);
             Controls.Add(lblBusquedaRapida);
             Controls.Add(btnBuscar);
+            MaximizeBox = false;
             Name = "FormConsultarMédicos";
             Text = "Consultar Médicos";
             Load += FormConsultarMédicos_Load;

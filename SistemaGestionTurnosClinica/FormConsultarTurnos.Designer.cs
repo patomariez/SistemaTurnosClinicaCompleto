@@ -292,6 +292,7 @@
             Controls.Add(btnBuscar);
             Controls.Add(dtpFecha);
             Controls.Add(dgvTurnos);
+            MaximizeBox = false;
             Name = "FormConsultarTurnos";
             Text = "Consultar Turnos";
             Load += FormConsultarTurnos_Load;

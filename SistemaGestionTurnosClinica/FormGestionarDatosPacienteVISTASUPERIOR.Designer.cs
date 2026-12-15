@@ -431,6 +431,7 @@
             Controls.Add(lblTipoSanguineo);
             Controls.Add(btnGuardar);
             Controls.Add(btnVolver);
+            MaximizeBox = false;
             Name = "FormGestionarDatosPacienteVISTASUPERIOR";
             Text = "Gestionar Datos de Paciente";
             Load += FormModificarDatosPacienteVISTASUPERIOR_Load;

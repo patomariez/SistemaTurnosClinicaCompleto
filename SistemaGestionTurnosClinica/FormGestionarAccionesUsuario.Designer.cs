@@ -374,6 +374,7 @@
             Controls.Add(btnGuardar);
             Controls.Add(btnVolver);
             Controls.Add(dgvUsuarios);
+            MaximizeBox = false;
             Name = "FormGestionarAccionesUsuario";
             Text = "Gestionar Acciones de Usuario";
             Load += FormGestionarAccionesUsuario_Load;

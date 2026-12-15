@@ -268,6 +268,7 @@
             ClientSize = new Size(841, 357);
             Controls.Add(tabControl1);
             Controls.Add(btnVolver);
+            MaximizeBox = false;
             Name = "FormMiPerfil";
             Text = "Mi Perfil";
             Load += FormMiPerfil_Load;

@@ -203,6 +203,7 @@
             Controls.Add(btnVolver);
             Controls.Add(btnReprogramarTurno);
             Controls.Add(dgvTurnos);
+            MaximizeBox = false;
             Name = "FormMisTurnos";
             Text = "Mis Turnos";
             Load += FormMisTurnos_Load;

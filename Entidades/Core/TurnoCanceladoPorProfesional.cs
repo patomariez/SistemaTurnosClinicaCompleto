@@ -57,6 +57,5 @@ namespace Entidades.Core
         {
             throw new Exception("El turno fue cancelado por el profesional");
         }
-
     }
 }

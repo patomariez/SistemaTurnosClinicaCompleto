@@ -117,13 +117,13 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
             {
-                lblNombreCompletar.Text = paciente.Usuario != null ? $"{paciente.Usuario.Nombre} {paciente.Usuario.Apellido}" : "-";
-                lblTelefonoCompletar.Text = paciente.Usuario != null ? paciente.Usuario.Telefono.ToString() : "-";
-                lblEmailCompletar.Text = paciente.Usuario?.Mail ?? "-";
+                lblNombreCompletar.Text = paciente.Persona != null ? $"{paciente.Persona.Nombre} {paciente.Persona.Apellido}" : "-";
+                lblTelefonoCompletar.Text = paciente.Persona != null ? paciente.Persona.Telefono.ToString() : "-";
+                lblEmailCompletar.Text = paciente.Persona?.Mail ?? "-";
 
-                if (paciente.DNI != 0)
+                if (paciente.Persona.Dni != 0)
                 {
-                    lblDniCompletar.Text = paciente.DNI.ToString();
+                    lblDniCompletar.Text = paciente.Persona.Dni.ToString();
                     lblFechaNacimientoCompletar.Text = paciente.FechaNacimiento.ToString("dd/MM/yyyy");
                     lblTipoSangreCompletar.Text = paciente.TipoSangre?.GrupoYFactor ?? "No registrado";
                     lblEmpresaCompletar.Text = paciente.PlanObraSocial?.Empresa?.Nombre ?? "Particular / Sin Obra Social";
@@ -156,23 +156,23 @@ namespace SistemaGestionTurnosClinica
                 switch (dgvPacientes.Columns[e.ColumnIndex].Name)
                 {
                     case "DNI":
-                        e.Value = paciente.DNI == 0 ? "Sin registrar" : paciente.DNI.ToString();
+                        e.Value = paciente.Persona.Dni == 0 ? "Sin registrar" : paciente.Persona.Dni.ToString();
                         e.FormattingApplied = true;
                         break;
                     case "Usuario":
-                        e.Value = paciente.Usuario?.NombreUsuario;
+                        e.Value = paciente.Persona?.NombreUsuario;
                         e.FormattingApplied = true;
                         break;
                     case "Nombre":
-                        e.Value = paciente.Usuario?.Nombre;
+                        e.Value = paciente.Persona?.Nombre;
                         e.FormattingApplied = true;
                         break;
                     case "Apellido":
-                        e.Value = paciente.Usuario?.Apellido;
+                        e.Value = paciente.Persona?.Apellido;
                         e.FormattingApplied = true;
                         break;
                     case "Estado":
-                        e.Value = paciente.Usuario?.EstadoUsuario?.Nombre;
+                        e.Value = paciente.Persona?.EstadoUsuario?.Nombre;
                         e.FormattingApplied = true;
                         break;
                 }

@@ -85,7 +85,7 @@ namespace SistemaGestionTurnosClinica
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(txtNombre.Text.Trim().ToLower()));
+                resultados = resultados.Where(p => p.Usuario != null && p.usuario.Persona?.Nombre.ToLower().Contains(txtNombre.Text.Trim().ToLower()));
             }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
@@ -95,7 +95,7 @@ namespace SistemaGestionTurnosClinica
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.NombreUsuario.ToLower().Contains(txtUsuario.Text.Trim().ToLower()));
+                resultados = resultados.Where(p => p.Usuario != null && p.usuario.Persona?.NombreUsuario.ToLower().Contains(txtUsuario.Text.Trim().ToLower()));
             }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
@@ -249,11 +249,11 @@ namespace SistemaGestionTurnosClinica
             if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
             {
                 pacienteSeleccionado = paciente;
-                txtNombre.Text = paciente.Usuario.Nombre;
-                txtApellido.Text = paciente.Usuario.Apellido;
-                txtMail.Text = paciente.Usuario.Mail;
-                txtUsuario.Text = paciente.Usuario.NombreUsuario;
-                txtTelefono.Text = paciente.Usuario.Telefono.ToString();
+                txtNombre.Text = paciente.Persona.Nombre;
+                txtApellido.Text = paciente.Persona.Apellido;
+                txtMail.Text = paciente.Persona.Mail;
+                txtUsuario.Text = paciente.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
+                txtTelefono.Text = paciente.Persona.Telefono.ToString();
                 turnoSeleccionado = null;
                 RefrescarGrillaTurnos();
             }
@@ -271,28 +271,28 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex < 0) return;
 
-            if (dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente && paciente.Usuario != null)
+            if (dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente && paciente.Persona != null)
             {
                 switch (dgvPacientes.Columns[e.ColumnIndex].Name)
                 {
                     case "Usuario":
-                        e.Value = paciente.Usuario.NombreUsuario;
+                        e.Value = paciente.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
                         e.FormattingApplied = true;
                         break;
                     case "Nombre":
-                        e.Value = paciente.Usuario.Nombre;
+                        e.Value = paciente.Persona.Nombre;
                         e.FormattingApplied = true;
                         break;
                     case "Apellido":
-                        e.Value = paciente.Usuario.Apellido;
+                        e.Value = paciente.Persona.Apellido;
                         e.FormattingApplied = true;
                         break;
                     case "Telefono":
-                        e.Value = paciente.Usuario.Telefono.ToString();
+                        e.Value = paciente.Persona.Telefono.ToString();
                         e.FormattingApplied = true;
                         break;
                     case "Email":
-                        e.Value = paciente.Usuario.Mail;
+                        e.Value = paciente.Persona.Mail;
                         e.FormattingApplied = true;
                         break;
                 }

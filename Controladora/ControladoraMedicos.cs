@@ -1,5 +1,6 @@
 ﻿using Entidades.Parámetros;
 using Entidades.Personas;
+using Entidades.Seguridad;
 using Microsoft.EntityFrameworkCore;
 using Modelo;
 using System;
@@ -27,20 +28,29 @@ namespace Controladora
             }
         }
 
-        public void RegistrarDatos(int idUsuario, int matricula, List<int> idsEspecialidades) 
+        public void RegistrarDatos(int idUsuario, int matricula, List<int> idsEspecialidades, int idEstadoMedico = 1) 
         {
             using (var context = new Context())
             {
+                var repositorioPersonas = new RepositorioPersonas(context);
                 var repositorioMedicos = new RepositorioMedicos(context);
                 var repositorioEspecialidades = new RepositorioEspecialidades(context);
+                var repositorioTurnos = new RepositorioTurnos(context);
+
+                var persona = repositorioPersonas.BuscarPersonaPorUsuarioId(idUsuario);
+                if (persona == null)
+                {
+                    throw new Exception("No se encontró el perfil personal asociado al usuario seleccionado");
+                }
 
                 Medico medicoExistente = repositorioMedicos.BuscarMedicoPorIdUsuario(idUsuario);
 
                 if (medicoExistente == null)
                 {
                     Medico medicoNuevo = new Medico();
-                    medicoNuevo.UsuarioId = idUsuario;
+                    medicoNuevo.PersonaId = persona.PersonaId;
                     medicoNuevo.Matricula = matricula;
+                    medicoNuevo.EstadoMedicoId = idEstadoMedico;
 
                     bool matriculaRepetida = repositorioMedicos.MatriculaRepetida(medicoNuevo);
                     if (matriculaRepetida)
@@ -63,7 +73,13 @@ namespace Controladora
                 }
                 else
                 {
+                    if (idEstadoMedico == 2 && repositorioTurnos.MedicoTieneTurnosActivos(medicoExistente.MedicoId))
+                    {
+                        throw new Exception("No se puede pasar el médico a estado Inactivo porque tiene turnos pendientes o confirmados en su agenda");
+                    }
+
                     medicoExistente.Matricula = matricula;
+                    medicoExistente.EstadoMedicoId = idEstadoMedico;
 
                     bool matriculaRepetida = repositorioMedicos.MatriculaRepetida(medicoExistente);
                     if (matriculaRepetida)
@@ -104,12 +120,12 @@ namespace Controladora
             }
         }
 
-        public Medico BuscarMedicoPorIdUsuario(int idMedico)
+        public Medico BuscarMedicoPorIdUsuario(int idUsuario)
         {
             using (var context = new Context())
             {
                 var repositorioMedicos = new RepositorioMedicos(context);
-                return repositorioMedicos.BuscarMedicoPorIdUsuario(idMedico);
+                return repositorioMedicos.BuscarMedicoPorIdUsuario(idUsuario);
             }
         }
 

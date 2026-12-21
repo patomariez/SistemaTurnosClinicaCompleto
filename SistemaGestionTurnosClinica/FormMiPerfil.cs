@@ -27,8 +27,8 @@ namespace SistemaGestionTurnosClinica
         {
             usuario = Sesion.Instancia.UsuarioLogueado;
 
-            txtUsuario.Text = usuario.NombreUsuario;
-            txtNombre.Text = usuario.Nombre;
+            txtUsuario.Text = usuario.Persona?.NombreUsuario;
+            txtNombre.Text = usuario.Persona?.Nombre;
             txtApellido.Text = usuario.Apellido;
             txtEmail.Text = usuario.Mail;
             txtTelefono.Text = usuario.Telefono.ToString();
@@ -177,9 +177,9 @@ namespace SistemaGestionTurnosClinica
 
                 long telefono = long.Parse(telefonoTexto);
 
-                ControladoraUsuarios.Instancia.ModificarUsuario(usuario.UsuarioId, usuario.NombreUsuario, nombreUsuario, apellidoUsuario, emailUsuario, telefono, usuario.EstadoUsuarioId);
+                ControladoraUsuarios.Instancia.ModificarUsuario(usuario.UsuarioId, usuario.Persona?.NombreUsuario, nombreUsuario, apellidoUsuario, emailUsuario, telefono, usuario.EstadoUsuarioId);
 
-                usuario.Nombre = nombreUsuario;
+                usuario.Persona?.Nombre = nombreUsuario;
                 usuario.Apellido = apellidoUsuario;
                 usuario.Mail = emailUsuario;
                 usuario.Telefono = telefono;

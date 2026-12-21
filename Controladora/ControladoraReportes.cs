@@ -36,7 +36,7 @@ namespace Controladora
                 var turnos = repositorioTurnos.ObtenerTurnosPorRango(desde, hasta, idEspecialidad, idMedico);
                 var horarios = repositorioHorariosAtencion.Listar();
 
-                var gruposPorMedico = turnos.GroupBy(t => new { t.MedicoId, Nombre = t.Medico.Usuario.NombreCompleto }).ToList();
+                var gruposPorMedico = turnos.GroupBy(t => new { t.MedicoId, Nombre = t.Medico.Persona.NombreCompleto }).ToList();
 
                 var resultado = new List<ReporteMedicoDTO>();
 
@@ -44,9 +44,9 @@ namespace Controladora
                 {
                     int total = grupo.Count();
                     int atendidos = grupo.Count(t => t.EstadoTurnoId == 3);
-                    int ausentes = grupo.Count(t => t.EstadoTurnoId == 4);
-                    int cancelados = grupo.Count(t => t.EstadoTurnoId == 5);
-                    int activos = grupo.Count(t => t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2);
+                    int ausentes = grupo.Count(t => t.EstadoTurnoId == 4 || t.EstadoTurnoId == 8);
+                    int cancelados = grupo.Count(t => t.EstadoTurnoId == 5 || t.EstadoTurnoId == 9);
+                    int activos = grupo.Count(t => t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2 || t.EstadoTurnoId == 6 || t.EstadoTurnoId == 7);
 
                     int turnosNoCancelados = total - cancelados;
 
@@ -113,9 +113,9 @@ namespace Controladora
 
                     int total = turnosFranja.Count;
                     int atendidos = turnosFranja.Count(t => t.EstadoTurnoId == 3);
-                    int ausentes = turnosFranja.Count(t => t.EstadoTurnoId == 4);
-                    int cancelados = turnosFranja.Count(t => t.EstadoTurnoId == 5);
-                    int activos = turnosFranja.Count(t => t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2);
+                    int ausentes = turnosFranja.Count(t => t.EstadoTurnoId == 4 || t.EstadoTurnoId == 8);
+                    int cancelados = turnosFranja.Count(t => t.EstadoTurnoId == 5 || t.EstadoTurnoId == 9);
+                    int activos = turnosFranja.Count(t => t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2 || t.EstadoTurnoId == 6 || t.EstadoTurnoId == 7);
 
                     int turnosNoCancelados = total - cancelados;
 
@@ -192,9 +192,10 @@ namespace Controladora
                 foreach (var bloque in bloquesDelDia)
                 {
                     double minutos = (bloque.HoraFin - bloque.HoraInicio).TotalMinutes;
+                    int duracion = bloque.DuracionMinutos > 0 ? bloque.DuracionMinutos : 15;
                     if (minutos > 0)
                     {
-                        capacidadTotal += (int)(minutos / 15);
+                        capacidadTotal += (int)(minutos / duracion);
                     }
                 }
             }
@@ -237,8 +238,8 @@ namespace Controladora
                 {
                     string usuarioResponsable = auditoria.UsuarioAuditoria != null ? auditoria.UsuarioAuditoria.NombreUsuario : "SISTEMA";
 
-                    string paciente = auditoria.Paciente?.Usuario?.NombreCompleto ?? "N/A";
-                    string medico = auditoria.Medico?.Usuario?.NombreCompleto ?? "N/A";
+                    string paciente = auditoria.Paciente?.Persona?.NombreCompleto ?? "N/A";
+                    string medico = auditoria.Medico?.Persona?.NombreCompleto ?? "N/A";
                     string especialidad = auditoria.Especialidad?.Nombre ?? "N/A";
                     string estadoActual = auditoria.EstadoTurno?.Nombre ?? "N/A";
 
@@ -265,7 +266,7 @@ namespace Controladora
 
                         if (anteriorMismoTurno.MedicoId != auditoria.MedicoId)
                         {
-                            string medicoAnterior = anteriorMismoTurno.Medico?.Usuario?.NombreCompleto ?? $"ID {anteriorMismoTurno.MedicoId}";
+                            string medicoAnterior = anteriorMismoTurno.Medico?.Persona?.NombreCompleto ?? $"ID {anteriorMismoTurno.MedicoId}";
                             cambios.Add($"Médico: {medicoAnterior} -> {medico}");
                         }
 

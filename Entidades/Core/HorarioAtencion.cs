@@ -15,5 +15,6 @@ namespace Entidades.Core
         public string Dia { get; set; }
         public TimeOnly HoraInicio { get; set; }
         public TimeOnly HoraFin {  get; set; }
+        public int DuracionMinutos { get; set; }
     }
 }

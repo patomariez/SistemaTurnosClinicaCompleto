@@ -52,12 +52,14 @@
             btnLimpiar = new Button();
             lblEstado = new Label();
             cmbEstado = new ComboBox();
+            lblDni = new Label();
+            txtDni = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(540, 284);
+            btnVolver.Location = new Point(533, 330);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(114, 44);
             btnVolver.TabIndex = 23;
@@ -67,7 +69,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(358, 284);
+            btnGuardar.Location = new Point(351, 330);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(114, 44);
             btnGuardar.TabIndex = 22;
@@ -160,10 +162,10 @@
             dgvUsuarios.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvUsuarios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvUsuarios.Columns.AddRange(new DataGridViewColumn[] { Column6, Column2, Column3, Column4, Column5, Column7, UsuarioId });
-            dgvUsuarios.Location = new Point(12, 114);
+            dgvUsuarios.Location = new Point(12, 144);
             dgvUsuarios.Name = "dgvUsuarios";
             dgvUsuarios.RowHeadersWidth = 51;
-            dgvUsuarios.Size = new Size(967, 153);
+            dgvUsuarios.Size = new Size(967, 180);
             dgvUsuarios.TabIndex = 24;
             dgvUsuarios.CellClick += dgvUsuarios_CellClick;
             dgvUsuarios.CellFormatting += dgvUsuarios_CellFormatting;
@@ -256,6 +258,22 @@
             cmbEstado.Size = new Size(151, 28);
             cmbEstado.TabIndex = 28;
             // 
+            // lblDni
+            // 
+            lblDni.AutoSize = true;
+            lblDni.Location = new Point(71, 104);
+            lblDni.Name = "lblDni";
+            lblDni.Size = new Size(38, 20);
+            lblDni.TabIndex = 29;
+            lblDni.Text = "DNI:";
+            // 
+            // txtDni
+            // 
+            txtDni.Location = new Point(141, 101);
+            txtDni.Name = "txtDni";
+            txtDni.Size = new Size(125, 27);
+            txtDni.TabIndex = 30;
+            // 
             // FormModificarUsuario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -263,7 +281,9 @@
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(986, 337);
+            ClientSize = new Size(986, 386);
+            Controls.Add(txtDni);
+            Controls.Add(lblDni);
             Controls.Add(cmbEstado);
             Controls.Add(lblEstado);
             Controls.Add(btnLimpiar);
@@ -318,5 +338,7 @@
         private DataGridViewTextBoxColumn Column5;
         private DataGridViewTextBoxColumn Column7;
         private DataGridViewTextBoxColumn UsuarioId;
+        private Label lblDni;
+        private TextBox txtDni;
     }
 }

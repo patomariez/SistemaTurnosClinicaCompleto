@@ -1,6 +1,8 @@
 ﻿using Entidades.Core;
 using Entidades.Seguridad;
 using Entidades.Servicios;
+using Entidades.Personas;
+using Entidades.Parámetros;
 using Microsoft.EntityFrameworkCore;
 using Modelo;
 using System;
@@ -40,17 +42,23 @@ namespace Controladora
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+                var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
+
+
+                var config = repositorioConfiguracion.ObtenerConfiguracion();
+                int horasAnticipacionConfirmacion = config?.HorasAnticipacionConfirmacion ?? 24;
+                int diasHorizonte = config?.DiasHorizonteReserva ?? 60;
 
                 var paciente = repositorioPacientes.BuscarPacientePorId(idPaciente);
 
-                if (paciente == null || paciente.Usuario.EstadoUsuarioId != 1)
+                if (paciente == null || paciente.EstadoPacienteId != 1)
                 {
                     throw new Exception("El paciente seleccionado no existe o se encuentra inactivo");
                 }
 
                 var medico = repositorioMedicos.BuscarMedicoPorId(idMedico);
 
-                if (medico == null || medico.Usuario.EstadoUsuarioId != 1)
+                if (medico == null || medico.EstadoMedicoId != 1)
                 {
                     throw new Exception("El médico seleccionado no existe o se encuentra inactivo");
                 }
@@ -72,12 +80,18 @@ namespace Controladora
                     throw new Exception("No se puede registrar un turno en una fecha u hora anterior a la actual");
                 }
 
+                DateOnly fechaMaxima = DateOnly.FromDateTime(DateTime.Today.AddDays(diasHorizonte));
+                if (fecha > fechaMaxima)
+                {
+                    throw new Exception($"No se pueden reservar turnos con más de {diasHorizonte} días de anticipación");
+                }
+
                 string diaTexto = TraducirDiaSemana(fecha.DayOfWeek);
                 var horariosAtencion = repositorioHorarios.ObtenerHorarioPorMedicoYDia(idMedico, diaTexto);
 
-                bool atiendeEnEsaHora = horariosAtencion.Any(h => hora >= h.HoraInicio && hora < h.HoraFin);
+                var franjaAtencion = horariosAtencion.FirstOrDefault(h => hora >= h.HoraInicio && hora < h.HoraFin);
 
-                if (!atiendeEnEsaHora)
+                if (franjaAtencion == null)
                 {
                     throw new Exception("El médico seleccionado no atiende en el día u horario elegido");
                 }
@@ -101,25 +115,12 @@ namespace Controladora
                 nuevoTurno.EspecialidadId = idEspecialidad;
                 nuevoTurno.Fecha = fecha;
                 nuevoTurno.Hora = hora;
-                nuevoTurno.EstadoTurnoId = horasAnticipacion < 48 ? 2 : 1;
+                nuevoTurno.DuracionMinutos = franjaAtencion.DuracionMinutos;
+                nuevoTurno.EstadoTurnoId = horasAnticipacion < horasAnticipacionConfirmacion ? 2 : 1;
 
                 repositorioTurnos.Agregar(nuevoTurno);
 
-                var auditoria = new AuditoriaTurno
-                {
-                    TurnoId = nuevoTurno.TurnoId,
-                    PacienteId = nuevoTurno.PacienteId,
-                    MedicoId = nuevoTurno.MedicoId,
-                    EspecialidadId = nuevoTurno.EspecialidadId,
-                    Fecha = nuevoTurno.Fecha,
-                    Hora = nuevoTurno.Hora,
-                    EstadoTurnoId = nuevoTurno.EstadoTurnoId,
-                    UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
-                    FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoId = 1
-                };
-
-                repositorioAuditorias.Agregar(auditoria);
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, nuevoTurno, 1);
 
                 var turnoCompleto = repositorioTurnos.BuscarTurnoPorId(nuevoTurno.TurnoId); // Para traer las propiedades de navegación (Paciente, Medico, etc)
 
@@ -134,6 +135,11 @@ namespace Controladora
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+                var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
+
+                var config = repositorioConfiguracion.ObtenerConfiguracion();
+                int horasAnticipacionConfirmacion = config?.HorasAnticipacionConfirmacion ?? 24;
+                int diasHorizonte = config?.DiasHorizonteReserva ?? 60;
 
                 var turnoExistente = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
@@ -142,23 +148,35 @@ namespace Controladora
                     throw new Exception("No se encontró el turno seleccionado");
                 }
 
-                DateTime fechaHoraTurno = turnoExistente.Fecha.ToDateTime(turnoExistente.Hora);
-                if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
+                if (turnoExistente.EstadoTurnoId != 1 && turnoExistente.EstadoTurnoId != 2)
                 {
-                    throw new Exception("Lo sentimos, los turnos solo se pueden reprogramar con al menos 24 horas de anticipación");
+                    throw new Exception("Solo se pueden reprogramar turnos en estado Pendiente o Confirmado");
                 }
 
-                if (fecha.ToDateTime(hora) <= DateTime.Now)
+                DateTime fechaHoraActualTurno = turnoExistente.Fecha.ToDateTime(turnoExistente.Hora);
+                if (fechaHoraActualTurno <= DateTime.Now)
+                {
+                    throw new Exception("No se puede reprogramar un turno cuya fecha y hora ya transcurrieron");
+                }
+
+                DateTime nuevaFechaHora = fecha.ToDateTime(hora);
+                if (nuevaFechaHora <= DateTime.Now)
                 {
                     throw new Exception("La nueva fecha y hora del turno debe ser posterior a la actual");
+                }
+
+                DateOnly fechaMaxima = DateOnly.FromDateTime(DateTime.Today.AddDays(diasHorizonte));
+                if (fecha > fechaMaxima)
+                {
+                    throw new Exception($"No se pueden reprogramar turnos con más de {diasHorizonte} días de anticipación");
                 }
 
                 string diaTexto = TraducirDiaSemana(fecha.DayOfWeek);
                 var horariosAtencion = repositorioHorarios.ObtenerHorarioPorMedicoYDia(turnoExistente.MedicoId, diaTexto);
 
-                bool atiendeEnEsaHora = horariosAtencion.Any(h => hora >= h.HoraInicio && hora < h.HoraFin);
+                var franjaAtencion = horariosAtencion.FirstOrDefault(h => hora >= h.HoraInicio && hora < h.HoraFin);
 
-                if (!atiendeEnEsaHora)
+                if (franjaAtencion == null)
                 {
                     throw new Exception("El médico seleccionado no atiende en el día u horario elegido");
                 }
@@ -173,26 +191,16 @@ namespace Controladora
                     throw new Exception("El paciente ya posee otro turno registrado en esa misma fecha y horario");
                 }
 
+                double nuevasHorasAnticipacion = (nuevaFechaHora - DateTime.Now).TotalHours;
+
                 turnoExistente.Fecha = fecha;
                 turnoExistente.Hora = hora;
+                turnoExistente.DuracionMinutos = franjaAtencion.DuracionMinutos;
+                turnoExistente.EstadoTurnoId = nuevasHorasAnticipacion < horasAnticipacionConfirmacion ? 2 : 1;
 
                 repositorioTurnos.Modificar(turnoExistente);
 
-                var auditoria = new AuditoriaTurno
-                {
-                    TurnoId = turnoExistente.TurnoId,
-                    PacienteId = turnoExistente.PacienteId,
-                    MedicoId = turnoExistente.MedicoId,
-                    EspecialidadId = turnoExistente.EspecialidadId,
-                    Fecha = turnoExistente.Fecha,
-                    Hora = turnoExistente.Hora,
-                    EstadoTurnoId = turnoExistente.EstadoTurnoId,
-                    UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
-                    FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoId = 3
-                };
-
-                repositorioAuditorias.Agregar(auditoria);
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turnoExistente, 3);
 
                 await servicioEmail.NotificarTurnoModificadoAsync(turnoExistente);
             }
@@ -215,9 +223,9 @@ namespace Controladora
 
                 DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
 
-                if ((fechaHoraTurno - DateTime.Now).TotalHours < 24)
+                if (fechaHoraTurno <= DateTime.Now)
                 {
-                    throw new Exception("Lo sentimos, los turnos solo se pueden cancelar con al menos 24 horas de anticipación");
+                    throw new Exception("No se puede cancelar un turno cuya fecha y hora ya transcurrieron");
                 }
 
                 turno.RestaurarEstadoDesdeBD();
@@ -226,21 +234,7 @@ namespace Controladora
 
                 int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.UsuarioId : null;
 
-                var auditoria = new AuditoriaTurno
-                {
-                    TurnoId = turno.TurnoId,
-                    PacienteId = turno.PacienteId,
-                    MedicoId = turno.MedicoId,
-                    EspecialidadId = turno.EspecialidadId,
-                    Fecha = turno.Fecha,
-                    Hora = turno.Hora,
-                    EstadoTurnoId = turno.EstadoTurnoId,
-                    UsuarioAuditoriaId = idUsuarioActual,
-                    FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoId = 2
-                };
-
-                repositorioAuditorias.Agregar(auditoria);
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 2);
 
                 await servicioEmail.NotificarTurnoCanceladoAsync(turno);
             }
@@ -268,7 +262,9 @@ namespace Controladora
 
                 foreach (var franja in horariosAtencion)
                 {
+                    int pasoMinutos = franja.DuracionMinutos > 0 ? franja.DuracionMinutos : 15;
                     TimeOnly horaActual = franja.HoraInicio;
+
                     while (horaActual < franja.HoraFin)
                     {
                         bool esHorarioPasadoHoy = (fechaElegida == DateOnly.FromDateTime(DateTime.Now) && horaActual <= TimeOnly.FromDateTime(DateTime.Now));
@@ -278,7 +274,7 @@ namespace Controladora
                             horariosDisponibles.Add(horaActual);
                         }
 
-                        horaActual = horaActual.AddMinutes(15);
+                        horaActual = horaActual.AddMinutes(pasoMinutos);
                     }
                 }
 
@@ -370,6 +366,11 @@ namespace Controladora
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+                var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
+
+                var config = repositorioConfiguracion.ObtenerConfiguracion();
+                int horasAnticipacion = config?.HorasAnticipacionConfirmacion ?? 24;
+                bool cancelaAuto = config?.CancelarNoConfirmadosAutomaticamente ?? false;
 
                 var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
@@ -380,9 +381,14 @@ namespace Controladora
 
                 DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
 
-                if (turno.EstadoTurnoId == 1 && (fechaHoraTurno - DateTime.Now).TotalHours < 24)
+                if (fechaHoraTurno <= DateTime.Now)
                 {
-                    throw new Exception("Lo sentimos, su turno fue cancelado ya que transcurrió el plazo de 24 horas previas");
+                    throw new Exception("No se puede confirmar un turno cuya fecha y hora ya transcurrieron");
+                }
+
+                if (cancelaAuto && turno.EstadoTurnoId == 1 && (fechaHoraTurno - DateTime.Now).TotalHours < horasAnticipacion)
+                {
+                    throw new Exception($"Lo sentimos, el plazo mínimo de {horasAnticipacion} horas previas para confirmar ya venció");
                 }
 
                 turno.RestaurarEstadoDesdeBD();
@@ -391,21 +397,7 @@ namespace Controladora
 
                 int? idUsuarioActual = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.UsuarioId : null;
 
-                var auditoria = new AuditoriaTurno
-                {
-                    TurnoId = turno.TurnoId,
-                    PacienteId = turno.PacienteId,
-                    MedicoId = turno.MedicoId,
-                    EspecialidadId = turno.EspecialidadId,
-                    Fecha = turno.Fecha,
-                    Hora = turno.Hora,
-                    EstadoTurnoId = turno.EstadoTurnoId,
-                    UsuarioAuditoriaId = idUsuarioActual,
-                    FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoId = 3
-                };
-
-                repositorioAuditorias.Agregar(auditoria);
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 3);
 
                 await servicioEmail.NotificarTurnoConfirmadoAsync(turno);
             }
@@ -436,7 +428,7 @@ namespace Controladora
 
                 if (estaPresente)
                 {
-                    turno.Atender();
+                    turno.FinalizarAtencion();
                 }
                 else
                 {
@@ -445,23 +437,135 @@ namespace Controladora
 
                 repositorioTurnos.Modificar(turno);
 
-                var auditoria = new AuditoriaTurno
-                {
-                    TurnoId = turno.TurnoId,
-                    PacienteId = turno.PacienteId,
-                    MedicoId = turno.MedicoId,
-                    EspecialidadId = turno.EspecialidadId,
-                    Fecha = turno.Fecha,
-                    Hora = turno.Hora,
-                    EstadoTurnoId = turno.EstadoTurnoId,
-                    EvolucionId = turno.EvolucionId,
-                    UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado.UsuarioId,
-                    FechaMovimientoAuditoria = DateTime.Now,
-                    TipoMovimientoId = 3
-                };
-
-                repositorioAuditorias.Agregar(auditoria);
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 3);
             }
+        }
+
+        public void RegistrarCheckIn(int idTurno)
+        {
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
+
+                turno.RestaurarEstadoDesdeBD();
+                turno.RegistrarCheckIn();
+                repositorioTurnos.Modificar(turno);
+
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 3);
+            }
+        }
+
+        public void IniciarAtencion(int idTurno)
+        {
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
+
+                turno.RestaurarEstadoDesdeBD();
+                turno.IniciarAtencion();
+                repositorioTurnos.Modificar(turno);
+
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 3);
+            }
+        }
+
+        public void CancelarAtencion(int idTurno)
+        {
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
+
+                turno.RestaurarEstadoDesdeBD();
+                turno.CancelarAtencion();
+                repositorioTurnos.Modificar(turno);
+
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 3);
+            }
+        }
+
+        public void MarcarRetiradoSinAtencion(int idTurno)
+        {
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
+
+                turno.RestaurarEstadoDesdeBD();
+                turno.MarcarRetiradoSinAtencion();
+                repositorioTurnos.Modificar(turno);
+
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 3);
+            }
+        }
+
+        public async Task CancelarTurnoPorProfesional(int idTurno)
+        {
+            using (var context = new Context())
+            {
+                var repositorioTurnos = new RepositorioTurnos(context);
+                var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+
+                var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
+                if (turno == null)
+                {
+                    throw new Exception("No se encontró el turno seleccionado");
+                }
+
+                turno.RestaurarEstadoDesdeBD();
+                turno.CancelarPorProfesional();
+                repositorioTurnos.Modificar(turno);
+
+                RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 2);
+
+                await servicioEmail.NotificarTurnoCanceladoAsync(turno);
+            }
+        }
+
+        private void RegistrarAuditoriaMovimiento(RepositorioAuditoriasTurno repositorioAuditorias, Turno turno, int tipoMovimientoId)
+        {
+            var auditoria = new AuditoriaTurno
+            {
+                TurnoId = turno.TurnoId,
+                PacienteId = turno.PacienteId,
+                MedicoId = turno.MedicoId,
+                EspecialidadId = turno.EspecialidadId,
+                Fecha = turno.Fecha,
+                Hora = turno.Hora,
+                EstadoTurnoId = turno.EstadoTurnoId,
+                EvolucionId = turno.EvolucionId,
+                UsuarioAuditoriaId = Sesion.Instancia.UsuarioLogueado?.UsuarioId,
+                FechaMovimientoAuditoria = DateTime.Now,
+                TipoMovimientoId = tipoMovimientoId
+            };
+
+            repositorioAuditorias.Agregar(auditoria);
         }
 
         public async Task CancelarTurnosNoConfirmadosAsync()
@@ -470,6 +574,12 @@ namespace Controladora
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+                var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
+
+                var config = repositorioConfiguracion.ObtenerConfiguracion();
+                int horasRecordatorio = config?.HorasAnticipacionRecordatorio ?? 48;
+                int horasConfirmacion = config?.HorasAnticipacionConfirmacion ?? 24;
+                bool cancelarAuto = config?.CancelarNoConfirmadosAutomaticamente ?? false;
 
                 var pendientes = repositorioTurnos.ObtenerTurnosPendientesProximos();
                 DateTime ahora = DateTime.Now;
@@ -477,15 +587,17 @@ namespace Controladora
                 foreach (var turno in pendientes)
                 {
                     DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
+                    double horasRestantes = (fechaHoraTurno - ahora).TotalHours;
+                    bool tieneMail = !string.IsNullOrWhiteSpace(turno.Paciente?.Persona?.Mail);
 
-                    // Si faltan menos de 24 horas o el turno ya pasó y sigue Pendiente
-                    if ((fechaHoraTurno - ahora).TotalHours < 24)
+                    // 1. Cancelación automática (se ejecuta siempre, tenga o no mail)
+                    if (cancelarAuto && horasRestantes < horasConfirmacion)
                     {
                         turno.RestaurarEstadoDesdeBD();
                         turno.Cancelar();
                         repositorioTurnos.Modificar(turno);
 
-                        var auditoria = new AuditoriaTurno
+                        var auditoriaBaja = new AuditoriaTurno
                         {
                             TurnoId = turno.TurnoId,
                             PacienteId = turno.PacienteId,
@@ -499,15 +611,49 @@ namespace Controladora
                             TipoMovimientoId = 2
                         };
 
-                        repositorioAuditorias.Agregar(auditoria);
+                        repositorioAuditorias.Agregar(auditoriaBaja);
 
+                        if (tieneMail)
+                        {
+                            try
+                            {
+                                await servicioEmail.NotificarTurnoCanceladoAsync(turno);
+                            }
+                            catch (Exception ex)
+                            {
+                                System.Diagnostics.Debug.WriteLine($"Error al notificar cancelación del turno {turno.TurnoId}: {ex.Message}");
+                            }
+                        }
+
+                        continue;
+                    }
+
+                    // 2. Recordatorio único previo (solo entra si tieneMail es true)
+                    if (tieneMail && horasRestantes > 0 && horasRestantes <= horasRecordatorio && !repositorioAuditorias.TieneRecordatorioEnviado(turno.TurnoId))
+                    {
                         try
                         {
-                            await servicioEmail.NotificarTurnoCanceladoAsync(turno);
+                            await servicioEmail.NotificarRecordatorioTurnoAsync(turno);
+
+                            var auditoriaRecordatorio = new AuditoriaTurno
+                            {
+                                TurnoId = turno.TurnoId,
+                                PacienteId = turno.PacienteId,
+                                MedicoId = turno.MedicoId,
+                                EspecialidadId = turno.EspecialidadId,
+                                Fecha = turno.Fecha,
+                                Hora = turno.Hora,
+                                EstadoTurnoId = turno.EstadoTurnoId,
+                                UsuarioAuditoriaId = null, // SISTEMA
+                                FechaMovimientoAuditoria = DateTime.Now,
+                                TipoMovimientoId = 6
+                            };
+
+                            repositorioAuditorias.Agregar(auditoriaRecordatorio);
                         }
                         catch (Exception ex)
                         {
-                            System.Diagnostics.Debug.WriteLine($"Error al notificar cancelación del turno {turno.TurnoId}: {ex.Message}");   // Si falla el envío de mail, no interrumpe la cancelación de los demás turnos
+                            System.Diagnostics.Debug.WriteLine($"Error al enviar recordatorio del turno {turno.TurnoId}: {ex.Message}");
                         }
                     }
                 }

@@ -95,7 +95,7 @@ namespace SistemaGestionTurnosClinica
             cmbPaciente.DataSource = ControladoraPacientes.Instancia.ListarPacientesConUsuario().Select(p => new
             {
                 PacienteId = p.PersonaId,
-                NombreCompleto = p.Usuario.NombreCompleto
+                NombreCompleto = p.usuario.Persona?.NombreCompleto
             }).ToList();
             cmbPaciente.SelectedIndex = -1;
 
@@ -111,7 +111,7 @@ namespace SistemaGestionTurnosClinica
             cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
             {
                 MedicoId = m.PersonaId,
-                NombreCompleto = m.Usuario.NombreCompleto
+                NombreCompleto = m.usuario.Persona?.NombreCompleto
             }).ToList();
             cmbMedico.SelectedIndex = -1;
         }
@@ -171,7 +171,7 @@ namespace SistemaGestionTurnosClinica
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
                 {
                     MedicoId = m.PersonaId,
-                    NombreCompleto = m.Usuario.NombreCompleto
+                    NombreCompleto = m.usuario.Persona?.NombreCompleto
                 }).ToList();
                 cmbMedico.SelectedIndex = -1;
             }
@@ -183,7 +183,7 @@ namespace SistemaGestionTurnosClinica
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
                 {
                     MedicoId = m.PersonaId,
-                    NombreCompleto = m.Usuario.NombreCompleto
+                    NombreCompleto = m.usuario.Persona?.NombreCompleto
                 }).ToList();
                 cmbMedico.SelectedIndex = -1;
             }

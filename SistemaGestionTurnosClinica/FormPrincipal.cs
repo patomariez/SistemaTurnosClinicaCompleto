@@ -105,7 +105,7 @@ namespace SistemaGestionTurnosClinica
 
             if (usuario != null)
             {
-                lblBienvenida.Text = $"¡Hola, {usuario.Nombre}!";
+                lblBienvenida.Text = $"¡Hola, {usuario.Persona?.Nombre}!";
 
                 var nombresGrupos = usuario.Permisos.OfType<Grupo>().Select(g => g.Nombre).Distinct().ToList();
 
@@ -120,7 +120,7 @@ namespace SistemaGestionTurnosClinica
                     textoGrupos = "Sin Grupos Asignados";
                 }
 
-                lblUsuario.Text = $"Usuario: {usuario.NombreCompleto}";
+                lblUsuario.Text = $"Usuario: {usuario.Persona?.NombreCompleto}";
                 lblGrupos.Text = $"Grupos: {textoGrupos}";
                 lblFecha.Text = DateTime.Now.ToString("dd/MM/yyyy");
 
@@ -153,7 +153,7 @@ namespace SistemaGestionTurnosClinica
                     {
                         lblFechaHora.Text = $"{proximoTurno.Fecha:dd/MM/yyyy} — {proximoTurno.Hora:HH:mm} hs";
 
-                        lblMedicoEsp.Text = $"Dr/a. {proximoTurno.Medico.Usuario.Apellido}, {proximoTurno.Medico.Usuario.Nombre}  -  {proximoTurno.Especialidad.Nombre}";
+                        lblMedicoEsp.Text = $"Dr/a. {proximoTurno.Medico.Persona.Apellido}, {proximoTurno.Medico.Persona.Nombre}  -  {proximoTurno.Especialidad.Nombre}";
 
                         lblEstado.Visible = true;
                         lblEstado.Text = proximoTurno.EstadoTurno.Nombre.ToUpper();
@@ -186,7 +186,7 @@ namespace SistemaGestionTurnosClinica
                     if (proximoTurno != null)
                     {
                         lblFechaHora.Text = $"{proximoTurno.Fecha:dd/MM/yyyy} — {proximoTurno.Hora:HH:mm} hs";
-                        lblMedicoEsp.Text = $"Paciente: {proximoTurno.Paciente.Usuario.Apellido}, {proximoTurno.Paciente.Usuario.Nombre}  -  {proximoTurno.Especialidad.Nombre}";
+                        lblMedicoEsp.Text = $"Paciente: {proximoTurno.Paciente.Persona.Apellido}, {proximoTurno.Paciente.Persona.Nombre}  -  {proximoTurno.Especialidad.Nombre}";
 
                         lblEstado.Visible = true;
                         lblEstado.Text = "CONFIRMADO";

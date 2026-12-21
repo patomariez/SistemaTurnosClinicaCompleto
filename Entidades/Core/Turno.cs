@@ -18,6 +18,7 @@ namespace Entidades.Core
         public int MedicoId { get; set; }
         public DateOnly Fecha { get; set; }
         public TimeOnly Hora { get; set; }
+        public int DuracionMinutos { get; set;  }
         public Especialidad Especialidad { get; set; }
         public int EspecialidadId { get; set; }
         public EstadoTurno EstadoTurno { get; set; }
@@ -44,14 +45,34 @@ namespace Entidades.Core
             EstadoLogico.Confirmar();
         }
 
+        public void RegistrarCheckIn()
+        {
+            EstadoLogico.RegistrarCheckIn();
+        }
+
         public void Cancelar() 
         {
             EstadoLogico.Cancelar();
         }
 
-        public void Atender() 
+        public void CancelarAtencion()
         {
-            EstadoLogico.Atender();
+            EstadoLogico.CancelarAtencion();
+        }
+
+        public void CancelarPorProfesional()
+        {
+            EstadoLogico.CancelarPorProfesional();
+        }
+
+        public void IniciarAtencion()
+        {
+            EstadoLogico.IniciarAtencion();
+        }
+
+        public void FinalizarAtencion() 
+        {
+            EstadoLogico.FinalizarAtencion();
         }
 
         public void MarcarAusente() 
@@ -59,6 +80,10 @@ namespace Entidades.Core
             EstadoLogico.MarcarAusente();
         }
 
+        public void MarcarRetiradoSinAtencion()
+        {
+            EstadoLogico.MarcarRetiradoSinAtencion();
+        }
 
         public void RestaurarEstadoDesdeBD()
         {
@@ -73,6 +98,14 @@ namespace Entidades.Core
                 case 4: EstadoLogico = new TurnoAusente(this); 
                     break;
                 case 5: EstadoLogico = new TurnoCancelado(this); 
+                    break;
+                case 6: EstadoLogico = new TurnoEnRecepcion(this);
+                    break;
+                case 7: EstadoLogico = new TurnoEnAtencion(this);
+                    break;
+                case 8: EstadoLogico = new TurnoRetiradoSinAtencion(this);
+                    break;
+                case 9: EstadoLogico = new TurnoCanceladoPorProfesional(this);
                     break;
             }
         }

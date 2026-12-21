@@ -42,9 +42,9 @@ namespace Modelo
         {
             var query = context.Auditorias_Turnos
                 .Include(a => a.Paciente)
-                    .ThenInclude(p => p.Usuario)
+                    .ThenInclude(p => p.Persona)
                 .Include(a => a.Medico)
-                    .ThenInclude(m => m.Usuario)
+                    .ThenInclude(m => m.Persona)
                 .Include(a => a.Especialidad)
                 .Include(a => a.EstadoTurno)
                 .Include(a => a.UsuarioAuditoria)
@@ -72,5 +72,9 @@ namespace Modelo
             return query.ToList();
         }
 
+        public bool TieneRecordatorioEnviado(int turnoId)
+        {
+            return context.Auditorias_Turnos.Any(a => a.TurnoId == turnoId && a.TipoMovimientoId == 6);
+        }
     }
 }

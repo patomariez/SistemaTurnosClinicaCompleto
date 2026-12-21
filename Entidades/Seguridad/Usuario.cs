@@ -10,14 +10,11 @@ namespace Entidades.Seguridad
     public class Usuario
     {
         public int UsuarioId { get; set;  }
-        public string Nombre { get; set; }
-        public string Apellido { get; set; }
-        public string Mail { get; set; }
-        public long Telefono { get; set; }
         public string NombreUsuario {  get; set; }
         public string Contraseña { get; set; }
         public EstadoUsuario EstadoUsuario { get; set; }
         public int EstadoUsuarioId { get; set; }
+
         public virtual ICollection<Grupo> Grupos { get; set; } = new List<Grupo>();
         public virtual ICollection<Accion> Acciones { get; set; } = new List<Accion>();
 
@@ -27,11 +24,6 @@ namespace Entidades.Seguridad
         public bool TieneAcceso(string nombreFormulario)
         {
             return Permisos.Any(permiso => permiso.TieneAcceso(nombreFormulario));
-        }
-
-        public string NombreCompleto
-        {
-            get { return $"{Nombre} {Apellido}"; }
         }
     }
 }

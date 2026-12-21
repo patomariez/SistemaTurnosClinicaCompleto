@@ -44,9 +44,9 @@ namespace Vista
         {
             var turnoActual = ControladoraTurnos.Instancia.BuscarTurnoPorId(_idTurnoSeleccionado);
 
-            string apellido = turnoActual.Paciente.Usuario.Apellido.ToUpper();
-            string nombre = turnoActual.Paciente.Usuario.Nombre;
-            string dni = turnoActual.Paciente.DNI.ToString();
+            string apellido = turnoActual.Paciente.Persona.Apellido.ToUpper();
+            string nombre = turnoActual.Paciente.Persona.Nombre;
+            string dni = turnoActual.paciente.Persona.Dni.ToString();
 
             lblDatosPaciente.Text = $"PACIENTE: {apellido}, {nombre} | DNI: {dni}";
 
@@ -58,7 +58,7 @@ namespace Vista
 
             CargarHistorialPaciente(turnoActual.PacienteId);
 
-            _nombrePacienteArchivo = $"{turnoActual.Paciente.Usuario.Apellido}_{turnoActual.Paciente.Usuario.Nombre}";
+            _nombrePacienteArchivo = $"{turnoActual.Paciente.Persona.Apellido}_{turnoActual.Paciente.Persona.Nombre}";
         }
 
         private void GenerarPDFReceta(Receta receta, string rutaArchivo)

@@ -40,8 +40,10 @@ namespace Modelo
         public IReadOnlyCollection<Medico> ListarMedicosConUsuarios()
         {
             return context.Medicos
-                .Include(m => m.Usuario)
-                    .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.Persona)
+                    .ThenInclude(p => p.Usuario)
+                        .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.EstadoMedico)
                 .Include(m => m.Especialidades)
                 .ToList()
                 .AsReadOnly();
@@ -50,10 +52,12 @@ namespace Modelo
         public IReadOnlyCollection<Medico> ListarMedicosActivosConUsuarios()
         {
             return context.Medicos
-                .Include(m => m.Usuario)
-                    .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.Persona)
+                    .ThenInclude(p => p.Usuario)
+                        .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.EstadoMedico)
                 .Include(m => m.Especialidades)
-                .Where(m => m.Usuario.EstadoUsuarioId == 1)
+                .Where(m => m.EstadoMedicoId == 1 && (m.Persona.Usuario == null || m.Persona.Usuario.EstadoUsuarioId == 1))
                 .ToList()
                 .AsReadOnly();
         }
@@ -61,8 +65,10 @@ namespace Modelo
         public IReadOnlyCollection<Medico> ListarMedicosPorEspecialidad(int idEspecialidad)
         {
             return context.Medicos
-                .Include(m => m.Usuario)
-                    .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.Persona)
+                    .ThenInclude(p => p.Usuario)
+                        .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.EstadoMedico)
                 .Include(m => m.Especialidades)
                 .Where(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad))
                 .ToList()
@@ -72,10 +78,12 @@ namespace Modelo
         public IReadOnlyCollection<Medico> ListarMedicosActivosPorEspecialidad(int idEspecialidad)
         {
             return context.Medicos
-                .Include(m => m.Usuario)
-                    .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.Persona)
+                    .ThenInclude(p => p.Usuario)
+                        .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.EstadoMedico)
                 .Include(m => m.Especialidades)
-                .Where(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad) && m.Usuario.EstadoUsuarioId == 1)
+                .Where(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad) && m.EstadoMedicoId == 1 && (m.Persona.Usuario == null || m.Persona.Usuario.EstadoUsuarioId == 1))
                 .ToList()
                 .AsReadOnly();
         }
@@ -83,33 +91,39 @@ namespace Modelo
         public IReadOnlyCollection<Medico> ListarMedicosActivosConEspecialidadActiva()
         {
             return context.Medicos
-                .Include(m => m.Usuario)
-                    .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.Persona)
+                    .ThenInclude(p => p.Usuario)
+                        .ThenInclude(u => u.EstadoUsuario)
+                .Include(m => m.EstadoMedico)
                 .Include(m => m.Especialidades)
-                .Where(m => m.Usuario.EstadoUsuarioId == 1 && m.Especialidades.Any(e => e.EstadoEspecialidadId == 1))
+                .Where(m => m.EstadoMedicoId == 1 && (m.Persona.Usuario == null || m.Persona.Usuario.EstadoUsuarioId == 1) && m.Especialidades.Any(e => e.EstadoEspecialidadId == 1))
                 .ToList()
                 .AsReadOnly();
         }
 
-        public Medico BuscarMedicoPorId(int id)
+        public Medico BuscarMedicoPorId(int idMedico)
         {
             return context.Medicos
-                .Include(m => m.Usuario)
+                .Include(m => m.Persona)
+                    .ThenInclude(p => p.Usuario)
+                .Include(m => m.EstadoMedico)
                 .Include(m => m.Especialidades)
-                .FirstOrDefault(m => m.PersonaId == id);
+                .FirstOrDefault(m => m.MedicoId == idMedico);
         }
 
         public Medico BuscarMedicoPorIdUsuario(int idUsuario)
         {
             return context.Medicos
-                .Include(m => m.Usuario)
+                .Include(m => m.Persona)
+                    .ThenInclude(p => p.Usuario)
+                .Include(m => m.EstadoMedico)
                 .Include(m => m.Especialidades)
-                .FirstOrDefault(m => m.UsuarioId == idUsuario);
+                .FirstOrDefault(m => m.Persona.UsuarioId == idUsuario);
         }
 
         public bool MatriculaRepetida(Medico medico)
         {
-            return context.Medicos.Any(m => m.Matricula == medico.Matricula && m.UsuarioId != medico.UsuarioId);
+            return context.Medicos.Any(m => m.Matricula == medico.Matricula && m.MedicoId != medico.MedicoId);
         }
 
         public bool EspecialidadTieneMedicosAsignados(int idEspecialidad)

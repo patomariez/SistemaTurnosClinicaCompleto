@@ -38,7 +38,7 @@ namespace SistemaGestionTurnosClinica
             cmbMedico.DataSource = listaMedicos.Select(m => new
             {
                 MedicoId = m.PersonaId,
-                NombreCompleto = m.Usuario.NombreCompleto
+                NombreCompleto = m.usuario.Persona?.NombreCompleto
             }).ToList();
 
             cmbMedico.SelectedIndex = -1;

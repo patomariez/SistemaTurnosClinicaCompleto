@@ -191,7 +191,7 @@ namespace SistemaGestionTurnosClinica
 
             if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario && dgvUsuarios.Columns[e.ColumnIndex].Name == "Estado")
             {
-                e.Value = usuario.EstadoUsuario.Nombre;
+                e.Value = usuario.Estadousuario.Persona?.Nombre;
                 e.FormattingApplied = true;
             }
         }

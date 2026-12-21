@@ -121,10 +121,10 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0 && dgvMedicos.Rows[e.RowIndex].DataBoundItem is Medico medico)
             {
-                lblNombreCompletar.Text = medico.Usuario != null ? $"{medico.Usuario.NombreCompleto}" : "-";
+                lblNombreCompletar.Text = medico.Persona != null ? $"{medico.Persona.NombreCompleto}" : "-";
                 lblMatriculaCompletar.Text = medico.Matricula == 0 ? "Sin registrar" : medico.Matricula.ToString();
-                lblTelefonoCompletar.Text = medico.Usuario != null ? medico.Usuario.Telefono.ToString() : "-";
-                lblEmailCompletar.Text = medico.Usuario?.Mail ?? "-";
+                lblTelefonoCompletar.Text = medico.Persona != null ? medico.Persona.Telefono.ToString() : "-";
+                lblEmailCompletar.Text = medico.Persona?.Mail ?? "-";
 
                 lstEspecialidades.DataSource = null;
                 lstEspecialidades.DisplayMember = "Nombre";
@@ -152,19 +152,19 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Usuario":
-                        e.Value = medico.Usuario?.NombreUsuario;
+                        e.Value = medico.Persona?.NombreUsuario;
                         e.FormattingApplied = true;
                         break;
                     case "Nombre":
-                        e.Value = medico.Usuario?.Nombre;
+                        e.Value = medico.Persona?.Nombre;
                         e.FormattingApplied = true;
                         break;
                     case "Apellido":
-                        e.Value = medico.Usuario?.Apellido;
+                        e.Value = medico.Persona?.Apellido;
                         e.FormattingApplied = true;
                         break;
                     case "Estado":
-                        e.Value = medico.Usuario?.EstadoUsuario?.Nombre;
+                        e.Value = medico.Persona?.EstadoUsuario?.Nombre;
                         e.FormattingApplied = true;
                         break;
                 }

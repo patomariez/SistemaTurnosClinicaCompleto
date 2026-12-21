@@ -33,9 +33,9 @@ namespace Modelo
         {
             return context.Turnos
                 .Include(t => t.Paciente)
-                    .ThenInclude(p => p.Usuario)
+                    .ThenInclude(p => p.Persona)
                 .Include(t => t.Medico)
-                    .ThenInclude(m => m.Usuario)
+                    .ThenInclude(m => m.Persona)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .ToList()
@@ -47,9 +47,9 @@ namespace Modelo
         {
             return context.Turnos
                 .Include(t => t.Paciente)
-                    .ThenInclude(p => p.Usuario)
+                    .ThenInclude(p => p.Persona)
                 .Include(t => t.Medico)
-                    .ThenInclude(m => m.Usuario)
+                    .ThenInclude(m => m.Persona)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .FirstOrDefault(t => t.TurnoId == id);
@@ -102,7 +102,7 @@ namespace Modelo
         {
             return context.Turnos
                 .Include(t => t.Paciente)
-                    .ThenInclude(p => p.Usuario)
+                    .ThenInclude(p => p.Persona)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .Include(t => t.Evolucion)
@@ -144,7 +144,7 @@ namespace Modelo
         {
             var query = context.Turnos
                 .Include(t => t.Medico)
-                    .ThenInclude(m => m.Usuario)
+                    .ThenInclude(m => m.Persona)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .Where(t => t.Fecha >= desde && t.Fecha <= hasta)
@@ -169,9 +169,9 @@ namespace Modelo
 
             return context.Turnos
                 .Include(t => t.Paciente)
-                    .ThenInclude(p => p.Usuario)
+                    .ThenInclude(p => p.Persona)
                 .Include(t => t.Medico)
-                    .ThenInclude(m => m.Usuario)
+                    .ThenInclude(m => m.Persona)
                 .Include(t => t.Especialidad)
                 .Where(t => t.EstadoTurnoId == 1 && t.Fecha >= ayer)
                 .ToList();
@@ -181,9 +181,9 @@ namespace Modelo
         {
             return context.Turnos
                 .Include(t => t.Paciente)
-                    .ThenInclude(p => p.Usuario)
+                    .ThenInclude(p => p.Persona)
                 .Include(t => t.Medico)
-                    .ThenInclude(m => m.Usuario)
+                    .ThenInclude(m => m.Persona)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .Where(t => t.PacienteId == idPaciente && t.EstadoTurnoId == 1)
@@ -197,7 +197,7 @@ namespace Modelo
 
             return context.Turnos
                 .Include(t => t.Medico)
-                    .ThenInclude(m => m.Usuario)
+                    .ThenInclude(m => m.Persona)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .Where(t => t.PacienteId == idPaciente && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2) && (t.Fecha >= hoy))
@@ -213,7 +213,7 @@ namespace Modelo
 
             return context.Turnos
                 .Include(t => t.Paciente)
-                    .ThenInclude(p => p.Usuario)
+                    .ThenInclude(p => p.Persona)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .Where(t => t.MedicoId == idMedico && t.EstadoTurnoId == 2 && (t.Fecha >= hoy))
@@ -249,8 +249,7 @@ namespace Modelo
 
         public bool PersonaTieneAlgunTurno(int personaId)
         {
-            return context.Turnos.Any(t => t.PacienteId == personaId || t.MedicoId == personaId);
+            return context.Turnos.Any(t => t.Paciente.PersonaId == personaId || t.Medico.PersonaId == personaId);
         }
-
     }
 }

@@ -73,11 +73,6 @@ namespace Modelo
             return context.Usuarios.Any(u => u.NombreUsuario.Trim().ToLower() == usuarioAValidar.NombreUsuario.Trim().ToLower() && u.UsuarioId != usuarioAValidar.UsuarioId);
         }
 
-        public bool MailRepetido(Usuario usuarioAValidar)
-        {
-            return context.Usuarios.Any(u => u.Mail.Trim().ToLower() == usuarioAValidar.Mail.Trim().ToLower() && u.UsuarioId != usuarioAValidar.UsuarioId);
-        }
-
         public bool GrupoTieneUsuarios(int idGrupo)
         {
             return context.Usuarios.Any(u => u.Grupos.Any(g => g.GrupoId == idGrupo));

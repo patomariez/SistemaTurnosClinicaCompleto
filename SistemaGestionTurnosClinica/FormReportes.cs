@@ -562,7 +562,7 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 cmbMedicoMed.DataSource = null;
-                var medicos = listaMedicos.Select(m => new { MedicoId = m.PersonaId, NombreCompleto = m.Usuario.NombreCompleto }).ToList();
+                var medicos = listaMedicos.Select(m => new { MedicoId = m.PersonaId, NombreCompleto = m.usuario.Persona?.NombreCompleto }).ToList();
                 medicos.Insert(0, new { MedicoId = 0, NombreCompleto = "Todos" });
                 cmbMedicoMed.DisplayMember = "NombreCompleto";
                 cmbMedicoMed.ValueMember = "MedicoId";

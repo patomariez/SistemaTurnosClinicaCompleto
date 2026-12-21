@@ -86,7 +86,7 @@ namespace SistemaGestionTurnosClinica
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
-                resultados = resultados.Where(m => m.Usuario != null && m.Usuario.Nombre.ToLower().Contains(filtroNombre));
+                resultados = resultados.Where(m => m.Usuario != null && m.usuario.Persona?.Nombre.ToLower().Contains(filtroNombre));
             }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
@@ -98,7 +98,7 @@ namespace SistemaGestionTurnosClinica
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
                 string filtroUsuario = txtUsuario.Text.Trim().ToLower();
-                resultados = resultados.Where(m => m.Usuario != null && m.Usuario.NombreUsuario.ToLower().Contains(filtroUsuario));
+                resultados = resultados.Where(m => m.Usuario != null && m.usuario.Persona?.NombreUsuario.ToLower().Contains(filtroUsuario));
             }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
@@ -198,12 +198,12 @@ namespace SistemaGestionTurnosClinica
             {
                 medicoSeleccionado = medico;
 
-                txtNombre.Text = medicoSeleccionado.Usuario.Nombre;
-                txtApellido.Text = medicoSeleccionado.Usuario.Apellido;
-                txtUsuario.Text = medicoSeleccionado.Usuario.NombreUsuario;
-                txtMail.Text = medicoSeleccionado.Usuario.Mail;
-                txtTelefono.Text = medicoSeleccionado.Usuario.Telefono.ToString();
-                lblUsuarioMedicoSeleccionado.Text = medicoSeleccionado.Usuario.NombreUsuario;
+                txtNombre.Text = medicoSeleccionado.Persona?.Nombre;
+                txtApellido.Text = medicoSeleccionado.Persona.Apellido;
+                txtUsuario.Text = medicoSeleccionado.Persona.Usuario.NombreUsuario;
+                txtMail.Text = medicoSeleccionado.Persona.Mail;
+                txtTelefono.Text = medicoSeleccionado.Persona.Telefono.ToString();
+                lblUsuarioMedicoSeleccionado.Text = medicoSeleccionado.Persona.Usuario.NombreUsuario;
 
                 if (medicoSeleccionado.Matricula != 0)
                 {
@@ -233,28 +233,28 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex < 0) return;
 
-            if (dgvMedicos.Rows[e.RowIndex].DataBoundItem is Medico medico && medico.Usuario != null)
+            if (dgvMedicos.Rows[e.RowIndex].DataBoundItem is Medico medico && medico.Persona != null)
             {
                 switch (dgvMedicos.Columns[e.ColumnIndex].Name)
                 {
                     case "Usuario":
-                        e.Value = medico.Usuario.NombreUsuario;
+                        e.Value = medico.Persona.Usuario?.NombreUsuario;
                         e.FormattingApplied = true;
                         break;
                     case "Nombre":
-                        e.Value = medico.Usuario.Nombre;
+                        e.Value = medico.Persona.Nombre;
                         e.FormattingApplied = true;
                         break;
                     case "Apellido":
-                        e.Value = medico.Usuario.Apellido;
+                        e.Value = medico.Persona.Apellido;
                         e.FormattingApplied = true;
                         break;
                     case "Telefono":
-                        e.Value = medico.Usuario.Telefono.ToString();
+                        e.Value = medico.Persona.Telefono.ToString();
                         e.FormattingApplied = true;
                         break;
                     case "Email":
-                        e.Value = medico.Usuario.Mail;
+                        e.Value = medico.Persona.Mail;
                         e.FormattingApplied = true;
                         break;
                 }

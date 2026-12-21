@@ -11,6 +11,7 @@ namespace Modelo
     {
         private string conexion = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=ClinicaTurnosDB;Integrated Security=True;Persist Security Info=False;Pooling=False;Encrypt=False;";
 
+        // Seguridad
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<Modulo> Modulos { get; set; }
         public DbSet<Grupo> Grupos { get; set; }
@@ -19,19 +20,31 @@ namespace Modelo
         public DbSet<EstadoGrupo> Estados_Grupo { get; set; }
         public DbSet<EstadoEspecialidad> Estados_Especialidad { get; set; }
         public DbSet<Accion> Acciones { get; set; }
+
+        // Personas
         public DbSet<Persona> Personas { get; set; }
         public DbSet<Medico> Medicos { get; set; }
+        public DbSet<EstadoMedico> Estados_Medico { get; set; }
         public DbSet<Paciente> Pacientes { get; set; }
+        public DbSet<EstadoPaciente> Estados_Paciente { get; set; }
+
+        // Parámetros
         public DbSet<Empresa> Empresas { get; set; }
         public DbSet<Plan> Planes { get; set; }
         public DbSet<Especialidad> Especialidades { get; set; }
         public DbSet<TipoSangre> Tipos_Sangre { get; set; }
+        public DbSet<ConfiguracionClinica> Configuraciones_Clinica { get; set; }
+
+
+        // Core
         public DbSet<Turno> Turnos { get; set; }
         public DbSet<EstadoTurno> Estados_Turno { get; set; }
         public DbSet<HorarioAtencion> Horarios_Atencion { get; set; }
         public DbSet<Evolucion> Evoluciones { get; set; }
         public DbSet<Receta> Recetas { get; set; }
         public DbSet<Certificado> Certificados { get; set; }
+
+        // Auditoria
         public DbSet<BitacoraSesion> Bitacoras_Sesiones { get; set; }
         public DbSet<AuditoriaTurno> Auditorias_Turnos { get; set; }
         public DbSet<TipoMovimiento> Tipos_Movimiento { get; set; }
@@ -69,7 +82,7 @@ namespace Modelo
                 .WithMany()
                 .UsingEntity<Dictionary<string, object>>("MEDICOS_ESPECIALIDADES",
                     j => j.HasOne<Especialidad>().WithMany().HasForeignKey("EspecialidadId"), 
-                    j => j.HasOne<Medico>().WithMany().HasForeignKey("PersonaId")              
+                    j => j.HasOne<Medico>().WithMany().HasForeignKey("MedicoId")              
                 );
 
             modelBuilder.Entity<Grupo>()
@@ -80,12 +93,55 @@ namespace Modelo
                     j => j.HasOne<Grupo>().WithMany().HasForeignKey("GrupoPadreId")  
                 );
 
-            // Table Per Hierarchy
+            // Composición Persona <-> Paciente/Medico
 
-            modelBuilder.Entity<Persona>()
-                .HasDiscriminator<string>("TipoPersona")
-                .HasValue<Medico>("Medico")
-                .HasValue<Paciente>("Paciente");
+            modelBuilder.Entity<Persona>(entity =>
+            {
+                entity.HasIndex(p => p.Dni).IsUnique();
+                entity.HasIndex(p => p.UsuarioId).IsUnique().HasFilter("[UsuarioId] IS NOT NULL");
+
+                // Unidireccional: Persona conoce a Usuario, Usuario no conoce a Persona
+                entity.HasOne(p => p.Usuario)
+                    .WithOne()
+                    .HasForeignKey<Persona>(p => p.UsuarioId)
+                    .IsRequired(false)
+                    .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<Paciente>(entity =>
+            {
+                entity.HasIndex(p => p.PersonaId).IsUnique();
+
+                // Bidireccional dentro de Entidades.Personas
+                entity.HasOne(p => p.Persona)
+                    .WithOne(per => per.Paciente)
+                    .HasForeignKey<Paciente>(p => p.PersonaId)
+                    .IsRequired(true)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(p => p.EstadoPaciente)
+                    .WithMany()
+                    .HasForeignKey(p => p.EstadoPacienteId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            modelBuilder.Entity<Medico>(entity =>
+            {
+                entity.HasIndex(m => m.PersonaId).IsUnique();
+                entity.HasIndex(m => m.Matricula).IsUnique();
+
+                // Bidireccional dentro de Entidades.Personas
+                entity.HasOne(m => m.Persona)
+                    .WithOne(per => per.Medico)
+                    .HasForeignKey<Medico>(m => m.PersonaId)
+                    .IsRequired(true)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(m => m.EstadoMedico)
+                    .WithMany()
+                    .HasForeignKey(m => m.EstadoMedicoId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
 
             // Datos iniciales
 
@@ -131,18 +187,44 @@ namespace Modelo
                 new Grupo { GrupoId = 3, Nombre = "Paciente", Descripcion = "Perfil de autogestión de turnos", EstadoGrupoId = 1 }
             );
 
+            modelBuilder.Entity<ConfiguracionClinica>().HasData(
+                new ConfiguracionClinica
+                {
+                    ConfiguracionClinicaId = 1,
+                    NombreClinica = "DocTurno Clínica Central",
+                    DireccionClinica = "Av. Pellegrini 1620",
+                    TelefonoClinica = "0341-4445555",
+                    HorasAnticipacionConfirmacion = 24,
+                    HorasAnticipacionRecordatorio = 48,
+                    CancelarNoConfirmadosAutomaticamente = false,
+                    DuracionTurnoPorDefectoMinutos = 15,
+                    DiasHorizonteReserva = 90,
+                    MinutosToleranciaAusencia = 15,
+                    IntervaloTimerMinutos = 5
+                }
+            );
+
             // La contraseña es: "Admin123$".
             modelBuilder.Entity<Usuario>().HasData(
                 new Usuario
                 {
                     UsuarioId = 1,
-                    Nombre = "Admin",
-                    Apellido = "General",
                     NombreUsuario = "admin",
-                    Mail = "docturno562@gmail.com",
-                    Telefono = 11223344,
                     EstadoUsuarioId = 1,
                     Contraseña = "$2a$11$fw9DlixrUcMSroIRNPstnOAZAFr1gdH2EVzf0C5Qao/E3O1IG0DHa"
+                }
+            );
+
+            modelBuilder.Entity<Persona>().HasData(
+                new Persona
+                {
+                    PersonaId = 1,
+                    Dni = 11111111,
+                    Nombre = "Admin",
+                    Apellido = "General",
+                    Telefono = 11223344,
+                    Mail = "docturno562@gmail.com",
+                    UsuarioId = 1
                 }
             );
 
@@ -224,14 +306,6 @@ namespace Modelo
                 .WithMany()
                 .HasForeignKey(b => b.TipoMovimientoId)
                 .OnDelete(DeleteBehavior.Restrict);
-
-            modelBuilder.Entity<TipoMovimiento>().HasData(
-                new TipoMovimiento { TipoMovimientoId = 1, Nombre = "ALTA" },
-                new TipoMovimiento { TipoMovimientoId = 2, Nombre = "BAJA" },
-                new TipoMovimiento { TipoMovimientoId = 3, Nombre = "MODIFICACION" },
-                new TipoMovimiento { TipoMovimientoId = 4, Nombre = "LOGIN" },
-                new TipoMovimiento { TipoMovimientoId = 5, Nombre = "LOGOUT" }
-            );
 
             base.OnModelCreating(modelBuilder);
         }

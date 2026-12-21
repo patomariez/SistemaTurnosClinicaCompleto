@@ -1,4 +1,5 @@
-﻿using Entidades.Seguridad;
+﻿using Entidades.Personas;
+using Entidades.Seguridad;
 using Entidades.Servicios;
 using Modelo;
 using System.Net;
@@ -26,19 +27,16 @@ namespace Controladora
             }
         }
 
-        public async Task AgregarUsuario(string usuario, string nombre, string apellido, string mail, long telefono)
+        public async Task AgregarUsuario(string usuario, int dni, string nombre, string apellido, string mail, long telefono)
         {
             using (var context = new Context())
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
+                var repositorioPersonas = new RepositorioPersonas(context);
 
                 string claveAleatoria = autenticador.GenerarContraseñaTemporal();
 
                 Usuario usuarioNuevo = new Usuario();
-                usuarioNuevo.Nombre = nombre;
-                usuarioNuevo.Apellido = apellido;
-                usuarioNuevo.Mail = mail;
-                usuarioNuevo.Telefono = telefono;
                 usuarioNuevo.NombreUsuario = usuario;
                 usuarioNuevo.EstadoUsuarioId = 1;
                 usuarioNuevo.Contraseña = autenticador.HashContraseña(claveAleatoria);
@@ -49,24 +47,50 @@ namespace Controladora
                     throw new Exception("Ya existe un usuario registrado con ese nombre de usuario");
                 }
 
-                bool mailRepetido = repositorioUsuarios.MailRepetido(usuarioNuevo);
+                var personaExistente = repositorioPersonas.BuscarPersonaPorDni(dni);
+
+                if (personaExistente != null && personaExistente.UsuarioId != null)
+                {
+                    throw new Exception($"Ya existe un usuario asociado al DNI {dni}");
+                }
+
+                Persona personaAValidar = personaExistente ?? new Persona();
+                personaAValidar.Dni = dni;
+                personaAValidar.Nombre = nombre.Trim();
+                personaAValidar.Apellido = apellido.Trim();
+                personaAValidar.Mail = mail.Trim();
+                personaAValidar.Telefono = telefono;
+
+                bool mailRepetido = repositorioPersonas.MailRepetido(personaAValidar);
                 if (mailRepetido)
                 {
-                    throw new Exception("Ya existe un usuario registrado con ese correo electrónico");
+                    throw new Exception("Ya existe otra persona registrada con ese correo electrónico");
                 }
 
                 repositorioUsuarios.Agregar(usuarioNuevo);
 
-                await servicioMail.EnviarClavePorEmail(mail, claveAleatoria);
+                personaAValidar.UsuarioId = usuarioNuevo.UsuarioId;
+
+                if (personaExistente == null)
+                {
+                    repositorioPersonas.Agregar(personaAValidar);
+                }
+                else
+                {
+                    repositorioPersonas.Modificar(personaAValidar);
+                }
+
+                await servicioMail.EnviarClavePorEmail(mail.Trim(), claveAleatoria);
             }
 
         }
 
-        public void ModificarUsuario(int usuarioId, string usuario, string nombre, string apellido, string mail, long telefono, int idEstado)
+        public void ModificarUsuario(int usuarioId, string usuario, int dni, string nombre, string apellido, string mail, long telefono, int idEstado)
         {
             using (var context = new Context())
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
+                var repositorioPersonas = new RepositorioPersonas(context);
 
                 var usuarioExistente = repositorioUsuarios.BuscarUsuarioPorId(usuarioId);
 
@@ -81,44 +105,80 @@ namespace Controladora
                     var repositorioPacientes = new RepositorioPacientes(context);
                     var repositorioTurnos = new RepositorioTurnos(context);
 
-                    if (idEstado == 2 && Sesion.Instancia.UsuarioLogueado != null && Sesion.Instancia.UsuarioLogueado.UsuarioId == usuarioId)
+                    if (Sesion.Instancia.UsuarioLogueado != null && Sesion.Instancia.UsuarioLogueado.UsuarioId == usuarioId)
                     {
                         throw new Exception("No puede pasar su propio usuario a estado Inactivo mientras tiene la sesión activa");
                     }
 
                     var medico = repositorioMedicos.BuscarMedicoPorIdUsuario(usuarioId);
 
-                    if (medico != null && repositorioTurnos.MedicoTieneTurnosActivos(medico.PersonaId))
+                    if (medico != null && repositorioTurnos.MedicoTieneTurnosActivos(medico.MedicoId))
                     {
                         throw new Exception("No se puede pasar el usuario a Inactivo porque el médico tiene turnos pendientes o confirmados en su agenda");
                     }
 
                     var paciente = repositorioPacientes.BuscarPacientePorIdUsuario(usuarioId);
 
-                    if (paciente != null && repositorioTurnos.PacienteTieneTurnosActivos(paciente.PersonaId))
+                    if (paciente != null && repositorioTurnos.PacienteTieneTurnosActivos(paciente.PacienteId))
                     {
                         throw new Exception("No se puede pasar el usuario a Inactivo porque el paciente tiene turnos pendientes o confirmados");
                     }
                 }
 
-                usuarioExistente.Nombre = nombre;
-                usuarioExistente.Apellido = apellido;
                 usuarioExistente.NombreUsuario = usuario;
-                usuarioExistente.Mail = mail;
-                usuarioExistente.Telefono = telefono;
                 usuarioExistente.EstadoUsuarioId = idEstado;
 
                 bool usuarioRepetido = repositorioUsuarios.NombreUsuarioRepetido(usuarioExistente);
-
                 if (usuarioRepetido)
                 {
                     throw new Exception("Ya existe un usuario registrado con ese nombre de usuario");
                 }
 
-                bool mailRepetido = repositorioUsuarios.MailRepetido(usuarioExistente);
-                if (mailRepetido)
+                var personaExistente = repositorioPersonas.BuscarPersonaPorUsuarioId(usuarioId);
+
+                if (personaExistente != null)
                 {
-                    throw new Exception("Ya existe un usuario registrado con ese correo electrónico");
+                    personaExistente.Dni = dni;
+                    personaExistente.Nombre = nombre.Trim();
+                    personaExistente.Apellido = apellido.Trim();
+                    personaExistente.Mail = mail.Trim();
+                    personaExistente.Telefono = telefono;
+
+                    if (repositorioPersonas.DniRepetido(personaExistente))
+                    {
+                        throw new Exception($"Ya existe otra persona registrada con el DNI {dni}");
+                    }
+
+                    if (repositorioPersonas.MailRepetido(personaExistente))
+                    {
+                        throw new Exception("Ya existe otra persona registrada con ese correo electrónico");
+                    }
+
+                    repositorioPersonas.Modificar(personaExistente);
+                }
+                else
+                {
+                    Persona personaNueva = new Persona
+                    {
+                        Dni = dni,
+                        Nombre = nombre.Trim(),
+                        Apellido = apellido.Trim(),
+                        Mail = mail.Trim(),
+                        Telefono = telefono,
+                        UsuarioId = usuarioId
+                    };
+
+                    if (repositorioPersonas.DniRepetido(personaNueva))
+                    {
+                        throw new Exception($"Ya existe otra persona registrada con el DNI {dni}");
+                    }
+
+                    if (repositorioPersonas.MailRepetido(personaNueva))
+                    {
+                        throw new Exception("Ya existe otra persona registrada con ese correo electrónico");
+                    }
+
+                    repositorioPersonas.Agregar(personaNueva);
                 }
 
                 repositorioUsuarios.Modificar(usuarioExistente);
@@ -130,6 +190,7 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
+                var repositorioPersonas = new RepositorioPersonas(context);
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
                 var repositorioBitacoras = new RepositorioBitacoras(context);
@@ -157,7 +218,7 @@ namespace Controladora
                         throw new Exception("No se puede eliminar físicamente el usuario porque el médico tiene turnos registrados en el sistema. Cambie su estado a Inactivo");
                     }
 
-                    if (repositorioHorarios.MedicoTieneHorarios(medico.PersonaId))
+                    if (repositorioHorarios.MedicoTieneHorarios(medico.MedicoId))
                     {
                         throw new Exception("No se puede eliminar el usuario porque el médico tiene horarios de atención configurados. Elimine los horarios primero o pase el usuario a Inactivo");
                     }
@@ -182,6 +243,12 @@ namespace Controladora
                 if (paciente != null)
                 {
                     repositorioPacientes.Eliminar(paciente);
+                }
+
+                var persona = repositorioPersonas.BuscarPersonaPorUsuarioId(idUsuario);
+                if (persona != null)
+                {
+                    repositorioPersonas.Eliminar(persona);
                 }
 
                 repositorioUsuarios.Eliminar(usuario);
@@ -215,13 +282,13 @@ namespace Controladora
                 var repositorioTurnos = new RepositorioTurnos(context);
 
                 var medico = repositorioMedicos.BuscarMedicoPorIdUsuario(idUsuario);
-                if (medico != null && repositorioTurnos.MedicoTieneTurnosActivos(medico.PersonaId))
+                if (medico != null && repositorioTurnos.MedicoTieneTurnosActivos(medico.MedicoId))
                 {
                     return true;
                 }
 
                 var paciente = repositorioPacientes.BuscarPacientePorIdUsuario(idUsuario);
-                if (paciente != null && repositorioTurnos.PacienteTieneTurnosActivos(paciente.PersonaId))
+                if (paciente != null && repositorioTurnos.PacienteTieneTurnosActivos(paciente.PacienteId))
                 {
                     return true;
                 }
@@ -414,9 +481,18 @@ namespace Controladora
             using (var context = new Context())
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
+                var repositorioPersonas = new RepositorioPersonas(context);
+
                 var usuario = repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
 
-                if (usuario == null || !usuario.Mail.Equals(mailUsuario, StringComparison.OrdinalIgnoreCase))
+                if (usuario == null)
+                {
+                    throw new Exception("Los datos ingresados no coinciden con los registros");
+                }
+
+                var persona = repositorioPersonas.BuscarPersonaPorUsuarioId(usuario.UsuarioId);
+
+                if (persona == null || string.IsNullOrWhiteSpace(persona.Mail) || !persona.Mail.Equals(mailUsuario.Trim(), StringComparison.OrdinalIgnoreCase))
                 {
                     throw new Exception("Los datos ingresados no coinciden con los registros");
                 }
@@ -430,7 +506,7 @@ namespace Controladora
                 usuario.Contraseña = BCrypt.Net.BCrypt.HashPassword(nuevaContraseña);
 
                 repositorioUsuarios.Modificar(usuario);
-                await servicioMail.EnviarEmailRecuperacion(usuario.Mail, nuevaContraseña);
+                await servicioMail.EnviarEmailRecuperacion(persona.Mail, nuevaContraseña);
             }
         }
 

@@ -51,19 +51,19 @@ namespace SistemaGestionTurnosClinica
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Nombre",
+                Name = "Nombre",
                 HeaderText = "Nombre"
             });
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Apellido",
+                Name = "Apellido",
                 HeaderText = "Apellido"
             });
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "EstadoUsuario",
+                Name = "EstadoUsuario",
                 HeaderText = "Estado"
             });
 
@@ -119,12 +119,13 @@ namespace SistemaGestionTurnosClinica
 
                     int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
                     string usuario = txtUsuario.Text;
+                    int dni = txtDni.Text;
                     string nombre = txtNombre.Text;
                     string apellido = txtApellido.Text;
                     string mail = txtMail.Text;
                     long telefono = long.Parse(txtTelefono.Text);
 
-                    ControladoraUsuarios.Instancia.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, nombre, apellido, mail, telefono, idEstado);
+                    ControladoraUsuarios.Instancia.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, dni, nombre, apellido, mail, telefono, idEstado);
                     MessageBox.Show("Usuario modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtUsuario.Clear();
@@ -172,6 +173,7 @@ namespace SistemaGestionTurnosClinica
             txtMail.Clear();
             txtTelefono.Clear();
             txtUsuario.Clear();
+            txtDni.Clear();
             cmbEstado.SelectedIndex = -1;
 
             usuarioSeleccionado = null;
@@ -226,10 +228,23 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex < 0) return;
 
-            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario && dgvUsuarios.Columns[e.ColumnIndex].Name == "Estado")
+            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario)
             {
-                e.Value = usuario.EstadoUsuario.Nombre;
-                e.FormattingApplied = true;
+                switch (dgvUsuarios.Columns[e.ColumnIndex].Name)
+                {
+                    case "Nombre":
+                        e.Value = usuario.Persona?.Nombre ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                    case "Apellido":
+                        e.Value = usuario.Persona?.Apellido ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                    case "Estado":
+                        e.Value = usuario.EstadoUsuario?.Nombre ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                }
             }
         }
     }

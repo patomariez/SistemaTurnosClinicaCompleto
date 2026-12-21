@@ -39,7 +39,7 @@ namespace Modelo
         {
             return context.Horarios_Atencion
                 .Include(h => h.Medico)
-                    .ThenInclude(m => m.Usuario)
+                    .ThenInclude(m => m.Persona)
                 .ToList()
                 .AsReadOnly();
         }
@@ -48,8 +48,8 @@ namespace Modelo
         {
             return context.Horarios_Atencion
                 .Include(h => h.Medico)
-                    .ThenInclude(m => m.Usuario)
-                .Where(h => h.Medico.UsuarioId == idUsuarioMedico)
+                    .ThenInclude(m => m.Persona)
+                .Where(h => h.Medico.Persona.UsuarioId == idUsuarioMedico)
                 .ToList()
                 .AsReadOnly();
         }

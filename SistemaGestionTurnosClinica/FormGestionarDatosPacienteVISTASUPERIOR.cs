@@ -102,31 +102,31 @@ namespace SistemaGestionTurnosClinica
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Nombre.ToLower().Contains(filtroNombre));
+                resultados = resultados.Where(p => p.Persona != null && p.Persona.Nombre.ToLower().Contains(filtroNombre));
             }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
             {
                 string filtroApellido = txtApellido.Text.Trim().ToLower();
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Apellido.ToLower().Contains(filtroApellido));
+                resultados = resultados.Where(p => p.Persona != null && p.Persona.Apellido.ToLower().Contains(filtroApellido));
             }
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
                 string filtroUsuario = txtUsuario.Text.Trim().ToLower();
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.NombreUsuario.ToLower().Contains(filtroUsuario));
+                resultados = resultados.Where(p => p.Persona?.Usuario != null && p.Persona.Usuario.NombreUsuario.ToLower().Contains(filtroUsuario));
             }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
             {
                 string filtroMail = txtMail.Text.Trim().ToLower();
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Mail.ToLower().Contains(filtroMail));
+                resultados = resultados.Where(p => !string.IsNullOrWhiteSpace(p.Persona?.Mail) && p.Persona.Mail.ToLower().Contains(filtroMail));
             }
 
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
             {
                 string filtroTelefono = txtTelefono.Text.Trim();
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Telefono.ToString().Contains(filtroTelefono));
+                resultados = resultados.Where(p => p.Persona?.Telefono != null && p.Persona.Telefono.ToString()!.Contains(filtroTelefono));
             }
 
             txtDni.Clear();
@@ -229,8 +229,6 @@ namespace SistemaGestionTurnosClinica
                     idPlan = Convert.ToInt32(cmbPlan.SelectedValue);
                 }
 
-                int idUsuarioPaciente = pacienteSeleccionado.UsuarioId;
-
                 int dni = int.Parse(txtDni.Text);
                 string direccion = txtDireccion.Text.Trim();
                 int idTipoSangre = Convert.ToInt32(cmbTipoSanguineo.SelectedValue);
@@ -252,7 +250,7 @@ namespace SistemaGestionTurnosClinica
                     historial = txtHistorial.Text.Trim();
                 }
 
-                ControladoraPacientes.Instancia.RegistrarDatos(idUsuarioPaciente, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial);
+                ControladoraPacientes.Instancia.RegistrarDatosPorPacienteId(pacienteSeleccionado.PacienteId, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial); 
                 MessageBox.Show("Datos clínicos modificados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();
@@ -271,45 +269,46 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvPacientes_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
+            if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente && paciente.Persona != null)
             {
                 pacienteSeleccionado = paciente;
 
-                txtNombre.Text = pacienteSeleccionado.Usuario.Nombre;
-                txtApellido.Text = pacienteSeleccionado.Usuario.Apellido;
-                txtUsuario.Text = pacienteSeleccionado.Usuario.NombreUsuario;
-                txtMail.Text = pacienteSeleccionado.Usuario.Mail;
-                txtTelefono.Text = pacienteSeleccionado.Usuario.Telefono.ToString();
-                lblUsuarioPaciente.Text = pacienteSeleccionado.Usuario.NombreUsuario;
+                txtNombre.Text = pacienteSeleccionado.Persona.Nombre;
+                txtApellido.Text = pacienteSeleccionado.Persona.Apellido;
+                txtUsuario.Text = pacienteSeleccionado.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
+                txtMail.Text = pacienteSeleccionado.Persona.Mail ?? "";
+                txtTelefono.Text = pacienteSeleccionado.Persona.Telefono.ToString() ?? "";
+                lblUsuarioPaciente.Text = pacienteSeleccionado.Persona.Usuario?.NombreUsuario ?? pacienteSeleccionado.Persona.NombreCompleto;
 
-                if (pacienteSeleccionado.DNI != 0)
+                txtDni.Text = pacienteSeleccionado.Persona.Dni != 0
+                    ? pacienteSeleccionado.Persona.Dni.ToString()
+                    : "";
+
+                dtpFechaNacimiento.Value = pacienteSeleccionado.FechaNacimiento.HasValue
+                    ? pacienteSeleccionado.FechaNacimiento.Value.ToDateTime(TimeOnly.MinValue)
+                    : DateTime.Today;
+
+                txtDireccion.Text = pacienteSeleccionado.Direccion ?? "";
+                txtHistorial.Text = pacienteSeleccionado.HistorialMedico ?? "";
+
+                if (pacienteSeleccionado.TipoSangreId.HasValue)
                 {
-                    txtDni.Text = pacienteSeleccionado.DNI.ToString();
-                    dtpFechaNacimiento.Value = pacienteSeleccionado.FechaNacimiento.ToDateTime(TimeOnly.MinValue);
-                    txtDireccion.Text = pacienteSeleccionado.Direccion;
-                    cmbTipoSanguineo.SelectedValue = pacienteSeleccionado.TipoSangreId;
-                    txtHistorial.Text = pacienteSeleccionado.HistorialMedico;
-
-                    if (pacienteSeleccionado.PlanObraSocial?.EmpresaId == null)
-                    {
-                        cmbEmpresa.SelectedValue = 0;
-                        cmbPlan.DataSource = null;
-                    }
-                    else
-                    {
-                        cmbEmpresa.SelectedValue = pacienteSeleccionado.PlanObraSocial.EmpresaId;
-                        cmbPlan.SelectedValue = pacienteSeleccionado.PlanObraSocialId;
-                    }
+                    cmbTipoSanguineo.SelectedValue = pacienteSeleccionado.TipoSangreId.Value;
                 }
                 else
                 {
-                    txtDni.Clear();
-                    dtpFechaNacimiento.Value = DateTime.Today;
-                    txtDireccion.Clear();
                     cmbTipoSanguineo.SelectedIndex = -1;
-                    txtHistorial.Clear();
-                    cmbEmpresa.SelectedIndex = -1;
+                }
+
+                if (pacienteSeleccionado.PlanObraSocial?.EmpresaId == null)
+                {
+                    cmbEmpresa.SelectedValue = 0;
                     cmbPlan.DataSource = null;
+                }
+                else
+                {
+                    cmbEmpresa.SelectedValue = pacienteSeleccionado.PlanObraSocial.EmpresaId;
+                    cmbPlan.SelectedValue = pacienteSeleccionado.PlanObraSocialId;
                 }
             }
         }
@@ -339,28 +338,28 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex < 0) return;
 
-            if (dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente && paciente.Usuario != null)
+            if (dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente && paciente.Persona != null)
             {
                 switch (dgvPacientes.Columns[e.ColumnIndex].Name)
                 {
                     case "Usuario":
-                        e.Value = paciente.Usuario.NombreUsuario;
+                        e.Value = paciente.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
                         e.FormattingApplied = true;
                         break;
                     case "Nombre":
-                        e.Value = paciente.Usuario.Nombre;
+                        e.Value = paciente.Persona.Nombre;
                         e.FormattingApplied = true;
                         break;
                     case "Apellido":
-                        e.Value = paciente.Usuario.Apellido;
+                        e.Value = paciente.Persona.Apellido;
                         e.FormattingApplied = true;
                         break;
                     case "Telefono":
-                        e.Value = paciente.Usuario.Telefono.ToString();
+                        e.Value = paciente.Persona.Telefono.ToString();
                         e.FormattingApplied = true;
                         break;
                     case "Email":
-                        e.Value = paciente.Usuario.Mail;
+                        e.Value = paciente.Persona.Mail;
                         e.FormattingApplied = true;
                         break;
                 }

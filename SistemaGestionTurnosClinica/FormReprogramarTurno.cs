@@ -31,7 +31,7 @@ namespace SistemaGestionTurnosClinica
             dtpFecha.MinDate = DateTime.Today;
 
             lblFechaHoraActual.Text = $"{turnoAReprogramar.Fecha:dd/MM/yyyy} — {turnoAReprogramar.Hora:HH:mm} hs";
-            lblProfesionalActual.Text = $"Dr/a. {turnoAReprogramar.Medico.Usuario.Apellido}, {turnoAReprogramar.Medico.Usuario.Nombre} - {turnoAReprogramar.Especialidad.Nombre}";
+            lblProfesionalActual.Text = $"Dr/a. {turnoAReprogramar.Medico.Persona.Apellido}, {turnoAReprogramar.Medico.Persona.Nombre} - {turnoAReprogramar.Especialidad.Nombre}";
 
             fechaSeleccionada = DateOnly.FromDateTime(dtpFecha.Value);
             CargarHoras(false);

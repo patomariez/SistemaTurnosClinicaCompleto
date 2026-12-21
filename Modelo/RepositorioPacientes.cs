@@ -40,32 +40,37 @@ namespace Modelo
         public Paciente BuscarPacientePorIdUsuario(int idUsuario)
         {
             return context.Pacientes
-                .Include(p => p.Usuario)
+                .Include(p => p.Persona)
+                    .ThenInclude(per => per.Usuario)
+                .Include(p => p.EstadoPaciente)
                 .Include(p => p.TipoSangre)
                 .Include(p => p.PlanObraSocial)
                     .ThenInclude(pl => pl.Empresa)
-                .FirstOrDefault(p => p.UsuarioId == idUsuario);
+                .FirstOrDefault(p => p.Persona.UsuarioId == idUsuario);
         }
 
         public Paciente BuscarPacientePorId(int idPaciente)
         {
             return context.Pacientes
-                .Include(p => p.Usuario)
+                .Include(p => p.Persona)
+                    .ThenInclude(per => per.Usuario)
+                .Include(p => p.EstadoPaciente)
                 .Include(p => p.TipoSangre)
                 .Include(p => p.PlanObraSocial)
                     .ThenInclude(pl => pl.Empresa)
-                .FirstOrDefault(p => p.PersonaId == idPaciente);
+                .FirstOrDefault(p => p.PacienteId == idPaciente);
         }
 
         public IReadOnlyCollection<Paciente> ListarPacientesConUsuarios()
         {
             return context.Pacientes
-                .Include(p => p.Usuario)
+                .Include(p => p.Persona)
+                    .ThenInclude(per => per.Usuario)
+                        .ThenInclude(u => u.EstadoUsuario)
+                .Include(p => p.EstadoPaciente)
                 .Include(p => p.TipoSangre)
                 .Include(p => p.PlanObraSocial)
                     .ThenInclude(plan => plan.Empresa)
-                .Include(p => p.Usuario)
-                    .ThenInclude(u => u.EstadoUsuario)
                 .ToList()
                 .AsReadOnly();
         }
@@ -73,20 +78,27 @@ namespace Modelo
         public IReadOnlyCollection<Paciente> ListarActivosConUsuario()
         {
             return context.Pacientes
-                  .Include(p => p.Usuario)
-                  .Include(p => p.TipoSangre)
-                  .Include(p => p.PlanObraSocial)
+                .Include(p => p.Persona)
+                    .ThenInclude(per => per.Usuario)
+                        .ThenInclude(u => u.EstadoUsuario)
+                .Include(p => p.EstadoPaciente)
+                .Include(p => p.TipoSangre)
+                .Include(p => p.PlanObraSocial)
                     .ThenInclude(plan => plan.Empresa)
-                  .Include(p => p.Usuario)
-                    .ThenInclude(u => u.EstadoUsuario)
-                  .Where(p => p.Usuario.EstadoUsuarioId == 1)
-                  .ToList()
-                  .AsReadOnly();
+                .Where(p => p.EstadoPacienteId == 1 && (p.Persona.Usuario == null || p.Persona.Usuario.EstadoUsuarioId == 1))                  
+                .ToList()
+                .AsReadOnly();
         }
 
         public bool DniEnUso(Paciente paciente)
         {
-            return context.Pacientes.Any(p => p.DNI == paciente.DNI && p.UsuarioId != paciente.UsuarioId);
+            if (paciente.Persona == null)
+            {
+                return false;
+            }
+
+            int personaIdActual = paciente.PersonaId != 0 ? paciente.PersonaId : paciente.Persona.PersonaId;
+            return context.Personas.Any(per => per.Dni == paciente.Persona.Dni && per.PersonaId != personaIdActual);
         }
 
         public bool PlanTienePacientes(int idPlan)

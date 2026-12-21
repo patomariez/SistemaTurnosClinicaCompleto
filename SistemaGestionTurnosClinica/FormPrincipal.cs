@@ -126,7 +126,23 @@ namespace SistemaGestionTurnosClinica
 
                 var medico = ControladoraMedicos.Instancia.BuscarMedicoPorIdUsuario(usuario.UsuarioId);
                 var paciente = ControladoraPacientes.Instancia.BuscarPacientePorIdUsuario(usuario.UsuarioId);
-                if (paciente != null)
+
+                if (usuario.TieneAcceso("FormPrincipal.VerResumenTurnos"))
+                {
+                    pnlProximoTurno.Visible = true;
+                    lblTitulo.Text = "RESUMEN OPERATIVO DE HOY";
+
+                    var resumen = ControladoraTurnos.Instancia.ObtenerResumenTurnosHoy();
+
+                    lblFechaHora.Text = $"{resumen.TotalActivos} {(resumen.TotalActivos == 1 ? "turno activo" : "turnos activos")} para hoy";
+                    lblMedicoEsp.Text = $"Confirmados: {resumen.Confirmados}  -  Pendientes de confirmación: {resumen.Pendientes}";
+
+                    lblEstado.Visible = true;
+                    lblEstado.Text = "CLÍNICA ACTIVA";
+                    lblEstado.BackColor = Color.FromArgb(219, 234, 254); // Azul suave
+                    lblEstado.ForeColor = Color.FromArgb(30, 64, 175);   // Azul oscuro
+                }
+                else if (paciente != null)
                 {
                     pnlProximoTurno.Visible = true;
                     lblTitulo.Text = "PRÓXIMO TURNO AGENDADO";
@@ -183,21 +199,6 @@ namespace SistemaGestionTurnosClinica
                         lblMedicoEsp.Text = "Podés consultar tu agenda completa desde 'Agenda Médica'";
                         lblEstado.Visible = false;
                     }
-                }
-                else if (usuario.TieneAcceso("FormPrincipal.VerResumenTurnos"))
-                {
-                    pnlProximoTurno.Visible = true;
-                    lblTitulo.Text = "RESUMEN OPERATIVO DE HOY";
-
-                    var resumen = ControladoraTurnos.Instancia.ObtenerResumenTurnosHoy();
-
-                    lblFechaHora.Text = $"{resumen.TotalActivos} {(resumen.TotalActivos == 1 ? "turno activo" : "turnos activos")} para hoy";
-                    lblMedicoEsp.Text = $"Confirmados: {resumen.Confirmados}  -  Pendientes de confirmación: {resumen.Pendientes}";
-
-                    lblEstado.Visible = true;
-                    lblEstado.Text = "CLÍNICA ACTIVA";
-                    lblEstado.BackColor = Color.FromArgb(219, 234, 254); // Azul suave
-                    lblEstado.ForeColor = Color.FromArgb(30, 64, 175);   // Azul oscuro
                 }
                 else
                 {

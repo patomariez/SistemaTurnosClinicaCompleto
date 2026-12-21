@@ -20,19 +20,46 @@ namespace Entidades.Core
 
         public override void Cancelar()
         {
-            throw new Exception("No se puede cancelar un turno confirmado");
+            turnoContexto.EstadoTurnoId = 5;
+            turnoContexto.CambiarEstado(new TurnoCancelado(turnoContexto));
         }
 
-        public override void Atender()
+        public override void IniciarAtencion()
         {
-            turnoContexto.EstadoTurnoId = 3;
-            turnoContexto.CambiarEstado(new TurnoAtendido(turnoContexto));
+            throw new Exception("El paciente debe realizar el check-in en recepción antes de iniciar la atención");
         }
 
         public override void MarcarAusente()
         {
             turnoContexto.EstadoTurnoId = 4;
             turnoContexto.CambiarEstado(new TurnoAusente(turnoContexto));
+        }
+
+        public override void RegistrarCheckIn()
+        {
+            turnoContexto.EstadoTurnoId = 6;
+            turnoContexto.CambiarEstado(new TurnoEnRecepcion(turnoContexto));
+        }
+
+        public override void FinalizarAtencion()
+        {
+            throw new Exception("No se puede finalizar una atención que aún no fue iniciada");
+        }
+
+        public override void CancelarAtencion()
+        {
+            throw new Exception("El turno no se encuentra en atención");
+        }
+
+        public override void CancelarPorProfesional()
+        {
+            turnoContexto.EstadoTurnoId = 9;
+            turnoContexto.CambiarEstado(new TurnoCanceladoPorProfesional(turnoContexto));
+        }
+
+        public override void MarcarRetiradoSinAtencion()
+        {
+            throw new Exception("El paciente no registró check-in en recepción. Corresponde marcarlo como Ausente");
         }
     }
 }

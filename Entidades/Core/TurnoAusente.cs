@@ -23,14 +23,39 @@ namespace Entidades.Core
             throw new Exception("No podés cancelar un turno que ya fue atendido");
         }
 
-        public override void Atender()
+        public override void FinalizarAtencion()
         {
             throw new Exception("El turno ya finalizó");
         }
 
         public override void MarcarAusente()
         {
-            throw new Exception("El turno ya está finalizado");
+            throw new Exception("El turno ya finalizó");
+        }
+
+        public override void RegistrarCheckIn()
+        {
+            throw new Exception("El turno ya finalizó");
+        }
+
+        public override void IniciarAtencion()
+        {
+            throw new Exception("El turno ya finalizó");
+        }
+
+        public override void CancelarPorProfesional()
+        {
+            throw new Exception("No se puede cancelar un turno que ya finalizó");
+        }
+
+        public override void CancelarAtencion()
+        {
+            throw new Exception("No se puede cancelar un turno que ya finalizó");
+        }
+
+        public override void MarcarRetiradoSinAtencion()
+        {
+            throw new Exception("El turno ya finalizó");
         }
     }
 }

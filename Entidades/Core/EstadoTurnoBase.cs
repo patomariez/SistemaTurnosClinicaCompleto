@@ -22,7 +22,12 @@ namespace Entidades.Core
 
         public abstract void Confirmar();
         public abstract void Cancelar();
-        public abstract void Atender();
+        public abstract void CancelarAtencion();
+        public abstract void CancelarPorProfesional();
+        public abstract void IniciarAtencion();
+        public abstract void FinalizarAtencion();
+        public abstract void RegistrarCheckIn();
         public abstract void MarcarAusente();
+        public abstract void MarcarRetiradoSinAtencion();
     }
 }

@@ -117,7 +117,7 @@
             cmbModulo.FormattingEnabled = true;
             cmbModulo.Location = new Point(614, 18);
             cmbModulo.Name = "cmbModulo";
-            cmbModulo.Size = new Size(151, 28);
+            cmbModulo.Size = new Size(194, 28);
             cmbModulo.TabIndex = 40;
             cmbModulo.SelectedIndexChanged += cmbModulo_SelectedIndexChanged;
             // 
@@ -127,7 +127,7 @@
             cmbFormulario.FormattingEnabled = true;
             cmbFormulario.Location = new Point(614, 65);
             cmbFormulario.Name = "cmbFormulario";
-            cmbFormulario.Size = new Size(151, 28);
+            cmbFormulario.Size = new Size(194, 28);
             cmbFormulario.TabIndex = 39;
             // 
             // txtDescripcion

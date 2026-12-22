@@ -94,8 +94,8 @@ namespace SistemaGestionTurnosClinica
             cmbPaciente.ValueMember = "PacienteId";
             cmbPaciente.DataSource = ControladoraPacientes.Instancia.ListarPacientesConUsuario().Select(p => new
             {
-                PacienteId = p.PersonaId,
-                NombreCompleto = p.usuario.Persona?.NombreCompleto
+                PacienteId = p.PacienteId,
+                NombreCompleto = p.Persona?.NombreCompleto
             }).ToList();
             cmbPaciente.SelectedIndex = -1;
 
@@ -110,8 +110,8 @@ namespace SistemaGestionTurnosClinica
             cmbMedico.ValueMember = "MedicoId";
             cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
             {
-                MedicoId = m.PersonaId,
-                NombreCompleto = m.usuario.Persona?.NombreCompleto
+                MedicoId = m.MedicoId,
+                NombreCompleto = m.Persona?.NombreCompleto
             }).ToList();
             cmbMedico.SelectedIndex = -1;
         }
@@ -170,8 +170,8 @@ namespace SistemaGestionTurnosClinica
                 cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosPorEspecialidad(idEspecialidad).Select(m => new
                 {
-                    MedicoId = m.PersonaId,
-                    NombreCompleto = m.usuario.Persona?.NombreCompleto
+                    MedicoId = m.MedicoId,
+                    NombreCompleto = m.Persona?.NombreCompleto
                 }).ToList();
                 cmbMedico.SelectedIndex = -1;
             }
@@ -182,8 +182,8 @@ namespace SistemaGestionTurnosClinica
                 cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosConUsuario().Select(m => new
                 {
-                    MedicoId = m.PersonaId,
-                    NombreCompleto = m.usuario.Persona?.NombreCompleto
+                    MedicoId = m.MedicoId,
+                    NombreCompleto = m.Persona?.NombreCompleto
                 }).ToList();
                 cmbMedico.SelectedIndex = -1;
             }
@@ -211,11 +211,11 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Paciente":
-                        e.Value = turno.Paciente?.Usuario?.NombreCompleto;
+                        e.Value = turno.Paciente?.Persona?.NombreCompleto;
                         e.FormattingApplied = true;
                         break;
                     case "Medico":
-                        e.Value = turno.Medico?.Usuario?.NombreCompleto;
+                        e.Value = turno.Medico?.Persona?.NombreCompleto;
                         e.FormattingApplied = true;
                         break;
                     case "Especialidad":
@@ -253,8 +253,8 @@ namespace SistemaGestionTurnosClinica
             {
                 "Fecha" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Fecha).ThenBy(t => t.Hora).ToList() : turnosFiltrados.OrderByDescending(t => t.Fecha).ThenByDescending(t => t.Hora).ToList(),
                 "Hora" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Hora).ToList() : turnosFiltrados.OrderByDescending(t => t.Hora).ToList(),
-                "Paciente" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Paciente?.Usuario?.NombreCompleto).ToList() : turnosFiltrados.OrderByDescending(t => t.Paciente?.Usuario?.NombreCompleto).ToList(),
-                "Medico" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Medico?.Usuario?.NombreCompleto).ToList() : turnosFiltrados.OrderByDescending(t => t.Medico?.Usuario?.NombreCompleto).ToList(),
+                "Paciente" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Paciente?.Persona?.NombreCompleto).ToList() : turnosFiltrados.OrderByDescending(t => t.Paciente?.Persona?.NombreCompleto).ToList(),
+                "Medico" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Medico?.Persona?.NombreCompleto).ToList() : turnosFiltrados.OrderByDescending(t => t.Medico?.Persona?.NombreCompleto).ToList(),
                 "Especialidad" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.Especialidad?.Nombre).ToList() : turnosFiltrados.OrderByDescending(t => t.Especialidad?.Nombre).ToList(),
                 "EstadoTurno" => ordenAscendente ? turnosFiltrados.OrderBy(t => t.EstadoTurno?.Nombre).ToList() : turnosFiltrados.OrderByDescending(t => t.EstadoTurno?.Nombre).ToList(),
                 _ => turnosFiltrados

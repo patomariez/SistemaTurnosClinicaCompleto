@@ -168,6 +168,14 @@ namespace Modelo
                 new EstadoTurno { EstadoTurnoId = 5, Nombre = "Cancelado" }
             );
 
+            modelBuilder.Entity<TipoMovimiento>().HasData(
+                new TipoMovimiento { TipoMovimientoId = 1, Nombre = "ALTA" },
+                new TipoMovimiento { TipoMovimientoId = 2, Nombre = "BAJA" },
+                new TipoMovimiento { TipoMovimientoId = 3, Nombre = "MODIFICACION" },
+                new TipoMovimiento { TipoMovimientoId = 4, Nombre = "LOGIN" },
+                new TipoMovimiento { TipoMovimientoId = 5, Nombre = "LOGOUT" }
+            );
+
             modelBuilder.Entity<Modulo>().HasData(
                 new Modulo { ModuloId = 1, Nombre = "Seguridad" }
             );

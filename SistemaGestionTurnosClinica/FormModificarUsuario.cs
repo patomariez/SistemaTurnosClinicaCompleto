@@ -32,9 +32,9 @@ namespace SistemaGestionTurnosClinica
         private void CargarCombobox()
         {
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoUsuarioId";
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.SelectedIndex = -1;
         }
 
@@ -45,6 +45,7 @@ namespace SistemaGestionTurnosClinica
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Usuario",
                 DataPropertyName = "NombreUsuario",
                 HeaderText = "Usuario"
             });
@@ -63,7 +64,7 @@ namespace SistemaGestionTurnosClinica
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                Name = "EstadoUsuario",
+                Name = "Estado",
                 HeaderText = "Estado"
             });
 
@@ -80,64 +81,77 @@ namespace SistemaGestionTurnosClinica
                     MessageBox.Show("Recuerde seleccionar un usuario para modificar", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                else
+
+                if (string.IsNullOrWhiteSpace(txtDni.Text) || !Regex.IsMatch(txtDni.Text.Trim(), @"^\d{7,8}$"))
                 {
-                    if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
-                    {
-                        MessageBox.Show("El nombre es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtNombre.Focus();
-                        return;
-                    }
-
-                    if (string.IsNullOrWhiteSpace(txtApellido.Text) || !Regex.IsMatch(txtApellido.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
-                    {
-                        MessageBox.Show("El apellido es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtApellido.Focus();
-                        return;
-                    }
-
-                    if (string.IsNullOrWhiteSpace(txtUsuario.Text) || !Regex.IsMatch(txtUsuario.Text.Trim(), @"^[a-zA-Z0-9._]{4,20}$"))
-                    {
-                        MessageBox.Show("El nombre de usuario debe tener entre 4 y 20 caracteres y contener solo letras, números, puntos o guiones bajos", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtUsuario.Focus();
-                        return;
-                    }
-
-                    if (string.IsNullOrWhiteSpace(txtTelefono.Text) || !Regex.IsMatch(txtTelefono.Text.Trim(), @"^\d{8,13}$"))
-                    {
-                        MessageBox.Show("Ingrese un número de teléfono válido (solo números, entre 8 y 13 dígitos, sin guiones ni símbolos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtTelefono.Focus();
-                        return;
-                    }
-
-                    if (string.IsNullOrWhiteSpace(txtMail.Text) || !Regex.IsMatch(txtMail.Text.Trim(), @"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"))
-                    {
-                        MessageBox.Show("Ingrese un correo electrónico válido (usuario@dominio.ext) y sin símbolos extraños", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        txtMail.Focus();
-                        return;
-                    }
-
-                    int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                    string usuario = txtUsuario.Text;
-                    int dni = txtDni.Text;
-                    string nombre = txtNombre.Text;
-                    string apellido = txtApellido.Text;
-                    string mail = txtMail.Text;
-                    long telefono = long.Parse(txtTelefono.Text);
-
-                    ControladoraUsuarios.Instancia.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, dni, nombre, apellido, mail, telefono, idEstado);
-                    MessageBox.Show("Usuario modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    txtUsuario.Clear();
-                    txtTelefono.Clear();
-                    txtNombre.Clear();
-                    txtApellido.Clear();
-                    txtMail.Clear();
-                    cmbEstado.SelectedIndex = -1;
-                    usuarioSeleccionado = null;
-
-                    RefrescarGrilla();
+                    MessageBox.Show("Ingrese un DNI válido (7 u 8 dígitos numéricos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtDni.Focus();
+                    return;
                 }
+
+                if (string.IsNullOrWhiteSpace(txtNombre.Text) || !Regex.IsMatch(txtNombre.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
+                {
+                    MessageBox.Show("El nombre es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtNombre.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtApellido.Text) || !Regex.IsMatch(txtApellido.Text.Trim(), @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
+                {
+                    MessageBox.Show("El apellido es obligatorio y no puede contener números ni símbolos (* / - +)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtApellido.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtUsuario.Text) || !Regex.IsMatch(txtUsuario.Text.Trim(), @"^[a-zA-Z0-9._]{4,20}$"))
+                {
+                    MessageBox.Show("El nombre de usuario debe tener entre 4 y 20 caracteres y contener solo letras, números, puntos o guiones bajos", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtUsuario.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtTelefono.Text) || !Regex.IsMatch(txtTelefono.Text.Trim(), @"^\d{8,13}$"))
+                {
+                    MessageBox.Show("Ingrese un número de teléfono válido (solo números, entre 8 y 13 dígitos, sin guiones ni símbolos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtTelefono.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtMail.Text) || !Regex.IsMatch(txtMail.Text.Trim(), @"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"))
+                {
+                    MessageBox.Show("Ingrese un correo electrónico válido (usuario@dominio.ext) y sin símbolos extraños", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtMail.Focus();
+                    return;
+                }
+
+                if (cmbEstado.SelectedIndex < 0)
+                {
+                    MessageBox.Show("Debe seleccionar un estado", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    cmbEstado.Focus();
+                    return;
+                }
+
+                int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
+                string usuario = txtUsuario.Text.Trim();
+                int dni = int.Parse(txtDni.Text.Trim());
+                string nombre = txtNombre.Text.Trim();
+                string apellido = txtApellido.Text.Trim();
+                string mail = txtMail.Text.Trim();
+                long telefono = long.Parse(txtTelefono.Text.Trim());
+
+                ControladoraUsuarios.Instancia.ModificarUsuario(usuarioSeleccionado.UsuarioId, usuario, dni, nombre, apellido, mail, telefono, idEstado);
+                MessageBox.Show("Usuario modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                txtDni.Clear();
+                txtUsuario.Clear();
+                txtTelefono.Clear();
+                txtNombre.Clear();
+                txtApellido.Clear();
+                txtMail.Clear();
+                cmbEstado.SelectedIndex = -1;
+                usuarioSeleccionado = null;
+
+                RefrescarGrilla();
             }
             catch (Exception ex)
             {
@@ -156,12 +170,26 @@ namespace SistemaGestionTurnosClinica
             {
                 usuarioSeleccionado = usuario;
 
-                txtNombre.Text = usuarioSeleccionado.Nombre;
-                txtApellido.Text = usuarioSeleccionado.Apellido;
-                txtMail.Text = usuarioSeleccionado.Mail;
-                txtTelefono.Text = usuarioSeleccionado.Telefono.ToString();
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
                 cmbEstado.SelectedValue = usuarioSeleccionado.EstadoUsuarioId;
+
+                var persona = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuarioSeleccionado.UsuarioId);
+                if (persona != null)
+                {
+                    txtDni.Text = persona.Dni != 0 ? persona.Dni.ToString() : "";
+                    txtNombre.Text = persona.Nombre;
+                    txtApellido.Text = persona.Apellido;
+                    txtMail.Text = persona.Mail ?? "";
+                    txtTelefono.Text = persona.Telefono?.ToString() ?? "";
+                }
+                else
+                {
+                    txtDni.Clear();
+                    txtNombre.Clear();
+                    txtApellido.Clear();
+                    txtMail.Clear();
+                    txtTelefono.Clear();
+                }
             }
         }
 
@@ -185,32 +213,58 @@ namespace SistemaGestionTurnosClinica
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
-                string filtroUsuario = txtUsuario.Text.Trim();
-                resultados = resultados.Where(u => u.NombreUsuario.Contains(filtroUsuario));
+                string filtroUsuario = txtUsuario.Text.Trim().ToLower();
+                resultados = resultados.Where(u => u.NombreUsuario.ToLower().Contains(filtroUsuario));
+            }
+
+            if (!string.IsNullOrWhiteSpace(txtDni.Text))
+            {
+                string filtroDni = txtDni.Text.Trim();
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Dni.ToString().Contains(filtroDni);
+                });
             }
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
-                resultados = resultados.Where(u => u.Nombre.ToLower().Contains(filtroNombre));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Nombre.ToLower().Contains(filtroNombre);
+                });
             }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
             {
                 string filtroApellido = txtApellido.Text.Trim().ToLower();
-                resultados = resultados.Where(u => u.Apellido.ToLower().Contains(filtroApellido));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Apellido.ToLower().Contains(filtroApellido);
+                });
             }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
             {
                 string filtroMail = txtMail.Text.Trim().ToLower();
-                resultados = resultados.Where(u => u.Mail.ToLower().Contains(filtroMail));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && !string.IsNullOrWhiteSpace(p.Mail) && p.Mail.ToLower().Contains(filtroMail);
+                });
             }
 
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
             {
                 string filtroTelefono = txtTelefono.Text.Trim();
-                resultados = resultados.Where(u => u.Telefono.ToString().Contains(filtroTelefono));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Telefono.ToString().Contains(filtroTelefono);
+                });
             }
 
             if (cmbEstado.SelectedIndex >= 0)
@@ -233,11 +287,11 @@ namespace SistemaGestionTurnosClinica
                 switch (dgvUsuarios.Columns[e.ColumnIndex].Name)
                 {
                     case "Nombre":
-                        e.Value = usuario.Persona?.Nombre ?? "";
+                        e.Value = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuario.UsuarioId)?.Nombre ?? "";
                         e.FormattingApplied = true;
                         break;
                     case "Apellido":
-                        e.Value = usuario.Persona?.Apellido ?? "";
+                        e.Value = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuario.UsuarioId)?.Apellido ?? "";
                         e.FormattingApplied = true;
                         break;
                     case "Estado":

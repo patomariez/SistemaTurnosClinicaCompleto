@@ -30,8 +30,8 @@ namespace SistemaGestionTurnosClinica
         {
             cmbEstado.DataSource = null;
             cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoUsuarioId";
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
+            cmbEstado.ValueMember = "EstadoMedicoId";
+            cmbEstado.DataSource = ControladoraEstadosMedico.Instancia.ListarEstados();
             cmbEstado.SelectedIndex = -1;
         }
 
@@ -74,33 +74,28 @@ namespace SistemaGestionTurnosClinica
 
             dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
             {
-                Name = "Apellido",
-                HeaderText = "Apellido",
-                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-            });
-
-            dgvMedicos.Columns.Add(new DataGridViewTextBoxColumn
-            {
                 Name = "Estado",
                 HeaderText = "Estado",
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             });
 
             var listaMedicos = ControladoraMedicos.Instancia.ListarMedicosConUsuario();
-            
+
             if (!string.IsNullOrWhiteSpace(textoBuscado))
             {
                 string filtro = textoBuscado.Trim();
 
-                listaMedicos = listaMedicos.Where(m => m.Usuario?.NombreCompleto.Contains(filtro, StringComparison.OrdinalIgnoreCase) == true ||
-                    m.Usuario?.NombreUsuario.Contains(filtro, StringComparison.OrdinalIgnoreCase) == true ||
+                listaMedicos = listaMedicos.Where(m =>
+                    (m.Persona != null && m.Persona.NombreCompleto.Contains(filtro, StringComparison.OrdinalIgnoreCase)) ||
+                    (m.Persona?.Usuario != null && m.Persona.Usuario.NombreUsuario.Contains(filtro, StringComparison.OrdinalIgnoreCase)) ||
                     m.Matricula.ToString().Contains(filtro)
                 ).ToList();
             }
+
             if (cmbEstado.SelectedIndex >= 0)
             {
                 int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                listaMedicos = listaMedicos.Where(m => m.Usuario?.EstadoUsuarioId == idEstado).ToList();
+                listaMedicos = listaMedicos.Where(m => m.EstadoMedicoId == idEstado).ToList();
             }
 
             dgvMedicos.DataSource = null;
@@ -152,7 +147,7 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Usuario":
-                        e.Value = medico.Persona?.NombreUsuario;
+                        e.Value = medico.Persona?.Usuario?.NombreUsuario ?? "Sin usuario";
                         e.FormattingApplied = true;
                         break;
                     case "Nombre":
@@ -164,7 +159,7 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Estado":
-                        e.Value = medico.Persona?.EstadoUsuario?.Nombre;
+                        e.Value = medico.EstadoMedico?.Nombre ?? "";
                         e.FormattingApplied = true;
                         break;
                 }

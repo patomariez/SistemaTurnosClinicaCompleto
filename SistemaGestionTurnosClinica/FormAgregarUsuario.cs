@@ -63,12 +63,13 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 string usuario = txtUsuario.Text;
+                int dni = int.Parse(txtDni.Text);
                 string nombre = txtNombre.Text;
                 string apellido = txtApellido.Text;
                 string mail = txtMail.Text;
                 long telefono = long.Parse(txtTelefono.Text);
 
-                await ControladoraUsuarios.Instancia.AgregarUsuario(usuario, nombre, apellido, mail, telefono);
+                await ControladoraUsuarios.Instancia.AgregarUsuario(usuario, dni, nombre, apellido, mail, telefono);
                 MessageBox.Show("Usuario agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

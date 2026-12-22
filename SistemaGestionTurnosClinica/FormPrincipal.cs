@@ -105,7 +105,9 @@ namespace SistemaGestionTurnosClinica
 
             if (usuario != null)
             {
-                lblBienvenida.Text = $"¡Hola, {usuario.Persona?.Nombre}!";
+                var persona = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuario.UsuarioId);
+
+                lblBienvenida.Text = $"¡Hola, {persona?.Nombre ?? usuario.NombreUsuario}!";
 
                 var nombresGrupos = usuario.Permisos.OfType<Grupo>().Select(g => g.Nombre).Distinct().ToList();
 
@@ -120,7 +122,7 @@ namespace SistemaGestionTurnosClinica
                     textoGrupos = "Sin Grupos Asignados";
                 }
 
-                lblUsuario.Text = $"Usuario: {usuario.Persona?.NombreCompleto}";
+                lblUsuario.Text = $"Usuario: {persona?.NombreCompleto ?? usuario.NombreUsuario}";
                 lblGrupos.Text = $"Grupos: {textoGrupos}";
                 lblFecha.Text = DateTime.Now.ToString("dd/MM/yyyy");
 
@@ -147,7 +149,7 @@ namespace SistemaGestionTurnosClinica
                     pnlProximoTurno.Visible = true;
                     lblTitulo.Text = "PRÓXIMO TURNO AGENDADO";
 
-                    var proximoTurno = ControladoraTurnos.Instancia.BuscarProximoTurnoPaciente(paciente.PersonaId);
+                    var proximoTurno = ControladoraTurnos.Instancia.BuscarProximoTurnoPaciente(paciente.PacienteId);
 
                     if (proximoTurno != null)
                     {
@@ -181,7 +183,7 @@ namespace SistemaGestionTurnosClinica
                     pnlProximoTurno.Visible = true;
                     lblTitulo.Text = "PRÓXIMO PACIENTE CONFIRMADO";
 
-                    var proximoTurno = ControladoraTurnos.Instancia.BuscarProximoTurnoMedico(medico.PersonaId);
+                    var proximoTurno = ControladoraTurnos.Instancia.BuscarProximoTurnoMedico(medico.MedicoId);
 
                     if (proximoTurno != null)
                     {

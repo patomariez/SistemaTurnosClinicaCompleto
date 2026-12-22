@@ -37,8 +37,8 @@ namespace SistemaGestionTurnosClinica
             cmbMedico.ValueMember = "MedicoId";
             cmbMedico.DataSource = listaMedicos.Select(m => new
             {
-                MedicoId = m.PersonaId,
-                NombreCompleto = m.usuario.Persona?.NombreCompleto
+                MedicoId = m.MedicoId,
+                NombreCompleto = m.Persona?.NombreCompleto
             }).ToList();
 
             cmbMedico.SelectedIndex = -1;
@@ -147,7 +147,7 @@ namespace SistemaGestionTurnosClinica
                 switch (dgvHorarios.Columns[e.ColumnIndex].Name)
                 {
                     case "Medico":
-                        e.Value = horario.Medico?.Usuario?.NombreCompleto;
+                        e.Value = horario.Medico?.Persona?.NombreCompleto;
                         e.FormattingApplied = true;
                         break;
                     case "HoraInicio":

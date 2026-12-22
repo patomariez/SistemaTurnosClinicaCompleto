@@ -562,7 +562,7 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 cmbMedicoMed.DataSource = null;
-                var medicos = listaMedicos.Select(m => new { MedicoId = m.PersonaId, NombreCompleto = m.usuario.Persona?.NombreCompleto }).ToList();
+                var medicos = listaMedicos.Select(m => new { MedicoId = m.MedicoId, NombreCompleto = m.Persona?.NombreCompleto }).ToList();
                 medicos.Insert(0, new { MedicoId = 0, NombreCompleto = "Todos" });
                 cmbMedicoMed.DisplayMember = "NombreCompleto";
                 cmbMedicoMed.ValueMember = "MedicoId";
@@ -863,7 +863,7 @@ namespace SistemaGestionTurnosClinica
 
                     if (turno != null)
                     {
-                        filtroTurnoAplicado = $"#{turno.TurnoId} - {turno.Paciente?.Usuario?.NombreCompleto} ({turno.Fecha:dd/MM/yyyy} - {turno.Hora:HH:mm})";
+                        filtroTurnoAplicado = $"#{turno.TurnoId} - {turno.Paciente?.Persona?.NombreCompleto} ({turno.Fecha:dd/MM/yyyy} - {turno.Hora:HH:mm})";
                         lblFiltroTurno.Text = $"Mostrando historial completo: {filtroTurnoAplicado}";
                     }
                 }

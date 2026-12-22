@@ -31,9 +31,9 @@ namespace SistemaGestionTurnosClinica
         private void CargarCombobox()
         {
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoUsuarioId";
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.SelectedIndex = -1;
         }
 
@@ -44,25 +44,26 @@ namespace SistemaGestionTurnosClinica
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Usuario",
                 DataPropertyName = "NombreUsuario",
                 HeaderText = "Usuario"
             });
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Nombre",
+                Name = "Nombre",
                 HeaderText = "Nombre"
             });
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Apellido",
+                Name = "Apellido",
                 HeaderText = "Apellido"
             });
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "EstadoUsuario",
+                Name = "Estado",
                 HeaderText = "Estado"
             });
 
@@ -80,25 +81,29 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                else
+                var persona = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuarioSeleccionado.UsuarioId);
+                string nombreMostrar = persona != null ? persona.NombreCompleto : usuarioSeleccionado.NombreUsuario;
+
+                DialogResult respuesta = MessageBox.Show(
+                    $"¿Está seguro de que desea eliminar el usuario {nombreMostrar}?",
+                    "Confirmar Eliminación",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (respuesta == DialogResult.Yes)
                 {
-                    DialogResult respuesta = MessageBox.Show($"¿Está seguro de que desea eliminar el usuario {usuarioSeleccionado.Nombre}?", "Confirmar Eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    ControladoraUsuarios.Instancia.EliminarUsuario(usuarioSeleccionado.UsuarioId);
+                    MessageBox.Show("Usuario eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    if (respuesta == DialogResult.Yes)
-                    {
-                        ControladoraUsuarios.Instancia.EliminarUsuario(usuarioSeleccionado.UsuarioId);
-                        MessageBox.Show("Usuario eliminado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    txtNombre.Clear();
+                    txtApellido.Clear();
+                    txtUsuario.Clear();
+                    txtTelefono.Clear();
+                    txtMail.Clear();
+                    cmbEstado.SelectedIndex = -1;
+                    usuarioSeleccionado = null;
 
-                        txtNombre.Clear();
-                        txtApellido.Clear();
-                        txtUsuario.Clear();
-                        txtTelefono.Clear();
-                        txtMail.Clear();
-                        cmbEstado.SelectedIndex = -1;
-                        usuarioSeleccionado = null;
-
-                        RefrescarGrilla();
-                    }
+                    RefrescarGrilla();
                 }
             }
             catch (Exception ex)
@@ -118,32 +123,48 @@ namespace SistemaGestionTurnosClinica
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
-                string filtroUsuario = txtUsuario.Text.Trim();
-                resultados = resultados.Where(u => u.NombreUsuario.Contains(filtroUsuario));
+                string filtroUsuario = txtUsuario.Text.Trim().ToLower();
+                resultados = resultados.Where(u => u.NombreUsuario.ToLower().Contains(filtroUsuario));
             }
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
-                resultados = resultados.Where(u => u.Nombre.ToLower().Contains(filtroNombre));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Nombre.ToLower().Contains(filtroNombre);
+                });
             }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
             {
                 string filtroApellido = txtApellido.Text.Trim().ToLower();
-                resultados = resultados.Where(u => u.Apellido.ToLower().Contains(filtroApellido));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Apellido.ToLower().Contains(filtroApellido);
+                });
             }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
             {
                 string filtroMail = txtMail.Text.Trim().ToLower();
-                resultados = resultados.Where(u => u.Mail.ToLower().Contains(filtroMail));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && !string.IsNullOrWhiteSpace(p.Mail) && p.Mail.ToLower().Contains(filtroMail);
+                });
             }
 
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
             {
                 string filtroTelefono = txtTelefono.Text.Trim();
-                resultados = resultados.Where(u => u.Telefono.ToString().Contains(filtroTelefono));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Telefono.ToString().Contains(filtroTelefono);
+                });
             }
 
             if (cmbEstado.SelectedIndex >= 0)
@@ -176,12 +197,24 @@ namespace SistemaGestionTurnosClinica
             {
                 usuarioSeleccionado = usuario;
 
-                txtNombre.Text = usuarioSeleccionado.Nombre;
-                txtApellido.Text = usuarioSeleccionado.Apellido;
-                txtMail.Text = usuarioSeleccionado.Mail;
-                txtTelefono.Text = usuarioSeleccionado.Telefono.ToString();
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
                 cmbEstado.SelectedValue = usuarioSeleccionado.EstadoUsuarioId;
+
+                var persona = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuarioSeleccionado.UsuarioId);
+                if (persona != null)
+                {
+                    txtNombre.Text = persona.Nombre;
+                    txtApellido.Text = persona.Apellido;
+                    txtMail.Text = persona.Mail ?? "";
+                    txtTelefono.Text = persona.Telefono.ToString();
+                }
+                else
+                {
+                    txtNombre.Clear();
+                    txtApellido.Clear();
+                    txtMail.Clear();
+                    txtTelefono.Clear();
+                }
             }
         }
 
@@ -189,10 +222,23 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex < 0) return;
 
-            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario && dgvUsuarios.Columns[e.ColumnIndex].Name == "Estado")
+            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario)
             {
-                e.Value = usuario.Estadousuario.Persona?.Nombre;
-                e.FormattingApplied = true;
+                switch (dgvUsuarios.Columns[e.ColumnIndex].Name)
+                {
+                    case "Nombre":
+                        e.Value = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuario.UsuarioId)?.Nombre ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                    case "Apellido":
+                        e.Value = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuario.UsuarioId)?.Apellido ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                    case "Estado":
+                        e.Value = usuario.EstadoUsuario?.Nombre ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                }
             }
         }
     }

@@ -35,7 +35,7 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
-            idMedico = medico.PersonaId;
+            idMedico = medico.MedicoId;
 
             RefrescarGrilla();
         }

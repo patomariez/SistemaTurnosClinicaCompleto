@@ -52,6 +52,8 @@
             clbGrupos = new CheckedListBox();
             tabPage3 = new TabPage();
             treeViewAcciones = new TreeView();
+            lblDni = new Label();
+            txtDni = new TextBox();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
@@ -60,7 +62,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(618, 158);
+            btnGuardar.Location = new Point(643, 176);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(120, 37);
             btnGuardar.TabIndex = 0;
@@ -71,7 +73,7 @@
             // lblUsuario
             // 
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(25, 43);
+            lblUsuario.Location = new Point(25, 23);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 1;
@@ -80,7 +82,7 @@
             // lblApellido
             // 
             lblApellido.AutoSize = true;
-            lblApellido.Location = new Point(15, 95);
+            lblApellido.Location = new Point(15, 72);
             lblApellido.Name = "lblApellido";
             lblApellido.Size = new Size(69, 20);
             lblApellido.TabIndex = 2;
@@ -88,7 +90,7 @@
             // 
             // txtApellido
             // 
-            txtApellido.Location = new Point(126, 92);
+            txtApellido.Location = new Point(126, 69);
             txtApellido.Name = "txtApellido";
             txtApellido.Size = new Size(210, 27);
             txtApellido.TabIndex = 3;
@@ -96,7 +98,7 @@
             // txtUsuario
             // 
             txtUsuario.Enabled = false;
-            txtUsuario.Location = new Point(126, 40);
+            txtUsuario.Location = new Point(126, 20);
             txtUsuario.Name = "txtUsuario";
             txtUsuario.ReadOnly = true;
             txtUsuario.Size = new Size(210, 27);
@@ -115,7 +117,7 @@
             // lblEmail
             // 
             lblEmail.AutoSize = true;
-            lblEmail.Location = new Point(417, 99);
+            lblEmail.Location = new Point(417, 76);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(49, 20);
             lblEmail.TabIndex = 6;
@@ -124,7 +126,7 @@
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(399, 46);
+            lblNombre.Location = new Point(399, 26);
             lblNombre.Name = "lblNombre";
             lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 7;
@@ -132,14 +134,14 @@
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(491, 95);
+            txtEmail.Location = new Point(491, 72);
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(237, 27);
             txtEmail.TabIndex = 8;
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(491, 43);
+            txtNombre.Location = new Point(491, 23);
             txtNombre.Name = "txtNombre";
             txtNombre.Size = new Size(125, 27);
             txtNombre.TabIndex = 9;
@@ -147,7 +149,7 @@
             // lblEstado
             // 
             lblEstado.AutoSize = true;
-            lblEstado.Location = new Point(328, 162);
+            lblEstado.Location = new Point(226, 166);
             lblEstado.Name = "lblEstado";
             lblEstado.Size = new Size(57, 20);
             lblEstado.TabIndex = 10;
@@ -158,7 +160,7 @@
             cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbEstado.Enabled = false;
             cmbEstado.FormattingEnabled = true;
-            cmbEstado.Location = new Point(417, 159);
+            cmbEstado.Location = new Point(315, 163);
             cmbEstado.Name = "cmbEstado";
             cmbEstado.Size = new Size(151, 28);
             cmbEstado.TabIndex = 11;
@@ -176,6 +178,8 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(txtDni);
+            tabPage1.Controls.Add(lblDni);
             tabPage1.Controls.Add(lblTelefono);
             tabPage1.Controls.Add(txtTelefono);
             tabPage1.Controls.Add(txtNombre);
@@ -200,7 +204,7 @@
             // lblTelefono
             // 
             lblTelefono.AutoSize = true;
-            lblTelefono.Location = new Point(25, 159);
+            lblTelefono.Location = new Point(39, 123);
             lblTelefono.Name = "lblTelefono";
             lblTelefono.Size = new Size(70, 20);
             lblTelefono.TabIndex = 13;
@@ -208,7 +212,7 @@
             // 
             // txtTelefono
             // 
-            txtTelefono.Location = new Point(109, 156);
+            txtTelefono.Location = new Point(123, 120);
             txtTelefono.Name = "txtTelefono";
             txtTelefono.Size = new Size(166, 27);
             txtTelefono.TabIndex = 14;
@@ -260,6 +264,22 @@
             treeViewAcciones.Size = new Size(431, 197);
             treeViewAcciones.TabIndex = 0;
             // 
+            // lblDni
+            // 
+            lblDni.AutoSize = true;
+            lblDni.Location = new Point(428, 123);
+            lblDni.Name = "lblDni";
+            lblDni.Size = new Size(38, 20);
+            lblDni.TabIndex = 15;
+            lblDni.Text = "DNI:";
+            // 
+            // txtDni
+            // 
+            txtDni.Location = new Point(491, 120);
+            txtDni.Name = "txtDni";
+            txtDni.Size = new Size(160, 27);
+            txtDni.TabIndex = 16;
+            // 
             // FormMiPerfil
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -302,5 +322,7 @@
         private Label lblTelefono;
         private TextBox txtTelefono;
         private CheckedListBox clbGrupos;
+        private TextBox txtDni;
+        private Label lblDni;
     }
 }

@@ -85,44 +85,37 @@ namespace SistemaGestionTurnosClinica
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
-                resultados = resultados.Where(p => p.Usuario != null && p.usuario.Persona?.Nombre.ToLower().Contains(txtNombre.Text.Trim().ToLower()));
+                string filtroNombre = txtNombre.Text.Trim().ToLower();
+                resultados = resultados.Where(p => p.Persona != null && p.Persona.Nombre.ToLower().Contains(filtroNombre));
             }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
             {
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Apellido.ToLower().Contains(txtApellido.Text.Trim().ToLower()));
+                string filtroApellido = txtApellido.Text.Trim().ToLower();
+                resultados = resultados.Where(p => p.Persona != null && p.Persona.Apellido.ToLower().Contains(filtroApellido));
             }
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
-                resultados = resultados.Where(p => p.Usuario != null && p.usuario.Persona?.NombreUsuario.ToLower().Contains(txtUsuario.Text.Trim().ToLower()));
+                string filtroUsuario = txtUsuario.Text.Trim().ToLower();
+                resultados = resultados.Where(p => p.Persona?.Usuario != null && p.Persona.Usuario.NombreUsuario.ToLower().Contains(filtroUsuario));
             }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
             {
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Mail.ToLower().Contains(txtMail.Text.Trim().ToLower()));
+                string filtroMail = txtMail.Text.Trim().ToLower();
+                resultados = resultados.Where(p => !string.IsNullOrWhiteSpace(p.Persona?.Mail) && p.Persona.Mail.ToLower().Contains(filtroMail));
             }
 
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
             {
-                resultados = resultados.Where(p => p.Usuario != null && p.Usuario.Telefono.ToString().Contains(txtTelefono.Text.Trim()));
+                string filtroTelefono = txtTelefono.Text.Trim();
+                resultados = resultados.Where(p => p.Persona != null && p.Persona.Telefono.ToString().Contains(filtroTelefono));
             }
 
             pacienteSeleccionado = null;
             turnoSeleccionado = null;
             CargarDataGridPacientes(resultados.ToList());
-        }
-
-        private void btnTodos_Click(object sender, EventArgs e)
-        {
-            txtNombre.Clear();
-            txtApellido.Clear();
-            txtUsuario.Clear();
-            txtMail.Clear();
-            txtTelefono.Clear();
-            pacienteSeleccionado = null;
-            turnoSeleccionado = null;
-            RefrescarGrillaPacientes();
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
@@ -139,7 +132,7 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
                 var resultados = ControladoraTurnos.Instancia.ListarTurnos()
-                    .Where(t => t.PacienteId == pacienteSeleccionado.PersonaId && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && t.EstadoTurnoId != 5)
+                    .Where(t => t.PacienteId == pacienteSeleccionado.PacienteId && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
                     .ToList();
 
                 CargarDataGridTurnos(resultados);
@@ -154,7 +147,7 @@ namespace SistemaGestionTurnosClinica
         {
             if (pacienteSeleccionado != null)
             {
-                var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PersonaId);
+                var turnosDelPaciente = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(pacienteSeleccionado.PacienteId);
                 CargarDataGridTurnos(turnosDelPaciente);
             }
         }
@@ -251,9 +244,9 @@ namespace SistemaGestionTurnosClinica
                 pacienteSeleccionado = paciente;
                 txtNombre.Text = paciente.Persona.Nombre;
                 txtApellido.Text = paciente.Persona.Apellido;
-                txtMail.Text = paciente.Persona.Mail;
-                txtUsuario.Text = paciente.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
-                txtTelefono.Text = paciente.Persona.Telefono.ToString();
+                txtMail.Text = paciente.Persona.Mail ?? "";
+                txtUsuario.Text = paciente.Persona.Usuario?.NombreUsuario ?? "";
+                txtTelefono.Text = paciente.Persona.Telefono?.ToString() ?? "";
                 turnoSeleccionado = null;
                 RefrescarGrillaTurnos();
             }
@@ -316,7 +309,7 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Medico":
-                        e.Value = turno.Medico?.Usuario?.NombreCompleto;
+                        e.Value = turno.Medico?.Persona?.NombreCompleto;
                         e.FormattingApplied = true;
                         break;
                     case "Especialidad":
@@ -325,6 +318,20 @@ namespace SistemaGestionTurnosClinica
                         break;
                 }
             }
+        }
+
+        private void btnTodos_Click(object sender, EventArgs e)
+        {
+            txtNombre.Clear();
+            txtApellido.Clear();
+            txtUsuario.Clear();
+            txtMail.Clear();
+            txtTelefono.Clear();
+
+            pacienteSeleccionado = null;
+            turnoSeleccionado = null;
+
+            RefrescarGrillaPacientes();
         }
     }
 }

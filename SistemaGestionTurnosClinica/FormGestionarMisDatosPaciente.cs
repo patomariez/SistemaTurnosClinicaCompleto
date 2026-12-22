@@ -67,8 +67,10 @@ namespace SistemaGestionTurnosClinica
 
             if (pacienteSeleccionado != null)
             {
-                txtDni.Text = pacienteSeleccionado.DNI.ToString();
-                dtpFechaNacimiento.Value = pacienteSeleccionado.FechaNacimiento.ToDateTime(TimeOnly.MinValue);
+                txtDni.Text = pacienteSeleccionado.Persona?.Dni != null && pacienteSeleccionado.Persona.Dni != 0
+                            ? pacienteSeleccionado.Persona.Dni.ToString()
+                            : "";
+                dtpFechaNacimiento.Value = pacienteSeleccionado.FechaNacimiento?.ToDateTime(TimeOnly.MinValue) ?? DateTime.Today;
                 txtDireccion.Text = pacienteSeleccionado.Direccion;
                 cmbTipoSanguineo.SelectedValue = pacienteSeleccionado.TipoSangreId;
                 txtHistorial.Text = pacienteSeleccionado.HistorialMedico;
@@ -85,7 +87,8 @@ namespace SistemaGestionTurnosClinica
             }
             else
             {
-                txtDni.Clear();
+                var persona = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(idUsuario);
+                txtDni.Text = persona?.Dni != null && persona.Dni != 0 ? persona.Dni.ToString() : "";
                 dtpFechaNacimiento.Value = DateTime.Now;
                 txtDireccion.Clear();
                 cmbTipoSanguineo.SelectedIndex = -1;
@@ -141,7 +144,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                int dni = int.Parse(txtDni.Text);
+                int dni = int.Parse(txtDni.Text.Trim());
                 string direccion = txtDireccion.Text.Trim();
                 int idTipoSangre = Convert.ToInt32(cmbTipoSanguineo.SelectedValue);
                 int idEmpresaSeleccionada = Convert.ToInt32(cmbEmpresa.SelectedValue);

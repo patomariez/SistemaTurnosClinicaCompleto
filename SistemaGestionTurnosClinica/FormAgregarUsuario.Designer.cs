@@ -40,12 +40,14 @@
             txtTelefono = new TextBox();
             btnRegistrar = new Button();
             btnVolver = new Button();
+            lblDni = new Label();
+            txtDni = new TextBox();
             SuspendLayout();
             // 
             // lblUsuario
             // 
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(293, 92);
+            lblUsuario.Location = new Point(278, 65);
             lblUsuario.Name = "lblUsuario";
             lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 0;
@@ -54,7 +56,7 @@
             // lblMail
             // 
             lblMail.AutoSize = true;
-            lblMail.Location = new Point(300, 36);
+            lblMail.Location = new Point(299, 21);
             lblMail.Name = "lblMail";
             lblMail.Size = new Size(41, 20);
             lblMail.TabIndex = 1;
@@ -89,7 +91,7 @@
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new Point(361, 89);
+            txtUsuario.Location = new Point(346, 62);
             txtUsuario.MaxLength = 20;
             txtUsuario.Name = "txtUsuario";
             txtUsuario.Size = new Size(125, 27);
@@ -97,7 +99,7 @@
             // 
             // txtMail
             // 
-            txtMail.Location = new Point(347, 36);
+            txtMail.Location = new Point(346, 21);
             txtMail.Name = "txtMail";
             txtMail.Size = new Size(237, 27);
             txtMail.TabIndex = 6;
@@ -144,12 +146,30 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
+            // lblDni
+            // 
+            lblDni.AutoSize = true;
+            lblDni.Location = new Point(302, 110);
+            lblDni.Name = "lblDni";
+            lblDni.Size = new Size(38, 20);
+            lblDni.TabIndex = 12;
+            lblDni.Text = "DNI:";
+            // 
+            // txtDni
+            // 
+            txtDni.Location = new Point(346, 107);
+            txtDni.Name = "txtDni";
+            txtDni.Size = new Size(125, 27);
+            txtDni.TabIndex = 13;
+            // 
             // FormAgregarUsuario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(642, 211);
+            Controls.Add(txtDni);
+            Controls.Add(lblDni);
             Controls.Add(btnVolver);
             Controls.Add(btnRegistrar);
             Controls.Add(txtTelefono);
@@ -185,5 +205,7 @@
         private TextBox txtTelefono;
         private Button btnRegistrar;
         private Button btnVolver;
+        private Label lblDni;
+        private TextBox txtDni;
     }
 }

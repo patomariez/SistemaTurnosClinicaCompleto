@@ -21,10 +21,7 @@ namespace Entidades.Personas
         public int? UsuarioId { get; set; }
 
         public Paciente? Paciente { get; set; }
-        public int? PacienteId { get; set; }
-
         public Medico? Medico { get; set; }
-        public int? MedicoId { get; set; }
 
         public string NombreCompleto => $"{Nombre} {Apellido}";
     }

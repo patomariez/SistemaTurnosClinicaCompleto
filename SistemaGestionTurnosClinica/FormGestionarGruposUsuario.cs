@@ -31,9 +31,9 @@ namespace SistemaGestionTurnosClinica
         public void CargarCheckedListBox()
         {
             clbGrupos.DataSource = null;
-            clbGrupos.DataSource = ControladoraGrupos.Instancia.ListarGruposActivos();
             clbGrupos.DisplayMember = "Nombre";
             clbGrupos.ValueMember = "GrupoId";
+            clbGrupos.DataSource = ControladoraGrupos.Instancia.ListarGruposActivos();
         }
 
         private void MarcarGruposDelUsuario()
@@ -66,25 +66,26 @@ namespace SistemaGestionTurnosClinica
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "NombreUsuario",
                 DataPropertyName = "NombreUsuario",
                 HeaderText = "Usuario"
             });
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Nombre",
+                Name = "Nombre",
                 HeaderText = "Nombre"
             });
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "Apellido",
+                Name = "Apellido",
                 HeaderText = "Apellido"
             });
 
             dgvUsuarios.Columns.Add(new DataGridViewTextBoxColumn
             {
-                DataPropertyName = "EstadoUsuario",
+                Name = "Estado",
                 HeaderText = "Estado"
             });
 
@@ -148,20 +149,28 @@ namespace SistemaGestionTurnosClinica
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
-                string filtroUsuario = txtUsuario.Text.Trim();
-                resultados = resultados.Where(u => u.NombreUsuario.Contains(filtroUsuario));
+                string filtroUsuario = txtUsuario.Text.Trim().ToLower();
+                resultados = resultados.Where(u => u.NombreUsuario.ToLower().Contains(filtroUsuario));
             }
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
-                resultados = resultados.Where(u => u.Nombre.ToLower().Contains(filtroNombre));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Nombre.ToLower().Contains(filtroNombre);
+                });
             }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
             {
                 string filtroApellido = txtApellido.Text.Trim().ToLower();
-                resultados = resultados.Where(u => u.Apellido.ToLower().Contains(filtroApellido));
+                resultados = resultados.Where(u =>
+                {
+                    var p = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(u.UsuarioId);
+                    return p != null && p.Apellido.ToLower().Contains(filtroApellido);
+                });
             }
 
             usuarioSeleccionado = null;
@@ -186,8 +195,9 @@ namespace SistemaGestionTurnosClinica
             {
                 usuarioSeleccionado = usuario;
 
-                txtNombre.Text = usuarioSeleccionado.Nombre;
-                txtApellido.Text = usuarioSeleccionado.Apellido;
+                var persona = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuarioSeleccionado.UsuarioId);
+                txtNombre.Text = persona?.Nombre ?? "";
+                txtApellido.Text = persona?.Apellido ?? "";
                 txtUsuario.Text = usuarioSeleccionado.NombreUsuario;
 
                 MarcarGruposDelUsuario();
@@ -198,10 +208,23 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex < 0) return;
 
-            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario && dgvUsuarios.Columns[e.ColumnIndex].Name == "Estado")
+            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario usuario)
             {
-                e.Value = usuario.Estadousuario.Persona?.Nombre;
-                e.FormattingApplied = true;
+                switch (dgvUsuarios.Columns[e.ColumnIndex].Name)
+                {
+                    case "Nombre":
+                        e.Value = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuario.UsuarioId)?.Nombre ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                    case "Apellido":
+                        e.Value = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuario.UsuarioId)?.Apellido ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                    case "Estado":
+                        e.Value = usuario.EstadoUsuario?.Nombre ?? "";
+                        e.FormattingApplied = true;
+                        break;
+                }
             }
         }
     }

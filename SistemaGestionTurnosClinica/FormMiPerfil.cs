@@ -26,17 +26,19 @@ namespace SistemaGestionTurnosClinica
         private void FormMiPerfil_Load(object sender, EventArgs e)
         {
             usuario = Sesion.Instancia.UsuarioLogueado;
+            var persona = ControladoraPersonas.Instancia.BuscarPersonaPorUsuarioId(usuario.UsuarioId);
 
-            txtUsuario.Text = usuario.Persona?.NombreUsuario;
-            txtNombre.Text = usuario.Persona?.Nombre;
-            txtApellido.Text = usuario.Apellido;
-            txtEmail.Text = usuario.Mail;
-            txtTelefono.Text = usuario.Telefono.ToString();
+            txtUsuario.Text = usuario.NombreUsuario;
+            txtDni.Text = persona != null && persona.Dni != 0 ? persona.Dni.ToString() : "";
+            txtNombre.Text = persona?.Nombre ?? "";
+            txtApellido.Text = persona?.Apellido ?? "";
+            txtEmail.Text = persona?.Mail ?? "";
+            txtTelefono.Text = persona?.Telefono?.ToString() ?? "";
 
             cmbEstado.DataSource = null;
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.DisplayMember = "Nombre";
             cmbEstado.ValueMember = "EstadoUsuarioId";
+            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
             cmbEstado.SelectedValue = usuario.EstadoUsuarioId;
 
             CargarGrupos();
@@ -142,10 +144,18 @@ namespace SistemaGestionTurnosClinica
         {
             try
             {
+                string dniTexto = txtDni.Text.Trim();
                 string nombreUsuario = txtNombre.Text.Trim();
                 string apellidoUsuario = txtApellido.Text.Trim();
                 string emailUsuario = txtEmail.Text.Trim();
                 string telefonoTexto = txtTelefono.Text.Trim();
+
+                if (string.IsNullOrWhiteSpace(dniTexto) || !Regex.IsMatch(dniTexto, @"^\d{7,8}$"))
+                {
+                    MessageBox.Show("Ingrese un DNI válido (7 u 8 dígitos numéricos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtDni.Focus();
+                    return;
+                }
 
                 if (string.IsNullOrWhiteSpace(nombreUsuario) || !Regex.IsMatch(nombreUsuario, @"^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"))
                 {
@@ -175,15 +185,11 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
+                int dni = int.Parse(dniTexto);
                 long telefono = long.Parse(telefonoTexto);
 
-                ControladoraUsuarios.Instancia.ModificarUsuario(usuario.UsuarioId, usuario.Persona?.NombreUsuario, nombreUsuario, apellidoUsuario, emailUsuario, telefono, usuario.EstadoUsuarioId);
-
-                usuario.Persona?.Nombre = nombreUsuario;
-                usuario.Apellido = apellidoUsuario;
-                usuario.Mail = emailUsuario;
-                usuario.Telefono = telefono;
-
+                ControladoraUsuarios.Instancia.ModificarUsuario(usuario.UsuarioId, usuario.NombreUsuario, dni, nombreUsuario, apellidoUsuario, emailUsuario, telefono, usuario.EstadoUsuarioId);
+                
                 MessageBox.Show("Tus datos personales fueron actualizados con éxito", "Perfil Actualizado", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             }

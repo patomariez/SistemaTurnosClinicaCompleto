@@ -31,7 +31,7 @@ namespace SistemaGestionTurnosClinica
 
             if (paciente != null)
             {
-                idPacienteActual = paciente.PersonaId;
+                idPacienteActual = paciente.PacienteId;
             }
 
             dtpFechaDesde.Value = DateTime.Today;
@@ -166,7 +166,7 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Medico":
-                        e.Value = turno.Medico?.Usuario?.NombreCompleto;
+                        e.Value = turno.Medico?.Persona?.NombreCompleto;
                         e.FormattingApplied = true;
                         break;
                     case "Especialidad":

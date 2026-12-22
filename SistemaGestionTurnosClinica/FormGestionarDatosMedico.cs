@@ -86,37 +86,36 @@ namespace SistemaGestionTurnosClinica
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
                 string filtroNombre = txtNombre.Text.Trim().ToLower();
-                resultados = resultados.Where(m => m.Usuario != null && m.usuario.Persona?.Nombre.ToLower().Contains(filtroNombre));
+                resultados = resultados.Where(m => m.Persona != null && m.Persona.Nombre.ToLower().Contains(filtroNombre));
             }
 
             if (!string.IsNullOrWhiteSpace(txtApellido.Text))
             {
                 string filtroApellido = txtApellido.Text.Trim().ToLower();
-                resultados = resultados.Where(m => m.Usuario != null && m.Usuario.Apellido.ToLower().Contains(filtroApellido));
+                resultados = resultados.Where(m => m.Persona != null && m.Persona.Apellido.ToLower().Contains(filtroApellido));
             }
 
             if (!string.IsNullOrWhiteSpace(txtUsuario.Text))
             {
                 string filtroUsuario = txtUsuario.Text.Trim().ToLower();
-                resultados = resultados.Where(m => m.Usuario != null && m.usuario.Persona?.NombreUsuario.ToLower().Contains(filtroUsuario));
+                resultados = resultados.Where(m => m.Persona?.Usuario != null && m.Persona.Usuario.NombreUsuario.ToLower().Contains(filtroUsuario));
             }
 
             if (!string.IsNullOrWhiteSpace(txtMail.Text))
             {
                 string filtroMail = txtMail.Text.Trim().ToLower();
-                resultados = resultados.Where(m => m.Usuario != null && m.Usuario.Mail.ToLower().Contains(filtroMail));
+                resultados = resultados.Where(m => !string.IsNullOrWhiteSpace(m.Persona?.Mail) && m.Persona.Mail.ToLower().Contains(filtroMail));
             }
 
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
             {
                 string filtroTelefono = txtTelefono.Text.Trim();
-                resultados = resultados.Where(m => m.Usuario != null && m.Usuario.Telefono.ToString().Contains(filtroTelefono));
+                resultados = resultados.Where(m => m.Persona != null && m.Persona.Telefono.ToString().Contains(filtroTelefono));
             }
 
             medicoSeleccionado = null;
             dgvMedicos.DataSource = null;
             dgvMedicos.DataSource = resultados.ToList();
-
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
@@ -148,6 +147,12 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
+                if (medicoSeleccionado.Persona?.UsuarioId == null)
+                {
+                    MessageBox.Show("El médico seleccionado no tiene un usuario vinculado", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
                 if (string.IsNullOrWhiteSpace(txtMatricula.Text) || !Regex.IsMatch(txtMatricula.Text.Trim(), @"^\d{4,9}$"))
                 {
                     MessageBox.Show("Ingrese un número de matrícula válido (entre 4 y 9 dígitos numéricos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -161,7 +166,7 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                int idUsuarioMedico = medicoSeleccionado.UsuarioId;
+                int idUsuarioMedico = medicoSeleccionado.Persona.UsuarioId.Value;
 
                 int matricula = int.Parse(txtMatricula.Text.Trim());
 
@@ -173,7 +178,6 @@ namespace SistemaGestionTurnosClinica
                     {
                         idsEspecialidades.Add(especialidadTildada.EspecialidadId);
                     }
-
                 }
 
                 ControladoraMedicos.Instancia.RegistrarDatos(idUsuarioMedico, matricula, idsEspecialidades);
@@ -198,12 +202,12 @@ namespace SistemaGestionTurnosClinica
             {
                 medicoSeleccionado = medico;
 
-                txtNombre.Text = medicoSeleccionado.Persona?.Nombre;
-                txtApellido.Text = medicoSeleccionado.Persona.Apellido;
-                txtUsuario.Text = medicoSeleccionado.Persona.Usuario.NombreUsuario;
-                txtMail.Text = medicoSeleccionado.Persona.Mail;
-                txtTelefono.Text = medicoSeleccionado.Persona.Telefono.ToString();
-                lblUsuarioMedicoSeleccionado.Text = medicoSeleccionado.Persona.Usuario.NombreUsuario;
+                txtNombre.Text = medicoSeleccionado.Persona?.Nombre ?? "";
+                txtApellido.Text = medicoSeleccionado.Persona?.Apellido ?? "";
+                txtUsuario.Text = medicoSeleccionado.Persona?.Usuario?.NombreUsuario ?? "";
+                txtMail.Text = medicoSeleccionado.Persona?.Mail ?? "";
+                txtTelefono.Text = medicoSeleccionado.Persona?.Telefono.ToString() ?? "";
+                lblUsuarioMedicoSeleccionado.Text = medicoSeleccionado.Persona?.Usuario?.NombreUsuario ?? "Sin usuario";
 
                 if (medicoSeleccionado.Matricula != 0)
                 {

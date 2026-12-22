@@ -46,7 +46,7 @@ namespace Vista
 
             string apellido = turnoActual.Paciente.Persona.Apellido.ToUpper();
             string nombre = turnoActual.Paciente.Persona.Nombre;
-            string dni = turnoActual.paciente.Persona.Dni.ToString();
+            string dni = turnoActual.Paciente.Persona.Dni != 0 ? turnoActual.Paciente.Persona.Dni.ToString() : "Sin DNI";
 
             lblDatosPaciente.Text = $"PACIENTE: {apellido}, {nombre} | DNI: {dni}";
 

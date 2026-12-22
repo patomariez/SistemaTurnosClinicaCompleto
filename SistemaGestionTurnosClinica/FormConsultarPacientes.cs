@@ -30,8 +30,8 @@ namespace SistemaGestionTurnosClinica
         {
             cmbEstado.DataSource = null;
             cmbEstado.DisplayMember = "Nombre";
-            cmbEstado.ValueMember = "EstadoUsuarioId";
-            cmbEstado.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
+            cmbEstado.ValueMember = "EstadoPacienteId";
+            cmbEstado.DataSource = ControladoraEstadosPaciente.Instancia.ListarEstados();
             cmbEstado.SelectedIndex = -1;
         }
 
@@ -52,7 +52,6 @@ namespace SistemaGestionTurnosClinica
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "DNI",
-                DataPropertyName = "DNI",
                 HeaderText = "DNI"
             });
 
@@ -88,15 +87,17 @@ namespace SistemaGestionTurnosClinica
             {
                 string filtro = textoBuscado.Trim();
 
-                listaPacientes = listaPacientes.Where(m => m.Usuario?.NombreCompleto.Contains(filtro, StringComparison.OrdinalIgnoreCase) == true ||
-                    m.Usuario?.NombreUsuario.Contains(filtro, StringComparison.OrdinalIgnoreCase) == true ||
-                    m.DNI.ToString().Contains(filtro)
+                listaPacientes = listaPacientes.Where(p =>
+                    (p.Persona != null && p.Persona.NombreCompleto.Contains(filtro, StringComparison.OrdinalIgnoreCase)) ||
+                    (p.Persona?.Usuario != null && p.Persona.Usuario.NombreUsuario.Contains(filtro, StringComparison.OrdinalIgnoreCase)) ||
+                    (p.Persona != null && p.Persona.Dni.ToString().Contains(filtro))
                 ).ToList();
             }
+
             if (cmbEstado.SelectedIndex >= 0)
             {
                 int idEstado = Convert.ToInt32(cmbEstado.SelectedValue);
-                listaPacientes = listaPacientes.Where(p => p.Usuario?.EstadoUsuarioId == idEstado).ToList();
+                listaPacientes = listaPacientes.Where(p => p.EstadoPacienteId == idEstado).ToList();
             }
 
             dgvPacientes.DataSource = null;
@@ -121,10 +122,10 @@ namespace SistemaGestionTurnosClinica
                 lblTelefonoCompletar.Text = paciente.Persona != null ? paciente.Persona.Telefono.ToString() : "-";
                 lblEmailCompletar.Text = paciente.Persona?.Mail ?? "-";
 
-                if (paciente.Persona.Dni != 0)
+                if (paciente.Persona != null && paciente.Persona.Dni != 0)
                 {
                     lblDniCompletar.Text = paciente.Persona.Dni.ToString();
-                    lblFechaNacimientoCompletar.Text = paciente.FechaNacimiento.ToString("dd/MM/yyyy");
+                    lblFechaNacimientoCompletar.Text = paciente.FechaNacimiento?.ToString("dd/MM/yyyy") ?? "-";
                     lblTipoSangreCompletar.Text = paciente.TipoSangre?.GrupoYFactor ?? "No registrado";
                     lblEmpresaCompletar.Text = paciente.PlanObraSocial?.Empresa?.Nombre ?? "Particular / Sin Obra Social";
                     lblPlanCompletar.Text = paciente.PlanObraSocial?.Nombre ?? "-";
@@ -156,11 +157,11 @@ namespace SistemaGestionTurnosClinica
                 switch (dgvPacientes.Columns[e.ColumnIndex].Name)
                 {
                     case "DNI":
-                        e.Value = paciente.Persona.Dni == 0 ? "Sin registrar" : paciente.Persona.Dni.ToString();
+                        e.Value = paciente.Persona == null || paciente.Persona.Dni == 0 ? "Sin registrar" : paciente.Persona.Dni.ToString();
                         e.FormattingApplied = true;
                         break;
                     case "Usuario":
-                        e.Value = paciente.Persona?.NombreUsuario;
+                        e.Value = paciente.Persona?.Usuario?.NombreUsuario ?? "Sin usuario";
                         e.FormattingApplied = true;
                         break;
                     case "Nombre":
@@ -172,7 +173,7 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Estado":
-                        e.Value = paciente.Persona?.EstadoUsuario?.Nombre;
+                        e.Value = paciente.EstadoPaciente?.Nombre ?? "";
                         e.FormattingApplied = true;
                         break;
                 }

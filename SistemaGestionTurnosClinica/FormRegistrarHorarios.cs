@@ -24,7 +24,7 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
-            idMedico = medico.PersonaId;
+            idMedico = medico.MedicoId;
         }
 
         private void btnRegistrar_Click(object sender, EventArgs e)

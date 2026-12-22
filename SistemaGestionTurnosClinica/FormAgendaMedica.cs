@@ -36,7 +36,7 @@ namespace SistemaGestionTurnosClinica
                 return;
             }
 
-            idMedico = medico.PersonaId;
+            idMedico = medico.MedicoId;
             dtpFecha.Value = DateTime.Now;
             ConfigurarGrilla();
             RefrescarGrilla(idMedico, DateTime.Today);
@@ -201,7 +201,7 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Paciente":
-                        e.Value = turno.Paciente?.Usuario?.NombreCompleto;
+                        e.Value = turno.Paciente?.Persona?.NombreCompleto;
                         e.FormattingApplied = true;
                         break;
                     case "Especialidad":

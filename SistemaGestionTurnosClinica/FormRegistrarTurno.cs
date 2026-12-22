@@ -33,7 +33,7 @@ namespace SistemaGestionTurnosClinica
 
             if (paciente != null)
             {
-                idPacienteActual = paciente.PersonaId;
+                idPacienteActual = paciente.PacienteId;
             }
 
             dtpFecha.MinDate = DateTime.Today;
@@ -80,8 +80,8 @@ namespace SistemaGestionTurnosClinica
             cmbMedico.ValueMember = "MedicoId";
             cmbMedico.DataSource = ControladoraMedicos.Instancia.ListarMedicosActivosConEspecialidadActiva().Select(m => new
             {
-                MedicoId = m.PersonaId,
-                NombreCompleto = m.usuario.Persona?.NombreCompleto
+                MedicoId = m.MedicoId,
+                NombreCompleto = m.Persona?.NombreCompleto
             }).ToList();
             cmbMedico.SelectedIndex = -1;
         }
@@ -193,11 +193,11 @@ namespace SistemaGestionTurnosClinica
 
                 foreach (var medico in medicosDeLaEspecialidad)
                 {
-                    var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(medico.PersonaId, fechaElegida);
+                    var horasDisponibles = ControladoraTurnos.Instancia.ObtenerHorariosDisponibles(medico.MedicoId, fechaElegida);
 
                     foreach (var hora in horasDisponibles)
                     {
-                        filas.Add((medico.PersonaId, idEspecialidad, medico.Persona.NombreCompleto, nombreEspecialidad, hora));
+                        filas.Add((medico.MedicoId, idEspecialidad, medico.Persona.NombreCompleto, nombreEspecialidad, hora));
                     }
                 }
             }
@@ -252,8 +252,8 @@ namespace SistemaGestionTurnosClinica
                 cmbMedico.ValueMember = "MedicoId";
                 cmbMedico.DataSource = listaMedicos.Select(m => new
                 {
-                    MedicoId = m.PersonaId,
-                    NombreCompleto = m.usuario.Persona?.NombreCompleto
+                    MedicoId = m.MedicoId,
+                    NombreCompleto = m.Persona?.NombreCompleto
                 }).ToList();
                 cmbMedico.SelectedIndex = -1;
             }

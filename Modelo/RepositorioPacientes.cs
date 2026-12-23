@@ -110,5 +110,10 @@ namespace Modelo
         {
             return context.Pacientes.Any(p => p.TipoSangre.TipoSangreId == idTipo);
         }
+
+        public bool EstadoPacienteEnUso(int idEstadoPaciente)
+        {
+            return context.Pacientes.Any(p => p.EstadoPacienteId == idEstadoPaciente);
+        }
     }
 }

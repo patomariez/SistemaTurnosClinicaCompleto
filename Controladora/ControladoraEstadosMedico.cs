@@ -29,81 +29,81 @@ namespace Controladora
         {
             using (var context = new Context())
             {
-                var repositorioEstadosGrupo = new RepositorioEstadosGrupo(context);
+                var repositorioEstadosMedico = new RepositorioEstadosMedico(context);
 
                 string nombreEstado = nombre.Trim();
 
-                EstadoGrupo nuevoEstado = new EstadoGrupo();
+                EstadoMedico nuevoEstado = new EstadoMedico();
                 nuevoEstado.Nombre = nombreEstado;
 
-                if (repositorioEstadosGrupo.EstadoGrupoRepetido(nuevoEstado))
+                if (repositorioEstadosMedico.EstadoMedicoRepetido(nuevoEstado))
                 {
-                    throw new Exception($"Ya existe un estado de grupo registrado con el nombre '{nombreEstado}'");
+                    throw new Exception($"Ya existe un estado de médico registrado con el nombre '{nombreEstado}'");
                 }
 
-                repositorioEstadosGrupo.Agregar(nuevoEstado);
+                repositorioEstadosMedico.Agregar(nuevoEstado);
             }
         }
 
-        public void ModificarEstadoGrupo(int idEstadoGrupo, string nombre)
+        public void ModificarEstadoMedico(int idEstadoMedico, string nombre)
         {
             using (var context = new Context())
             {
-                var repositorioEstadosGrupo = new RepositorioEstadosGrupo(context);
+                var repositorioEstadosMedico = new RepositorioEstadosMedico(context);
 
-                var existente = repositorioEstadosGrupo.BuscarEstadoGrupoPorId(idEstadoGrupo);
+                var existente = repositorioEstadosMedico.BuscarEstadoMedicoPorId(idEstadoMedico);
 
                 if (existente == null)
                 {
-                    throw new Exception("No se encontró el estado de grupo seleccionado");
+                    throw new Exception("No se encontró el estado de médico seleccionado");
                 }
 
                 string nombreEstado = nombre.Trim();
 
                 existente.Nombre = nombreEstado;
 
-                if (repositorioEstadosGrupo.EstadoGrupoRepetido(existente))
+                if (repositorioEstadosMedico.EstadoMedicoRepetido(existente))
                 {
-                    throw new Exception($"Ya existe otro estado de grupo registrado con el nombre '{nombreEstado}'");
+                    throw new Exception($"Ya existe otro estado de médico registrado con el nombre '{nombreEstado}'");
                 }
 
-                repositorioEstadosGrupo.Modificar(existente);
+                repositorioEstadosMedico.Modificar(existente);
             }
         }
 
-        public void EliminarEstadoGrupo(int idEstadoGrupo)
+        public void EliminarEstadoMedico(int idEstadoMedico)
         {
             using (var context = new Context())
             {
-                var repositorioEstadosGrupo = new RepositorioEstadosGrupo(context);
-                var repositorioGrupos = new RepositorioGrupos(context);
+                var repositorioEstadosMedico = new RepositorioEstadosMedico(context);
+                var repositorioMedicos = new RepositorioMedicos(context);
 
-                var existente = repositorioEstadosGrupo.BuscarEstadoGrupoPorId(idEstadoGrupo);
+                var existente = repositorioEstadosMedico.BuscarEstadoMedicoPorId(idEstadoMedico);
 
                 if (existente == null)
                 {
-                    throw new Exception("No se encontró el estado de grupo seleccionado");
+                    throw new Exception("No se encontró el estado de médico seleccionado");
                 }
 
-                if (idEstadoGrupo == 1 || idEstadoGrupo == 2)
+                if (idEstadoMedico == 1 || idEstadoMedico == 2)
                 {
                     throw new Exception($"No se puede eliminar el estado '{existente.Nombre}' porque es un estado base del sistema");
                 }
 
-                if (repositorioGrupos.EstadoGrupoEnUso(idEstadoGrupo))
+                if (repositorioMedicos.EstadoMedicoEnUso(idEstadoMedico))
                 {
-                    throw new Exception($"No se puede eliminar el estado '{existente.Nombre}' porque tiene grupos asociados");
+                    throw new Exception($"No se puede eliminar el estado '{existente.Nombre}' porque tiene médicos asociados");
                 }
 
-                repositorioEstadosGrupo.Eliminar(existente);
+                repositorioEstadosMedico.Eliminar(existente);
             }
         }
 
-        public IReadOnlyCollection<EstadoGrupo> ListarEstados()
+        public IReadOnlyCollection<EstadoMedico> ListarEstados()
         {
             using (var context = new Context())
             {
-                var repositorioEstados = new RepositorioEstadosGrupo(context);
+                var repositorioEstados = new RepositorioEstadosMedico(context);
                 return repositorioEstados.Listar();
             }
         }

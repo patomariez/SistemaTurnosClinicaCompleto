@@ -130,5 +130,10 @@ namespace Modelo
         {
             return context.Medicos.Any(m => m.Especialidades.Any(e => e.EspecialidadId == idEspecialidad));
         }
+
+        public bool EstadoMedicoEnUso(int idEstadoMedico)
+        {
+            return context.Medicos.Any(m => m.EstadoMedicoId == idEstadoMedico);
+        }
     }
 }

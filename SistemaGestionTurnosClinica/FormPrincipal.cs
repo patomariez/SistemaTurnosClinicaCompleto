@@ -865,5 +865,41 @@ namespace SistemaGestionTurnosClinica
             var formularioEliminarEstadoEspecialidad = new FormEliminarEstadoEspecialidad();
             formularioEliminarEstadoEspecialidad.ShowDialog();
         }
+
+        private void agregarToolStripMenuItem14_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarEstadoPaciente = new FormAgregarEstadoPaciente();
+            formularioAgregarEstadoPaciente.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem15_Click(object sender, EventArgs e)
+        {
+            var formularioModificarEstadoPaciente = new FormModificarEstadoPaciente();
+            formularioModificarEstadoPaciente.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem16_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarEstadoPaciente = new FormEliminarEstadoPaciente();
+            formularioEliminarEstadoPaciente.ShowDialog();
+        }
+
+        private void agregarToolStripMenuItem15_Click(object sender, EventArgs e)
+        {
+            var formularioAgregarEstadoMedico = new FormAgregarEstadoMedico();
+            formularioAgregarEstadoMedico.ShowDialog();
+        }
+
+        private void modificarToolStripMenuItem16_Click(object sender, EventArgs e)
+        {
+            var formularioModificarEstadoMedico = new FormModificarEstadoMedico();
+            formularioModificarEstadoMedico.ShowDialog();
+        }
+
+        private void eliminarToolStripMenuItem17_Click(object sender, EventArgs e)
+        {
+            var formularioEliminarEstadoMedico = new FormEliminarEstadoMedico();
+            formularioEliminarEstadoMedico.ShowDialog();
+        }
     }
 }

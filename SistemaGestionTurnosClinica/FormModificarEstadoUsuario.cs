@@ -63,7 +63,6 @@ namespace Vista
             {
                 MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         public void RefrescarGrilla()
@@ -81,7 +80,6 @@ namespace Vista
 
             dgvEstados.DataSource = null;
             dgvEstados.DataSource = ControladoraEstadosUsuario.Instancia.ListarEstados();
-
         }
 
         private void btnVolver_Click(object sender, EventArgs e)

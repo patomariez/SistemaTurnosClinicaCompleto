@@ -18,11 +18,11 @@ namespace Entidades.Servicios
     public class ServicioEmail
     {
         private string emailOrigen = "docturno562@gmail.com";
-        private string contraseñaEmail = "dczo fqzw uhht ufuo"; // Contraseña de la cuenta de correo electrónico
+        private string contraseñaEmail = "sqrn twpc drdb jgke"; // Contraseña de la cuenta de correo electrónico
 
-        public async Task EnviarClavePorEmail(string emailDestino, string contraseña)
+        public async Task EnviarClavePorEmail(string emailDestino, string contraseña, string nombreClinica)
         {
-            string asunto = "DocTurno - Bienvenido a la clínica";
+            string asunto = $"{nombreClinica} - Bienvenido a la clínica";
 
             string cuerpo = $@"
                 <h2>¡Bienvenido a nuestro sistema de turnos!</h2>
@@ -33,10 +33,10 @@ namespace Entidades.Servicios
             await EnviarCorreoAsync(emailDestino, asunto, cuerpo);
         }
 
-        public async Task EnviarEmailRecuperacion(string emailDestino, string contraseña)
+        public async Task EnviarEmailRecuperacion(string emailDestino, string contraseña, string nombreClinica)
         {
 
-            string asunto = "DocTurno - Recuperación de Contraseña";
+            string asunto = $"{nombreClinica} - Recuperación de Contraseña";
 
             string cuerpo = $@"
                 <h3>Recuperación de cuenta</h3>
@@ -44,12 +44,12 @@ namespace Entidades.Servicios
                 <p>Tu nueva contraseña temporal es: <strong>{contraseña}</strong></p>
                 <p>Te recomendamos iniciar sesión y cambiar esta contraseña desde la configuración de tu perfil lo antes posible.</p>
                 <br>
-                <p>Saludos,<br>El equipo de DocTurno.</p>";
+                <p>Saludos,<br>El equipo de {nombreClinica}.</p>";
 
             await EnviarCorreoAsync(emailDestino, asunto, cuerpo);
         }
 
-        public async Task NotificarTurnoCreadoAsync(Turno turno, int horasConfirmacion = 24, bool cancelaAutomaticamente = false)
+        public async Task NotificarTurnoCreadoAsync(Turno turno, int horasConfirmacion, bool cancelaAutomaticamente, string nombreClinica)
         {
             if (string.IsNullOrWhiteSpace(turno?.Paciente?.Persona?.Mail))
             {
@@ -57,7 +57,7 @@ namespace Entidades.Servicios
             }
 
             bool estaConfirmado = turno.EstadoTurnoId == 2;
-            string asunto = estaConfirmado ? "Turno Creado y Confirmado - DocTurno" : "Turno Creado - DocTurno";
+            string asunto = estaConfirmado ? $"Turno Creado y Confirmado - {nombreClinica}" : $"Turno Creado - {nombreClinica}";
 
             DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
             DateTime limiteConfirmacion = fechaHoraTurno.AddHours(-horasConfirmacion);
@@ -66,10 +66,10 @@ namespace Entidades.Servicios
                 ? $"Tiene tiempo para confirmarlo hasta {horasConfirmacion} horas antes (<strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>); de lo contrario, será cancelado automáticamente."
                 : $"Le solicitamos confirmar su asistencia al menos {horasConfirmacion} horas antes (<strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>).";
 
-            string textoEstado = estaConfirmado 
+            string textoEstado = estaConfirmado
                 ? "<p><strong>Estado:</strong> Su turno fue <strong>Confirmado</strong> automáticamente.</p>"
                 : $@"<p><strong>Estado:</strong> Pendiente de confirmación.</p>
-                     <p><strong>Recuerde:</strong> Tiene tiempo para confirmarlo hasta 24 horas antes (<strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>); de lo contrario, será cancelado automáticamente.</p>";
+                     <p><strong>Recuerde:</strong> {textoVencimiento}</p>";
 
             string cuerpo = $@"
                 <h3>Notificación de Turno</h3>
@@ -83,19 +83,19 @@ namespace Entidades.Servicios
                 </ul>
                 {textoEstado}
                 <br>
-                <p>Saludos,<br>El equipo de DocTurno.</p>";
+                <p>Saludos,<br>El equipo de {nombreClinica}.</p>";
 
             await EnviarCorreoAsync(turno.Paciente.Persona.Mail, asunto, cuerpo);
         }
 
-        public async Task NotificarRecordatorioTurnoAsync(Turno turno, int horasConfirmacion = 24)
+        public async Task NotificarRecordatorioTurnoAsync(Turno turno, int horasConfirmacion, string nombreClinica)
         {
             if (string.IsNullOrWhiteSpace(turno?.Paciente?.Persona?.Mail))
             {
                 return;
             }
 
-            string asunto = "Recordatorio de Turno Pendiente - DocTurno";
+            string asunto = $"Recordatorio de Turno Pendiente - {nombreClinica}";
 
             DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
             DateTime limiteConfirmacion = fechaHoraTurno.AddHours(-horasConfirmacion);
@@ -112,19 +112,19 @@ namespace Entidades.Servicios
                 </ul>
                 <p>Por favor, recuerde confirmar su asistencia antes del <strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>.</p>
                 <br>
-                <p>Saludos,<br>El equipo de DocTurno.</p>";
+                <p>Saludos,<br>El equipo de {nombreClinica}.</p>";
 
             await EnviarCorreoAsync(turno.Paciente.Persona.Mail, asunto, cuerpo);
         }
 
-        public async Task NotificarTurnoModificadoAsync(Turno turno)
+        public async Task NotificarTurnoModificadoAsync(Turno turno, string nombreClinica)
         {
             if (string.IsNullOrWhiteSpace(turno?.Paciente?.Persona?.Mail))
             {
                 return;
             }
 
-            string asunto = "Turno Reprogramado - DocTurno";
+            string asunto = $"Turno Reprogramado - {nombreClinica}";
 
             string cuerpo = $@"
                 <h3>Notificación de Turno</h3>
@@ -137,45 +137,45 @@ namespace Entidades.Servicios
                     <li><strong>Especialidad:</strong> {turno.Especialidad.Nombre}</li>
                 </ul>
                 <br>
-                <p>Saludos,<br>El equipo de DocTurno.</p>";
+                <p>Saludos,<br>El equipo de {nombreClinica}.</p>";
 
             await EnviarCorreoAsync(turno.Paciente.Persona.Mail, asunto, cuerpo);
         }
 
-        public async Task NotificarTurnoCanceladoAsync(Turno turno)
+        public async Task NotificarTurnoCanceladoAsync(Turno turno, string nombreClinica)
         {
             if (string.IsNullOrWhiteSpace(turno?.Paciente?.Persona?.Mail))
             {
                 return;
             }
 
-            string asunto = "Turno Cancelado - DocTurno";
+            string asunto = $"Turno Cancelado - {nombreClinica}";
 
             string cuerpo = $@"
                 <h3>Notificación de Turno</h3>
                 <h3>Hola {turno.Paciente.Persona.Nombre},</h3>
                 <p>Le informamos que su turno del <b>{turno.Fecha:dd/MM/yyyy}</b> a las <b>{turno.Hora:HH:mm} hs</b> con el Dr/a. {turno.Medico.Persona.NombreCompleto} en la especialidad {turno.Especialidad.Nombre} ha sido cancelado.</p>
                 <br>
-                <p>Saludos,<br>El equipo de DocTurno.</p>";
+                <p>Saludos,<br>El equipo de {nombreClinica}.</p>";
 
             await EnviarCorreoAsync(turno.Paciente.Persona.Mail, asunto, cuerpo);
         }
 
-        public async Task NotificarTurnoConfirmadoAsync(Turno turno)
+        public async Task NotificarTurnoConfirmadoAsync(Turno turno, string nombreClinica)
         {
             if (string.IsNullOrWhiteSpace(turno?.Paciente?.Persona?.Mail))
             {
                 return;
             }
 
-            string asunto = "Turno Confirmado - DocTurno";
+            string asunto = $"Turno Confirmado - {nombreClinica}";
 
             string cuerpo = $@"
                 <h3>Notificación de Turno</h3>
                 <h3>Hola {turno.Paciente.Persona.Nombre},</h3>
                 <p>Le informamos que su turno del <b>{turno.Fecha:dd/MM/yyyy}</b> a las <b>{turno.Hora:HH:mm} hs</b> con el Dr/a. {turno.Medico.Persona.NombreCompleto} en la especialidad {turno.Especialidad.Nombre} ha sido confirmado exitosamente.</p>
                 <br>
-                <p>Saludos,<br>El equipo de DocTurno.</p>";
+                <p>Saludos,<br>El equipo de {nombreClinica}.</p>";
 
             await EnviarCorreoAsync(turno.Paciente.Persona.Mail, asunto, cuerpo);
         }

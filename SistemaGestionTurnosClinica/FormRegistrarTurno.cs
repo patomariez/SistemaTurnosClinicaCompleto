@@ -36,7 +36,9 @@ namespace SistemaGestionTurnosClinica
                 idPacienteActual = paciente.PacienteId;
             }
 
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
             dtpFecha.MinDate = DateTime.Today;
+            dtpFecha.MaxDate = DateTime.Today.AddDays(configuracion.DiasHorizonteReserva);
             CargarCombobox();
             ConfigurarGrillaHoras();
         }
@@ -111,12 +113,15 @@ namespace SistemaGestionTurnosClinica
                 DateTime fechaHoraTurno = fecha.ToDateTime(hora);
                 double horasAnticipacion = (fechaHoraTurno - DateTime.Now).TotalHours;
 
-                if (horasAnticipacion < 48)
+                var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
+                int horasConfirmacion = configuracion.HorasAnticipacionConfirmacion;
+
+                if (horasAnticipacion < horasConfirmacion)
                 {
                     DialogResult confirmacion = MessageBox.Show(
-                        "Está sacando un turno con menos de 48 horas de antelación.\n\n" +
-                        "El mismo quedará confirmado automáticamente y no podrá ser cancelado ni reprogramado.\n\n" +
-                        "¿Desea continuar?", "Turno con menos de 48 horas de anticipación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                        $"Está sacando un turno con menos de {horasConfirmacion} horas de antelación.\n\n" +
+                        "El mismo quedará confirmado automáticamente.\n\n" +
+                        "¿Desea continuar?", $"Turno con menos de {horasConfirmacion} horas de anticipación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
                     if (confirmacion == DialogResult.No)
                     {

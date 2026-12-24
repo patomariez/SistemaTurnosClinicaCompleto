@@ -1,21 +1,22 @@
 ﻿using Controladora;
 using Entidades.Core;
 using Modelo;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
 using SistemaGestionTurnosClinica;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using QuestPDF.Fluent;
-using QuestPDF.Helpers;
-using QuestPDF.Infrastructure;
-using System.IO;
-using System.Diagnostics;
+using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace Vista
 {
@@ -63,6 +64,8 @@ namespace Vista
 
         private void GenerarPDFReceta(Receta receta, string rutaArchivo)
         {
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
+
             Document.Create(container =>
             {
                 container.Page(page =>
@@ -74,9 +77,13 @@ namespace Vista
                     page.DefaultTextStyle(x => x.FontSize(11).FontFamily(Fonts.TimesNewRoman));
 
                     // Cabecera
-                    page.Header().AlignCenter()
-                        .Text("CLÍNICA DOCTURNO - RECETARIO MÉDICO")
-                        .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
+                    page.Header().AlignCenter().Column(c =>
+                    {
+                        c.Item().AlignCenter().Text($"{configuracion.NombreClinica.ToUpper()} - RECETARIO MÉDICO")
+                            .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
+                        c.Item().AlignCenter().Text($"{configuracion.DireccionClinica} | Tel: {configuracion.TelefonoClinica}")
+                            .FontSize(9).FontColor(Colors.Grey.Darken1);
+                    });
 
                     // Cuerpo
                     page.Content().PaddingVertical(1, Unit.Centimetre).Column(col =>
@@ -102,7 +109,7 @@ namespace Vista
                         col.Item().Text("Firma y Sello del Médico         ").AlignRight();
                         col.Item().PaddingTop(10).Text(x =>
                         {
-                            x.Span("Generado por Sistema DocTurno el ");
+                            x.Span($"Generado por {configuracion.NombreClinica} el ");
                             x.Span($"{DateTime.Now:dd/MM/yyyy HH:mm}").SemiBold();
                         });
                     });
@@ -113,6 +120,8 @@ namespace Vista
 
         private void GenerarPDFCertificado(Certificado certificado, string rutaArchivo)
         {
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
+
             Document.Create(container =>
             {
                 container.Page(page =>
@@ -123,9 +132,13 @@ namespace Vista
                     page.PageColor(Colors.White);
                     page.DefaultTextStyle(x => x.FontSize(12).FontFamily(Fonts.TimesNewRoman));
 
-                    page.Header().AlignCenter()
-                        .Text("CLÍNICA DOCTURNO - CERTIFICADO MÉDICO")
-                        .SemiBold().FontSize(16).FontColor(Colors.Blue.Darken3);
+                    page.Header().AlignCenter().Column(c =>
+                    {
+                        c.Item().AlignCenter().Text($"{configuracion.NombreClinica.ToUpper()} - CERTIFICADO MÉDICO")
+                            .SemiBold().FontSize(16).FontColor(Colors.Blue.Darken3);
+                        c.Item().AlignCenter().Text($"{configuracion.DireccionClinica} | Tel: {configuracion.TelefonoClinica}")
+                            .FontSize(10).FontColor(Colors.Grey.Darken1);
+                    });
 
                     string cuerpoCertificado = $"Dejo constancia que el paciente detallado a continuación requiere {certificado.DiasReposo} días de reposo físico/laboral a partir de la fecha de emisión de este documento, debido al siguiente cuadro clínico: {certificado.Diagnostico}.";
 
@@ -150,7 +163,7 @@ namespace Vista
                         col.Item().Text("Firma y Sello del Profesional").AlignCenter();
                         col.Item().PaddingTop(10).Text(x =>
                         {
-                            x.Span("Generado por Sistema DocTurno el ");
+                            x.Span($"Generado por {configuracion.NombreClinica} el ");
                             x.Span($"{DateTime.Now:dd/MM/yyyy HH:mm}").SemiBold();
                         });
                     });

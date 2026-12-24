@@ -33,6 +33,7 @@ namespace Controladora
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
                 var repositorioPersonas = new RepositorioPersonas(context);
+                var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
 
                 string claveAleatoria = autenticador.GenerarContraseñaTemporal();
 
@@ -80,7 +81,9 @@ namespace Controladora
                     repositorioPersonas.Modificar(personaAValidar);
                 }
 
-                await servicioMail.EnviarClavePorEmail(mail.Trim(), claveAleatoria);
+                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+
+                await servicioMail.EnviarClavePorEmail(mail.Trim(), claveAleatoria, configuracion.NombreClinica);
             }
 
         }
@@ -482,6 +485,7 @@ namespace Controladora
             {
                 var repositorioUsuarios = new RepositorioUsuarios(context);
                 var repositorioPersonas = new RepositorioPersonas(context);
+                var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
 
                 var usuario = repositorioUsuarios.BuscarUsuarioConPerfilYAcciones(nombreUsuario);
 
@@ -506,7 +510,9 @@ namespace Controladora
                 usuario.Contraseña = BCrypt.Net.BCrypt.HashPassword(nuevaContraseña);
 
                 repositorioUsuarios.Modificar(usuario);
-                await servicioMail.EnviarEmailRecuperacion(persona.Mail, nuevaContraseña);
+
+                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+                await servicioMail.EnviarEmailRecuperacion(persona.Mail, nuevaContraseña, configuracion.NombreClinica);
             }
         }
 

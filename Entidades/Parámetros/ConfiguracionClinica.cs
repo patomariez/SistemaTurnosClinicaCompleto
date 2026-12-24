@@ -15,7 +15,6 @@ namespace Entidades.Parámetros
         public int HorasAnticipacionConfirmacion { get; set; } = 24;
         public int HorasAnticipacionRecordatorio { get; set; } = 48;
         public bool CancelarNoConfirmadosAutomaticamente { get; set; } = false;
-        public int DuracionTurnoPorDefectoMinutos { get; set; } = 15;
         public int DiasHorizonteReserva { get; set; } = 60;
         public int MinutosToleranciaAusencia { get; set; } = 30;
         public int IntervaloTimerMinutos { get; set; } = 5;

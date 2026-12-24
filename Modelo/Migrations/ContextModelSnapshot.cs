@@ -251,9 +251,6 @@ namespace Modelo.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("DuracionTurnoPorDefectoMinutos")
-                        .HasColumnType("int");
-
                     b.Property<int>("HorasAnticipacionConfirmacion")
                         .HasColumnType("int");
 
@@ -285,7 +282,6 @@ namespace Modelo.Migrations
                             CancelarNoConfirmadosAutomaticamente = false,
                             DiasHorizonteReserva = 90,
                             DireccionClinica = "Av. Pellegrini 1620",
-                            DuracionTurnoPorDefectoMinutos = 15,
                             HorasAnticipacionConfirmacion = 24,
                             HorasAnticipacionRecordatorio = 48,
                             IntervaloTimerMinutos = 5,

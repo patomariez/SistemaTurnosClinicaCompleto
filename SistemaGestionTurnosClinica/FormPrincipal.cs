@@ -83,7 +83,9 @@ namespace SistemaGestionTurnosClinica
                 }
             }
 
-            // Llamada para cancelar turnos cuando falte menos de 24 horas
+            // Llamada para cancelar turnos 
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
+
             try
             {
                 await ControladoraTurnos.Instancia.CancelarTurnosNoConfirmadosAsync();
@@ -94,7 +96,7 @@ namespace SistemaGestionTurnosClinica
             }
             finally
             {
-                timerVencimiento.Interval = 300000; // 5 Minutos
+                timerVencimiento.Interval = (configuracion.IntervaloTimerMinutos * 60000);
                 timerVencimiento.Start();
             }
         }
@@ -798,6 +800,8 @@ namespace SistemaGestionTurnosClinica
         private async void timerVencimiento_Tick(object sender, EventArgs e)
         {
             timerVencimiento.Stop();
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
+
             try
             {
                 await ControladoraTurnos.Instancia.CancelarTurnosNoConfirmadosAsync();
@@ -808,6 +812,7 @@ namespace SistemaGestionTurnosClinica
             }
             finally
             {
+                timerVencimiento.Interval = (configuracion.IntervaloTimerMinutos * 60000);
                 timerVencimiento.Start();
             }
         }
@@ -900,6 +905,15 @@ namespace SistemaGestionTurnosClinica
         {
             var formularioEliminarEstadoMedico = new FormEliminarEstadoMedico();
             formularioEliminarEstadoMedico.ShowDialog();
+        }
+
+        private void parámetrosDeLaClínicaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var formularioParametrosClinica = new FormConfiguracionClinica();
+            formularioParametrosClinica.ShowDialog();
+
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
+            timerVencimiento.Interval = configuracion.IntervaloTimerMinutos * 60000;
         }
     }
 }

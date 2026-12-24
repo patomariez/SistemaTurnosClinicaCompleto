@@ -201,11 +201,10 @@ namespace Modelo
                     ConfiguracionClinicaId = 1,
                     NombreClinica = "DocTurno Clínica Central",
                     DireccionClinica = "Av. Pellegrini 1620",
-                    TelefonoClinica = "0341-4445555",
+                    TelefonoClinica = "03414445555",
                     HorasAnticipacionConfirmacion = 24,
                     HorasAnticipacionRecordatorio = 48,
                     CancelarNoConfirmadosAutomaticamente = false,
-                    DuracionTurnoPorDefectoMinutos = 15,
                     DiasHorizonteReserva = 90,
                     MinutosToleranciaAusencia = 15,
                     IntervaloTimerMinutos = 5

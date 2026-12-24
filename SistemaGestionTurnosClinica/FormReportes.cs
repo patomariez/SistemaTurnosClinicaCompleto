@@ -17,6 +17,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace SistemaGestionTurnosClinica
 {
@@ -440,6 +441,7 @@ namespace SistemaGestionTurnosClinica
             }
 
             string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.NombreUsuario : "Sistema";
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
 
             Document.Create(container =>
             {
@@ -455,8 +457,13 @@ namespace SistemaGestionTurnosClinica
                     {
                         col.Item().Row(row =>
                         {
-                            row.RelativeItem().Text("CLÍNICA DOCTURNO - REPORTE DE RENDIMIENTO POR MÉDICO")
-                                .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
+                            row.RelativeItem().Column(c =>
+                            {
+                                c.Item().Text($"{configuracion.NombreClinica.ToUpper()} - REPORTE DE RENDIMIENTO POR MÉDICO")
+                                    .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
+                                c.Item().Text($"{configuracion.DireccionClinica}  |  Tel: {configuracion.TelefonoClinica}")
+                                    .FontSize(9).FontColor(Colors.Grey.Darken1);
+                            });
 
                             row.ConstantItem(200).AlignRight().Text($"Emitido: {DateTime.Now:dd/MM/yyyy HH:mm}\nUsuario: {usuarioGenerador}")
                                 .FontSize(9).FontColor(Colors.Grey.Darken1);
@@ -536,7 +543,7 @@ namespace SistemaGestionTurnosClinica
 
                     page.Footer().AlignCenter().Text(x =>
                     {
-                        x.Span("Sistema de Gestión de Turnos DocTurno - Página ");
+                        x.Span($"{configuracion.NombreClinica} - Página ");
                         x.CurrentPageNumber();
                         x.Span(" de ");
                         x.TotalPages();
@@ -636,7 +643,7 @@ namespace SistemaGestionTurnosClinica
             int noCancelados = totalGeneral - datos.Sum(d => d.Cancelados);
 
             double efectividadGlobal = noCancelados > 0 ? Math.Round((double)atendidosGeneral / noCancelados * 100, 1) : 0;
-            double ausentismoGlobal = totalGeneral > 0 ? Math.Round((double)ausentesGeneral / noCancelados * 100, 1) : 0;
+            double ausentismoGlobal = noCancelados > 0 ? Math.Round((double)ausentesGeneral / noCancelados * 100, 1) : 0;
 
             lblKpiTotalFranja.Text = $"Total Turnos: {totalGeneral}";
             lblKpiEfectividadFranja.Text = $"Efectividad: {efectividadGlobal:0.0}%";
@@ -722,6 +729,7 @@ namespace SistemaGestionTurnosClinica
             }
 
             string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.NombreUsuario : "Sistema";
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
 
             Document.Create(container =>
             {
@@ -737,8 +745,13 @@ namespace SistemaGestionTurnosClinica
                     {
                         col.Item().Row(row =>
                         {
-                            row.RelativeItem().Text("CLÍNICA DOCTURNO - REPORTE DE DEMANDA Y AUSENTISMO POR FRANJA HORARIA")
-                                .SemiBold().FontSize(13).FontColor(Colors.Blue.Darken3);
+                            row.RelativeItem().Column(c =>
+                            {
+                                c.Item().Text($"{configuracion.NombreClinica.ToUpper()} - REPORTE DE DEMANDA Y AUSENTISMO POR FRANJA HORARIA")
+                                    .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
+                                c.Item().Text($"{configuracion.DireccionClinica}  |  Tel: {configuracion.TelefonoClinica}")
+                                    .FontSize(9).FontColor(Colors.Grey.Darken1);
+                            });
 
                             row.ConstantItem(200).AlignRight().Text($"Emitido: {DateTime.Now:dd/MM/yyyy HH:mm}\nUsuario: {usuarioGenerador}")
                                 .FontSize(9).FontColor(Colors.Grey.Darken1);
@@ -816,7 +829,7 @@ namespace SistemaGestionTurnosClinica
 
                     page.Footer().AlignCenter().Text(x =>
                     {
-                        x.Span("Sistema de Gestión de Turnos DocTurno - Página ");
+                        x.Span($"{configuracion.NombreClinica} - Página ");
                         x.CurrentPageNumber();
                         x.Span(" de ");
                         x.TotalPages();
@@ -950,6 +963,7 @@ namespace SistemaGestionTurnosClinica
         private void GenerarPDFReporteAuditoria(string rutaArchivo)
         {
             string usuarioGenerador = Sesion.Instancia.UsuarioLogueado != null ? Sesion.Instancia.UsuarioLogueado.NombreUsuario : "Sistema";
+            var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
 
             Document.Create(container =>
             {
@@ -965,8 +979,13 @@ namespace SistemaGestionTurnosClinica
                     {
                         col.Item().Row(row =>
                         {
-                            row.RelativeItem().Text("CLÍNICA DOCTURNO - REPORTE DE AUDITORÍA Y TRAZABILIDAD")
-                                .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
+                            row.RelativeItem().Column(c =>
+                            {
+                                c.Item().Text($"{configuracion.NombreClinica.ToUpper()} - REPORTE DE AUDITORÍA Y TRAZABILIDAD")
+                                    .SemiBold().FontSize(14).FontColor(Colors.Blue.Darken3);
+                                c.Item().Text($"{configuracion.DireccionClinica}  |  Tel: {configuracion.TelefonoClinica}")
+                                    .FontSize(9).FontColor(Colors.Grey.Darken1);
+                            });
 
                             row.ConstantItem(200).AlignRight().Text($"Emitido: {DateTime.Now:dd/MM/yyyy HH:mm}\nUsuario: {usuarioGenerador}")
                                 .FontSize(9).FontColor(Colors.Grey.Darken1);
@@ -1040,7 +1059,7 @@ namespace SistemaGestionTurnosClinica
 
                     page.Footer().AlignCenter().Text(x =>
                     {
-                        x.Span("Sistema de Gestión de Turnos DocTurno - Página ");
+                        x.Span($"{configuracion.NombreClinica} - Página ");
                         x.CurrentPageNumber();
                         x.Span(" de ");
                         x.TotalPages();

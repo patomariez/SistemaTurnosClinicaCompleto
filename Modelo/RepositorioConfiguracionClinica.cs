@@ -16,9 +16,9 @@ namespace Modelo
             context = contextCompartido;
         }
 
-        public ConfiguracionClinica? ObtenerConfiguracion()
+        public ConfiguracionClinica ObtenerConfiguracion()
         {
-            return context.Configuraciones_Clinica.FirstOrDefault();
+            return context.Configuraciones_Clinica.FirstOrDefault()!;
         }
 
         public void Modificar(ConfiguracionClinica configuracion)

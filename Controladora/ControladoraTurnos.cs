@@ -45,9 +45,10 @@ namespace Controladora
                 var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
 
 
-                var config = repositorioConfiguracion.ObtenerConfiguracion();
-                int horasAnticipacionConfirmacion = config?.HorasAnticipacionConfirmacion ?? 24;
-                int diasHorizonte = config?.DiasHorizonteReserva ?? 60;
+                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+                int horasAnticipacionConfirmacion = configuracion.HorasAnticipacionConfirmacion;
+                int diasHorizonte = configuracion.DiasHorizonteReserva;
+                bool cancelaAuto = configuracion.CancelarNoConfirmadosAutomaticamente;
 
                 var paciente = repositorioPacientes.BuscarPacientePorId(idPaciente);
 
@@ -124,7 +125,7 @@ namespace Controladora
 
                 var turnoCompleto = repositorioTurnos.BuscarTurnoPorId(nuevoTurno.TurnoId); // Para traer las propiedades de navegación (Paciente, Medico, etc)
 
-                await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto);
+                await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto, horasAnticipacionConfirmacion, cancelaAuto, configuracion.NombreClinica);
             }
         }
 
@@ -137,9 +138,9 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
                 var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
 
-                var config = repositorioConfiguracion.ObtenerConfiguracion();
-                int horasAnticipacionConfirmacion = config?.HorasAnticipacionConfirmacion ?? 24;
-                int diasHorizonte = config?.DiasHorizonteReserva ?? 60;
+                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+                int horasAnticipacionConfirmacion = configuracion.HorasAnticipacionConfirmacion;
+                int diasHorizonte = configuracion.DiasHorizonteReserva;
 
                 var turnoExistente = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
@@ -202,7 +203,7 @@ namespace Controladora
 
                 RegistrarAuditoriaMovimiento(repositorioAuditorias, turnoExistente, 3);
 
-                await servicioEmail.NotificarTurnoModificadoAsync(turnoExistente);
+                await servicioEmail.NotificarTurnoModificadoAsync(turnoExistente, configuracion.NombreClinica);
             }
 
         }
@@ -213,6 +214,7 @@ namespace Controladora
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+                var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
 
                 var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
@@ -236,7 +238,9 @@ namespace Controladora
 
                 RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 2);
 
-                await servicioEmail.NotificarTurnoCanceladoAsync(turno);
+                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+
+                await servicioEmail.NotificarTurnoCanceladoAsync(turno, configuracion.NombreClinica);
             }
         }
 
@@ -368,9 +372,9 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
                 var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
 
-                var config = repositorioConfiguracion.ObtenerConfiguracion();
-                int horasAnticipacion = config?.HorasAnticipacionConfirmacion ?? 24;
-                bool cancelaAuto = config?.CancelarNoConfirmadosAutomaticamente ?? false;
+                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+                int horasAnticipacion = configuracion.HorasAnticipacionConfirmacion;
+                bool cancelaAuto = configuracion.CancelarNoConfirmadosAutomaticamente;
 
                 var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
 
@@ -399,7 +403,7 @@ namespace Controladora
 
                 RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 3);
 
-                await servicioEmail.NotificarTurnoConfirmadoAsync(turno);
+                await servicioEmail.NotificarTurnoConfirmadoAsync(turno, configuracion.NombreClinica);
             }
         }
 
@@ -531,6 +535,7 @@ namespace Controladora
             {
                 var repositorioTurnos = new RepositorioTurnos(context);
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
+                var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
 
                 var turno = repositorioTurnos.BuscarTurnoPorId(idTurno);
                 if (turno == null)
@@ -544,7 +549,9 @@ namespace Controladora
 
                 RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 2);
 
-                await servicioEmail.NotificarTurnoCanceladoAsync(turno);
+                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+
+                await servicioEmail.NotificarTurnoCanceladoAsync(turno, configuracion.NombreClinica);
             }
         }
 
@@ -576,10 +583,10 @@ namespace Controladora
                 var repositorioAuditorias = new RepositorioAuditoriasTurno(context);
                 var repositorioConfiguracion = new RepositorioConfiguracionClinica(context);
 
-                var config = repositorioConfiguracion.ObtenerConfiguracion();
-                int horasRecordatorio = config?.HorasAnticipacionRecordatorio ?? 48;
-                int horasConfirmacion = config?.HorasAnticipacionConfirmacion ?? 24;
-                bool cancelarAuto = config?.CancelarNoConfirmadosAutomaticamente ?? false;
+                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+                int horasRecordatorio = configuracion.HorasAnticipacionRecordatorio;
+                int horasConfirmacion = configuracion.HorasAnticipacionConfirmacion;
+                bool cancelarAuto = configuracion.CancelarNoConfirmadosAutomaticamente;
 
                 var pendientes = repositorioTurnos.ObtenerTurnosPendientesProximos();
                 DateTime ahora = DateTime.Now;
@@ -617,7 +624,7 @@ namespace Controladora
                         {
                             try
                             {
-                                await servicioEmail.NotificarTurnoCanceladoAsync(turno);
+                                await servicioEmail.NotificarTurnoCanceladoAsync(turno, configuracion.NombreClinica);
                             }
                             catch (Exception ex)
                             {
@@ -633,7 +640,7 @@ namespace Controladora
                     {
                         try
                         {
-                            await servicioEmail.NotificarRecordatorioTurnoAsync(turno);
+                            await servicioEmail.NotificarRecordatorioTurnoAsync(turno, horasConfirmacion, configuracion.NombreClinica);
 
                             var auditoriaRecordatorio = new AuditoriaTurno
                             {

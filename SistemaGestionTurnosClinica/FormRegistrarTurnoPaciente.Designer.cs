@@ -60,6 +60,7 @@
             lblUsuario = new Label();
             btnBuscarHorarios = new Button();
             panel1 = new Panel();
+            btnAltaRapidaPaciente = new Button();
             lblUsuarioPaciente = new Label();
             lblPacienteSeleccionado = new Label();
             tableLayoutPanel1 = new TableLayoutPanel();
@@ -360,6 +361,7 @@
             // panel1
             // 
             panel1.BackColor = Color.LightSteelBlue;
+            panel1.Controls.Add(btnAltaRapidaPaciente);
             panel1.Controls.Add(lblUsuarioPaciente);
             panel1.Controls.Add(lblPacienteSeleccionado);
             panel1.Controls.Add(txtTelefono);
@@ -379,6 +381,16 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1007, 357);
             panel1.TabIndex = 125;
+            // 
+            // btnAltaRapidaPaciente
+            // 
+            btnAltaRapidaPaciente.Location = new Point(618, 36);
+            btnAltaRapidaPaciente.Name = "btnAltaRapidaPaciente";
+            btnAltaRapidaPaciente.Size = new Size(138, 65);
+            btnAltaRapidaPaciente.TabIndex = 127;
+            btnAltaRapidaPaciente.Text = "Nuevo Paciente";
+            btnAltaRapidaPaciente.UseVisualStyleBackColor = true;
+            btnAltaRapidaPaciente.Click += btnAltaRapidaPaciente_Click;
             // 
             // lblUsuarioPaciente
             // 
@@ -536,5 +548,6 @@
         private Label label2;
         private Button button1;
         private Button button2;
+        private Button btnAltaRapidaPaciente;
     }
 }

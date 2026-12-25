@@ -41,14 +41,7 @@ namespace SistemaGestionTurnosClinica
             cmbTipoSanguineo.SelectedIndex = -1;
 
             var listaEmpresas = ControladoraEmpresas.Instancia.ListarEmpresas().ToList();
-
-            var empresaComodin = new Empresa
-            {
-                EmpresaId = 0,
-                Nombre = "Particular / Sin Obra Social"
-            };
-
-            listaEmpresas.Insert(0, empresaComodin);
+            listaEmpresas.Insert(0, new Empresa { EmpresaId = 0, Nombre = "Particular / Sin Obra Social" });
 
             cmbEmpresa.DataSource = null;
             cmbEmpresa.DisplayMember = "Nombre";

@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Vista;
 
 namespace SistemaGestionTurnosClinica
 {
@@ -158,7 +159,7 @@ namespace SistemaGestionTurnosClinica
             if (!string.IsNullOrWhiteSpace(txtTelefono.Text))
             {
                 string filtroTelefono = txtTelefono.Text.Trim();
-                resultados = resultados.Where(p => p.Persona != null && p.Persona.Telefono.ToString().Contains(filtroTelefono));
+                resultados = resultados.Where(p => p.Persona?.Telefono != null && p.Persona.Telefono.ToString().Contains(filtroTelefono));
             }
 
             pacienteSeleccionado = null;
@@ -358,8 +359,37 @@ namespace SistemaGestionTurnosClinica
                     txtNombre.Text = paciente.Persona.Nombre;
                     txtApellido.Text = paciente.Persona.Apellido;
                     txtUsuario.Text = paciente.Persona.Usuario?.NombreUsuario ?? "";
-                    txtMail.Text = paciente.Persona.Mail;
-                    txtTelefono.Text = paciente.Persona.Telefono.ToString();
+                    txtMail.Text = paciente.Persona.Mail ?? "";
+                    txtTelefono.Text = paciente.Persona.Telefono?.ToString() ?? "";
+                }
+            }
+        }
+
+        private void btnAltaRapidaPaciente_Click(object sender, EventArgs e)
+        {
+            using (var formAlta = new FormAltaRapidaPaciente())
+            {
+                formAlta.ShowDialog();
+
+                if (formAlta.pacienteCreado != null)
+                {
+                    txtNombre.Clear();
+                    txtApellido.Clear();
+                    txtUsuario.Clear();
+                    txtMail.Clear();
+                    txtTelefono.Clear();
+                    RefrescarGrilla();
+
+                    var filaEncontrada = dgvPacientes.Rows
+                        .Cast<DataGridViewRow>()
+                        .FirstOrDefault(fila => fila.DataBoundItem is Paciente p && p.PacienteId == formAlta.pacienteCreado.PacienteId);
+
+                    if (filaEncontrada != null)
+                    {
+                        filaEncontrada.Selected = true;
+                        dgvPacientes.CurrentCell = filaEncontrada.Cells[0];
+                        dgvPacientes_CellClick(dgvPacientes, new DataGridViewCellEventArgs(0, filaEncontrada.Index));
+                    }
                 }
             }
         }
@@ -385,11 +415,11 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Telefono":
-                        e.Value = paciente.Persona.Telefono.ToString();
+                        e.Value = paciente.Persona.Telefono?.ToString() ?? "-";
                         e.FormattingApplied = true;
                         break;
                     case "Email":
-                        e.Value = paciente.Persona.Mail;
+                        e.Value = string.IsNullOrWhiteSpace(paciente.Persona.Mail) ? "-" : paciente.Persona.Mail;
                         e.FormattingApplied = true;
                         break;
                 }

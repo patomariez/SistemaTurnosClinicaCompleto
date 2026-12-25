@@ -124,10 +124,15 @@ namespace Controladora
             }
         }
 
-        public Paciente RegistrarPacienteSinUsuario(int dni, string nombre, string apellido, long? telefono, string? mail, int? idPlan)
+        public Paciente RegistrarPacienteSinUsuario(int dni, string nombre, string apellido, long? telefono, string? mail, int? idPlan, DateOnly? fechaNacimiento)
         {
             using (var context = new Context())
             {
+                if (fechaNacimiento.HasValue && fechaNacimiento.Value > DateOnly.FromDateTime(DateTime.Today))
+                {
+                    throw new Exception("La fecha de nacimiento no puede ser posterior a la fecha actual");
+                }
+
                 var repositorioPersonas = new RepositorioPersonas(context);
                 var repositorioPacientes = new RepositorioPacientes(context);
 
@@ -142,18 +147,32 @@ namespace Controladora
                     }
 
                     personaId = personaExistente.PersonaId;
+
+                    if (telefono.HasValue)
+                    {
+                        personaExistente.Telefono = telefono.Value;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(mail))
+                    {
+                        personaExistente.Mail = mail.Trim();
+                        if (repositorioPersonas.MailRepetido(personaExistente))
+                        {
+                            throw new Exception("Ya existe otra persona registrada con ese correo electrónico");
+                        }
+                    }
+
+                    repositorioPersonas.Modificar(personaExistente);
                 }
                 else
                 {
-                    Persona personaNueva = new Persona
-                    {
-                        Dni = dni,
-                        Nombre = nombre.Trim(),
-                        Apellido = apellido.Trim(),
-                        Telefono = telefono,
-                        Mail = string.IsNullOrWhiteSpace(mail) ? null : mail.Trim(),
-                        UsuarioId = null
-                    };
+                    Persona personaNueva = new Persona();
+                    personaNueva.Dni = dni;
+                    personaNueva.Nombre = nombre.Trim();
+                    personaNueva.Apellido = apellido.Trim();
+                    personaNueva.Telefono = telefono;
+                    personaNueva.Mail = string.IsNullOrWhiteSpace(mail) ? null : mail.Trim();
+                    personaNueva.UsuarioId = null;
 
                     if (repositorioPersonas.MailRepetido(personaNueva))
                     {
@@ -164,12 +183,11 @@ namespace Controladora
                     personaId = personaNueva.PersonaId;
                 }
 
-                Paciente pacienteNuevo = new Paciente
-                {
-                    PersonaId = personaId,
-                    PlanObraSocialId = idPlan,
-                    EstadoPacienteId = 1
-                };
+                Paciente pacienteNuevo = new Paciente();
+                pacienteNuevo.PersonaId = personaId;
+                pacienteNuevo.PlanObraSocialId = idPlan;
+                pacienteNuevo.FechaNacimiento = fechaNacimiento;
+                pacienteNuevo.EstadoPacienteId = 1;
 
                 repositorioPacientes.Agregar(pacienteNuevo);
 

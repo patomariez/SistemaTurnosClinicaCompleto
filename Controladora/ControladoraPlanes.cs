@@ -103,7 +103,6 @@ namespace Controladora
 
         }
 
-
         public IReadOnlyCollection<Plan> ListarPlanes()
         {
             using (var context = new Context())

@@ -65,8 +65,15 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Hora Fin"
             });
 
+            dgvHorariosAtencion.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "DuracionMinutos",
+                DataPropertyName = "DuracionMinutos",
+                HeaderText = "Duración (min)"
+            });
+
             dgvHorariosAtencion.DataSource = null;
-            dgvHorariosAtencion.DataSource = ControladoraHorariosAtencion.Instancia.ListarHorariosPorIdUsuarioMedico(idMedico);
+            dgvHorariosAtencion.DataSource = ControladoraHorariosAtencion.Instancia.ListarHorariosPorIdUsuarioMedico(Sesion.Instancia.UsuarioLogueado.UsuarioId);
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -88,6 +95,7 @@ namespace SistemaGestionTurnosClinica
                 string dia = cmbDia.Text.Trim();
                 TimeOnly horaInicio = new TimeOnly(dtpHoraInicio.Value.Hour, dtpHoraInicio.Value.Minute);
                 TimeOnly horaFin = new TimeOnly(dtpHoraFin.Value.Hour, dtpHoraFin.Value.Minute);
+                int duracionMinutos = (int)numDuracionTurno.Value;
 
                 if (horaInicio >= horaFin)
                 {
@@ -95,12 +103,21 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                ControladoraHorariosAtencion.Instancia.ModificarHorario(horarioSeleccionado.HorarioAtencionId, dia, horaInicio, horaFin);
+                double duracionFranja = (horaFin - horaInicio).TotalMinutes;
+
+                if (duracionMinutos > duracionFranja)
+                {
+                    MessageBox.Show("La duración del turno no puede superar la duración de la franja horaria", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                ControladoraHorariosAtencion.Instancia.ModificarHorario(horarioSeleccionado.HorarioAtencionId, dia, horaInicio, horaFin, duracionMinutos);
                 MessageBox.Show("Horario modificado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 RefrescarGrilla();
                 horarioSeleccionado = null;
                 cmbDia.SelectedIndex = -1;
+                numDuracionTurno.Value = 15;
             }
             catch (Exception ex)
             {
@@ -123,6 +140,7 @@ namespace SistemaGestionTurnosClinica
                 DateTime fechaBase = DateTime.Today;
                 dtpHoraInicio.Value = fechaBase.Add(horarioSeleccionado.HoraInicio.ToTimeSpan());
                 dtpHoraFin.Value = fechaBase.Add(horarioSeleccionado.HoraFin.ToTimeSpan());
+                numDuracionTurno.Value = horarioSeleccionado.DuracionMinutos > 0 ? horarioSeleccionado.DuracionMinutos : 15;
             }
         }
 

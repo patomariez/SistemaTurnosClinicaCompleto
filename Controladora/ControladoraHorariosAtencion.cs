@@ -26,7 +26,7 @@ namespace Controladora
             }
         }
 
-        public void AgregarHorario(int idMedico, string dia, TimeOnly horaInicio, TimeOnly horaFin)
+        public void AgregarHorario(int idMedico, string dia, TimeOnly horaInicio, TimeOnly horaFin, int duracionMinutos)
         {
             using (var context = new Context())
             {
@@ -37,11 +37,29 @@ namespace Controladora
                     throw new Exception("La hora de inicio debe ser anterior a la hora de fin");
                 }
 
+                double duracionFranja = (horaFin - horaInicio).TotalMinutes;
+
+                if (duracionMinutos > duracionFranja)
+                {
+                    throw new Exception("La duración del turno no puede superar la duración de la franja horaria");
+                }
+
+                if (duracionMinutos <= 0)
+                {
+                    throw new Exception("La duración del turno debe ser mayor a 0 minutos");
+                }
+
+                if ((horaFin - horaInicio).TotalMinutes < duracionMinutos)
+                {
+                    throw new Exception("La franja horaria es demasiado corta para al menos un turno con esa duración");
+                }
+
                 HorarioAtencion horarioNuevo = new HorarioAtencion();
                 horarioNuevo.MedicoId = idMedico;
                 horarioNuevo.Dia = dia;
                 horarioNuevo.HoraInicio = horaInicio;
                 horarioNuevo.HoraFin = horaFin;
+                horarioNuevo.DuracionMinutos = duracionMinutos;
 
                 var horarioSolapado = repositorioHorarios.HorarioSolapado(horarioNuevo);
                 if (horarioSolapado)
@@ -53,7 +71,7 @@ namespace Controladora
             }
         }
 
-        public void ModificarHorario(int idHorario, string dia, TimeOnly horaInicio, TimeOnly horaFin)
+        public void ModificarHorario(int idHorario, string dia, TimeOnly horaInicio, TimeOnly horaFin, int duracionMinutos)
         {
             using (var context = new Context())
             {
@@ -72,6 +90,18 @@ namespace Controladora
                     throw new Exception("La hora de inicio debe ser anterior a la hora de fin");
                 }
 
+                double duracionFranja = (horaFin - horaInicio).TotalMinutes;
+
+                if (duracionMinutos > duracionFranja)
+                {
+                    throw new Exception("La duración del turno no puede superar la duración de la franja horaria");
+                }
+
+                if ((horaFin - horaInicio).TotalMinutes < duracionMinutos)
+                {
+                    throw new Exception("La franja horaria es demasiado corta para al menos un turno con esa duración");
+                }
+
                 bool acortaHorario = horarioExistente.Dia != dia || horaInicio > horarioExistente.HoraInicio || horaFin < horarioExistente.HoraFin;
 
                 if (acortaHorario && repositorioTurnos.TieneTurnosPendientes(horarioExistente))
@@ -82,6 +112,7 @@ namespace Controladora
                 horarioExistente.Dia = dia;
                 horarioExistente.HoraInicio = horaInicio;
                 horarioExistente.HoraFin = horaFin;
+                horarioExistente.DuracionMinutos = duracionMinutos;
 
                 var horarioSolapado = repositorioHorarios.HorarioSolapado(horarioExistente);
                 if (horarioSolapado)
@@ -91,7 +122,6 @@ namespace Controladora
 
                 repositorioHorarios.Modificar(horarioExistente);
             }
-
         }
 
         public void EliminarHorario(int idHorario)
@@ -115,7 +145,6 @@ namespace Controladora
 
                 repositorioHorarios.Eliminar(horario);
             }
-
         }
 
         public IReadOnlyCollection<HorarioAtencion> ListarHorarios()

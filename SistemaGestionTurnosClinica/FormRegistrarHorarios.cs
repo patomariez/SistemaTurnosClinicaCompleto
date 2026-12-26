@@ -40,6 +40,7 @@ namespace SistemaGestionTurnosClinica
                 string dia = cmbDia.Text.Trim();
                 TimeOnly horaInicio = new TimeOnly(dtpHoraInicio.Value.Hour, dtpHoraInicio.Value.Minute);
                 TimeOnly horaFin = new TimeOnly(dtpHoraFin.Value.Hour, dtpHoraFin.Value.Minute);
+                int duracionMinutos = (int)numDuracionTurno.Value;
 
                 if (horaInicio >= horaFin)
                 {
@@ -47,13 +48,21 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                if ((horaFin - horaInicio).TotalMinutes < 15)
+                double duracionFranja = (horaFin - horaInicio).TotalMinutes;
+
+                if (duracionMinutos > duracionFranja)
                 {
-                    MessageBox.Show("El horario de atención debe durar al menos 15 minutos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("La duración del turno no puede superar la duración de la franja horaria", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                ControladoraHorariosAtencion.Instancia.AgregarHorario(idMedico, dia, horaInicio, horaFin);
+                if ((horaFin - horaInicio).TotalMinutes < duracionMinutos)
+                {
+                    MessageBox.Show("La franja horaria es demasiado corta para al menos un turno con esa duración", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                ControladoraHorariosAtencion.Instancia.AgregarHorario(idMedico, dia, horaInicio, horaFin, duracionMinutos);
                 MessageBox.Show("Horario agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 this.Close();

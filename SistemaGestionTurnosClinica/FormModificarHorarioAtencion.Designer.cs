@@ -40,12 +40,15 @@
             Column1 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
+            lblDuracionTurno = new Label();
+            numDuracionTurno = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)dgvHorariosAtencion).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numDuracionTurno).BeginInit();
             SuspendLayout();
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(404, 299);
+            btnVolver.Location = new Point(405, 320);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(139, 37);
             btnVolver.TabIndex = 28;
@@ -56,7 +59,7 @@
             // lblDia
             // 
             lblDia.AutoSize = true;
-            lblDia.Location = new Point(31, 225);
+            lblDia.Location = new Point(66, 223);
             lblDia.Name = "lblDia";
             lblDia.Size = new Size(35, 20);
             lblDia.TabIndex = 27;
@@ -65,7 +68,7 @@
             // lblHoraInicio
             // 
             lblHoraInicio.AutoSize = true;
-            lblHoraInicio.Location = new Point(262, 230);
+            lblHoraInicio.Location = new Point(377, 223);
             lblHoraInicio.Name = "lblHoraInicio";
             lblHoraInicio.Size = new Size(85, 20);
             lblHoraInicio.TabIndex = 26;
@@ -74,7 +77,7 @@
             // lblHoraFin
             // 
             lblHoraFin.AutoSize = true;
-            lblHoraFin.Location = new Point(535, 230);
+            lblHoraFin.Location = new Point(392, 258);
             lblHoraFin.Name = "lblHoraFin";
             lblHoraFin.Size = new Size(68, 20);
             lblHoraFin.TabIndex = 25;
@@ -84,7 +87,7 @@
             // 
             dtpHoraInicio.CustomFormat = "HH:mm";
             dtpHoraInicio.Format = DateTimePickerFormat.Custom;
-            dtpHoraInicio.Location = new Point(366, 225);
+            dtpHoraInicio.Location = new Point(481, 218);
             dtpHoraInicio.Name = "dtpHoraInicio";
             dtpHoraInicio.ShowUpDown = true;
             dtpHoraInicio.Size = new Size(151, 27);
@@ -95,7 +98,7 @@
             // 
             dtpHoraFin.CustomFormat = "HH:mm";
             dtpHoraFin.Format = DateTimePickerFormat.Custom;
-            dtpHoraFin.Location = new Point(624, 223);
+            dtpHoraFin.Location = new Point(481, 251);
             dtpHoraFin.Name = "dtpHoraFin";
             dtpHoraFin.ShowUpDown = true;
             dtpHoraFin.Size = new Size(149, 27);
@@ -106,14 +109,14 @@
             cmbDia.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbDia.FormattingEnabled = true;
             cmbDia.Items.AddRange(new object[] { "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo" });
-            cmbDia.Location = new Point(85, 222);
+            cmbDia.Location = new Point(120, 220);
             cmbDia.Name = "cmbDia";
             cmbDia.Size = new Size(151, 28);
             cmbDia.TabIndex = 22;
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(228, 299);
+            btnGuardar.Location = new Point(229, 320);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(139, 37);
             btnGuardar.TabIndex = 21;
@@ -154,12 +157,33 @@
             Column3.Name = "Column3";
             Column3.Width = 125;
             // 
+            // lblDuracionTurno
+            // 
+            lblDuracionTurno.AutoSize = true;
+            lblDuracionTurno.Location = new Point(21, 267);
+            lblDuracionTurno.Name = "lblDuracionTurno";
+            lblDuracionTurno.Size = new Size(177, 20);
+            lblDuracionTurno.TabIndex = 30;
+            lblDuracionTurno.Text = "Duración de turnos (min):";
+            // 
+            // numDuracionTurno
+            // 
+            numDuracionTurno.Location = new Point(213, 265);
+            numDuracionTurno.Maximum = new decimal(new int[] { 1440, 0, 0, 0 });
+            numDuracionTurno.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numDuracionTurno.Name = "numDuracionTurno";
+            numDuracionTurno.Size = new Size(58, 27);
+            numDuracionTurno.TabIndex = 31;
+            numDuracionTurno.Value = new decimal(new int[] { 15, 0, 0, 0 });
+            // 
             // FormModificarHorarioAtencion
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(800, 346);
+            ClientSize = new Size(800, 369);
+            Controls.Add(numDuracionTurno);
+            Controls.Add(lblDuracionTurno);
             Controls.Add(dgvHorariosAtencion);
             Controls.Add(btnVolver);
             Controls.Add(lblDia);
@@ -177,6 +201,7 @@
             Load += FormModificarHorarioAtencion_Load;
             Shown += FormModificarHorarioAtencion_Shown;
             ((System.ComponentModel.ISupportInitialize)dgvHorariosAtencion).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numDuracionTurno).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -195,5 +220,7 @@
         private DataGridViewTextBoxColumn Column1;
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
+        private Label lblDuracionTurno;
+        private NumericUpDown numDuracionTurno;
     }
 }

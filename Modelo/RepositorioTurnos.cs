@@ -65,11 +65,13 @@ namespace Modelo
                          && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2))
                 .ToList();
 
-            bool hayChoque = turnosFuturosPendientes
-                .Any(t => TraducirDiaSemana(t.Fecha.DayOfWeek) == horarioAEliminar.Dia &&
-                    t.Hora >= horarioAEliminar.HoraInicio &&
-                    t.Hora < horarioAEliminar.HoraFin
-                );
+            bool hayChoque = turnosFuturosPendientes.Any(t =>
+            {
+                int duracion = t.DuracionMinutos;
+                TimeOnly finTurno = t.Hora.AddMinutes(duracion);
+
+                return TraducirDiaSemana(t.Fecha.DayOfWeek) == horarioAEliminar.Dia && t.Hora < horarioAEliminar.HoraFin && finTurno > horarioAEliminar.HoraInicio;
+            });
 
             return hayChoque;
         }
@@ -89,12 +91,13 @@ namespace Modelo
             }
         }
 
-        public List<TimeOnly> ObtenerHorasOcupadas(int idMedico, DateOnly fecha)
+        public List<(TimeOnly Inicio, TimeOnly Fin)> ObtenerRangosOcupados(int idMedico, DateOnly fecha)
         {
             return context.Turnos
-                .Include(t => t.EstadoTurno)
                 .Where(t => t.MedicoId == idMedico && t.Fecha == fecha && t.EstadoTurnoId != 5)
-                .Select(t => t.Hora)
+                .Select(t => new { t.Hora, t.DuracionMinutos })
+                .ToList()
+                .Select(t => (t.Hora, t.Hora.AddMinutes(t.DuracionMinutos)))
                 .ToList();
         }
 
@@ -122,17 +125,36 @@ namespace Modelo
             return context.Turnos.Any(t => t.EspecialidadId == idEspecialidad);
         }
 
-        public bool MedicoTieneTurnoEnFechaYHora(int idMedico, DateOnly fecha, TimeOnly hora, int? idTurnoExcluir = null)
+        public bool MedicoTieneTurnoEnFechaYHora(int idMedico, DateOnly fecha, TimeOnly hora, int duracionMinutos, int? idTurnoExcluir = null)
         {
-            // Estado 5 = Cancelado
-            return context.Turnos.Any(t => t.MedicoId == idMedico && t.Fecha == fecha && t.Hora == hora && t.EstadoTurnoId != 5 &&
-                (!idTurnoExcluir.HasValue || t.TurnoId != idTurnoExcluir.Value));
+            TimeOnly horaFinNueva = hora.AddMinutes(duracionMinutos);
+
+            return context.Turnos
+                .Where(t => t.MedicoId == idMedico && t.Fecha == fecha && t.EstadoTurnoId != 5 &&
+                       (!idTurnoExcluir.HasValue || t.TurnoId != idTurnoExcluir.Value))
+                .Select(t => new { t.Hora, t.DuracionMinutos })
+                .ToList()
+                .Any(t =>
+                {
+                    TimeOnly finExistente = t.Hora.AddMinutes(t.DuracionMinutos);
+                    return hora < finExistente && horaFinNueva > t.Hora;
+                });
         }
 
-        public bool PacienteTieneTurnoEnFechaYHora(int idPaciente, DateOnly fecha, TimeOnly hora, int? idTurnoExcluir = null)
+        public bool PacienteTieneTurnoEnFechaYHora(int idPaciente, DateOnly fecha, TimeOnly hora, int duracionMinutos, int? idTurnoExcluir = null)
         {
-            return context.Turnos.Any(t => t.PacienteId == idPaciente && t.Fecha == fecha && t.Hora == hora && t.EstadoTurnoId != 5 &&
-                (!idTurnoExcluir.HasValue || t.TurnoId != idTurnoExcluir.Value));
+            TimeOnly horaFinNueva = hora.AddMinutes(duracionMinutos);
+
+            return context.Turnos
+                .Where(t => t.PacienteId == idPaciente && t.Fecha == fecha && t.EstadoTurnoId != 5 &&
+                       (!idTurnoExcluir.HasValue || t.TurnoId != idTurnoExcluir.Value))
+                .Select(t => new { t.Hora, t.DuracionMinutos })
+                .ToList()
+                .Any(t =>
+                {
+                    TimeOnly finExistente = t.Hora.AddMinutes(t.DuracionMinutos);
+                    return hora < finExistente && horaFinNueva > t.Hora;
+                });
         }
 
         public bool EstadoTurnoEnUso(int idEstadoTurno)

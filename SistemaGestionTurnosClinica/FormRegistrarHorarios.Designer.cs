@@ -36,11 +36,14 @@
             lblHoraInicio = new Label();
             lblDia = new Label();
             btnVolver = new Button();
+            lblDuracion = new Label();
+            numDuracionTurno = new NumericUpDown();
+            ((System.ComponentModel.ISupportInitialize)numDuracionTurno).BeginInit();
             SuspendLayout();
             // 
             // btnRegistrar
             // 
-            btnRegistrar.Location = new Point(17, 191);
+            btnRegistrar.Location = new Point(17, 211);
             btnRegistrar.Name = "btnRegistrar";
             btnRegistrar.Size = new Size(139, 37);
             btnRegistrar.TabIndex = 0;
@@ -62,7 +65,7 @@
             // 
             dtpHoraFin.CustomFormat = "HH:mm";
             dtpHoraFin.Format = DateTimePickerFormat.Custom;
-            dtpHoraFin.Location = new Point(121, 116);
+            dtpHoraFin.Location = new Point(121, 109);
             dtpHoraFin.Name = "dtpHoraFin";
             dtpHoraFin.ShowUpDown = true;
             dtpHoraFin.Size = new Size(149, 27);
@@ -72,7 +75,7 @@
             // 
             dtpHoraInicio.CustomFormat = "HH:mm";
             dtpHoraInicio.Format = DateTimePickerFormat.Custom;
-            dtpHoraInicio.Location = new Point(121, 74);
+            dtpHoraInicio.Location = new Point(121, 67);
             dtpHoraInicio.Name = "dtpHoraInicio";
             dtpHoraInicio.ShowUpDown = true;
             dtpHoraInicio.Size = new Size(151, 27);
@@ -82,7 +85,7 @@
             // lblHoraFin
             // 
             lblHoraFin.AutoSize = true;
-            lblHoraFin.Location = new Point(34, 116);
+            lblHoraFin.Location = new Point(34, 109);
             lblHoraFin.Name = "lblHoraFin";
             lblHoraFin.Size = new Size(68, 20);
             lblHoraFin.TabIndex = 17;
@@ -91,7 +94,7 @@
             // lblHoraInicio
             // 
             lblHoraInicio.AutoSize = true;
-            lblHoraInicio.Location = new Point(17, 79);
+            lblHoraInicio.Location = new Point(17, 72);
             lblHoraInicio.Name = "lblHoraInicio";
             lblHoraInicio.Size = new Size(85, 20);
             lblHoraInicio.TabIndex = 18;
@@ -108,7 +111,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(178, 191);
+            btnVolver.Location = new Point(178, 211);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(139, 37);
             btnVolver.TabIndex = 20;
@@ -116,12 +119,33 @@
             btnVolver.UseVisualStyleBackColor = true;
             btnVolver.Click += btnVolver_Click;
             // 
+            // lblDuracion
+            // 
+            lblDuracion.AutoSize = true;
+            lblDuracion.Location = new Point(12, 157);
+            lblDuracion.Name = "lblDuracion";
+            lblDuracion.Size = new Size(177, 20);
+            lblDuracion.TabIndex = 21;
+            lblDuracion.Text = "Duración de turnos (min):";
+            // 
+            // numDuracionTurno
+            // 
+            numDuracionTurno.Location = new Point(195, 155);
+            numDuracionTurno.Maximum = new decimal(new int[] { 1440, 0, 0, 0 });
+            numDuracionTurno.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numDuracionTurno.Name = "numDuracionTurno";
+            numDuracionTurno.Size = new Size(52, 27);
+            numDuracionTurno.TabIndex = 22;
+            numDuracionTurno.Value = new decimal(new int[] { 15, 0, 0, 0 });
+            // 
             // FormGestionarHorarios
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(345, 252);
+            ClientSize = new Size(345, 260);
+            Controls.Add(numDuracionTurno);
+            Controls.Add(lblDuracion);
             Controls.Add(btnVolver);
             Controls.Add(lblDia);
             Controls.Add(lblHoraInicio);
@@ -131,8 +155,10 @@
             Controls.Add(cmbDia);
             Controls.Add(btnRegistrar);
             Name = "FormGestionarHorarios";
+            Tag = "Form Registrar Horarios";
             Text = "Registrar Horarios";
             Load += FormGestionarHorarios_Load;
+            ((System.ComponentModel.ISupportInitialize)numDuracionTurno).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -147,5 +173,7 @@
         private Label lblHoraInicio;
         private Label lblDia;
         private Button btnVolver;
+        private Label lblDuracion;
+        private NumericUpDown numDuracionTurno;
     }
 }

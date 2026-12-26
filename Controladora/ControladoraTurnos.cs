@@ -97,14 +97,21 @@ namespace Controladora
                     throw new Exception("El médico seleccionado no atiende en el día u horario elegido");
                 }
 
-                if (repositorioTurnos.MedicoTieneTurnoEnFechaYHora(idMedico, fecha, hora))
+                int duracion = franjaAtencion.DuracionMinutos;
+
+                if (hora.AddMinutes(duracion) > franjaAtencion.HoraFin)
                 {
-                    throw new Exception("El médico ya tiene un turno asignado en esa fecha y horario");
+                    throw new Exception("El turno excede el horario de finalización de atención del médico");
                 }
 
-                if (repositorioTurnos.PacienteTieneTurnoEnFechaYHora(idPaciente, fecha, hora))
+                if (repositorioTurnos.MedicoTieneTurnoEnFechaYHora(idMedico, fecha, hora, duracion))
                 {
-                    throw new Exception("El paciente ya posee otro turno registrado en esa misma fecha y horario");
+                    throw new Exception("El médico ya tiene un turno asignado que se superpone con ese horario");
+                }
+
+                if (repositorioTurnos.PacienteTieneTurnoEnFechaYHora(idPaciente, fecha, hora, duracion))
+                {
+                    throw new Exception("El paciente ya posee otro turno registrado que se superpone con ese horario");
                 }
 
                 DateTime fechaHoraTurno = fecha.ToDateTime(hora);
@@ -116,8 +123,8 @@ namespace Controladora
                 nuevoTurno.EspecialidadId = idEspecialidad;
                 nuevoTurno.Fecha = fecha;
                 nuevoTurno.Hora = hora;
-                nuevoTurno.DuracionMinutos = franjaAtencion.DuracionMinutos;
-                nuevoTurno.EstadoTurnoId = horasAnticipacion < horasAnticipacionConfirmacion ? 2 : 1;
+                nuevoTurno.DuracionMinutos = duracion;
+                nuevoTurno.EstadoTurnoId = 1;
 
                 repositorioTurnos.Agregar(nuevoTurno);
 
@@ -182,22 +189,29 @@ namespace Controladora
                     throw new Exception("El médico seleccionado no atiende en el día u horario elegido");
                 }
 
-                if (repositorioTurnos.MedicoTieneTurnoEnFechaYHora(turnoExistente.MedicoId, fecha, hora, idTurno))
+                int duracion = franjaAtencion.DuracionMinutos;
+
+                if (hora.AddMinutes(duracion) > franjaAtencion.HoraFin)
                 {
-                    throw new Exception("El médico ya tiene otro turno asignado en esa fecha y horario");
+                    throw new Exception("El turno excede el horario de finalización de atención del médico");
                 }
 
-                if (repositorioTurnos.PacienteTieneTurnoEnFechaYHora(turnoExistente.PacienteId, fecha, hora, idTurno))
+                if (repositorioTurnos.MedicoTieneTurnoEnFechaYHora(turnoExistente.MedicoId, fecha, hora, duracion, idTurno))
                 {
-                    throw new Exception("El paciente ya posee otro turno registrado en esa misma fecha y horario");
+                    throw new Exception("El médico ya tiene otro turno asignado que se superpone con ese horario");
+                }
+
+                if (repositorioTurnos.PacienteTieneTurnoEnFechaYHora(turnoExistente.PacienteId, fecha, hora, duracion, idTurno))
+                {
+                    throw new Exception("El paciente ya posee otro turno registrado que se superpone con ese horario");
                 }
 
                 double nuevasHorasAnticipacion = (nuevaFechaHora - DateTime.Now).TotalHours;
 
                 turnoExistente.Fecha = fecha;
                 turnoExistente.Hora = hora;
-                turnoExistente.DuracionMinutos = franjaAtencion.DuracionMinutos;
-                turnoExistente.EstadoTurnoId = nuevasHorasAnticipacion < horasAnticipacionConfirmacion ? 2 : 1;
+                turnoExistente.DuracionMinutos = duracion;
+                turnoExistente.EstadoTurnoId = 1;
 
                 repositorioTurnos.Modificar(turnoExistente);
 
@@ -262,23 +276,28 @@ namespace Controladora
                     return horariosDisponibles;
                 }
 
-                var horasOcupadas = repositorioTurnos.ObtenerHorasOcupadas(idMedico, fechaElegida);
+                var rangosOcupados = repositorioTurnos.ObtenerRangosOcupados(idMedico, fechaElegida);
+                DateOnly fechaHoy = DateOnly.FromDateTime(DateTime.Now);
+                TimeOnly horaActualSistema = TimeOnly.FromDateTime(DateTime.Now);
 
                 foreach (var franja in horariosAtencion)
                 {
-                    int pasoMinutos = franja.DuracionMinutos > 0 ? franja.DuracionMinutos : 15;
+                    int pasoMinutos = franja.DuracionMinutos;
                     TimeOnly horaActual = franja.HoraInicio;
 
-                    while (horaActual < franja.HoraFin)
+                    while (horaActual.AddMinutes(pasoMinutos) <= franja.HoraFin)
                     {
-                        bool esHorarioPasadoHoy = (fechaElegida == DateOnly.FromDateTime(DateTime.Now) && horaActual <= TimeOnly.FromDateTime(DateTime.Now));
+                        TimeOnly finBloque = horaActual.AddMinutes(pasoMinutos);
 
-                        if (!horasOcupadas.Contains(horaActual) && !esHorarioPasadoHoy)
+                        bool esHorarioPasadoHoy = (fechaElegida == fechaHoy && horaActual <= horaActualSistema);
+                        bool estaOcupado = rangosOcupados.Any(r => horaActual < r.Fin && finBloque > r.Inicio);
+
+                        if (!estaOcupado && !esHorarioPasadoHoy)
                         {
                             horariosDisponibles.Add(horaActual);
                         }
 
-                        horaActual = horaActual.AddMinutes(pasoMinutos);
+                        horaActual = finBloque;
                     }
                 }
 

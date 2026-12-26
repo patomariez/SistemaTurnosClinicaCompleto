@@ -81,6 +81,14 @@ namespace SistemaGestionTurnosClinica
                 {
                     médicosToolStripMenuItem.Visible = true;
                 }
+
+                bool puedeRegistrarHorario = usuario.TieneAcceso("Form Registrar Horarios") || usuario.TieneAcceso("Form Registrar Horarios Admin");
+                registrarToolStripMenuItem.Visible = puedeRegistrarHorario;
+
+                if (puedeRegistrarHorario)
+                {
+                    horariosDeAtenciónToolStripMenuItem.Visible = true;
+                }
             }
 
             // Llamada para cancelar turnos 
@@ -510,8 +518,19 @@ namespace SistemaGestionTurnosClinica
 
         private void registrarToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var formularioRegistrarHA = new FormGestionarHorarios();
-            formularioRegistrarHA.ShowDialog();
+            var usuario = Sesion.Instancia.UsuarioLogueado;
+            if (usuario == null) return;
+
+            if (usuario.TieneAcceso("Form Registrar Horarios Admin"))
+            {
+                FormRegistrarHorarioAtencionAdmin formAdmin = new FormRegistrarHorarioAtencionAdmin();
+                formAdmin.ShowDialog();
+            }
+            else
+            {
+                FormGestionarHorarios formMedico = new FormGestionarHorarios();
+                formMedico.ShowDialog();
+            }
         }
 
         private void modificarToolStripMenuItem7_Click(object sender, EventArgs e)

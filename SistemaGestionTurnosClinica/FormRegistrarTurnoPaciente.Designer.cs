@@ -397,9 +397,8 @@
             lblUsuarioPaciente.AutoSize = true;
             lblUsuarioPaciente.Location = new Point(406, 335);
             lblUsuarioPaciente.Name = "lblUsuarioPaciente";
-            lblUsuarioPaciente.Size = new Size(244, 20);
+            lblUsuarioPaciente.Size = new Size(0, 20);
             lblUsuarioPaciente.TabIndex = 127;
-            lblUsuarioPaciente.Text = "(usuario del paciente seleccionado)";
             // 
             // lblPacienteSeleccionado
             // 

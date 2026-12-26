@@ -76,6 +76,12 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Hora Fin"
             });
 
+            dgvHorarios.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "DuracionMinutos",
+                HeaderText = "Duración (min)"
+            });
+
             dgvHorarios.DataSource = null;
             dgvHorarios.DataSource = ControladoraHorariosAtencion.Instancia.ListarHorarios();
         }
@@ -156,6 +162,10 @@ namespace SistemaGestionTurnosClinica
                         break;
                     case "HoraFin":
                         e.Value = horario.HoraFin.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                    case "DuracionMinutos":
+                        e.Value = horario.DuracionMinutos.ToString();
                         e.FormattingApplied = true;
                         break;
                 }

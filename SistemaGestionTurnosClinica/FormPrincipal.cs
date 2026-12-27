@@ -82,10 +82,23 @@ namespace SistemaGestionTurnosClinica
                     médicosToolStripMenuItem.Visible = true;
                 }
 
-                bool puedeRegistrarHorario = usuario.TieneAcceso("Form Registrar Horarios") || usuario.TieneAcceso("Form Registrar Horarios Admin");
+                bool puedeRegistrarHorario = usuario.TieneAcceso("Form Registrar Horario de Atención") || usuario.TieneAcceso("Form Registrar Horarios Admin");
                 registrarToolStripMenuItem.Visible = puedeRegistrarHorario;
 
                 if (puedeRegistrarHorario)
+                {
+                    horariosDeAtenciónToolStripMenuItem.Visible = true;
+                }
+
+                bool puedeGestionarHorariosAdmin = usuario.TieneAcceso("Form Gestionar Horarios de Atención Admin");
+                bool puedeModificarHorarioMedico = usuario.TieneAcceso("Form Modificar Horario de Atención");
+                bool puedeEliminarHorarioMedico = usuario.TieneAcceso("Form Eliminar Horario de Atención");
+
+                gestionarToolStripMenuItem.Visible = puedeGestionarHorariosAdmin;
+                modificarToolStripMenuItem7.Visible = puedeModificarHorarioMedico;
+                eliminarToolStripMenuItem7.Visible = puedeEliminarHorarioMedico;
+
+                if (puedeGestionarHorariosAdmin || puedeModificarHorarioMedico || puedeEliminarHorarioMedico)
                 {
                     horariosDeAtenciónToolStripMenuItem.Visible = true;
                 }
@@ -523,26 +536,32 @@ namespace SistemaGestionTurnosClinica
 
             if (usuario.TieneAcceso("Form Registrar Horarios Admin"))
             {
-                FormRegistrarHorarioAtencionAdmin formAdmin = new FormRegistrarHorarioAtencionAdmin();
+                var formAdmin = new FormRegistrarHorarioAtencionAdmin();
                 formAdmin.ShowDialog();
             }
             else
             {
-                FormGestionarHorarios formMedico = new FormGestionarHorarios();
+                var formMedico = new FormGestionarHorarios();
                 formMedico.ShowDialog();
             }
         }
 
+        private void gestionarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var formAdmin = new FormGestionarHorarioAtencionAdmin();
+            formAdmin.ShowDialog();
+        }
+
         private void modificarToolStripMenuItem7_Click(object sender, EventArgs e)
         {
-            var formularioModificarHA = new FormModificarHorarioAtencion();
-            formularioModificarHA.ShowDialog();
+            var formMedico = new FormModificarHorarioAtencion();
+            formMedico.ShowDialog();
         }
 
         private void eliminarToolStripMenuItem7_Click(object sender, EventArgs e)
         {
-            var formularioEliminarHA = new FormEliminarHorarioAtencion();
-            formularioEliminarHA.ShowDialog();
+            var formMedico = new FormEliminarHorarioAtencion();
+            formMedico.ShowDialog();
         }
 
         private void consultarToolStripMenuItem1_Click(object sender, EventArgs e)

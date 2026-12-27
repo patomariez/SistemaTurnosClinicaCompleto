@@ -40,7 +40,10 @@
             dtpHoraFin = new DateTimePicker();
             cmbDia = new ComboBox();
             btnEliminar = new Button();
+            lblDuracionTurno = new Label();
+            numDuracionTurno = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)dgvHorariosAtencion).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numDuracionTurno).BeginInit();
             SuspendLayout();
             // 
             // dgvHorariosAtencion
@@ -76,7 +79,7 @@
             // 
             // btnVolver
             // 
-            btnVolver.Location = new Point(404, 299);
+            btnVolver.Location = new Point(424, 316);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(139, 37);
             btnVolver.TabIndex = 37;
@@ -87,7 +90,7 @@
             // lblDia
             // 
             lblDia.AutoSize = true;
-            lblDia.Location = new Point(31, 225);
+            lblDia.Location = new Point(112, 223);
             lblDia.Name = "lblDia";
             lblDia.Size = new Size(35, 20);
             lblDia.TabIndex = 36;
@@ -96,7 +99,7 @@
             // lblHoraInicio
             // 
             lblHoraInicio.AutoSize = true;
-            lblHoraInicio.Location = new Point(262, 230);
+            lblHoraInicio.Location = new Point(422, 223);
             lblHoraInicio.Name = "lblHoraInicio";
             lblHoraInicio.Size = new Size(85, 20);
             lblHoraInicio.TabIndex = 35;
@@ -105,7 +108,7 @@
             // lblHoraFin
             // 
             lblHoraFin.AutoSize = true;
-            lblHoraFin.Location = new Point(535, 230);
+            lblHoraFin.Location = new Point(437, 261);
             lblHoraFin.Name = "lblHoraFin";
             lblHoraFin.Size = new Size(68, 20);
             lblHoraFin.TabIndex = 34;
@@ -115,7 +118,7 @@
             // 
             dtpHoraInicio.CustomFormat = "HH:mm";
             dtpHoraInicio.Format = DateTimePickerFormat.Custom;
-            dtpHoraInicio.Location = new Point(366, 225);
+            dtpHoraInicio.Location = new Point(526, 218);
             dtpHoraInicio.Name = "dtpHoraInicio";
             dtpHoraInicio.ShowUpDown = true;
             dtpHoraInicio.Size = new Size(151, 27);
@@ -126,7 +129,7 @@
             // 
             dtpHoraFin.CustomFormat = "HH:mm";
             dtpHoraFin.Format = DateTimePickerFormat.Custom;
-            dtpHoraFin.Location = new Point(624, 223);
+            dtpHoraFin.Location = new Point(526, 254);
             dtpHoraFin.Name = "dtpHoraFin";
             dtpHoraFin.ShowUpDown = true;
             dtpHoraFin.Size = new Size(149, 27);
@@ -137,14 +140,14 @@
             cmbDia.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbDia.FormattingEnabled = true;
             cmbDia.Items.AddRange(new object[] { "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo" });
-            cmbDia.Location = new Point(85, 222);
+            cmbDia.Location = new Point(166, 220);
             cmbDia.Name = "cmbDia";
             cmbDia.Size = new Size(151, 28);
             cmbDia.TabIndex = 31;
             // 
             // btnEliminar
             // 
-            btnEliminar.Location = new Point(228, 299);
+            btnEliminar.Location = new Point(248, 316);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(139, 37);
             btnEliminar.TabIndex = 30;
@@ -152,12 +155,31 @@
             btnEliminar.UseVisualStyleBackColor = true;
             btnEliminar.Click += btnEliminar_Click;
             // 
+            // lblDuracionTurno
+            // 
+            lblDuracionTurno.AutoSize = true;
+            lblDuracionTurno.Location = new Point(75, 264);
+            lblDuracionTurno.Name = "lblDuracionTurno";
+            lblDuracionTurno.Size = new Size(177, 20);
+            lblDuracionTurno.TabIndex = 39;
+            lblDuracionTurno.Text = "Duración de turnos (min):";
+            // 
+            // numDuracionTurno
+            // 
+            numDuracionTurno.Location = new Point(258, 262);
+            numDuracionTurno.Name = "numDuracionTurno";
+            numDuracionTurno.ReadOnly = true;
+            numDuracionTurno.Size = new Size(59, 27);
+            numDuracionTurno.TabIndex = 40;
+            // 
             // FormEliminarHorarioAtencion
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
-            ClientSize = new Size(800, 347);
+            ClientSize = new Size(800, 365);
+            Controls.Add(numDuracionTurno);
+            Controls.Add(lblDuracionTurno);
             Controls.Add(dgvHorariosAtencion);
             Controls.Add(btnVolver);
             Controls.Add(lblDia);
@@ -175,6 +197,7 @@
             Load += FormEliminarHorarioAtencion_Load;
             Shown += FormEliminarHorarioAtencion_Shown;
             ((System.ComponentModel.ISupportInitialize)dgvHorariosAtencion).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numDuracionTurno).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -193,5 +216,7 @@
         private DateTimePicker dtpHoraFin;
         private ComboBox cmbDia;
         private Button btnEliminar;
+        private Label lblDuracionTurno;
+        private NumericUpDown numDuracionTurno;
     }
 }

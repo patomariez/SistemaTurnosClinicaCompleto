@@ -90,6 +90,11 @@ namespace Controladora
                     throw new Exception("La hora de inicio debe ser anterior a la hora de fin");
                 }
 
+                if (duracionMinutos <= 0)
+                {
+                    throw new Exception("La duración del turno debe ser mayor a 0 minutos");
+                }
+
                 double duracionFranja = (horaFin - horaInicio).TotalMinutes;
 
                 if (duracionMinutos > duracionFranja)
@@ -162,6 +167,15 @@ namespace Controladora
             {
                 var repositorioHorarios = new RepositorioHorariosAtencion(context);
                 return repositorioHorarios.ListarPorIdUsuarioMedico(idUsuario);
+            }
+        }
+
+        public IReadOnlyCollection<HorarioAtencion> ListarHorariosPorIdMedico(int idMedico)
+        {
+            using (var context = new Context())
+            {
+                var repositorioHorarios = new RepositorioHorariosAtencion(context);
+                return repositorioHorarios.ListarPorIdMedico(idMedico);
             }
         }
     }

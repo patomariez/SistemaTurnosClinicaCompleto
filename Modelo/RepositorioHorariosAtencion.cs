@@ -49,7 +49,19 @@ namespace Modelo
             return context.Horarios_Atencion
                 .Include(h => h.Medico)
                     .ThenInclude(m => m.Persona)
+                        .ThenInclude(p => p.Usuario)
                 .Where(h => h.Medico.Persona.UsuarioId == idUsuarioMedico)
+                .ToList()
+                .AsReadOnly();
+        }
+
+        public IReadOnlyCollection<HorarioAtencion> ListarPorIdMedico(int idMedico)
+        {
+            return context.Horarios_Atencion
+                .Include(h => h.Medico)
+                    .ThenInclude(m => m.Persona)
+                        .ThenInclude(p => p.Usuario)
+                .Where(h => h.MedicoId == idMedico)
                 .ToList()
                 .AsReadOnly();
         }

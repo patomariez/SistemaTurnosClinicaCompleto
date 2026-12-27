@@ -679,7 +679,7 @@ namespace Controladora
                         }
                         catch (Exception ex)
                         {
-                            System.Diagnostics.Debug.WriteLine($"Error al enviar recordatorio del turno {turno.TurnoId}: {ex.Message}");
+                            System.Diagnostics.Debug.WriteLine($"Error al enviar/auditar recordatorio del turno {turno.TurnoId}: {ex.InnerException?.Message ?? ex.Message}");
                         }
                     }
                 }

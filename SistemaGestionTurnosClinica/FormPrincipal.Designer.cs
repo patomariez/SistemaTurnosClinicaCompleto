@@ -113,6 +113,7 @@
             consultarToolStripMenuItem = new ToolStripMenuItem();
             horariosDeAtenciónToolStripMenuItem = new ToolStripMenuItem();
             registrarToolStripMenuItem = new ToolStripMenuItem();
+            gestionarToolStripMenuItem = new ToolStripMenuItem();
             modificarToolStripMenuItem7 = new ToolStripMenuItem();
             eliminarToolStripMenuItem7 = new ToolStripMenuItem();
             consultarToolStripMenuItem1 = new ToolStripMenuItem();
@@ -786,7 +787,7 @@
             // 
             // horariosDeAtenciónToolStripMenuItem
             // 
-            horariosDeAtenciónToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { registrarToolStripMenuItem, modificarToolStripMenuItem7, eliminarToolStripMenuItem7, consultarToolStripMenuItem1 });
+            horariosDeAtenciónToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { registrarToolStripMenuItem, gestionarToolStripMenuItem, modificarToolStripMenuItem7, eliminarToolStripMenuItem7, consultarToolStripMenuItem1 });
             horariosDeAtenciónToolStripMenuItem.Name = "horariosDeAtenciónToolStripMenuItem";
             horariosDeAtenciónToolStripMenuItem.Size = new Size(263, 28);
             horariosDeAtenciónToolStripMenuItem.Text = "Horarios de Atención";
@@ -794,31 +795,37 @@
             // registrarToolStripMenuItem
             // 
             registrarToolStripMenuItem.Name = "registrarToolStripMenuItem";
-            registrarToolStripMenuItem.Size = new Size(172, 28);
+            registrarToolStripMenuItem.Size = new Size(224, 28);
             registrarToolStripMenuItem.Tag = "Form Registrar Horario de Atención";
             registrarToolStripMenuItem.Text = "Registrar";
             registrarToolStripMenuItem.Click += registrarToolStripMenuItem_Click;
             // 
+            // gestionarToolStripMenuItem
+            // 
+            gestionarToolStripMenuItem.Name = "gestionarToolStripMenuItem";
+            gestionarToolStripMenuItem.Size = new Size(224, 28);
+            gestionarToolStripMenuItem.Text = "Gestionar";
+            gestionarToolStripMenuItem.Click += gestionarToolStripMenuItem_Click;
+            // 
             // modificarToolStripMenuItem7
             // 
             modificarToolStripMenuItem7.Name = "modificarToolStripMenuItem7";
-            modificarToolStripMenuItem7.Size = new Size(172, 28);
-            modificarToolStripMenuItem7.Tag = "Form Modificar Horario de Atención";
+            modificarToolStripMenuItem7.Size = new Size(224, 28);
+            modificarToolStripMenuItem7.Tag = "";
             modificarToolStripMenuItem7.Text = "Modificar";
             modificarToolStripMenuItem7.Click += modificarToolStripMenuItem7_Click;
             // 
             // eliminarToolStripMenuItem7
             // 
             eliminarToolStripMenuItem7.Name = "eliminarToolStripMenuItem7";
-            eliminarToolStripMenuItem7.Size = new Size(172, 28);
-            eliminarToolStripMenuItem7.Tag = "Form Eliminar Horario de Atención";
+            eliminarToolStripMenuItem7.Size = new Size(224, 28);
             eliminarToolStripMenuItem7.Text = "Eliminar";
             eliminarToolStripMenuItem7.Click += eliminarToolStripMenuItem7_Click;
             // 
             // consultarToolStripMenuItem1
             // 
             consultarToolStripMenuItem1.Name = "consultarToolStripMenuItem1";
-            consultarToolStripMenuItem1.Size = new Size(172, 28);
+            consultarToolStripMenuItem1.Size = new Size(224, 28);
             consultarToolStripMenuItem1.Tag = "Form Consultar Horarios de Atención";
             consultarToolStripMenuItem1.Text = "Consultar";
             consultarToolStripMenuItem1.Click += consultarToolStripMenuItem1_Click;
@@ -1128,7 +1135,6 @@
         private ToolStripMenuItem horariosDeAtenciónToolStripMenuItem;
         private ToolStripMenuItem registrarToolStripMenuItem;
         private ToolStripMenuItem modificarToolStripMenuItem7;
-        private ToolStripMenuItem eliminarToolStripMenuItem7;
         private ToolStripMenuItem consultarToolStripMenuItem1;
         private ToolStripMenuItem turnosToolStripMenuItem;
         private ToolStripMenuItem crearToolStripMenuItem;
@@ -1195,5 +1201,7 @@
         private ToolStripMenuItem modificarToolStripMenuItem16;
         private ToolStripMenuItem eliminarToolStripMenuItem17;
         private ToolStripMenuItem parámetrosDeLaClínicaToolStripMenuItem;
+        private ToolStripMenuItem gestionarToolStripMenuItem;
+        private ToolStripMenuItem eliminarToolStripMenuItem7;
     }
 }

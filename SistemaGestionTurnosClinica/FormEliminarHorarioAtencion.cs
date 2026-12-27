@@ -65,8 +65,14 @@ namespace SistemaGestionTurnosClinica
                 HeaderText = "Hora Fin"
             });
 
+            dgvHorariosAtencion.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "DuracionMinutos",
+                HeaderText = "Duración (min)"
+            });
+
             dgvHorariosAtencion.DataSource = null;
-            dgvHorariosAtencion.DataSource = ControladoraHorariosAtencion.Instancia.ListarHorariosPorIdUsuarioMedico(idMedico);
+            dgvHorariosAtencion.DataSource = ControladoraHorariosAtencion.Instancia.ListarHorariosPorIdMedico(idMedico);
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -80,7 +86,7 @@ namespace SistemaGestionTurnosClinica
                 }
 
                 DialogResult respuesta = MessageBox.Show(
-                    $"¿Está seguro de que desea eliminar el horario del día {horarioSeleccionado.Dia} ({horarioSeleccionado.HoraInicio:HH:mm} a {horarioSeleccionado.HoraFin:HH:mm})?",
+                    $"¿Está seguro de que desea eliminar el horario del día {horarioSeleccionado.Dia} ({horarioSeleccionado.HoraInicio:HH:mm} a {horarioSeleccionado.HoraFin:HH:mm}, turnos de {horarioSeleccionado.DuracionMinutos} min)?",
                     "Confirmar Eliminación",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);
@@ -116,6 +122,7 @@ namespace SistemaGestionTurnosClinica
                 DateTime fechaBase = DateTime.Today;
                 dtpHoraInicio.Value = fechaBase.Add(horarioSeleccionado.HoraInicio.ToTimeSpan());
                 dtpHoraFin.Value = fechaBase.Add(horarioSeleccionado.HoraFin.ToTimeSpan());
+                numDuracionTurno.Value = horarioSeleccionado.DuracionMinutos;
             }
         }
 
@@ -125,15 +132,20 @@ namespace SistemaGestionTurnosClinica
 
             if (dgvHorariosAtencion.Rows[e.RowIndex].DataBoundItem is HorarioAtencion horario)
             {
-                if (dgvHorariosAtencion.Columns[e.ColumnIndex].Name == "Inicio")
+                switch (dgvHorariosAtencion.Columns[e.ColumnIndex].Name)
                 {
-                    e.Value = horario.HoraInicio.ToString("HH:mm");
-                    e.FormattingApplied = true;
-                }
-                else if (dgvHorariosAtencion.Columns[e.ColumnIndex].Name == "Fin")
-                {
-                    e.Value = horario.HoraFin.ToString("HH:mm");
-                    e.FormattingApplied = true;
+                    case "Inicio":
+                        e.Value = horario.HoraInicio.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                    case "Fin":
+                        e.Value = horario.HoraFin.ToString("HH:mm");
+                        e.FormattingApplied = true;
+                        break;
+                    case "DuracionMinutos":
+                        e.Value = horario.DuracionMinutos.ToString();
+                        e.FormattingApplied = true;
+                        break;
                 }
             }
         }

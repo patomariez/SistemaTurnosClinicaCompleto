@@ -117,26 +117,26 @@ namespace SistemaGestionTurnosClinica
             {
                 if (turnoSeleccionado == null)
                 {
-                    MessageBox.Show("Recuerde seleccionar un turno de la lista.", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Recuerde seleccionar un turno de la lista", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                else if (turnoSeleccionado.EstadoTurnoId == 1)
+
+                if (turnoSeleccionado.EstadoTurnoId != 6 && turnoSeleccionado.EstadoTurnoId != 7)
                 {
-                    MessageBox.Show("Solo se puede atender un turno si fue confirmado previamente", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                else if (turnoSeleccionado.EstadoTurnoId == 3 || turnoSeleccionado.EstadoTurnoId == 4)
-                {
-                    MessageBox.Show("El turno seleccionado ya fue atendido o el paciente se ausentó", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Solo se puede iniciar o continuar la atención de un turno que se encuentre En Recepción o En Atención", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 DateTime fechaHoraTurno = turnoSeleccionado.Fecha.ToDateTime(turnoSeleccionado.Hora);
-
-                if (fechaHoraTurno > DateTime.Now) //Valido esto aca asi no espera a completar toda la evolución para decirle que no se puede
+                if (fechaHoraTurno > DateTime.Now && turnoSeleccionado.EstadoTurnoId == 6) //Valido esto aca asi no espera a completar toda la evolución para decirle que no se puede
                 {
-                    MessageBox.Show("No se puede atender un turno futuro", "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("No se puede iniciar la atención de un turno futuro", "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId == 6)
+                {
+                    ControladoraTurnos.Instancia.IniciarAtencion(turnoSeleccionado.TurnoId);
                 }
 
                 var formularioAtencion = new FormHistoriaClinica(turnoSeleccionado.TurnoId);
@@ -160,13 +160,14 @@ namespace SistemaGestionTurnosClinica
                     return;
                 }
 
-                if (turnoSeleccionado.EstadoTurnoId != 2)
+                if (turnoSeleccionado.EstadoTurnoId != 1 && turnoSeleccionado.EstadoTurnoId != 2)
                 {
-                    MessageBox.Show("Solo se puede marcar ausente un turno que se encuentre en estado Confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Solo se puede marcar ausente un turno en estado Pendiente o Confirmado (sin check-in en recepción)", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 ControladoraTurnos.Instancia.MarcarAsistencia(turnoSeleccionado.TurnoId, false);
+                MessageBox.Show("El turno fue marcado como ausente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 RefrescarGrilla(idMedico, dtpFecha.Value);
             }
@@ -216,11 +217,60 @@ namespace SistemaGestionTurnosClinica
                             3 => "Atendido",
                             4 => "Ausente",
                             5 => "Cancelado",
+                            6 => "En Recepción",
+                            7 => "En Atención",
+                            8 => "Retirado sin atención",
+                            9 => "Cancelado por profesional",
                             _ => "Desconocido"
                         };
                         e.FormattingApplied = true;
                         break;
                 }
+            }
+        }
+
+        private async void btnCancelarTurno_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                this.Cursor = Cursors.WaitCursor;
+                btnCancelarTurno.Enabled = false;
+
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno para cancelar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId != 1 && turnoSeleccionado.EstadoTurnoId != 2 && turnoSeleccionado.EstadoTurnoId != 6)
+                {
+                    MessageBox.Show("Solo se pueden cancelar turnos en estado Pendiente, Confirmado o En Recepción", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult respuesta = MessageBox.Show(
+                    $"¿Confirma la cancelación por parte del profesional del turno de {turnoSeleccionado.Paciente?.Persona?.NombreCompleto} ({turnoSeleccionado.Fecha:dd/MM/yyyy} {turnoSeleccionado.Hora:HH:mm})?",
+                    "Cancelar Turno por Profesional",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (respuesta == DialogResult.Yes)
+                {
+                    await ControladoraTurnos.Instancia.CancelarTurnoPorProfesional(turnoSeleccionado.TurnoId);
+
+                    MessageBox.Show("El turno fue cancelado por el profesional", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    RefrescarGrilla(idMedico, dtpFecha.Value);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cancelar el turno: {ex.Message}", "Acción no permitida", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnCancelarTurno.Enabled = true;
             }
         }
     }

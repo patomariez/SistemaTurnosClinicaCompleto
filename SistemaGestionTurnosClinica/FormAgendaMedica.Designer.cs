@@ -42,13 +42,18 @@
             btnVolver = new Button();
             btnMarcarAtendido = new Button();
             btnMarcarAusente = new Button();
+            btnCancelarTurno = new Button();
+            panel1 = new Panel();
+            btnLimpiar = new Button();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // lblFecha
             // 
             lblFecha.AutoSize = true;
-            lblFecha.Location = new Point(35, 34);
+            lblFecha.Location = new Point(34, 18);
             lblFecha.Name = "lblFecha";
             lblFecha.Size = new Size(50, 20);
             lblFecha.TabIndex = 0;
@@ -56,7 +61,7 @@
             // 
             // dtpFecha
             // 
-            dtpFecha.Location = new Point(102, 34);
+            dtpFecha.Location = new Point(90, 14);
             dtpFecha.Name = "dtpFecha";
             dtpFecha.Size = new Size(278, 27);
             dtpFecha.TabIndex = 1;
@@ -127,7 +132,7 @@
             // 
             // btnHoy
             // 
-            btnHoy.Location = new Point(545, 35);
+            btnHoy.Location = new Point(609, 15);
             btnHoy.Name = "btnHoy";
             btnHoy.Size = new Size(94, 29);
             btnHoy.TabIndex = 3;
@@ -137,7 +142,7 @@
             // 
             // btnBuscar
             // 
-            btnBuscar.Location = new Point(422, 34);
+            btnBuscar.Location = new Point(486, 14);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(98, 29);
             btnBuscar.TabIndex = 4;
@@ -148,9 +153,9 @@
             // btnVolver
             // 
             btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnVolver.Location = new Point(705, 322);
+            btnVolver.Location = new Point(728, 319);
             btnVolver.Name = "btnVolver";
-            btnVolver.Size = new Size(93, 34);
+            btnVolver.Size = new Size(113, 49);
             btnVolver.TabIndex = 6;
             btnVolver.Text = "Volver";
             btnVolver.UseVisualStyleBackColor = true;
@@ -159,18 +164,18 @@
             // btnMarcarAtendido
             // 
             btnMarcarAtendido.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnMarcarAtendido.Location = new Point(127, 319);
+            btnMarcarAtendido.Location = new Point(35, 319);
             btnMarcarAtendido.Name = "btnMarcarAtendido";
             btnMarcarAtendido.Size = new Size(177, 49);
             btnMarcarAtendido.TabIndex = 7;
-            btnMarcarAtendido.Text = "Marcar Atendido";
+            btnMarcarAtendido.Text = "Atender Paciente";
             btnMarcarAtendido.UseVisualStyleBackColor = true;
             btnMarcarAtendido.Click += btnMarcarAtendido_Click;
             // 
             // btnMarcarAusente
             // 
             btnMarcarAusente.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnMarcarAusente.Location = new Point(422, 319);
+            btnMarcarAusente.Location = new Point(249, 319);
             btnMarcarAusente.Name = "btnMarcarAusente";
             btnMarcarAusente.Size = new Size(177, 49);
             btnMarcarAusente.TabIndex = 8;
@@ -178,27 +183,71 @@
             btnMarcarAusente.UseVisualStyleBackColor = true;
             btnMarcarAusente.Click += btnMarcarAusente_Click;
             // 
+            // btnCancelarTurno
+            // 
+            btnCancelarTurno.Location = new Point(462, 319);
+            btnCancelarTurno.Name = "btnCancelarTurno";
+            btnCancelarTurno.Size = new Size(177, 49);
+            btnCancelarTurno.TabIndex = 9;
+            btnCancelarTurno.Text = "Cancelar Turno";
+            btnCancelarTurno.UseVisualStyleBackColor = true;
+            btnCancelarTurno.Click += btnCancelarTurno_Click;
+            // 
+            // panel1
+            // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panel1.BackColor = Color.LightSteelBlue;
+            panel1.Controls.Add(btnLimpiar);
+            panel1.Controls.Add(button1);
+            panel1.Controls.Add(btnHoy);
+            panel1.Controls.Add(lblFecha);
+            panel1.Controls.Add(dtpFecha);
+            panel1.Controls.Add(btnBuscar);
+            panel1.Location = new Point(12, 23);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(829, 60);
+            panel1.TabIndex = 12;
+            // 
+            // btnLimpiar
+            // 
+            btnLimpiar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnLimpiar.Location = new Point(1309, 16);
+            btnLimpiar.Name = "btnLimpiar";
+            btnLimpiar.Size = new Size(94, 29);
+            btnLimpiar.TabIndex = 9;
+            btnLimpiar.Text = "Limpiar";
+            btnLimpiar.UseVisualStyleBackColor = true;
+            // 
+            // button1
+            // 
+            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button1.Location = new Point(1182, 16);
+            button1.Name = "button1";
+            button1.Size = new Size(94, 29);
+            button1.TabIndex = 2;
+            button1.Text = "Buscar";
+            button1.UseVisualStyleBackColor = true;
+            // 
             // FormAgendaMedica
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(865, 380);
+            Controls.Add(panel1);
+            Controls.Add(btnCancelarTurno);
             Controls.Add(btnMarcarAusente);
             Controls.Add(btnMarcarAtendido);
             Controls.Add(btnVolver);
-            Controls.Add(btnBuscar);
-            Controls.Add(btnHoy);
             Controls.Add(dgvTurnos);
-            Controls.Add(dtpFecha);
-            Controls.Add(lblFecha);
             MaximizeBox = false;
             Name = "FormAgendaMedica";
             Text = "Agenda Médica";
             Load += FormAgendaMedica_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -217,5 +266,9 @@
         private DataGridViewTextBoxColumn Column2;
         private DataGridViewTextBoxColumn Column3;
         private DataGridViewTextBoxColumn Column4;
+        private Button btnCancelarTurno;
+        private Panel panel1;
+        private Button btnLimpiar;
+        private Button button1;
     }
 }

@@ -110,29 +110,9 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fecha = DateOnly.FromDateTime(dtpFecha.Value);
                 TimeOnly hora = horaSeleccionada.Value;
 
-                DateTime fechaHoraTurno = fecha.ToDateTime(hora);
-                double horasAnticipacion = (fechaHoraTurno - DateTime.Now).TotalHours;
-
-                var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
-                int horasConfirmacion = configuracion.HorasAnticipacionConfirmacion;
-
-                if (horasAnticipacion < horasConfirmacion)
-                {
-                    DialogResult confirmacion = MessageBox.Show(
-                        $"Está sacando un turno con menos de {horasConfirmacion} horas de antelación.\n\n" +
-                        "El mismo quedará confirmado automáticamente.\n\n" +
-                        "¿Desea continuar?", $"Turno con menos de {horasConfirmacion} horas de anticipación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-                    if (confirmacion == DialogResult.No)
-                    {
-                        return;
-                    }
-                }
-
                 await ControladoraTurnos.Instancia.RegistrarTurno(idPacienteActual.Value, idMedicoSeleccionado.Value, idEspecialidadSeleccionada.Value, fecha, hora);
 
-                MessageBox.Show($"¡Turno reservado con éxito!\n\nFecha: {fecha:dd/MM/yyyy}\nHora: {horaSeleccionada.Value:HH:mm}", "Turno Confirmado", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+                MessageBox.Show($"¡Turno reservado con éxito!\n\nEstado: Pendiente de confirmación\nFecha: {fecha:dd/MM/yyyy}\nHora: {hora:HH:mm}", "Turno Reservado", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }
             catch (Exception ex)

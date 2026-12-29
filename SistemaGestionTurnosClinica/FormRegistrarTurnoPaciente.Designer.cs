@@ -395,6 +395,7 @@
             // lblUsuarioPaciente
             // 
             lblUsuarioPaciente.AutoSize = true;
+            lblUsuarioPaciente.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblUsuarioPaciente.Location = new Point(406, 335);
             lblUsuarioPaciente.Name = "lblUsuarioPaciente";
             lblUsuarioPaciente.Size = new Size(0, 20);
@@ -403,9 +404,10 @@
             // lblPacienteSeleccionado
             // 
             lblPacienteSeleccionado.AutoSize = true;
+            lblPacienteSeleccionado.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblPacienteSeleccionado.Location = new Point(251, 335);
             lblPacienteSeleccionado.Name = "lblPacienteSeleccionado";
-            lblPacienteSeleccionado.Size = new Size(160, 20);
+            lblPacienteSeleccionado.Size = new Size(166, 20);
             lblPacienteSeleccionado.TabIndex = 126;
             lblPacienteSeleccionado.Text = "Paciente Seleccionado:";
             // 

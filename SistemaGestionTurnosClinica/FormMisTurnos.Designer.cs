@@ -43,6 +43,7 @@
             btnLimpiar = new Button();
             btnConfirmarTurno = new Button();
             panel1 = new Panel();
+            btnCancelarTurno = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTurnos).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -136,7 +137,7 @@
             // btnReprogramarTurno
             // 
             btnReprogramarTurno.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnReprogramarTurno.Location = new Point(250, 370);
+            btnReprogramarTurno.Location = new Point(209, 370);
             btnReprogramarTurno.Name = "btnReprogramarTurno";
             btnReprogramarTurno.Size = new Size(184, 36);
             btnReprogramarTurno.TabIndex = 7;
@@ -147,7 +148,7 @@
             // btnVolver
             // 
             btnVolver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnVolver.Location = new Point(535, 370);
+            btnVolver.Location = new Point(625, 370);
             btnVolver.Name = "btnVolver";
             btnVolver.Size = new Size(152, 36);
             btnVolver.TabIndex = 8;
@@ -169,7 +170,7 @@
             // btnConfirmarTurno
             // 
             btnConfirmarTurno.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnConfirmarTurno.Location = new Point(45, 370);
+            btnConfirmarTurno.Location = new Point(21, 370);
             btnConfirmarTurno.Name = "btnConfirmarTurno";
             btnConfirmarTurno.Size = new Size(182, 36);
             btnConfirmarTurno.TabIndex = 10;
@@ -192,12 +193,23 @@
             panel1.Size = new Size(792, 60);
             panel1.TabIndex = 11;
             // 
+            // btnCancelarTurno
+            // 
+            btnCancelarTurno.Location = new Point(399, 371);
+            btnCancelarTurno.Name = "btnCancelarTurno";
+            btnCancelarTurno.Size = new Size(184, 34);
+            btnCancelarTurno.TabIndex = 12;
+            btnCancelarTurno.Text = "Cancelar Turno";
+            btnCancelarTurno.UseVisualStyleBackColor = true;
+            btnCancelarTurno.Click += btnCancelarTurno_Click;
+            // 
             // FormMisTurnos
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(217, 226, 236);
             ClientSize = new Size(801, 420);
+            Controls.Add(btnCancelarTurno);
             Controls.Add(panel1);
             Controls.Add(btnConfirmarTurno);
             Controls.Add(btnVolver);
@@ -230,5 +242,6 @@
         private Button btnLimpiar;
         private Button btnConfirmarTurno;
         private Panel panel1;
+        private Button btnCancelarTurno;
     }
 }

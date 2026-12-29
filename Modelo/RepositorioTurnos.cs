@@ -94,7 +94,7 @@ namespace Modelo
         public List<(TimeOnly Inicio, TimeOnly Fin)> ObtenerRangosOcupados(int idMedico, DateOnly fecha)
         {
             return context.Turnos
-                .Where(t => t.MedicoId == idMedico && t.Fecha == fecha && t.EstadoTurnoId != 5)
+                .Where(t => t.MedicoId == idMedico && t.Fecha == fecha && (t.EstadoTurnoId != 5 && t.EstadoTurnoId != 9))
                 .Select(t => new { t.Hora, t.DuracionMinutos })
                 .ToList()
                 .Select(t => (t.Hora, t.Hora.AddMinutes(t.DuracionMinutos)))
@@ -109,7 +109,7 @@ namespace Modelo
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
                 .Include(t => t.Evolucion)
-                .Where(t => t.MedicoId == idMedico && t.Fecha == DateOnly.FromDateTime(fechaSeleccionada) && t.EstadoTurnoId != 5)
+                .Where(t => t.MedicoId == idMedico && t.Fecha == DateOnly.FromDateTime(fechaSeleccionada) && (t.EstadoTurnoId != 5 && t.EstadoTurnoId != 9))
                 .OrderBy(t => t.Hora)
                 .ToList();
         }
@@ -130,7 +130,7 @@ namespace Modelo
             TimeOnly horaFinNueva = hora.AddMinutes(duracionMinutos);
 
             return context.Turnos
-                .Where(t => t.MedicoId == idMedico && t.Fecha == fecha && t.EstadoTurnoId != 5 &&
+                .Where(t => t.MedicoId == idMedico && t.Fecha == fecha && (t.EstadoTurnoId != 5 && t.EstadoTurnoId != 9) &&
                        (!idTurnoExcluir.HasValue || t.TurnoId != idTurnoExcluir.Value))
                 .Select(t => new { t.Hora, t.DuracionMinutos })
                 .ToList()
@@ -146,7 +146,7 @@ namespace Modelo
             TimeOnly horaFinNueva = hora.AddMinutes(duracionMinutos);
 
             return context.Turnos
-                .Where(t => t.PacienteId == idPaciente && t.Fecha == fecha && t.EstadoTurnoId != 5 &&
+                .Where(t => t.PacienteId == idPaciente && t.Fecha == fecha && (t.EstadoTurnoId != 5 && t.EstadoTurnoId != 9) &&
                        (!idTurnoExcluir.HasValue || t.TurnoId != idTurnoExcluir.Value))
                 .Select(t => new { t.Hora, t.DuracionMinutos })
                 .ToList()
@@ -208,7 +208,7 @@ namespace Modelo
                     .ThenInclude(m => m.Persona)
                 .Include(t => t.Especialidad)
                 .Include(t => t.EstadoTurno)
-                .Where(t => t.PacienteId == idPaciente && t.EstadoTurnoId == 1)
+                .Where(t => t.PacienteId == idPaciente && (t.EstadoTurnoId == 1 || t.EstadoTurnoId == 2 || t.EstadoTurnoId == 6))
                 .ToList();
         }
 

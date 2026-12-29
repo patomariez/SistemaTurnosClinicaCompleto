@@ -76,7 +76,8 @@ namespace SistemaGestionTurnosClinica
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Estado",
-                HeaderText = "Estado"
+                HeaderText = "Estado",
+                AutoSizeMode= DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvTurnos.DataSource = null;
@@ -96,8 +97,8 @@ namespace SistemaGestionTurnosClinica
                 DateOnly fechaDesde = DateOnly.FromDateTime(dtpFechaDesde.Value);
                 DateOnly fechaHasta = DateOnly.FromDateTime(dtpFechaHasta.Value);
 
-                var resultados = ControladoraTurnos.Instancia.ListarTurnos()
-                    .Where(t => t.PacienteId == idPacienteActual && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta && t.EstadoTurnoId == 1)
+                var resultados = ControladoraTurnos.Instancia.ListarTurnosPendientesPorPaciente(idPacienteActual)
+                    .Where(t => t.PacienteId == idPacienteActual && t.Fecha >= fechaDesde && t.Fecha <= fechaHasta)
                     .ToList();
 
                 turnoSeleccionado = null;
@@ -118,14 +119,18 @@ namespace SistemaGestionTurnosClinica
                 MessageBox.Show("Recuerde seleccionar un turno para reprogramar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            else
-            {
-                Form formularioReprogramarTurno = new FormReprogramarTurno(turnoSeleccionado);
-                formularioReprogramarTurno.ShowDialog();
 
-                turnoSeleccionado = null;
-                RefrescarGrilla();
+            if (turnoSeleccionado.EstadoTurnoId != 1 && turnoSeleccionado.EstadoTurnoId != 2)
+            {
+                MessageBox.Show("Solo se pueden reprogramar turnos en estado Pendiente o Confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
+
+            Form formularioReprogramarTurno = new FormReprogramarTurno(turnoSeleccionado);
+            formularioReprogramarTurno.ShowDialog();
+
+            turnoSeleccionado = null;
+            RefrescarGrilla();
         }
 
         private void btnVolver_Click(object sender, EventArgs e)
@@ -190,13 +195,15 @@ namespace SistemaGestionTurnosClinica
 
                 if (turnoSeleccionado == null)
                 {
-                    MessageBox.Show("Recuerde seleccionar un turno de la lista para confirmar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Recuerde seleccionar un turno para confirmar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                if (turnoSeleccionado.EstadoTurnoId == 2)
+                if (turnoSeleccionado.EstadoTurnoId != 1)
                 {
-                    MessageBox.Show("Su turno ya se encuentra confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    string mensaje = turnoSeleccionado.EstadoTurnoId == 2 ? "Su turno ya se encuentra confirmado" : "Solo se pueden confirmar turnos en estado Pendiente";
+
+                    MessageBox.Show(mensaje, "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -224,6 +231,52 @@ namespace SistemaGestionTurnosClinica
             {
                 this.Cursor = Cursors.Default;
                 btnConfirmarTurno.Enabled = true;
+            }
+        }
+
+        private async void btnCancelarTurno_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                this.Cursor = Cursors.WaitCursor;
+                btnCancelarTurno.Enabled = false;
+
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno para cancelar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId != 1 && turnoSeleccionado.EstadoTurnoId != 2)
+                {
+                    MessageBox.Show("Solo se pueden cancelar turnos en estado Pendiente o Confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult respuesta = MessageBox.Show(
+                    $"¿Está seguro que desea cancelar su turno del {turnoSeleccionado.Fecha:dd/MM/yyyy} a las {turnoSeleccionado.Hora:HH:mm} con {turnoSeleccionado.Medico?.Persona?.NombreCompleto}?",
+                    "Confirmar Cancelación",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (respuesta == DialogResult.Yes)
+                {
+                    await ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
+
+                    MessageBox.Show("Turno cancelado correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    turnoSeleccionado = null;
+                    RefrescarGrilla();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnCancelarTurno.Enabled = true;
             }
         }
     }

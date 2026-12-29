@@ -16,26 +16,42 @@ namespace SistemaGestionTurnosClinica
 {
     public partial class FormGestionarDatosPacienteVISTASUPERIOR : Form
     {
-        public Paciente pacienteSeleccionado;
+        public Paciente? pacienteSeleccionado;
+        private readonly Paciente? pacienteInicial;
 
-        public FormGestionarDatosPacienteVISTASUPERIOR()
+        public FormGestionarDatosPacienteVISTASUPERIOR(Paciente? pacientePreseleccionado = null)
         {
             InitializeComponent();
             GestorDeEstilo.AplicarEstiloMedico(this);
+            pacienteInicial = pacientePreseleccionado;
         }
 
         private void FormModificarDatosPacienteVISTASUPERIOR_Load(object sender, EventArgs e)
         {
-            RefrescarGrilla();
-            CargarCombobox();
-
             dtpFechaNacimiento.MaxDate = DateTime.Today;
+            CargarCombobox();
+            RefrescarGrilla();
+
+            if (pacienteInicial != null)
+            {
+                var pacienteActualizado = ControladoraPacientes.Instancia.BuscarPacientePorId(pacienteInicial.PacienteId);
+                if (pacienteActualizado != null)
+                {
+                    CargarDatosPacienteEnFormulario(pacienteActualizado);
+                }
+            }
         }
 
         public void RefrescarGrilla()
         {
             dgvPacientes.AutoGenerateColumns = false;
             dgvPacientes.Columns.Clear();
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Dni",
+                HeaderText = "DNI"
+            });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
@@ -129,15 +145,22 @@ namespace SistemaGestionTurnosClinica
                 resultados = resultados.Where(p => p.Persona?.Telefono != null && p.Persona.Telefono.ToString()!.Contains(filtroTelefono));
             }
 
-            txtDni.Clear();
+            if (!string.IsNullOrWhiteSpace(txtDni.Text))
+            {
+                string filtroDni = txtDni.Text.Trim();
+                resultados = resultados.Where(p => p.Persona != null && p.Persona.Dni.ToString().Contains(filtroDni));
+            }
+
             txtDireccion.Clear();
+            txtMailEdit.Clear();
+            txtTelefonoEdit.Clear();
             cmbTipoSanguineo.SelectedIndex = -1;
             cmbEmpresa.SelectedIndex = -1;
             cmbPlan.DataSource = null;
             txtHistorial.Clear();
             dtpFechaNacimiento.Value = DateTime.Today;
             pacienteSeleccionado = null;
-            lblPacienteSeleccionado.Text = "";
+            lblNombreCompletoPaciente.Text = "Ninguno";
             dgvPacientes.DataSource = null;
             dgvPacientes.DataSource = resultados.ToList();
         }
@@ -148,17 +171,56 @@ namespace SistemaGestionTurnosClinica
             txtTelefono.Clear();
             txtNombre.Clear();
             txtMail.Clear();
-            txtHistorial.Clear();
+            txtApellido.Clear();
             txtDni.Clear();
             txtDireccion.Clear();
-            txtApellido.Clear();
+            txtMailEdit.Clear();
+            txtTelefonoEdit.Clear();
+            cmbTipoSanguineo.SelectedIndex = -1;
             cmbEmpresa.SelectedIndex = -1;
             cmbPlan.DataSource = null;
-            cmbTipoSanguineo.SelectedIndex = -1;
+            txtHistorial.Clear();
             dtpFechaNacimiento.Value = DateTime.Today;
             pacienteSeleccionado = null;
-            lblPacienteSeleccionado.Text = "";
+            lblNombreCompletoPaciente.Text = "Ninguno";
+
             RefrescarGrilla();
+        }
+
+        private void CargarDatosPacienteEnFormulario(Paciente paciente)
+        {
+            if (paciente.Persona == null) return;
+
+            pacienteSeleccionado = paciente;
+
+            lblNombreCompletoPaciente.Text = $"{paciente.Persona.NombreCompleto}";
+
+            dtpFechaNacimiento.Value = paciente.FechaNacimiento.HasValue ? paciente.FechaNacimiento.Value.ToDateTime(TimeOnly.MinValue) : DateTime.Today;
+
+            txtMailEdit.Text = paciente.Persona.Mail ?? "";
+            txtTelefonoEdit.Text = paciente.Persona.Telefono?.ToString() ?? "";
+            txtDireccion.Text = paciente.Direccion ?? "";
+            txtHistorial.Text = paciente.HistorialMedico ?? "";
+
+            if (paciente.TipoSangreId.HasValue)
+            {
+                cmbTipoSanguineo.SelectedValue = paciente.TipoSangreId.Value;
+            }
+            else
+            {
+                cmbTipoSanguineo.SelectedIndex = -1;
+            }
+
+            if (paciente.PlanObraSocial?.EmpresaId == null)
+            {
+                cmbEmpresa.SelectedValue = 0;
+                cmbPlan.DataSource = null;
+            }
+            else
+            {
+                cmbEmpresa.SelectedValue = paciente.PlanObraSocial.EmpresaId;
+                cmbPlan.SelectedValue = paciente.PlanObraSocialId;
+            }
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -168,13 +230,6 @@ namespace SistemaGestionTurnosClinica
                 if (pacienteSeleccionado == null)
                 {
                     MessageBox.Show("Recuerde seleccionar un paciente", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                if (string.IsNullOrWhiteSpace(txtDni.Text) || !Regex.IsMatch(txtDni.Text.Trim(), @"^\d{7,8}$"))
-                {
-                    MessageBox.Show("Ingrese un DNI válido (sin puntos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtDni.Focus();
                     return;
                 }
 
@@ -192,6 +247,21 @@ namespace SistemaGestionTurnosClinica
                 {
                     MessageBox.Show("Ingrese una fecha de nacimiento válida", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     dtpFechaNacimiento.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtTelefonoEdit.Text) || !Regex.IsMatch(txtTelefonoEdit.Text.Trim(), @"^\d{8,13}$"))
+                {
+                    MessageBox.Show("Ingrese un número de teléfono válido (solo números, entre 8 y 13 dígitos, sin guiones ni símbolos)", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtTelefonoEdit.Focus();
+                    return;
+                }
+
+                string? mailLimpio = string.IsNullOrWhiteSpace(txtMailEdit.Text) ? null : txtMailEdit.Text.Trim();
+                if (mailLimpio != null && !Regex.IsMatch(mailLimpio, @"^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"))
+                {
+                    MessageBox.Show("Ingrese un correo electrónico válido o déjelo vacío si el paciente no posee", "Dato inválido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtMailEdit.Focus();
                     return;
                 }
 
@@ -229,7 +299,7 @@ namespace SistemaGestionTurnosClinica
                     idPlan = Convert.ToInt32(cmbPlan.SelectedValue);
                 }
 
-                int dni = int.Parse(txtDni.Text);
+                long telefono = long.Parse(txtTelefonoEdit.Text);
                 string direccion = txtDireccion.Text.Trim();
                 int idTipoSangre = Convert.ToInt32(cmbTipoSanguineo.SelectedValue);
 
@@ -250,9 +320,10 @@ namespace SistemaGestionTurnosClinica
                     historial = txtHistorial.Text.Trim();
                 }
 
-                ControladoraPacientes.Instancia.RegistrarDatosPorPacienteId(pacienteSeleccionado.PacienteId, dni, fechaNacimiento, direccion, idTipoSangre, idPlan, historial); 
+                ControladoraPacientes.Instancia.RegistrarDatosPorPacienteId(pacienteSeleccionado.PacienteId, fechaNacimiento, direccion, idTipoSangre, idPlan, historial, telefono, mailLimpio, 1);
                 MessageBox.Show("Datos clínicos modificados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+                this.DialogResult = DialogResult.OK;
                 this.Close();
             }
             catch (Exception ex)
@@ -269,47 +340,9 @@ namespace SistemaGestionTurnosClinica
 
         private void dgvPacientes_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente && paciente.Persona != null)
+            if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
             {
-                pacienteSeleccionado = paciente;
-
-                txtNombre.Text = pacienteSeleccionado.Persona.Nombre;
-                txtApellido.Text = pacienteSeleccionado.Persona.Apellido;
-                txtUsuario.Text = pacienteSeleccionado.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
-                txtMail.Text = pacienteSeleccionado.Persona.Mail ?? "";
-                txtTelefono.Text = pacienteSeleccionado.Persona.Telefono.ToString() ?? "";
-                lblUsuarioPaciente.Text = pacienteSeleccionado.Persona.Usuario?.NombreUsuario ?? pacienteSeleccionado.Persona.NombreCompleto;
-
-                txtDni.Text = pacienteSeleccionado.Persona.Dni != 0
-                    ? pacienteSeleccionado.Persona.Dni.ToString()
-                    : "";
-
-                dtpFechaNacimiento.Value = pacienteSeleccionado.FechaNacimiento.HasValue
-                    ? pacienteSeleccionado.FechaNacimiento.Value.ToDateTime(TimeOnly.MinValue)
-                    : DateTime.Today;
-
-                txtDireccion.Text = pacienteSeleccionado.Direccion ?? "";
-                txtHistorial.Text = pacienteSeleccionado.HistorialMedico ?? "";
-
-                if (pacienteSeleccionado.TipoSangreId.HasValue)
-                {
-                    cmbTipoSanguineo.SelectedValue = pacienteSeleccionado.TipoSangreId.Value;
-                }
-                else
-                {
-                    cmbTipoSanguineo.SelectedIndex = -1;
-                }
-
-                if (pacienteSeleccionado.PlanObraSocial?.EmpresaId == null)
-                {
-                    cmbEmpresa.SelectedValue = 0;
-                    cmbPlan.DataSource = null;
-                }
-                else
-                {
-                    cmbEmpresa.SelectedValue = pacienteSeleccionado.PlanObraSocial.EmpresaId;
-                    cmbPlan.SelectedValue = pacienteSeleccionado.PlanObraSocialId;
-                }
+                CargarDatosPacienteEnFormulario(paciente);
             }
         }
 
@@ -342,6 +375,10 @@ namespace SistemaGestionTurnosClinica
             {
                 switch (dgvPacientes.Columns[e.ColumnIndex].Name)
                 {
+                    case "Dni":
+                        e.Value = paciente.Persona.Dni != 0 ? paciente.Persona.Dni.ToString() : "-";
+                        e.FormattingApplied = true;
+                        break;
                     case "Usuario":
                         e.Value = paciente.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
                         e.FormattingApplied = true;
@@ -355,11 +392,11 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Telefono":
-                        e.Value = paciente.Persona.Telefono.ToString();
+                        e.Value = paciente.Persona.Telefono?.ToString() ?? "-";
                         e.FormattingApplied = true;
                         break;
                     case "Email":
-                        e.Value = paciente.Persona.Mail;
+                        e.Value = string.IsNullOrWhiteSpace(paciente.Persona.Mail) ? "-" : paciente.Persona.Mail;
                         e.FormattingApplied = true;
                         break;
                 }

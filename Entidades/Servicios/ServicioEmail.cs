@@ -56,32 +56,37 @@ namespace Entidades.Servicios
                 return;
             }
 
-            bool estaConfirmado = turno.EstadoTurnoId == 2;
-            string asunto = estaConfirmado ? $"Turno Creado y Confirmado - {nombreClinica}" : $"Turno Creado - {nombreClinica}";
+            string asunto = $"Turno Registrado - {nombreClinica}";
 
             DateTime fechaHoraTurno = turno.Fecha.ToDateTime(turno.Hora);
             DateTime limiteConfirmacion = fechaHoraTurno.AddHours(-horasConfirmacion);
 
-            string textoVencimiento = cancelaAutomaticamente
-                ? $"Tiene tiempo para confirmarlo hasta {horasConfirmacion} horas antes (<strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>); de lo contrario, será cancelado automáticamente."
-                : $"Le solicitamos confirmar su asistencia al menos {horasConfirmacion} horas antes (<strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>).";
-
-            string textoEstado = estaConfirmado
-                ? "<p><strong>Estado:</strong> Su turno fue <strong>Confirmado</strong> automáticamente.</p>"
-                : $@"<p><strong>Estado:</strong> Pendiente de confirmación.</p>
-                     <p><strong>Recuerde:</strong> {textoVencimiento}</p>";
+            string textoVencimiento;
+            if (cancelaAutomaticamente)
+            {
+                textoVencimiento = limiteConfirmacion > DateTime.Now
+                    ? $"Tiene tiempo para confirmarlo hasta {horasConfirmacion} horas antes (<strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>); de lo contrario, será cancelado automáticamente."
+                    : "Recuerde confirmarlo a la brevedad desde el sistema o comunicándose con recepción.";
+            }
+            else
+            {
+                textoVencimiento = limiteConfirmacion > DateTime.Now
+                    ? $"Le solicitamos confirmar su asistencia al menos {horasConfirmacion} horas antes (<strong>{limiteConfirmacion:dd/MM/yyyy HH:mm} hs</strong>)."
+                    : "Le solicitamos confirmar su asistencia antes del horario del turno desde el sistema o en recepción.";
+            }
 
             string cuerpo = $@"
                 <h3>Notificación de Turno</h3>
                 <p>Hola {turno.Paciente.Persona.Nombre},</p>
-                <p>Se ha creado un nuevo turno para ti:</p>
+                <p>Se ha registrado un nuevo turno para ti:</p>
                 <ul>
-                    <li><strong>Fecha:</strong> {turno.Fecha:dd/MM/yyyy}</li>
-                    <li><strong>Hora: </strong> {turno.Hora:HH:mm}</li>
-                    <li><strong>Médico:</strong> {turno.Medico.Persona.NombreCompleto}</li>
-                    <li><strong>Especialidad:</strong> {turno.Especialidad.Nombre}</li>
+                <li><strong>Fecha:</strong> {turno.Fecha:dd/MM/yyyy}</li>
+                <li><strong>Hora:</strong> {turno.Hora:HH:mm}</li>
+                <li><strong>Médico:</strong> {turno.Medico.Persona.NombreCompleto}</li>
+                <li><strong>Especialidad:</strong> {turno.Especialidad.Nombre}</li>
                 </ul>
-                {textoEstado}
+                <p><strong>Estado:</strong> Pendiente de confirmación.</p>
+                <p><strong>Recuerde:</strong> {textoVencimiento}</p>
                 <br>
                 <p>Saludos,<br>El equipo de {nombreClinica}.</p>";
 

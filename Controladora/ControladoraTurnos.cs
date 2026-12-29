@@ -115,7 +115,6 @@ namespace Controladora
                 }
 
                 DateTime fechaHoraTurno = fecha.ToDateTime(hora);
-                double horasAnticipacion = (fechaHoraTurno - DateTime.Now).TotalHours;
 
                 Turno nuevoTurno = new Turno();
                 nuevoTurno.PacienteId = idPaciente;
@@ -132,7 +131,10 @@ namespace Controladora
 
                 var turnoCompleto = repositorioTurnos.BuscarTurnoPorId(nuevoTurno.TurnoId); // Para traer las propiedades de navegación (Paciente, Medico, etc)
 
-                await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto, horasAnticipacionConfirmacion, cancelaAuto, configuracion.NombreClinica);
+                if (!string.IsNullOrWhiteSpace(turnoCompleto.Paciente?.Persona?.Mail))
+                {
+                    await servicioEmail.NotificarTurnoCreadoAsync(turnoCompleto, horasAnticipacionConfirmacion, cancelaAuto, configuracion.NombreClinica);
+                }
             }
         }
 
@@ -206,8 +208,6 @@ namespace Controladora
                     throw new Exception("El paciente ya posee otro turno registrado que se superpone con ese horario");
                 }
 
-                double nuevasHorasAnticipacion = (nuevaFechaHora - DateTime.Now).TotalHours;
-
                 turnoExistente.Fecha = fecha;
                 turnoExistente.Hora = hora;
                 turnoExistente.DuracionMinutos = duracion;
@@ -217,7 +217,10 @@ namespace Controladora
 
                 RegistrarAuditoriaMovimiento(repositorioAuditorias, turnoExistente, 3);
 
-                await servicioEmail.NotificarTurnoModificadoAsync(turnoExistente, configuracion.NombreClinica);
+                if (!string.IsNullOrWhiteSpace(turnoExistente.Paciente?.Persona?.Mail))
+                {
+                    await servicioEmail.NotificarTurnoModificadoAsync(turnoExistente, configuracion.NombreClinica);
+                }
             }
 
         }
@@ -252,9 +255,11 @@ namespace Controladora
 
                 RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 2);
 
-                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
-
-                await servicioEmail.NotificarTurnoCanceladoAsync(turno, configuracion.NombreClinica);
+                if (!string.IsNullOrWhiteSpace(turno.Paciente?.Persona?.Mail))
+                {
+                    var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+                    await servicioEmail.NotificarTurnoCanceladoAsync(turno, configuracion.NombreClinica);
+                }
             }
         }
 
@@ -422,7 +427,10 @@ namespace Controladora
 
                 RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 3);
 
-                await servicioEmail.NotificarTurnoConfirmadoAsync(turno, configuracion.NombreClinica);
+                if (!string.IsNullOrWhiteSpace(turno.Paciente?.Persona?.Mail))
+                {
+                    await servicioEmail.NotificarTurnoConfirmadoAsync(turno, configuracion.NombreClinica);
+                }
             }
         }
 
@@ -568,9 +576,11 @@ namespace Controladora
 
                 RegistrarAuditoriaMovimiento(repositorioAuditorias, turno, 2);
 
-                var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
-
-                await servicioEmail.NotificarTurnoCanceladoAsync(turno, configuracion.NombreClinica);
+                if (!string.IsNullOrWhiteSpace(turno.Paciente?.Persona?.Mail))
+                {
+                    var configuracion = repositorioConfiguracion.ObtenerConfiguracion();
+                    await servicioEmail.NotificarTurnoCanceladoAsync(turno, configuracion.NombreClinica);
+                }
             }
         }
 

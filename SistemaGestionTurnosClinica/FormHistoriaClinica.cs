@@ -611,6 +611,7 @@ namespace Vista
                 }
             }
 
+            ControladoraTurnos.Instancia.CancelarAtencion(_idTurnoSeleccionado);
             this.Close();
         }
     }

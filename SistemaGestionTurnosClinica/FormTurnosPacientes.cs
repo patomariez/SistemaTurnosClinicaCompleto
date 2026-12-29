@@ -36,7 +36,7 @@ namespace SistemaGestionTurnosClinica
 
         public void RefrescarGrillaPacientes()
         {
-            var pacientes = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
+            var pacientes = ControladoraPacientes.Instancia.ListarPacientesActivos();
             CargarDataGridPacientes(pacientes.ToList());
         }
 
@@ -47,6 +47,12 @@ namespace SistemaGestionTurnosClinica
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
+                Name = "Dni",
+                HeaderText = "DNI"
+            });
+
+            dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
+            {
                 Name = "Usuario",
                 HeaderText = "Usuario"
             });
@@ -54,13 +60,15 @@ namespace SistemaGestionTurnosClinica
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Nombre",
-                HeaderText = "Nombre"
+                HeaderText = "Nombre",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Apellido",
-                HeaderText = "Apellido"
+                HeaderText = "Apellido",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
@@ -72,7 +80,8 @@ namespace SistemaGestionTurnosClinica
             dgvPacientes.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Email",
-                HeaderText = "Email"
+                HeaderText = "Email",
+                AutoSizeMode= DataGridViewAutoSizeColumnMode.Fill
             });
 
             dgvPacientes.DataSource = null;
@@ -83,7 +92,13 @@ namespace SistemaGestionTurnosClinica
 
         private void btnFiltrar_Click(object sender, EventArgs e)
         {
-            IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesConUsuario();
+            IEnumerable<Paciente> resultados = ControladoraPacientes.Instancia.ListarPacientesActivos();
+
+            if (!string.IsNullOrWhiteSpace(txtDni.Text))
+            {
+                string filtroDni = txtDni.Text.Trim();
+                resultados = resultados.Where(p => p.Persona != null && p.Persona.Dni.ToString().Contains(filtroDni));
+            }
 
             if (!string.IsNullOrWhiteSpace(txtNombre.Text))
             {
@@ -116,18 +131,21 @@ namespace SistemaGestionTurnosClinica
             }
 
             pacienteSeleccionado = null;
+            lblNombreCompletoPaciente.Text = "Ninguno";
             turnoSeleccionado = null;
             CargarDataGridPacientes(resultados.ToList());
         }
 
         private void btnTodos_Click(object sender, EventArgs e)
         {
+            txtDni.Clear();
             txtNombre.Clear();
             txtApellido.Clear();
             txtUsuario.Clear();
             txtMail.Clear();
             txtTelefono.Clear();
             pacienteSeleccionado = null;
+            lblNombreCompletoPaciente.Text = "Ninguno";
             turnoSeleccionado = null;
             RefrescarGrillaPacientes();
         }
@@ -161,13 +179,22 @@ namespace SistemaGestionTurnosClinica
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Medico",
-                HeaderText = "Médico"
+                HeaderText = "Médico",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
             });
 
             dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
             {
                 Name = "Especialidad",
-                HeaderText = "Especialidad"
+                HeaderText = "Especialidad",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
+            });
+
+            dgvTurnos.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Estado",
+                HeaderText = "Estado",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill,
             });
 
             dgvTurnos.DataSource = null;
@@ -216,15 +243,7 @@ namespace SistemaGestionTurnosClinica
         {
             if (e.RowIndex >= 0 && dgvPacientes.Rows[e.RowIndex].DataBoundItem is Paciente paciente)
             {
-                pacienteSeleccionado = paciente;
-                txtNombre.Text = paciente.Persona.Nombre;
-                txtApellido.Text = paciente.Persona.Apellido;
-                txtUsuario.Text = paciente.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
-                txtMail.Text = paciente.Persona.Mail;
-                txtTelefono.Text = paciente.Persona.Telefono.ToString();
-
-                turnoSeleccionado = null;
-                RefrescarGrillaTurnos();
+                SeleccionarPaciente(paciente);
             }
         }
 
@@ -259,6 +278,10 @@ namespace SistemaGestionTurnosClinica
             {
                 switch (dgvPacientes.Columns[e.ColumnIndex].Name)
                 {
+                    case "Dni":
+                        e.Value = paciente.Persona.Dni != 0 ? paciente.Persona.Dni.ToString() : "-";
+                        e.FormattingApplied = true;
+                        break;
                     case "Usuario":
                         e.Value = paciente.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
                         e.FormattingApplied = true;
@@ -272,11 +295,11 @@ namespace SistemaGestionTurnosClinica
                         e.FormattingApplied = true;
                         break;
                     case "Telefono":
-                        e.Value = paciente.Persona.Telefono.ToString();
+                        e.Value = paciente.Persona.Telefono?.ToString() ?? "-";
                         e.FormattingApplied = true;
                         break;
                     case "Email":
-                        e.Value = paciente.Persona.Mail;
+                        e.Value = string.IsNullOrWhiteSpace(paciente.Persona.Mail) ? "-" : paciente.Persona.Mail;
                         e.FormattingApplied = true;
                         break;
                 }
@@ -307,6 +330,22 @@ namespace SistemaGestionTurnosClinica
                         e.Value = turno.Especialidad?.Nombre;
                         e.FormattingApplied = true;
                         break;
+                    case "Estado":
+                        e.Value = turno.EstadoTurno?.Nombre ?? turno.EstadoTurnoId switch
+                        {
+                            1 => "Pendiente",
+                            2 => "Confirmado",
+                            3 => "Atendido",
+                            4 => "Ausente",
+                            5 => "Cancelado",
+                            6 => "En Recepción",
+                            7 => "En Atención",
+                            8 => "Retirado sin atención",
+                            9 => "Cancelado por profesional",
+                            _ => "Desconocido"
+                        };
+                        e.FormattingApplied = true;
+                        break;
                 }
             }
         }
@@ -333,6 +372,7 @@ namespace SistemaGestionTurnosClinica
                 await ControladoraTurnos.Instancia.ConfirmarTurno(turnoSeleccionado.TurnoId);
                 MessageBox.Show("Turno confirmado correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+                turnoSeleccionado = null;
                 RefrescarGrillaTurnos();
             }
             catch (Exception ex)
@@ -344,6 +384,169 @@ namespace SistemaGestionTurnosClinica
                 this.Cursor = Cursors.Default;
                 btnConfirmarTurno.Enabled = true;
             }
+        }
+
+        private async void btnCancelarTurno_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                this.Cursor = Cursors.WaitCursor;
+                btnCancelarTurno.Enabled = false;
+
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno para cancelar", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId != 1 && turnoSeleccionado.EstadoTurnoId != 2 && turnoSeleccionado.EstadoTurnoId != 6)
+                {
+                    MessageBox.Show("Solo se pueden cancelar turnos en estado Pendiente, Confirmado o En Recepción", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult respuesta = MessageBox.Show(
+                    $"¿Está seguro que desea cancelar el turno del {turnoSeleccionado.Fecha:dd/MM/yyyy} a las {turnoSeleccionado.Hora:HH:mm}?",
+                    "Confirmar Cancelación",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (respuesta == DialogResult.Yes)
+                {
+                    await ControladoraTurnos.Instancia.CancelarTurno(turnoSeleccionado.TurnoId);
+                    MessageBox.Show("Turno cancelado correctamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    turnoSeleccionado = null;
+                    RefrescarGrillaTurnos();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cancelar turno: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                this.Cursor = Cursors.Default;
+                btnCancelarTurno.Enabled = true;
+            }
+        }
+
+        private void btnRegistrarCheckIn_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno de la lista inferior para registrar el Check-In", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId != 1 && turnoSeleccionado.EstadoTurnoId != 2)
+                {
+                    MessageBox.Show("Solo se puede registrar el Check-In de un turno en estado Pendiente o Confirmado", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.Fecha != DateOnly.FromDateTime(DateTime.Today))
+                {
+                    MessageBox.Show("Solo se puede registrar el Check-In para turnos correspondientes al día de hoy", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // Verificar si el paciente tiene datos obligatorios de admisión pendientes
+                var paciente = turnoSeleccionado.Paciente;
+                var persona = paciente?.Persona;
+
+                bool faltaDireccion = string.IsNullOrWhiteSpace(paciente?.Direccion);
+                bool faltaTelefono = persona?.Telefono == null || persona.Telefono == 0;
+
+                int idTurno = turnoSeleccionado.TurnoId;
+                if (faltaDireccion || faltaTelefono)
+                {
+                    MessageBox.Show(
+                        "El paciente posee datos de admisión pendientes (Dirección y/o Teléfono).\nPor favor, completelos en ventanilla antes de registrar su ingreso.",
+                        "Admisión Incompleta",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
+                    using (var formDatos = new FormGestionarDatosPacienteVISTASUPERIOR(paciente))
+                    {
+                        if (formDatos.ShowDialog() != DialogResult.OK)
+                        {
+                            return;
+                        }
+                    }
+
+                    RefrescarGrillaPacientes();
+
+                    var pacienteActualizado = ControladoraPacientes.Instancia.BuscarPacientePorId(paciente!.PacienteId);
+                    if (pacienteActualizado != null)
+                    {
+                        SeleccionarPaciente(pacienteActualizado);
+                    }
+                }
+
+                ControladoraTurnos.Instancia.RegistrarCheckIn(idTurno);
+                MessageBox.Show("Check-In registrado correctamente. El paciente se encuentra En Recepción", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                turnoSeleccionado = null;
+                RefrescarGrillaTurnos();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al registrar Check-In: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnRetiradoSinAtencion_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (turnoSeleccionado == null)
+                {
+                    MessageBox.Show("Recuerde seleccionar un turno", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (turnoSeleccionado.EstadoTurnoId != 6)
+                {
+                    MessageBox.Show("Solo se puede marcar como 'Retirado sin atención' un turno que se encuentre En Recepción", "Atención", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult respuesta = MessageBox.Show(
+                    "¿Confirma que el paciente realizó el Check-In pero se retiró de la sala sin ser atendido?",
+                    "Retirado sin Atención",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (respuesta == DialogResult.Yes)
+                {
+                    ControladoraTurnos.Instancia.MarcarRetiradoSinAtencion(turnoSeleccionado.TurnoId);
+                    MessageBox.Show("El turno fue marcado como Retirado sin atención", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    turnoSeleccionado = null;
+                    RefrescarGrillaTurnos();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al registrar retiro sin atención: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void SeleccionarPaciente(Paciente paciente)
+        {
+            pacienteSeleccionado = paciente;
+            lblNombreCompletoPaciente.Text = paciente.Persona.NombreCompleto;
+            txtNombre.Text = paciente.Persona.Nombre;
+            txtApellido.Text = paciente.Persona.Apellido;
+            txtUsuario.Text = paciente.Persona.Usuario?.NombreUsuario ?? "Sin usuario";
+            txtMail.Text = paciente.Persona.Mail ?? "";
+            txtTelefono.Text = paciente.Persona.Telefono?.ToString() ?? "";
+
+            turnoSeleccionado = null;
+            RefrescarGrillaTurnos();
         }
     }
 }

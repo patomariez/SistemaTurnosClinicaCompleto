@@ -84,7 +84,7 @@ namespace Controladora
             }
         }
 
-        public void RegistrarDatosPorPacienteId(int idPaciente, int dni, DateOnly fechaNacimiento, string direccion, int idTipoSangre, int? idPlan, string historial, int estadoPacienteId = 1)
+        public void RegistrarDatosPorPacienteId(int idPaciente, DateOnly fechaNacimiento, string direccion, int idTipoSangre, int? idPlan, string historial, long? telefono = null, string? mail = null, int estadoPacienteId = 1)
         {
             using (var context = new Context())
             {
@@ -99,11 +99,17 @@ namespace Controladora
                 }
 
                 var persona = pacienteExistente.Persona;
-                persona.Dni = dni;
 
-                if (repositorioPersonas.DniRepetido(persona))
+                if (telefono.HasValue)
                 {
-                    throw new Exception($"El DNI {dni} ya se encuentra registrado en otra persona del sistema");
+                    persona.Telefono = telefono.Value;
+                }
+
+                persona.Mail = string.IsNullOrWhiteSpace(mail) ? null : mail.Trim();
+
+                if (!string.IsNullOrWhiteSpace(persona.Mail) && repositorioPersonas.MailRepetido(persona))
+                {
+                    throw new Exception("Ya existe otra persona registrada con ese correo electrónico");
                 }
 
                 repositorioPersonas.Modificar(persona);
@@ -111,7 +117,7 @@ namespace Controladora
                 if (estadoPacienteId == 2 && repositorioTurnos.PacienteTieneTurnosActivos(pacienteExistente.PacienteId))
                 {
                     throw new Exception("No se puede pasar el paciente a estado Inactivo porque tiene turnos pendientes o confirmados");
-                }
+                }   
 
                 pacienteExistente.FechaNacimiento = fechaNacimiento;
                 pacienteExistente.Direccion = direccion;

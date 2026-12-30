@@ -8,6 +8,7 @@ namespace Entidades.Seguridad
 {
     public abstract class Componente
     {
-        public abstract bool TieneAcceso(string nombreFormulario);
+        public abstract bool TieneAcceso(int idAccion);
+        public abstract bool TieneAccesoAFormulario(int formularioId);
     }
 }

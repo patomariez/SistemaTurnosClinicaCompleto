@@ -37,6 +37,12 @@ namespace SistemaGestionTurnosClinica
             }
 
             idMedico = medico.MedicoId;
+
+            var sesion = Sesion.Instancia;
+            btnMarcarAtendido.Visible = sesion.TieneAcceso(80);
+            btnMarcarAusente.Visible = sesion.TieneAcceso(81);
+            btnCancelarTurno.Visible = sesion.TieneAcceso(82); 
+
             dtpFecha.Value = DateTime.Now;
             ConfigurarGrilla();
             RefrescarGrilla(idMedico, DateTime.Today);

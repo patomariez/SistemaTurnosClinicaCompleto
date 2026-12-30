@@ -1,6 +1,7 @@
 ﻿using Controladora;
 using Entidades.Core;
 using Entidades.Personas;
+using Entidades.Seguridad;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -26,6 +27,14 @@ namespace SistemaGestionTurnosClinica
 
         private void FormTurnosPacientes_Load(object sender, EventArgs e)
         {
+            var sesion = Sesion.Instancia;
+
+            btnConfirmarTurno.Visible = sesion.TieneAcceso(66);  
+            btnRegistrarCheckIn.Visible = sesion.TieneAcceso(78);  
+            btnReprogramarTurno.Visible = sesion.TieneAcceso(38);  
+            btnRetiradoSinAtencion.Visible = sesion.TieneAcceso(79); 
+            btnCancelarTurno.Visible = sesion.TieneAcceso(40);     
+
             dtpFechaDesde.Value = DateTime.Today;
             dtpFechaHasta.Value = DateTime.Today.AddMonths(1);
             dtpFechaDesde.MinDate = DateTime.Today;

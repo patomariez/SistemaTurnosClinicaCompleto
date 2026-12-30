@@ -15,10 +15,14 @@ namespace Entidades.Seguridad
         public Formulario Formulario { get; set; }
         public int FormularioId { get; set; }
 
-        public override bool TieneAcceso(string nombre)
+        public override bool TieneAcceso(int idAccion)
         {
-            return string.Equals(this.Nombre, nombre, StringComparison.OrdinalIgnoreCase) ||
-                       (this.Formulario != null && string.Equals(this.Formulario.Nombre, nombre, StringComparison.OrdinalIgnoreCase));
+            return this.AccionId == idAccion;
+        }
+
+        public override bool TieneAccesoAFormulario(int formularioId)
+        {
+            return this.FormularioId == formularioId;
         }
     }
 }

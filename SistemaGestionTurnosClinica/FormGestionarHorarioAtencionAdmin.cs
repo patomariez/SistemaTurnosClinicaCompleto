@@ -31,9 +31,9 @@ namespace Vista
 
         private void FormGestionarHorarioAtencionAdmin_Load(object sender, EventArgs e)
         {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-            puedeModificar = usuario != null && usuario.TieneAcceso("Modificar Horario de Atención Admin");
-            puedeEliminar = usuario != null && usuario.TieneAcceso("Eliminar Horario de Atención Admin");
+            var sesion = Sesion.Instancia;
+            puedeModificar = sesion.TieneAcceso(76);
+            puedeEliminar = sesion.TieneAcceso(77);
 
             btnGuardar.Visible = puedeModificar;
             btnEliminar.Visible = puedeEliminar;

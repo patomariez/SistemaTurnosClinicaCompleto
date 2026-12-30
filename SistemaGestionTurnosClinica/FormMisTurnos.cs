@@ -27,7 +27,13 @@ namespace SistemaGestionTurnosClinica
 
         private void FormMisTurnos_Load(object sender, EventArgs e)
         {
-            var paciente = ControladoraPacientes.Instancia.BuscarPacientePorIdUsuario(Sesion.Instancia.UsuarioLogueado.UsuarioId);
+            var sesion = Sesion.Instancia;
+
+            btnConfirmarTurno.Visible = sesion.TieneAcceso(67);
+            btnReprogramarTurno.Visible = sesion.TieneAcceso(39);
+            btnCancelarTurno.Visible = sesion.TieneAcceso(41);
+
+            var paciente = ControladoraPacientes.Instancia.BuscarPacientePorIdUsuario(sesion.UsuarioLogueado.UsuarioId);
 
             if (paciente != null)
             {

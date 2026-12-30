@@ -35,5 +35,15 @@ namespace Entidades.Seguridad
         {
             UsuarioLogueado = null;
         }
+
+        public bool TieneAcceso(int idAccion)
+        {
+            return UsuarioLogueado.TieneAcceso(idAccion);
+        }
+
+        public bool TieneAccesoAFormulario(int formularioId)
+        {
+            return UsuarioLogueado.TieneAccesoAFormulario(formularioId);
+        }
     }
 }

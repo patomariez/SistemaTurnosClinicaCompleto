@@ -10,6 +10,7 @@ using System.Data;
 using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
+using System.Security;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -50,23 +51,25 @@ namespace SistemaGestionTurnosClinica
             CargarDatosBienvenida();
             AplicarSeguridad();
 
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-            if (usuario != null)
+            var sesion = Sesion.Instancia;
+            if (sesion.UsuarioLogueado != null)
             {
-                bool puedeCrear = usuario.TieneAcceso("Form Crear Turno Admin") || usuario.TieneAcceso("Form Crear Turno Paciente");
-                bool puedeReprogramar = usuario.TieneAcceso("Form Reprogramar Turno Admin") || usuario.TieneAcceso("Form Reprogramar Turno Paciente");
-                bool puedeCancelar = usuario.TieneAcceso("Form Cancelar Turno Admin") || usuario.TieneAcceso("Form Cancelar Turno Paciente");
+                // Turnos (Crear y Gestionar)
+                bool puedeCrear = sesion.TieneAccesoAFormulario(36) || sesion.TieneAccesoAFormulario(37);
+
+                bool puedeGestionarTurnos = sesion.TieneAccesoAFormulario(78) || sesion.TieneAccesoAFormulario(77);
 
                 crearToolStripMenuItem.Visible = puedeCrear;
-                reprogramarToolStripMenuItem.Visible = puedeReprogramar;
-                eliminarToolStripMenuItem8.Visible = puedeCancelar;
+                reprogramarToolStripMenuItem.Visible = puedeGestionarTurnos;
 
-                if (puedeCrear || puedeReprogramar || puedeCancelar)
+                if (puedeCrear || puedeGestionarTurnos)
                 {
                     turnosToolStripMenuItem.Visible = true;
                 }
 
-                bool puedeModificarPaciente = usuario.TieneAcceso("Form Gestionar Datos Paciente Admin") || usuario.TieneAcceso("Form Gestionar Datos Paciente Paciente");
+                // Pacientes (Modificar Datos)
+                bool puedeModificarPaciente = sesion.TieneAccesoAFormulario(26) || sesion.TieneAccesoAFormulario(27);
+
                 modificarDatosToolStripMenuItem1.Visible = puedeModificarPaciente;
 
                 if (puedeModificarPaciente)
@@ -74,7 +77,9 @@ namespace SistemaGestionTurnosClinica
                     pacientesToolStripMenuItem.Visible = true;
                 }
 
-                bool puedeModificarMedico = usuario.TieneAcceso("Form Gestionar Datos Médico Admin") || usuario.TieneAcceso("Form Gestionar Datos Médico Médico");
+                // Médicos (Modificar Datos)
+                bool puedeModificarMedico = sesion.TieneAccesoAFormulario(29) || sesion.TieneAccesoAFormulario(30);
+
                 modificarDatosToolStripMenuItem.Visible = puedeModificarMedico;
 
                 if (puedeModificarMedico)
@@ -82,28 +87,23 @@ namespace SistemaGestionTurnosClinica
                     médicosToolStripMenuItem.Visible = true;
                 }
 
-                bool puedeRegistrarHorario = usuario.TieneAcceso("Form Registrar Horario de Atención") || usuario.TieneAcceso("Form Registrar Horarios Admin");
+                // Horarios de Atención
+                bool puedeRegistrarHorario = sesion.TieneAccesoAFormulario(32) || sesion.TieneAccesoAFormulario(73);
+
+                bool puedeGestionarHorariosAdmin = sesion.TieneAccesoAFormulario(74);
+                bool puedeModificarHorarioMedico = sesion.TieneAccesoAFormulario(33);
+                bool puedeEliminarHorarioMedico = sesion.TieneAccesoAFormulario(34);
+
                 registrarToolStripMenuItem.Visible = puedeRegistrarHorario;
-
-                if (puedeRegistrarHorario)
-                {
-                    horariosDeAtenciónToolStripMenuItem.Visible = true;
-                }
-
-                bool puedeGestionarHorariosAdmin = usuario.TieneAcceso("Form Gestionar Horarios de Atención Admin");
-                bool puedeModificarHorarioMedico = usuario.TieneAcceso("Form Modificar Horario de Atención");
-                bool puedeEliminarHorarioMedico = usuario.TieneAcceso("Form Eliminar Horario de Atención");
-
                 gestionarToolStripMenuItem.Visible = puedeGestionarHorariosAdmin;
                 modificarToolStripMenuItem7.Visible = puedeModificarHorarioMedico;
                 eliminarToolStripMenuItem7.Visible = puedeEliminarHorarioMedico;
 
-                if (puedeGestionarHorariosAdmin || puedeModificarHorarioMedico || puedeEliminarHorarioMedico)
+                if (puedeRegistrarHorario || puedeGestionarHorariosAdmin || puedeModificarHorarioMedico || puedeEliminarHorarioMedico)
                 {
                     horariosDeAtenciónToolStripMenuItem.Visible = true;
                 }
             }
-
             // Llamada para cancelar turnos 
             var configuracion = ControladoraConfiguracionClinica.Instancia.ObtenerConfiguracion();
 
@@ -152,7 +152,7 @@ namespace SistemaGestionTurnosClinica
                 var medico = ControladoraMedicos.Instancia.BuscarMedicoPorIdUsuario(usuario.UsuarioId);
                 var paciente = ControladoraPacientes.Instancia.BuscarPacientePorIdUsuario(usuario.UsuarioId);
 
-                if (usuario.TieneAcceso("FormPrincipal.VerResumenTurnos"))
+                if (Sesion.Instancia.TieneAcceso(63))
                 {
                     pnlProximoTurno.Visible = true;
                     lblTitulo.Text = "RESUMEN OPERATIVO DE HOY";
@@ -234,8 +234,7 @@ namespace SistemaGestionTurnosClinica
 
         private void AplicarSeguridad()
         {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-            if (usuario == null)
+            if (Sesion.Instancia.UsuarioLogueado == null)
             {
                 return;
             }
@@ -244,20 +243,20 @@ namespace SistemaGestionTurnosClinica
             {
                 if (item is ToolStripMenuItem menuPrincipal)
                 {
-                    EvaluarPermisosRecursivo(menuPrincipal, usuario);
+                    EvaluarPermisosRecursivo(menuPrincipal);
                 }
             }
         }
 
-        private bool EvaluarPermisosRecursivo(ToolStripMenuItem menuItem, Usuario usuario)
+        private bool EvaluarPermisosRecursivo(ToolStripMenuItem menuItem)
         {
             bool esVisible = false;
-            bool tieneTag = menuItem.Tag != null && !string.IsNullOrWhiteSpace(menuItem.Tag.ToString());
+            bool tieneTagNumerico = false;
 
-            if (tieneTag)
+            if (menuItem.Tag != null && int.TryParse(menuItem.Tag.ToString().Trim(), out int idFormulario))
             {
-                string nombrePermiso = menuItem.Tag.ToString().Trim();
-                esVisible = usuario.TieneAcceso(nombrePermiso);
+                tieneTagNumerico = true;
+                esVisible = Sesion.Instancia.TieneAccesoAFormulario(idFormulario);
             }
 
             bool tieneHijosVisibles = false;
@@ -273,22 +272,21 @@ namespace SistemaGestionTurnosClinica
 
                     if (subOpcion is ToolStripMenuItem hijoMenu)
                     {
-                        if (EvaluarPermisosRecursivo(hijoMenu, usuario))
+                        if (EvaluarPermisosRecursivo(hijoMenu))
                         {
                             tieneHijosVisibles = true;
                         }
                     }
                 }
 
-                // El módulo se muestra si tiene al menos una acción hija
-                if (!tieneTag)
+                // El módulo se muestra si tiene al menos una opción hija visible
+                if (!tieneTagNumerico)
                 {
                     esVisible = tieneHijosVisibles;
                 }
             }
 
             menuItem.Visible = esVisible;
-
             return esVisible;
         }
 
@@ -439,11 +437,10 @@ namespace SistemaGestionTurnosClinica
 
         private void modificarDatosToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-
-            bool esAdmin = usuario.TieneAcceso("Form Gestionar Datos Paciente Admin");
-            bool esPaciente = usuario.TieneAcceso("Form Gestionar Datos Paciente Paciente");
-
+            var sesion = Sesion.Instancia;
+            bool esAdmin = sesion.TieneAccesoAFormulario(26);
+            bool esPaciente = sesion.TieneAccesoAFormulario(27);
+            
             if (esAdmin && esPaciente)
             {
                 DialogResult respuesta = MessageBox.Show(
@@ -485,10 +482,9 @@ namespace SistemaGestionTurnosClinica
 
         private void modificarDatosToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-
-            bool esAdmin = usuario.TieneAcceso("Form Gestionar Datos Médico Admin");
-            bool esPaciente = usuario.TieneAcceso("Form Gestionar Datos Médico Médico");
+            var sesion = Sesion.Instancia;
+            bool esAdmin = sesion.TieneAccesoAFormulario(29);
+            bool esPaciente = sesion.TieneAccesoAFormulario(30);
 
             if (esAdmin && esPaciente)
             {
@@ -531,10 +527,9 @@ namespace SistemaGestionTurnosClinica
 
         private void registrarToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-            if (usuario == null) return;
+            var sesion = Sesion.Instancia;
 
-            if (usuario.TieneAcceso("Form Registrar Horarios Admin"))
+            if (sesion.TieneAccesoAFormulario(73))
             {
                 var formAdmin = new FormRegistrarHorarioAtencionAdmin();
                 formAdmin.ShowDialog();
@@ -572,10 +567,9 @@ namespace SistemaGestionTurnosClinica
 
         private void crearToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-
-            bool esAdmin = usuario.TieneAcceso("Form Crear Turno Admin");
-            bool esPaciente = usuario.TieneAcceso("Form Crear Turno Paciente");
+            var sesion = Sesion.Instancia;
+            bool esAdmin = sesion.TieneAccesoAFormulario(36);
+            bool esPaciente = sesion.TieneAccesoAFormulario(37);
 
             if (esAdmin && esPaciente)
             {
@@ -616,10 +610,9 @@ namespace SistemaGestionTurnosClinica
 
         private void reprogramarToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var usuario = Sesion.Instancia.UsuarioLogueado;
-
-            bool esAdmin = usuario.TieneAcceso("Form Reprogramar Turno Admin");
-            bool esPaciente = usuario.TieneAcceso("Form Reprogramar Turno Paciente");
+            var sesion = Sesion.Instancia;
+            bool esAdmin = sesion.TieneAccesoAFormulario(78);
+            bool esPaciente = sesion.TieneAccesoAFormulario(77);
 
             if (esAdmin && esPaciente)
             {
@@ -658,7 +651,7 @@ namespace SistemaGestionTurnosClinica
             }
         }
 
-        private void eliminarToolStripMenuItem8_Click(object sender, EventArgs e)
+        /*private void eliminarToolStripMenuItem8_Click(object sender, EventArgs e)
         {
             var usuario = Sesion.Instancia.UsuarioLogueado;
 
@@ -700,7 +693,7 @@ namespace SistemaGestionTurnosClinica
                 formularioPaciente.ShowDialog();
                 CargarDatosBienvenida();
             }
-        }
+        }*/
 
         private void consultarToolStripMenuItem2_Click(object sender, EventArgs e)
         {

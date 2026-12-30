@@ -25,9 +25,14 @@ namespace Entidades.Seguridad
             Hijos.Add(componente);
         }
 
-        public override bool TieneAcceso(string nombreFormulario)
+        public override bool TieneAcceso(int idAccion)
         {
-            return Hijos.Any(hijo => hijo.TieneAcceso(nombreFormulario));
+            return Hijos.Any(hijo => hijo.TieneAcceso(idAccion));
+        }
+
+        public override bool TieneAccesoAFormulario(int formularioId)
+        {
+            return Hijos.Any(hijo => hijo.TieneAccesoAFormulario(formularioId));
         }
     }
 }

@@ -21,9 +21,14 @@ namespace Entidades.Seguridad
         [NotMapped]
         public List<Componente> Permisos { get; set; } = new List<Componente>();
 
-        public bool TieneAcceso(string nombreFormulario)
+        public bool TieneAcceso(int idAccion)
         {
-            return Permisos.Any(permiso => permiso.TieneAcceso(nombreFormulario));
+            return Permisos.Any(permiso => permiso.TieneAcceso(idAccion));
+        }
+
+        public bool TieneAccesoAFormulario(int formularioId)
+        {
+            return Permisos.Any(permisoItem => permisoItem.TieneAccesoAFormulario(formularioId));
         }
     }
 }
